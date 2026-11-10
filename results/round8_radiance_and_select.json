@@ -1,0 +1,38 @@
+{
+  "metrics": "rel_mse = squared-norm ratio; rel_norm = sqrt(rel_mse)",
+  "image_init": {
+    "best_loss": 0.18641917468438202,
+    "best_z0": 0.16999999999999998,
+    "best_r": 0.22000000000000003,
+    "illum_rel_mse": 0.35574393004738425,
+    "illum_rel_norm": 0.5964427298973342,
+    "bright_abs": 0.026313292506666627,
+    "dark_abs": 0.005673596133612527
+  },
+  "radiance_resolved": {
+    "best_loss": 0.14871803155447305,
+    "best_z0": 0.15,
+    "best_r": 0.22000000000000003,
+    "illum_rel_mse": 0.17038148285226828,
+    "illum_rel_norm": 0.41277291923316417,
+    "bright_abs": 0.01654921886763206,
+    "dark_abs": 0.005394142159679077,
+    "n_observed": 152
+  },
+  "bright_refined": {
+    "best_loss": 0.2263129002236984,
+    "best_z0": 0.16999999999999998,
+    "best_r": 0.22000000000000003,
+    "illum_rel_mse": 0.42958450155751576,
+    "illum_rel_norm": 0.6554269612683902,
+    "bright_abs": 0.029871942424192322,
+    "dark_abs": 0.005816857629924845,
+    "n_gaussians": 312
+  },
+  "image_init_assigned": {
+    "illum_rel_mse": 0.35574393004738425,
+    "illum_rel_norm": 0.5964427298973342,
+    "bright_abs": 0.026313292506666627,
+    "dark_abs": 0.005673596133612527
+  }
+}

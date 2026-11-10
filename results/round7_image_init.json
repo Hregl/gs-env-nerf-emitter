@@ -1,0 +1,34 @@
+{
+  "image_init": {
+    "meta": {
+      "n_bins": 288,
+      "n_filled_from_pixels": 72,
+      "n_prior_bins": 216,
+      "scale": 0.3,
+      "radius": 2.5,
+      "prior": "empty bins filled with dim coarse shell"
+    },
+    "initial": {
+      "rel_l2": 0.35574393004738425,
+      "bright_abs": 0.026313292506666627,
+      "dark_abs": 0.005673596133612527
+    },
+    "after_prefit": {
+      "rel_l2": 0.32356056509861875,
+      "bright_abs": 0.02464258634703716,
+      "dark_abs": 0.00436898029234634
+    }
+  },
+  "true_geometry_control_dim_prior": {
+    "rel_l2": 0.06197651319187278,
+    "bright_abs": 0.00862250048194607,
+    "dark_abs": 0.0020935707245483422
+  },
+  "true_geometry_control_oracle_prior": {
+    "rel_l2": 7.708867750389916e-29,
+    "bright_abs": 2.2556507315569013e-16,
+    "dark_abs": 1.9141925831767868e-16
+  },
+  "n_observed": 66,
+  "baseline_8x24_reference": 0.491
+}

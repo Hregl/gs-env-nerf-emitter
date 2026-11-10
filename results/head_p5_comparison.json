@@ -1,0 +1,243 @@
+{
+  "scene": "instant-ngp head_in_staircase_v2_rotated (200 views, 20 eval views: 9,19,...,189,198)",
+  "eval_frames": [
+    9,
+    19,
+    29,
+    39,
+    49,
+    59,
+    69,
+    79,
+    89,
+    99,
+    109,
+    119,
+    129,
+    139,
+    149,
+    159,
+    169,
+    179,
+    189,
+    198
+  ],
+  "original": {
+    "method": "sdf-nerfacto (NeRF Emitter fork), v3",
+    "checkpoint": "outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt",
+    "budget": {
+      "mi_res": "256x256",
+      "spp": 8,
+      "iterations": 2320
+    },
+    "train_wall_clock_s": 10680,
+    "novel_view_psnr_full_tonemapped": 38.08,
+    "novel_view_psnr_fg_tonemapped": 39.05,
+    "novel_view_psnr_full_median": 38.14,
+    "novel_view_psnr_fg_median": 40.76,
+    "relight": {
+      "ballroom": {
+        "psnr": 29.936,
+        "ssim": 0.904,
+        "lpips": 0.1271
+      },
+      "cathedral_prerotate": {
+        "psnr": 28.847,
+        "ssim": 0.9034,
+        "lpips": 0.1373
+      },
+      "lythwood": {
+        "psnr": 28.575,
+        "ssim": 0.8934,
+        "lpips": 0.1182
+      }
+    },
+    "eval_path_bug": "render passed the eval-local camera index to the rotater (train-order table), rendering rotation!=0 frames at rotation 0; fixed by mapping through the eval rotation id. Uncorrected novel-view PSNR was 31.39 full / 28.56 fg.",
+    "silhouette_iou_mean": 0.981,
+    "silhouette_iou_std": 0.004,
+    "environment_audit": {
+      "training": {
+        "guiding_type": "vmf",
+        "emitter_xml_path": null,
+        "scene_emitter": "emitters/vmf.xml (type=vMF, 64 lobes)",
+        "radiance_source": "nerf_emitter_op",
+        "nerf_emitter_op_called": true
+      },
+      "novel_view": {
+        "guiding_type": "vmf",
+        "emitter_xml_path": null,
+        "scene_emitter": "emitters/vmf.xml (params loaded from ckpt)",
+        "radiance_source": "nerf_emitter_op",
+        "nerf_emitter_op_called": true
+      },
+      "relight": {
+        "guiding_type": "emitter_xml (overridden)",
+        "emitter_xml_path": "data/head/scenes/emitters/<env>/scene.xml",
+        "scene_emitter": "envmap (type=envmap, env HDR)",
+        "radiance_source": "GT env map texture",
+        "nerf_emitter_op_called": false
+      }
+    }
+  },
+  "gs_side": {
+    "method": "fixed 64^3 visual hull + per-voxel least-squares 96^3 albedo, GS environment",
+    "budget": {
+      "rays": "32x32 per view",
+      "hemisphere_samples": 8,
+      "train_views": 180
+    },
+    "env_prefit_s": 287,
+    "albedo_and_eval_s": 363,
+    "novel_view_psnr_fg_tonemapped": 21.53,
+    "novel_view_pred_over_obs": 2.0,
+    "relight": {
+      "ballroom": 15.84,
+      "cathedral_prerotate": 17.42,
+      "lythwood": 14.8
+    },
+    "oracle_env_ablation_psnr_fg": 24.24,
+    "geometry_proxy_visual_hull_iou_mean": 0.835,
+    "geometry_proxy_visual_hull_iou_std": 0.097,
+    "note": "Not a jointly optimised inverse-rendering run; ~2x absolute radiance bias. Only 2.7 dB of the 17.5 dB novel-view gap is attributable to the GS environment (oracle-env ablation); the remaining 14.8 dB is the fixed-hull/material proxy."
+  },
+  "step1_emitter_only": {
+    "protocol": "v3 SDF + v3 diffuse albedo fixed; same 64x64 sample grid per eval view, NS=8 cosine directions, SDF shadow rays, GT-fg mask>128 incl. misses, tonemap x/(1+x)",
+    "psnr_mean": {
+      "v3_nerf_emitter": 26.1,
+      "gt_env_map": 23.13,
+      "gs_surface": 18.99,
+      "gs_center": 19.29
+    },
+    "psnr_median": {
+      "v3_nerf_emitter": 26.31,
+      "gt_env_map": 22.66,
+      "gs_surface": 16.85,
+      "gs_center": 17.01
+    },
+    "pred_over_obs_median": {
+      "v3_nerf_emitter": 0.92,
+      "gt_env_map": 1.15,
+      "gs_surface": 1.38,
+      "gs_center": 1.38
+    },
+    "win_counts": {
+      "v3_gt_map": "17/20 (+2.97 dB)",
+      "gt_map_gs_surface": "20/20 (+4.14 dB)",
+      "v3_gs_surface": "20/20 (+7.11 dB)",
+      "gs_surface_gs_center": "10/20 (-0.29 dB)"
+    },
+    "note": "At fixed v3 geometry the environment-only gap is 7.11 dB: 4.14 dB GT-map-minus-GS-surface (clean far-field representation gap, 20/20) and 2.97 dB v3-minus-map (17/20, median 0.56; a mixed term including direction, spatial variation and joint material fit, not a depth measurement). The 2.71 dB in \u00a72.18 is a different condition (map ablation inside the fixed visual-hull pipeline). Per-frame pred/obs maxima in the final 64x64 run are 7.12x (map) and 6.77x (GS surface); the 28x figure was from the 12x12 smoke test. Scale-fit corrections are outlier-dominated and not used.",
+    "query_origin_2x2": {
+      "surface": {
+        "v3": 26.1,
+        "gs": 18.99
+      },
+      "centre": {
+        "v3": 23.41,
+        "gs": 19.29,
+        "v3_pred_over_obs": 0.12,
+        "note": "degenerate: ray starts inside the object's density; radiance flat ~0.03"
+      },
+      "centre_plus_0.25MI": {
+        "v3": 25.22,
+        "note": "unoccluded control"
+      },
+      "diffs": {
+        "v3_surface_minus_centre": "+2.69 mean / +1.81 median, 20/20",
+        "v3_surface_minus_offset": "+0.88 mean / +0.37 median, 14/20",
+        "gs_surface_minus_centre": "-0.29 mean / -0.05 median, 10/20"
+      },
+      "decision": "The centre drop is self-occlusion, not near-field; the distance effect is <=~0.9 dB at this scale. Invest first in the GS shell's directional radiance/angular accuracy (4.14 dB clean gap vs the GT map), not depth."
+    },
+    "higher_sample_check_ns32": {
+      "frames": [
+        0,
+        3,
+        8,
+        19
+      ],
+      "psnr": {
+        "v3": 30.97,
+        "map": 25.24,
+        "gs_surface": 22.2,
+        "gs_center": 22.4,
+        "v3_offset": 29.39,
+        "v3_center": 28.75
+      },
+      "note": "Ordering preserved at NS=32 (v3>GS 4/4, map>GS 4/4, GS surface vs centre -0.20); absolute values not comparable to the 20-view NS=8 table."
+    },
+    "fitted_2d_map_control": {
+      "map_builder": "experiments/head_fit_env2d.py (same 16 views, stride 8, 96x48 bins, per-bin mean, same prior)",
+      "psnr_mean": {
+        "official_map": 23.13,
+        "fitted_2d_map": 18.63,
+        "gs_center": 19.29,
+        "gs_surface": 18.99,
+        "official_map_96x48": 20.01
+      },
+      "psnr_median": {
+        "official_map": 22.66,
+        "fitted_2d_map": 16.34,
+        "gs_center": 17.01,
+        "gs_surface": 16.85,
+        "official_map_96x48": 18.13
+      },
+      "diffs": {
+        "official_minus_fitted": "+4.50 mean, 20/20",
+        "fitted_minus_gs_center": "-0.66 mean, 3/20",
+        "official_minus_gs_center": "+3.84 mean, 20/20",
+        "official_minus_map96": "+3.12 mean, 18/20",
+        "map96_minus_fitted": "+1.38 mean, 18/20",
+        "map96_minus_gs_center": "+0.72 mean, 13/20"
+      },
+      "note": "Fitted 2D map is at the GS level (-0.66): the Gaussian representation adds no measurable error. The 4.50 dB official-vs-fitted gap splits into 3.12 dB angular resolution (512x1024 -> 96x48) and 1.38 dB data/information. First directional round: increase angular resolution and ray sampling; then check bright-source coverage and HDR handling."
+    },
+    "resolution_sampling_sweep": {
+      "fit_frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "psnr_mean": {
+        "official_full": 23.13,
+        "official_area_192x96": 21.74,
+        "official_area_96x48": 20.56,
+        "fitted_192x96_s8": 20.4,
+        "fitted_192x96_s4": 19.73,
+        "fitted_96x48_s8": 19.24,
+        "fitted_96x48_s4": 19.02,
+        "gs_center_96x48": 19.29,
+        "gs_surface_96x48": 18.99,
+        "gs_192x96_center": 20.94,
+        "gs_192x96_surface": 21.2
+      },
+      "diffs": {
+        "full_minus_official192": "+1.39, 17/20",
+        "official192_minus_official96": "+1.18, 17/20",
+        "official192_minus_fitted192_s4": "+2.01, 19/20",
+        "fitted192_s4_minus_fitted96_s4": "+0.71, 15/20",
+        "fitted192_s4_minus_gs_center": "+0.44, 12/20",
+        "official96_minus_point96": "+0.55, 20/20",
+        "fitted192_s4_minus_fitted192_s8": "-0.67, 4/20",
+        "gs192_surface_minus_gs96_surface": "+2.21, 18/20",
+        "official192_minus_gs192_surface": "+0.54, 15/20",
+        "gs192_surface_minus_fitted192_s4": "+1.47, 17/20",
+        "v3_minus_gs192_surface": "+4.90, 19/20"
+      },
+      "note": "192x96 is nearly sufficient for the official map (+1.39 vs full); the fitted map is still 2.0 dB below at 192x96. Stride 8 beats stride 4 because the per-bin mean dilutes narrow HDR peaks (hot bin 1299 vs official 983; stride4 max 346): the estimator, not the sample count, is the issue. The GS representation is not the bottleneck (+0.44 over GS centre). Fit frames exclude eval frame 9. The selected 192x96 shell (head_env_192.pt, clean frames) reaches 21.20 dB surface, +2.21 over the 96x48 shell, 0.54 below the official 192x96 map and 1.47 above the fitted 2D map; the environment-only gap to v3 drops from 7.11 to 4.90 dB."
+    }
+  }
+}

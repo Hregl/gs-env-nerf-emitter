@@ -1,0 +1,11 @@
+{
+  "calls": 60,
+  "unique_hashes": 60,
+  "rays": 277440,
+  "gs_time_s": 27.21097470000001,
+  "duplicate_calls": 0,
+  "duplicate_call_fraction": 0.0,
+  "duplicate_ray_fraction": 0.0,
+  "duplicate_time_s": 0.0,
+  "duplicate_time_fraction": 0.0
+}

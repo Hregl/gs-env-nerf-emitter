@@ -1,0 +1,62 @@
+{
+  "common_init": {
+    "tag": "pair_nerf_s0",
+    "checkpoint": "nerf_s0",
+    "chamfer_to_v3": 0.005969335160258677,
+    "chamfer_to_hull": 0.11096103989289705,
+    "heldout_fg_psnr": 30.205089024642213,
+    "heldout_full_psnr": 31.478531984299554,
+    "heldout_fg_other_light": 21.844840581589736,
+    "relight": {
+      "ballroom": 23.332910537719727,
+      "cathedral_prerotate": 23.209646224975586,
+      "lythwood": 20.816059112548828
+    }
+  },
+  "nerf_light": {
+    "tag": "pair_nerf_s240",
+    "checkpoint": "nerf_s240",
+    "chamfer_to_v3": 0.009198086023599592,
+    "chamfer_to_hull": 0.10942471921793792,
+    "heldout_fg_psnr": 29.00896121871641,
+    "heldout_full_psnr": 30.910794856103216,
+    "heldout_fg_other_light": null,
+    "relight": {
+      "ballroom": 22.47047996520996,
+      "cathedral_prerotate": 21.58810806274414,
+      "lythwood": 19.186498641967773
+    },
+    "d_chamfer_v3": 0.003228750863340915,
+    "d_chamfer_hull": -0.001536320674959124,
+    "d_heldout_fg": -1.1961278059258014,
+    "heldout_same_light_init": 30.205089024642213,
+    "d_relight": {
+      "ballroom": -0.8624305725097656,
+      "cathedral_prerotate": -1.6215381622314453,
+      "lythwood": -1.6295604705810547
+    }
+  },
+  "gs_light": {
+    "tag": "pair_gs_s240",
+    "checkpoint": "gs_s240",
+    "chamfer_to_v3": 0.008935501411266743,
+    "chamfer_to_hull": 0.10892319574665535,
+    "heldout_fg_psnr": 20.008026384983147,
+    "heldout_full_psnr": 18.2507253041267,
+    "heldout_fg_other_light": 21.844840581589736,
+    "relight": {
+      "ballroom": 19.000511169433594,
+      "cathedral_prerotate": 18.610923767089844,
+      "lythwood": 17.25862693786621
+    },
+    "d_chamfer_v3": 0.002966166251008066,
+    "d_chamfer_hull": -0.0020378441462416963,
+    "d_heldout_fg": -1.8368141966065892,
+    "heldout_same_light_init": 21.844840581589736,
+    "d_relight": {
+      "ballroom": -4.332399368286133,
+      "cathedral_prerotate": -4.598722457885742,
+      "lythwood": -3.557432174682617
+    }
+  }
+}

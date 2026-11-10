@@ -1,0 +1,55 @@
+D:\projPaperNew/third_party/nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\projPaperNew/third_party/nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+Skipping 0 files in dataset split train.
+Skipping 0 files in dataset split test.
+Setting up training dataset...
+Caching all 180 images.
+
+Setting up evaluation dataset...
+Caching all 20 images.
+
+Skipping 0 files in dataset split train.
+
+Overriden parameter: bbox_constraint = True -> True
+[17:04:34] GS environment: 18432 Gaussians from D:/projPaperNew/results/head_env_192.pt               mitsuba_sdf.py:436
+           Cannot find load voxel path                                                                mitsuba_sdf.py:468
+           scenes\init_voxels\head\diffuse-bsdf-reflectance-volume-data-.vol                                            
+Loading latest checkpoint from load_dir
+✅ Done loading checkpoint from 
+outputs\synthetic\head_staircase_v2\sdf-nerfacto\v3\nerfstudio_models\step-000002319.ckpt
+env VonMisesFisherEmitter gs set: True
+emitter [[0.1225 0.1135 0.0528]
+ [0.0119 0.0048 0.0007]
+ [0.2826 0.2387 0.0796]
+ [0.1315 0.0656 0.014 ]
+ [0.013  0.0073 0.0017]
+ [0.1211 0.0451 0.006 ]
+ [0.1135 0.1022 0.0458]
+ [0.1431 0.1291 0.049 ]]
+direct  [[0.1225 0.1135 0.0528]
+ [0.0119 0.0048 0.0007]
+ [0.2826 0.2387 0.0796]
+ [0.1315 0.0656 0.014 ]
+ [0.013  0.0073 0.0017]
+ [0.1211 0.0451 0.006 ]
+ [0.1135 0.1022 0.0458]
+ [0.1431 0.1291 0.049 ]]
+max abs diff 5.57834680808833e-08
+grad p (first 3) [[ 0.03011  0.00762 -0.00434]
+ [ 0.00274  0.0013   0.00113]
+ [ 0.12538 -0.01075  0.21786]]
+grad norm 0.7796667814254761
+nanobind: leaked 3 instances!
+nanobind: leaked 2 types!
+ - leaked type "cholespy.CholeskySolverF"
+ - leaked type "cholespy.MatrixType"
+nanobind: leaked 2 functions!
+ - leaked function "__init__"
+ - leaked function "solve"
+nanobind: this is likely caused by a reference counting issue in the binding code.
+drjit-autodiff: variable leak detected (3 variables remain in use)!
+ - variable a2 (2 references)
+ - variable a10 (2 references)
+ - variable a9 (2 references)

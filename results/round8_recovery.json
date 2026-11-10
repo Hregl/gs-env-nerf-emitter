@@ -1,0 +1,47 @@
+{
+  "n_observed": 152,
+  "recovery": {
+    "z0": 0.1326350489159243,
+    "r": 0.2564534046471525,
+    "albedo": [
+      0.4212701962721117,
+      0.3911351580578575,
+      0.3609930888471301
+    ],
+    "albedo_ratio": [
+      0.6018145661030168,
+      0.6017463970120884,
+      0.6016551480785503
+    ],
+    "hausdorff": 0.0538183557312282,
+    "illum_mse": 0.5956875470503279,
+    "illum_norm": 0.7718079729118688,
+    "relight_mse": 0.16661328194894168,
+    "relight_norm": 0.4081829025681278,
+    "time_s": 3507.2055728435516
+  },
+  "reference": {
+    "oracle": {
+      "albedo_ratio": 0.998,
+      "hausdorff": 6e-05,
+      "illum_norm": 0.0,
+      "relight_norm": 0.0
+    },
+    "baseline": {
+      "albedo_ratio": 0.6,
+      "hausdorff": 0.0287,
+      "illum_mse": 0.187,
+      "illum_norm": 0.432,
+      "relight_mse": 0.086,
+      "relight_norm": 0.293
+    },
+    "image_init": {
+      "albedo_ratio": 0.602,
+      "hausdorff": 0.0725,
+      "illum_mse": 0.574,
+      "illum_norm": 0.758,
+      "relight_mse": 1.35,
+      "relight_norm": 1.162
+    }
+  }
+}

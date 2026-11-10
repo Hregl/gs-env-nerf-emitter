@@ -1,0 +1,345 @@
+!!python/object:nerfstudio.engine.trainer.TrainerConfig
+_target: !!python/name:nerfstudio.engine.trainer.Trainer ''
+data: null
+experiment_name: head_staircase_v2_mix_sdf0alb24
+gradient_accumulation_steps: 1
+load_checkpoint: null
+load_config: null
+load_dir: !!python/object/apply:pathlib.WindowsPath
+- outputs
+- synthetic
+- head_staircase_v2
+- sdf-nerfacto
+- v3
+- nerfstudio_models
+load_mi_var: true
+load_scheduler: true
+load_step: 2343
+log_gradients: false
+logging: !!python/object:nerfstudio.configs.base_config.LoggingConfig
+  local_writer: !!python/object:nerfstudio.configs.base_config.LocalWriterConfig
+    _target: !!python/name:nerfstudio.utils.writer.LocalWriter ''
+    enable: true
+    max_log_size: 10
+    stats_to_track: !!python/tuple
+    - !!python/object/apply:nerfstudio.utils.writer.EventName
+      - Train Iter (time)
+    - !!python/object/apply:nerfstudio.utils.writer.EventName
+      - Train Rays / Sec
+    - !!python/object/apply:nerfstudio.utils.writer.EventName
+      - Test PSNR
+    - !!python/object/apply:nerfstudio.utils.writer.EventName
+      - Vis Rays / Sec
+    - !!python/object/apply:nerfstudio.utils.writer.EventName
+      - Test Rays / Sec
+    - !!python/object/apply:nerfstudio.utils.writer.EventName
+      - ETA (time)
+  max_buffer_size: 20
+  profiler: basic
+  relative_log_dir: !!python/object/apply:pathlib.WindowsPath []
+  steps_per_log: 1
+machine: !!python/object:nerfstudio.configs.base_config.MachineConfig
+  device_type: cuda
+  dist_url: auto
+  machine_rank: 0
+  num_devices: 1
+  num_machines: 1
+  seed: 42
+max_num_iterations: 2344
+method_name: sdf-nerfacto
+mixed_precision: false
+optimizers:
+  fields:
+    optimizer: !!python/object:nerfstudio.engine.optimizers.AdamOptimizerConfig
+      _target: &id001 !!python/name:torch.optim.adam.Adam ''
+      eps: 1.0e-15
+      lr: 0.01
+      max_norm: 0.1
+      max_value: 0.1
+      weight_decay: 0
+    scheduler: !!python/object:nerfstudio.engine.schedulers.ExponentialDecayStepSchedulerConfig
+      _target: &id002 !!python/name:nerfstudio.engine.schedulers.ExponentialDecayStepScheduler ''
+      lr_final: 0.0001
+      lr_lambda: 0.01
+      lr_pre_warmup: 1.0e-08
+      max_steps: 20000
+      ramp: cosine
+      step_pretrain: 2000
+      warmup_steps: 0
+  proposal_networks:
+    optimizer: !!python/object:nerfstudio.engine.optimizers.AdamOptimizerConfig
+      _target: *id001
+      eps: 1.0e-15
+      lr: 0.01
+      max_norm: 0.1
+      max_value: 0.1
+      weight_decay: 0
+    scheduler: !!python/object:nerfstudio.engine.schedulers.ExponentialDecayStepSchedulerConfig
+      _target: *id002
+      lr_final: 0.0001
+      lr_lambda: 0.01
+      lr_pre_warmup: 1.0e-08
+      max_steps: 20000
+      ramp: cosine
+      step_pretrain: 2000
+      warmup_steps: 0
+output_dir: !!python/object/apply:pathlib.WindowsPath
+- outputs
+- synthetic
+override_start_step: null
+pipeline: !!python/object:nerfstudio.pipelines.mitsuba_sdf.MitsubaSdfPipelineConfig
+  _target: !!python/name:nerfstudio.pipelines.mitsuba_sdf.MitsubaSdfPipeline ''
+  adaptive_learning_rate: null
+  adjoint_sampling_strategy: primal
+  adjoint_threshold: 10.0
+  albedo_override: null
+  apply_rotation_camera_file: false
+  bbox_constraint: true
+  crop_bbox: true
+  curvature_epsilon: 0.001
+  curvature_loss_mult: 0.05
+  curvature_spp: 2
+  datamanager: !!python/object:nerfstudio.data.datamanagers.mitsuba_datamanager.MitsubaDataManagerConfig
+    _target: !!python/object/apply:_operator.getitem
+    - !!python/name:nerfstudio.data.datamanagers.mitsuba_datamanager.MitsubaDataManager ''
+    - !!python/name:nerfstudio.data.datasets.occlusion_dataset.OcclusionDataset ''
+    cache_images: cpu
+    camera_optimizer: !!python/object:nerfstudio.cameras.camera_optimizers.CameraOptimizerConfig
+      _target: !!python/name:nerfstudio.cameras.camera_optimizers.CameraOptimizer ''
+      mode: 'off'
+      optimizer: !!python/object:nerfstudio.engine.optimizers.RAdamOptimizerConfig
+        _target: !!python/name:torch.optim.radam.RAdam ''
+        eps: 1.0e-08
+        lr: 0.0006
+        max_norm: null
+        max_value: null
+        weight_decay: 0.001
+      orientation_noise_std: 0.0
+      param_group: camera_opt
+      position_noise_std: 0.0
+      rotation_param_group: rotation_opt
+      scheduler: !!python/object:nerfstudio.engine.schedulers.ExponentialDecaySchedulerConfig
+        _target: !!python/name:nerfstudio.engine.schedulers.ExponentialDecayScheduler ''
+        lr_final: 6.0e-06
+        lr_pre_warmup: 1.0e-08
+        max_steps: 200000
+        ramp: cosine
+        warmup_steps: 0
+    camera_res_scale_factor: 1.0
+    collate_fn: !!python/name:nerfstudio.data.utils.nerfstudio_collate.nerfstudio_collate ''
+    data: null
+    dataparser: !!python/object:nerfstudio.data.dataparsers.instant_ngp_dataparser.InstantNGPDataParserConfig
+      _target: !!python/name:nerfstudio.data.dataparsers.instant_ngp_dataparser.InstantNGP ''
+      aabb_scale_override: null
+      data: !!python/object/apply:pathlib.WindowsPath
+      - data
+      - instant-ngp
+      - head_in_staircase_v2_rotated
+      data_sub: -1
+      eval_interval: 8
+      eval_mode: fraction
+      load_mask: false
+      mi_data: null
+      scene_scale: 0.3333
+      test_data: null
+      tone_mapping: false
+      train_split_fraction: 0.9
+      val_data: null
+    disable_rotater: false
+    eval_image_indices: !!python/tuple
+    - 0
+    eval_num_images_to_sample_from: -1
+    eval_num_rays_per_batch: 16384
+    eval_num_times_to_repeat_images: -1
+    images_on_gpu: true
+    load_dir: null
+    load_step: null
+    masked_sampling: false
+    masks_on_gpu: false
+    mi_data_split: train
+    mock_zero_rotation: false
+    patch_size: 1
+    pixel_sampler: !!python/object:nerfstudio.data.pixel_samplers.PixelSamplerConfig
+      _target: !!python/name:nerfstudio.data.pixel_samplers.PixelSampler ''
+      is_equirectangular: false
+      keep_full_image: false
+      masked_sampling: false
+      num_rays_per_batch: 4096
+    pre_mult_mask: false
+    train_num_images_to_sample_from: -1
+    train_num_rays_per_batch: 16384
+    train_num_times_to_repeat_images: -1
+    use_test_rotations: false
+  denoise: false
+  detach_op: false
+  disable_build_emitter_proposal: false
+  emitter_once: false
+  emitter_xml_path: null
+  envmap_last_save_exr: true
+  envmap_lr: null
+  equalize: false
+  equalize_base: 10.0
+  guiding_mis_compensation: true
+  guiding_type: vmf
+  hide_emitters: false
+  ignore_weight: false
+  image_upsample_iter: null
+  laplacian_loss_mult: null
+  light_pc_cnt: 32768
+  llvm: false
+  load_mean_step: 2319
+  load_voxel_path: !!python/object/apply:pathlib.WindowsPath
+  - scenes
+  - init_voxels
+  - head
+  mask_loss_mult: 10.0
+  mask_optimizer: true
+  mesh_path: null
+  mesh_type: principled
+  mesh_xml_path: null
+  mi_batch_size: null
+  mi_config_name: warponemis
+  mi_learning_rate: 0.0003
+  mi_loss_type: null
+  mi_opt_config_name: diffuse-12-relativel1-hqq
+  mi_res_x: 64
+  mi_res_y: 64
+  model: !!python/object:nerfstudio.models.sdf_nerfacto.SdfNerfactoModelConfig
+    _target: !!python/name:nerfstudio.models.sdf_nerfacto.SdfNerfactoModel ''
+    appearance_embed_dim: 32
+    background_color: last_sample
+    backward_num_rays_per_chunk: 16384
+    base_res: 16
+    collider_params:
+      far_plane: 6.0
+      near_plane: 2.0
+    color_output_activation: RawNeRF
+    depth_strategy: contrib
+    disable_aabb_at_start: false
+    disable_scene_contraction: false
+    distortion_loss_mult: 0.007
+    enable_collider: true
+    eval_num_rays_per_chunk: 16384
+    eval_use_mask: false
+    fake_bounding_box_max: !!python/tuple
+    - 1
+    - 1
+    - 1
+    fake_bounding_box_min: !!python/tuple
+    - -1
+    - -1
+    - -1
+    far_intersect: false
+    far_plane: 1000.0
+    features_per_level: 2
+    forward_ad_num_rays_per_chunk: 4096
+    hdr: true
+    hidden_dim: 64
+    hidden_dim_color: 64
+    hidden_dim_transient: 64
+    implementation: tcnn
+    interlevel_loss_mult: 1.0
+    log2_hashmap_size: 19
+    loss_coefficients:
+      rgb_loss_coarse: 1.0
+      rgb_loss_fine: 1.0
+    max_res: 2048
+    near_plane: 0.05
+    num_levels: 16
+    num_nerf_samples_per_ray: 48
+    num_proposal_iterations: 2
+    num_proposal_samples_per_ray: !!python/tuple
+    - 256
+    - 96
+    orientation_loss_mult: 0.0001
+    pred_normal_loss_mult: 0.001
+    predict_normals: false
+    prompt: null
+    proposal_initial_sampler: piecewise
+    proposal_net_args_list:
+    - hidden_dim: 16
+      log2_hashmap_size: 17
+      max_res: 128
+      num_levels: 5
+      use_linear: false
+    - hidden_dim: 16
+      log2_hashmap_size: 17
+      max_res: 256
+      num_levels: 5
+      use_linear: false
+    proposal_update_every: 1
+    proposal_warmup: 300
+    proposal_weights_anneal_max_num_iters: 100
+    proposal_weights_anneal_slope: 10.0
+    rgb_bias: -5
+    rgb_loss_type: relative_l1
+    train_stratified: true
+    use_average_appearance_embedding: true
+    use_fake_contraction: false
+    use_gradient_scaling: true
+    use_proposal_weight_anneal: true
+    use_same_proposal_network: false
+    use_single_jitter: true
+    visualize_xyz_gradient: false
+  no_update_nerf: true
+  occlusion_load_dir: null
+  override_eval_images_metrics: false
+  override_trainer_config: true
+  padding_size: null
+  power_of_two: false
+  primal_spp_mult: null
+  primal_threshold: 1.0
+  query_emitter_index: null
+  ray_source: training
+  redistance_freq: null
+  render_internal_mask: false
+  render_occlusion: false
+  render_side_each_iter: false
+  rough_init_value: null
+  roughness_override: null
+  save_envmap: false
+  save_mask: false
+  save_voxel_inplace: true
+  save_voxel_path: null
+  sdf_cube_size: null
+  sdf_position: null
+  sdf_res: null
+  spp: 1
+  spp_per_batch: 256
+  steps_per_build_proposal: 10
+  takeover_step: 2000
+  texture_laplacian_loss_mult: null
+  texture_lr: 0.0003
+  tsdf_batch_size: 10
+  tsdf_res: 256
+  use_internal_mask: false
+  use_nerf_render: false
+  use_occlusion_image: false
+  use_tsdf_init: true
+  use_visibility: null
+  verbose: false
+  view_loss_mult: 1.0
+  voxel_upsample_iter: null
+project_name: nerfstudio-project
+prompt: null
+relative_model_dir: !!python/object/apply:pathlib.WindowsPath
+- nerfstudio_models
+save_only_latest_checkpoint: false
+steps_per_eval_all_images: 25000
+steps_per_eval_batch: 50
+steps_per_eval_image: 500
+steps_per_save: 8
+timestamp: mix
+use_grad_scaler: false
+viewer: !!python/object:nerfstudio.configs.base_config.ViewerConfig
+  image_format: jpeg
+  jpeg_quality: 90
+  max_num_display_images: 512
+  num_rays_per_chunk: 32768
+  quit_on_train_completion: true
+  relative_log_filename: viewer_log_filename.txt
+  websocket_host: 0.0.0.0
+  websocket_port: null
+  websocket_port_default: 7007
+vis: tensorboard
+write_mi_model_outputs: true

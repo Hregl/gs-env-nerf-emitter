@@ -1,0 +1,15 @@
+# Environment (validated on this machine)
+python==3.12.10
+torch==2.6.0            # CPU/XPU build is fine; the query runs in float64 on CPU
+numpy==2.4.3
+scipy==1.18.1
+pytest
+
+# Reference backend (PTIR-Mitsuba)
+mitsuba==3.7.0
+drjit==1.1.0
+plyfile
+omegaconf
+imageio
+tqdm
+natsort

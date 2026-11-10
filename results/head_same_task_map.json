@@ -1,0 +1,31 @@
+{
+  "heldout": {
+    "psnr": 24.24088172762874,
+    "rel": 17.535641647715003,
+    "pred_over_obs": 2.7000364389505918
+  },
+  "train_check": {
+    "psnr": 23.001977655333576,
+    "rel": 13.98698999600361,
+    "pred_over_obs": 2.608675763588804
+  },
+  "relight": {
+    "ballroom": {
+      "psnr": 15.10458949913244,
+      "rel": 2.776882816619361,
+      "pred_over_obs": 2.0878998856526723
+    },
+    "cathedral_prerotate": {
+      "psnr": 16.66688510324632,
+      "rel": 12.56707408389585,
+      "pred_over_obs": 2.215302989817233
+    },
+    "lythwood": {
+      "psnr": 13.701292149828507,
+      "rel": 1.7507965856100882,
+      "pred_over_obs": 2.2892205026914096
+    }
+  },
+  "time_s": 14.868608713150024,
+  "note": "GS side only; the original NeRF Emitter needs nerfstudio+CUDA and was not rerun. Chamfer not computable (no GT mesh shipped); visual-hull IoU 0.474 is the geometry proxy."
+}

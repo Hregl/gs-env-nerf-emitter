@@ -1,0 +1,40 @@
+{
+  "image_init": {
+    "n_bins": 288,
+    "n_filled_from_pixels": 72,
+    "n_prior_bins": 216,
+    "scale": 0.3,
+    "radius": 2.5,
+    "prior": "empty bins filled with dim coarse shell"
+  },
+  "recovery": {
+    "z0": 0.13296408053449152,
+    "r": 0.16457230206655996,
+    "albedo": [
+      0.4213746893899333,
+      0.39121824288616414,
+      0.36105544841630216
+    ],
+    "albedo_ratio": [
+      0.601963841985619,
+      0.6018742198248679,
+      0.601759080693837
+    ],
+    "hausdorff": 0.07246361739894852,
+    "illumination": 0.5737218837620341,
+    "relight": 1.350199848875345,
+    "time_s": 4454.454452514648
+  },
+  "baseline_fixed": {
+    "albedo_ratio": 0.6,
+    "hausdorff": 0.0287,
+    "illumination": 0.187,
+    "relight": 0.086
+  },
+  "oracle": {
+    "albedo_ratio": 0.998,
+    "hausdorff": 6e-05,
+    "illumination": 1.1e-09,
+    "relight": 1.1e-09
+  }
+}

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# virtual environments
+.venv/
+.venv-cuda/
+
+# datasets and large run artefacts (see SETUP.md for how to obtain/regenerate)
+data/
+third_party/nerf-emitter-main/data/
+third_party/nerf-emitter-main/outputs/
+third_party/nerf-emitter-main/results/
+third_party/nerf-emitter-main/docs/nerfology/
+tools/bin/
+*.zip
+*.tar.gz
+*.ckpt
+*.exr
+*.ply
+
+# upstream reference clones and third-party build trees
+third_party/PTIR-Mitsuba/
+third_party/diff-sdf/
+third_party/nerf-emitter/
+third_party/tiny-cuda-nn/
+third_party/tiny-cuda-nn-master/
+third_party/cutlass*/
+third_party/fmt*/
+third_party/nerfacc*/
+third_party/cmrc*/
+
+# upstream nerfstudio docs (not needed)
+third_party/nerf-emitter-main/docs/
+
+# local run/build artefacts
+tools/bin/
+tools/wheels/
+tools/llvm_dl/
+tools/*.exe
+tools/*.log
+tools/python-*
+third_party/nerf-emitter-main/.gitmodules

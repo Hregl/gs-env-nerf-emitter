@@ -1,0 +1,45 @@
+Skipping 0 files in dataset split train.
+Skipping 0 files in dataset split test.
+Setting up training dataset...
+Caching all 180 images.
+
+Setting up evaluation dataset...
+Caching all 20 images.
+
+Skipping 0 files in dataset split train.
+
+Overriden parameter: bbox_constraint = True -> True
+[14:42:50] Cannot find load voxel path                                                                mitsuba_sdf.py:452
+           scenes\init_voxels\head\diffuse-bsdf-reflectance-volume-data-.vol                                            
+Loading latest checkpoint from load_dir
+✅ Done loading checkpoint from 
+outputs\synthetic\head_staircase_v2\sdf-nerfacto\v3\nerfstudio_models\step-000002319.ckpt
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+step 2319 ckpt outputs\synthetic\head_staircase_v2\sdf-nerfacto\v3\nerfstudio_models\step-000002319.ckpt
+guiding_type vmf emitter_xml_path None
+env class VonMisesFisherEmitter nerf_op set: True m_scale 1.0
+rotater True num_rotations 4
+rot ids unique [0, 90, 180, 270]
+eval dataset len 20
+eval rotations [0, 0, 0, 0, 0, 90, 90, 90, 90, 90, 180, 180, 180, 180, 180, 270, 270, 270, 270, 270]
+L centre [[0.02910881 0.01572165 0.00457203]
+ [0.03176625 0.01627034 0.00418578]
+ [0.03008799 0.01609898 0.00505746]
+ [0.0316149  0.01618382 0.00437126]
+ [0.03108689 0.01629094 0.00496007]
+ [0.0333069  0.01587973 0.0042454 ]]
+nanobind: leaked 3 instances!
+nanobind: leaked 2 types!
+ - leaked type "cholespy.CholeskySolverF"
+ - leaked type "cholespy.MatrixType"
+nanobind: leaked 2 functions!
+ - leaked function "__init__"
+ - leaked function "solve"
+nanobind: this is likely caused by a reference counting issue in the binding code.
+drjit-autodiff: variable leak detected (3 variables remain in use)!
+ - variable a2 (2 references)
+ - variable a10 (2 references)
+ - variable a9 (2 references)

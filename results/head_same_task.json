@@ -1,0 +1,31 @@
+{
+  "heldout": {
+    "psnr": 21.534462399324674,
+    "rel": 6.0607752531792105,
+    "pred_over_obs": 1.9993787660576754
+  },
+  "train_check": {
+    "psnr": 22.72138740217595,
+    "rel": 3.8761886991417493,
+    "pred_over_obs": 1.6362882688536484
+  },
+  "relight": {
+    "ballroom": {
+      "psnr": 15.83993845509373,
+      "rel": 2.3681061784637913,
+      "pred_over_obs": 1.6915905165881306
+    },
+    "cathedral_prerotate": {
+      "psnr": 17.415193008596823,
+      "rel": 5.640389017298576,
+      "pred_over_obs": 1.4767747847547632
+    },
+    "lythwood": {
+      "psnr": 14.804196565912598,
+      "rel": 1.3682121531493345,
+      "pred_over_obs": 1.8104595952283011
+    }
+  },
+  "time_s": 439.98215556144714,
+  "note": "GS side only: fixed visual hull + backprojected albedo. Chamfer not computable (no GT mesh shipped); visual-hull IoU 0.835 (mean over the 20 eval views, mask > 128) is the geometry proxy."
+}
