@@ -20,6 +20,36 @@
 Not in the repository (too large / machine-specific): `data/`, `outputs/`,
 the v3 checkpoint (444 MB), the `.venv*`, `tools/bin/`, the upstream clones.
 
+## Portable offline copy (external drive)
+
+The files needed to continue the experiments are on the external drive at
+`E:\projPaperNew`:
+
+* the project tree (code, `configs/`, `results/`, `docs/`);
+* the Head data (`third_party/nerf-emitter-main/data/instant-ngp/` and
+  `scenes/`);
+* the v3 checkpoint
+  (`third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt`);
+* the packed `nerfemitter` conda environment
+  (`E:\projPaperNew\nerfemitter_env.tar.gz`, conda-pack).
+
+On the new machine:
+
+```bash
+# 1. keep the original absolute path so the configs/checkpoint paths stay valid
+#    (otherwise edit the paths as described below)
+robocopy E:\projPaperNew D:\projPaperNew /E
+
+# 2. unpack the environment
+mkdir -p D:\anaconda\envs\nerfemitter
+tar -xzf E:\projPaperNew\nerfemitter_env.tar.gz -C D:\anaconda\envs\nerfemitter
+D:\anaconda\envs\nerfemitter\Scripts\conda-unpack.exe
+```
+
+The environment contains mitsuba 3.4.1 (PTIR build) + drjit 0.4.4,
+torch 2.0.1+cu118, tinycudann 2.0, nerfacc 0.5.2 (CUDA GPU required).  If the
+environment is rebuilt instead, see the version table below.
+
 ## Environment
 
 The pipeline runs in a conda environment `nerfemitter` (Python 3.8, CUDA) with:
