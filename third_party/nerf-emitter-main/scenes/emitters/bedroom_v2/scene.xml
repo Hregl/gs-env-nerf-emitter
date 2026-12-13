@@ -1,0 +1,6 @@
+<scene version="2.1.0">
+	<path value="./" />
+	<emitter type="envmap">
+		<string name="filename" value="textures/bedroom_v2.exr" />
+	</emitter>
+</scene>
