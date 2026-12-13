@@ -138,14 +138,34 @@ class ShellExitIndex:
         rb = _bin_radii(n_az, n_el, dt, dev)
         self._cb, self._rb = cb, rb
         cos_lim = torch.cos(torch.clamp(rb[:, None] + th[None, :] + margin_rad, max=math.pi))
-        keep = (cb @ self.ghat.T) >= cos_lim
-        self.keep = keep
-        counts = keep.sum(dim=1)
+        # chunk over bins: the full (n_bins x n_shell) cosine matrix is too
+        # large for a 16 GB card when the index is 256x128
+        nb = len(cb)
+        counts = torch.zeros(nb, dtype=torch.long, device=dev)
+        first_pass = []
+        step = max(1, min(nb, 2048))
+        for st in range(0, nb, step):
+            en = min(st + step, nb)
+            kk = (cb[st:en] @ self.ghat.T) >= cos_lim[st:en]
+            counts[st:en] = kk.sum(dim=1)
+            first_pass.append(kk.nonzero()[:, 1].to(torch.int32))
         self.k_bin = int(counts.max())
-        lists = torch.full((len(cb), self.k_bin), -1, dtype=torch.int32, device=dev)
-        for b in range(len(cb)):
-            ii = keep[b].nonzero(as_tuple=True)[0].to(torch.int32)
-            lists[b, :len(ii)] = ii
+        lists = torch.full((nb, self.k_bin), -1, dtype=torch.int32, device=dev)
+        pos = 0
+        for st in range(0, nb, step):
+            en = min(st + nb - st, nb)
+            en = min(st + step, nb)
+            ii = first_pass[pos]
+            pos += 1
+            # scatter into the padded table row by row within the chunk
+            cnt = counts[st:en].tolist()
+            if len(ii):
+                rows = torch.repeat_interleave(
+                    torch.arange(st, en, device=dev), torch.tensor(cnt, device=dev))
+                cols = torch.arange(len(ii), device=dev) - torch.repeat_interleave(
+                    torch.cumsum(torch.tensor([0] + cnt[:-1], device=dev), 0),
+                    torch.tensor(cnt, device=dev))
+                lists[rows, cols] = ii
         self.lists = lists
         self.counts = counts.to(torch.int32)
         self.margin = float(margin_rad)

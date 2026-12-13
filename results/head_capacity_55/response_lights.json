@@ -1,0 +1,254 @@
+{
+ "probe_max_rgb": [
+  2231.794733760714,
+  2226.351185825702,
+  1112.3914978692756
+ ],
+ "V_u": [
+  [
+   0.3321631960821775,
+   0.29969336740174163,
+   0.08319366359998132
+  ],
+  [
+   0.25431456104097755,
+   0.06613903907569157,
+   0.2706663506973225
+  ],
+  [
+   0.1107565706275851,
+   0.21359597794758906,
+   0.12277760277564997
+  ],
+  [
+   0.4184694422959406,
+   0.3296515341569239,
+   0.29424604644485064
+  ],
+  [
+   0.3423025273225565,
+   0.38632326899114683,
+   0.4305674804849301
+  ],
+  [
+   0.1939053703406997,
+   0.4231262397621994,
+   0.1702008908085472
+  ],
+  [
+   0.36431792563750726,
+   0.3062057643025237,
+   0.2436916384118623
+  ],
+  [
+   0.4386372263444059,
+   0.3534097270257366,
+   0.20349017468049685
+  ],
+  [
+   0.19098906044726882,
+   0.2431553330013297,
+   0.32151660794868814
+  ],
+  [
+   0.3638968157563988,
+   0.41445015175895894,
+   0.12406244639238406
+  ],
+  [
+   0.29182315466576464,
+   0.16097436886417596,
+   0.17286902666101278
+  ],
+  [
+   0.13170644112009006,
+   0.3404992488900365,
+   0.2040813667176909
+  ],
+  [
+   0.3232562009670112,
+   0.3931937881560991,
+   0.2237593490220242
+  ]
+ ],
+ "S": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\S.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P00": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P00.pt",
+  "changed_rows": [
+   4605,
+   4607,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P01": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P01.pt",
+  "changed_rows": [
+   4606,
+   4607,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P02": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P02.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P03": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P03.pt",
+  "changed_rows": [
+   4607,
+   4608,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P04": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P04.pt",
+  "changed_rows": [
+   4607,
+   4609,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P05": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P05.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P06": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P06.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P07": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P07.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4612,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P08": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P08.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P09": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P09.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P10": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P10.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614,
+   4615
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P11": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P11.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614,
+   4616
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "P12": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\P12.pt",
+  "changed_rows": [
+   4607,
+   4610,
+   4611,
+   4613,
+   4614,
+   4617
+  ],
+  "writeback_max_abs": 0.0
+ },
+ "V": {
+  "path": "D:/projPaperNew/results/head_capacity_55\\lights\\V.pt",
+  "changed_rows": [
+   4605,
+   4606,
+   4607,
+   4608,
+   4609,
+   4610,
+   4611,
+   4612,
+   4613,
+   4614,
+   4615,
+   4616,
+   4617
+  ],
+  "writeback_max_abs": 3.355631588419783e-05
+ }
+}

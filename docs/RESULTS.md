@@ -15435,3 +15435,280 @@ unchanged from §5.3 (2.2 GB step / 6 MB query).
   therefore of the same order as the repeat-to-repeat band (1.5x its L1), not
   strictly inside it; the §5.3 "within the band" wording is softened.  The
   22.01 s figure is one continuation step at mi_step 320.
+
+### 5.5 Near-lamp total versus spatial distribution
+
+**Question.** With geometry, absorption and sampling fixed, do 13 independent
+non-negative RGB constants beat a uniform near-lamp gain in transferable
+foreground quality? Experiment 1 is the causal control for §5.4's B;
+experiment 2 is the native validation of the 13-row DC representation.
+Baseline `bc83f52`; no retraining, no beta search, no sealed views, NeRF light
+excluded from every fit and selection. All decisions use same-object,
+same-frame paired official scores (512^2, 256 spp, seeds 1 and 1001, one OptiX
+denoise, `get_image_metrics_and_images`).
+
+#### 5.5.0 External audit reproduced
+
+`Head_5_5/head55_audit.py --repo` reproduces the shipped `audit55.json`
+field-for-field (**0 differences**) on the §5.4 archive: paired GS B-A
++0.038274, C-A +0.031585, L-A -0.037847, C-B -0.006689, C-L +0.069432 dB;
+NeRF B-A +0.469172, C-A +0.047110, L-A -0.039853, C-B -0.422062, C-L
++0.086963; radial shares A 52.96 / 30.67 / 16.37 %, B 57.18 / 28.61 /
+14.21 %, C 64.15 / 24.10 / 11.75 %, L 58.34 / 28.05 / 13.62 %; Pearson
+r(B, §4.69 seed 1) = 0.9886. `head55_fit.py` self-test passes (13-row
+recovery and shape separation; no native renders). With the §5.5 calibration
+rerun the audit still reproduces every paired number above and reports
+g = [0.823574, 0.823343, 0.823040] (the earlier g was 2.5e-5 lower; see
+§5.5.7). `head55_audit.py --eval55` re-derives the §5.5 paired table from the
+native files and agrees with `analysis55.json` exactly (B-A GS +0.038274,
+G-A -1.818005 dB, etc.).
+
+#### 5.5.1 §5.4 checks
+
+1. **Same-light Q1.** Each candidate rebuilt from its own file and compared
+   with its own brute force on 8,192 continuous object rays (fresh env and
+   caches per light): A/B/C/L/G/U all give **relative L1 0.0** (max 2.1e-11),
+   first/second ids 100 %, fallback 0. The archived C-vs-Q1 = 0.3247 was a
+   wrong comparator (C against the *A-light* brute force), not a CUDA error.
+2. **Surface and integral layout.** `si.p = ray.o + t ray.d` to 6.0e-8; the
+   GL transform round trip to 6.0e-8; the vectorized q equals an explicit
+   per-ray, per-component recomputation **exactly** (rel 0.0).
+3. **Radial shares.** Recomputed with the audit's Y-weighted definition
+   (values above); the §5.4 table used the unweighted sum q_bj and is
+   superseded.
+4. **Scoring.** LPIPS is present in the §5.4 eval JSONs (the earlier report
+   wrongly declared it missing): GS A 0.03311, B 0.03250, C **0.03357**,
+   L 0.03340; NeRF A 0.02720, B 0.02662, C **0.02768**, L 0.02750 - C is
+   worse than A on both hosts. Paired point estimates replace the bootstrap
+   means used in the §5.4 report (e.g. B-A GS +0.03827 not +0.0401).
+5. **Core/ring.** The §5.4 core/ring table cannot be reproduced from the
+   archived code and raws (the archived mask tests linear luminance against
+   > 20, which is always false for this EXR, and no scale convention
+   reproduces the printed values); it is withdrawn in §5.5.7. §5.5 uses a
+   re-specified metric: observed background mask from **sRGB** luminance
+   > 20 (255 scale), rings = 5/15 px dilations of that mask, error = mean
+   squared **linear** luminance over the mask, both seeds, 16 frames.
+
+#### 5.5.2 Experiment 1: near-lamp total versus distribution
+
+g = E_B/E_A per channel from the converged calibration q = [0.823574,
+0.823343, 0.823040]. G = g*A keeps A's spatial shape with B's total; U = B/g
+keeps B's shape with A's total. After rebuilding both from the converged q,
+E_G = E_B and E_U = E_A per channel to 0 and 4.4e-16; on the independent
+16-frame check sets the G-vs-B and U-vs-A drift is 0.19 % (GS q) and 0.20 %
+(NeRF q), the sampling noise of the check set (the earlier 3.0e-5 integral
+mismatch came from G/U built with the pre-rerun q and is gone).
+
+Formal paired results (dB, mean over 16 frames and two seeds; four-group
+stratified 95 % intervals):
+
+| comparison | GS object | NeRF object |
+|---|---:|---:|
+| B-A (dim + shape) | +0.038 [-0.381, +0.432] | +0.469 [+0.158, +0.772] |
+| G-A (dim only) | **-1.818** [-2.793, -0.867] | **+0.613** [-0.025, +1.272] |
+| U-A (shape only, A total) | **-0.996** [-1.384, -0.624] | **-3.040** [-3.921, -2.203] |
+| B-G (shape at B total) | +1.856 [+1.130, +2.620] | -0.143 [-0.533, +0.244] |
+| B-U (total at B shape) | +1.035 [+0.479, +1.652] | +3.509 [+2.607, +4.442] |
+
+Level/spatial decomposition with the locked arithmetic
+(half of each pair, which sums to B-A):
+
+| term | GS | NeRF |
+|---|---:|---:|
+| mean level 0.5[(G-A)+(B-U)] | -0.392 | +2.061 |
+| mean spatial 0.5[(U-A)+(B-G)] | +0.430 | -1.592 |
+| sum = B-A | +0.038 | +0.469 |
+| interaction (B-G)-(U-A) | +2.853 | +2.897 |
+| mean abs B-G / U-A | 1.886 / 1.478 | 0.749 / 3.040 |
+| RMS ratio |B-G| / |B-A| | 2.19 | 0.96 |
+| corr(B-A, G-A) | 0.765 | 0.959 |
+| 180 deg group B-A / G-A / U-A / B-G | -1.213 / -3.614 / +0.564 / +2.401 | -0.608 / -1.345 / -3.660 / +0.737 |
+
+The two hosts disagree in mechanism. On the GS object, dimming A uniformly to
+B's total loses 1.82 dB, so B's total alone is harmful; B-A is a near
+cancellation of level (-0.39) and spatial (+0.43) with a large interaction
+(+2.85): only the specific end-row dimming at the reduced total works. On the
+NeRF object the uniform dim is +0.61 dB and already larger than B's +0.47, so
+there the total-level term explains B. In both hosts B's shape at A's total
+(U) is clearly harmful (-1.00, -3.04 dB), i.e. the redistribution has **no
+independent benefit at equal integral**; it helps only together with the
+end-row energy reduction (B-U +1.03 / +3.51 dB).
+
+#### 5.5.3 Experiment 2: the 13-row native response
+
+*Calibration converged.* Raising the two-seed cap to 2,048 points per band
+converges **all 32 frames** (1 at 256, 12 at 512, 16 at 1,024, 3 at 2,048 per
+band; worst seed difference 0.48 %). Per-frame q (`q_frames`, 32 x 13) is
+saved and used for every fold. The chunked index build (needed after an OOM
+in the 16 GB card) reproduces the §5.3 index exactly (k_bin 22, mean
+18.369873, sampled bins identical).
+
+**Response set.** S (all 13 rows dark), 13 probes I_j (only row j at the
+per-channel maximum m = [2231.79, 2226.35, 1112.39]), A and the mixed
+validation light V (all 13 rows emitting, u = default_rng(5501) in
+[0.05, 0.45]) were rendered at 256 spp on the 32 calibration frames with
+seeds 2001 and 3001, raw linear, foreground-masked (119,472 px per frame):
+16 lights x 32 frames x 2 seeds = 1,024 renders at 1.6-1.8 s each.
+
+**Linear model.** I(e) = S + sum_j (I_j - S) e_j / scale_j predicts the
+actual A and V renders with median relative L1 1.2e-7 (A) and 1.0e-7 (V);
+31/32 frames are <= 1.65e-6. The single apparent outlier (frame 0096,
+relative L1 5.4) has a near component of only 1.05e-9 and an absolute error
+of 5.6e-9 - a near-zero denominator, reported as such, not a model failure.
+
+**Spectra.** Singular values of the response matrix (sqrt of the eigenvalues
+of H = X X^T / norm) give **13 directions above 1 % of the largest in every
+channel, on both seeds** (smallest 6.2 %). The 13 rows are all identifiable
+on this proxy. The eight previously-dark rows have response norms 4.9-22.4
+(vs 5.4-10.1 for the five emissive rows): zero emission there did not mean
+zero response.
+
+**Fit.** One fit on the 32 frames with seed 2001, lambda = 1e-3 tr(H)/13, no
+search. Proxy loss (A = 1): T 0.864, F 0.701, P 0.896; the unregularised,
+sign-free optimistic bound is 0.337 / 0.218 / 0.112 per channel. Integrals
+relative to A: T [0.726, 0.695, 0.702], F [0.867, 0.833, 0.844], P matches F
+to 1.7e-8. F reassigns strongly: it lights the eight dark rows (4605 47,
+4606 59, 4609 45, **4612 2710**, 4616 1146) and dims the previously emissive
+ones (4611 628, 4614 73, 4607 252). The check-seed re-solve gives rel_F 0.036
+and rel_T 0.011.
+
+**Four-fold leave-one-group-out** (fit on 24 frames, hold-out cost on the
+eight held frames; seed 2001 / 3001):
+
+| held group | T | F | P | A |
+|---|---:|---:|---:|---:|
+| 0 deg | 0.782 / 0.785 | 0.718 / 0.724 | 0.904 / 0.905 | 1 |
+| 90 deg | 0.759 / 0.765 | 0.691 / 0.717 | 0.892 / 0.894 | 1 |
+| 180 deg | 1.285 / 1.288 | 1.023 / 1.023 | 1.128 / 1.132 | 1 |
+| 270 deg | 0.833 / 0.844 | 0.603 / 0.613 | 0.866 / 0.872 | 1 |
+
+F < P < T < A in 4/4 groups on both seeds (the locked 3/4 condition holds).
+Every candidate degrades the 180-degree group in the proxy; F least (+2.3 %),
+T worst (+28.5 %).
+
+#### 5.5.4 Formal native evaluation (448 images)
+
+Absolute means (16 frames x 2 seeds):
+
+| light | host | PSNR | fg-sRGB PSNR | fg MAE | MAPE | SSIM | LPIPS |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A | GS | 30.8115 | 30.4828 | 0.02073 | 0.35847 | 0.98300 | 0.03311 |
+| G | GS | 28.9935 | 28.8169 | 0.02892 | 0.31694 | 0.98172 | 0.03296 |
+| U | GS | 29.8151 | 29.5265 | 0.02568 | 0.44829 | 0.98226 | 0.03374 |
+| B | GS | 30.8498 | 30.5220 | 0.02085 | 0.35498 | 0.98347 | 0.03250 |
+| T | GS | 30.4708 | 30.1499 | 0.02263 | 0.30868 | 0.98387 | 0.03186 |
+| F | GS | **31.0783** | **30.7533** | **0.02005** | 0.45232 | 0.98236 | 0.03291 |
+| P | GS | 30.9000 | 30.5711 | 0.02058 | 0.33149 | 0.98351 | 0.03236 |
+| A | NeRF | 29.4595 | 29.0604 | 0.02997 | 0.37333 | 0.98361 | 0.02720 |
+| G | NeRF | 30.0721 | 29.6797 | 0.02672 | 0.30998 | 0.98463 | 0.02633 |
+| U | NeRF | 26.4194 | 26.2207 | 0.04325 | 0.48429 | 0.98080 | 0.02868 |
+| B | NeRF | 29.9287 | 29.5078 | 0.02751 | 0.36612 | 0.98413 | 0.02662 |
+| T | NeRF | 30.0568 | 29.6216 | 0.02682 | 0.31617 | 0.98479 | 0.02599 |
+| F | NeRF | **30.1573** | **29.7323** | **0.02665** | 0.46310 | 0.98308 | 0.02728 |
+| P | NeRF | 29.9032 | 29.4838 | 0.02772 | 0.34311 | 0.98430 | 0.02644 |
+
+Paired deltas (dB; seeds 1 / 1001; wins of 16 frames; group means):
+
+| comparison | GS | NeRF |
+|---|---:|---:|
+| T-A | -0.341 (4/12; +0.069/-0.157/-1.946/+0.671) | +0.597 (12/4; +1.343/+0.722/-1.261/+1.585) |
+| F-A | +0.267 (10/6; +0.714/+0.310/-0.898/+0.940) | +0.698 (13/3; +1.139/+0.778/-0.215/+1.090) |
+| P-A | +0.089 (8/8; +0.486/+0.115/-0.981/+0.734) | +0.444 (13/3; +0.797/+0.465/-0.399/+0.912) |
+| F-T | +0.608 (12/4) | +0.101 (8/8) |
+| F-P | +0.178 (13/3) | +0.254 (15/1) |
+
+Per-frame F-A on the problem views: GS 0104 **-2.228**, 0116 -1.140, 0128
++0.014, 0028 +1.714, 0166 +1.639, 0178 +1.500; NeRF 0104 -0.094, 0116
+**-0.924**, 0128 +0.222, 0028 +1.798, 0166 +1.459, 0178 +1.626. F is the
+mildest of T/F/P on 0104 (T -5.016, P -2.570 GS) but does not fix 0116.
+
+Core/ring (linear luminance error over the observed sRGB background mask;
+identical on both hosts because the lamp is the same emitter; A: core 282.00,
+ring15 30.39, ring5 40.38):
+
+| light | core % | ring15 % | ring5 % |
+|---|---:|---:|---:|
+| G | -8.9 | -32.2 | -32.2 |
+| U | +2.5 | +47.5 | +47.5 |
+| B | -6.6 | 0.0 | 0.0 |
+| T | -11.9 | -50.6 | -50.6 |
+| F | -5.2 | **+472.3** | **+373.4** |
+| P | -8.3 | -29.2 | -29.2 |
+
+F's ring regression is concentrated in frame 0128 (ratio 12.7, F deposits
+4.73 linear luminance in the ring against A's 0.91 and an observed 0.005);
+excluding 0128, F is -0.05 % core / -38.0 % ring15.
+
+#### 5.5.5 Decision under the locked rules
+
+Rule 1 (support spatial emission) requires all of: F-A >= +0.20 on both hosts
+with both seeds positive; F-T and F-P >= +0.10; foreground MAE down; mean
+LPIPS not up; every group >= -0.10 dB; core and main ring within +2 %; P/F
+matching; and F < P, T proxy cost in >= 3/4 groups.
+
+* Passes: F-A +0.267 / +0.698 (both seeds positive); F-T +0.608 / +0.101;
+  F-P +0.178 / +0.254; foreground MAE -0.00067 / -0.00332; proxy F < P < T in
+  4/4 groups on both seeds; P/F integral 1.7e-8 (<= 1e-5 bar); both G/U
+  integrals now exact.
+* Fails: **(i)** GS 180-degree group -0.898 dB (< -0.10); **(ii)** NeRF mean
+  LPIPS 0.02728 vs A 0.02720 (+7.98e-5, increased); **(iii)** ring15 +472.3 %
+  and ring5 +373.4 % (> 2 %), though the ring failure is one frame (0128) and
+  excluding it the ring improves 38 %.
+
+Because conditions (i)-(iii) are not met on the locked definitions, rule 1 is
+**not** satisfied: no A/F paired retraining. Rule 2 does not apply either
+(T is -0.341 dB on GS, and F has a stable extra advantage over T: +0.608 dB
+GS, +0.101 dB NeRF). Rule 3 applies: training improves, the 180-degree group
+fails and the hosts disagree in mechanism. The conflicting views are 0104
+and 0116 on both hosts, the GS mechanism change at 0166/0178 (positive), and
+the NeRF total-level dominance; the ring conflict is 0128. Per rule 3 the
+next step is to recheck §4.64's "replace inside the ellipse with the NeRF
+light" at the 256-spp official protocol, especially on the 180-degree group,
+before any decomposition into lamp position, outgoing direction or host
+material; the evidence does not support attributing the failure to missing
+directionality.
+
+#### 5.5.6 Cost
+
+448 formal images took 815 s of rendering (1.79-1.86 s each, 58 s per
+light-host) plus one denoise and metric pass per image; the 1,024 response
+renders took ~29 min; calibration (now with the 2,048 cap), fitting, audit and
+figures are CPU-minute scale. Peak memory is unchanged from §5.3 (6 MB query,
+2.2 GB step); the 16 GB card held both hosts without OOM. No retraining was
+run.
+
+#### 5.5.7 §5.4 errata (independent)
+
+* **Q1 stand.** The archived 0.324743 was C compared against the A-light
+  brute force. With the same light on both sides the relative L1 is 0.0 for
+  every light (max 2.1e-11); the §5.4 CUDA results stand.
+* **LPIPS.** It was reported missing; it is present, and C is worse than A on
+  both hosts (GS +0.000455, NeRF +0.000485). The §5.4 "C improves" claim
+  holds only on foreground PSNR and MAPE.
+* **Point estimates.** The report's bootstrap means are replaced by paired
+  means (GS B-A +0.03827, not +0.0401). The intervals in §5.5 are
+  descriptive four-group resampling intervals, not seed or host samples.
+* **Radial shares.** The §5.4 table used unweighted q_bj sums; the Y-weighted
+  values in §5.5.0 are the correct shares. The light definitions are
+  unchanged.
+* **Core/ring withdrawn.** The §5.4 table (A core 582,672 etc.) cannot be
+  reproduced: the archived code tests `linear_luminance > 20`, which is
+  identically false for this EXR (max luminance 1.03), so the archived run
+  could not have produced non-empty masks, and no sRGB/linear scale
+  convention reproduces the printed numbers from the archived raws. The
+  table, the rule-2 "core -15.6 %, ring -4.8 %" PASS, and the closing claim
+  that C has the largest background improvement are withdrawn as
+  unsupported. The §5.4 decision itself is unaffected: C was rejected on
+  rule 1 (C-A +0.032 / +0.047 dB, far below the +0.20 bar) and on rule 3
+  (C loses to B by 0.42 dB on NeRF), neither of which used core/ring. §5.5
+  uses the re-specified metric of §5.5.1 item 5.
+* **Energy bookkeeping.** The calibration rerun (2,048 cap) moved q by
+  ~0.07 %. Derived energies in `head_radial_54/lights.json` (E, E_dev,
+  q_local, E_A) were recomputed with the converged q; the light definitions
+  (beta, D, H, M, q_centre, H_scale) are unchanged. Re-evaluated: C deviates
+  1.5e-5 and L 3.9e-5 from E_A (A and B exact by construction), so the
+  original 1e-5 "energy preserved" flag is recorded as **false** on the
+  converged q (still <= 0.004 %, far below any scoring effect).
+* **G/U integral.** G and U were rebuilt from the converged q (their integral
+  mismatch was 3.0e-5 with the pre-rerun q); all four G/U formal renders were
+  redone. Score change was <= 6e-4 dB, as expected.

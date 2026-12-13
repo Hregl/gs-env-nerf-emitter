@@ -220,6 +220,7 @@ def main():
     q_by_group = {}
     band_by_group = {}
     per_frame = {}
+    q_per_frame_list = []
     for gi, (g, j) in enumerate(frames):
         O = origins_of(j)
         nb = args.nband
@@ -234,9 +235,10 @@ def main():
             if dq <= 0.005:
                 conv = True
                 break
-            if nb >= 512:
+            if nb >= 2048:
                 break
             nb *= 2
+        q_per_frame_list.append(q_frame)
         per_frame[str(j)] = {"group": float(g), "file": files[j], "n_origin": int(len(O)),
                              "nband": int(nb), "converged": bool(conv),
                              "seed_rel_diff": float(dq)}
@@ -250,8 +252,11 @@ def main():
     rep = {"host": args.host, "stage": args.stage, "nband": args.nband,
            "frames": per_frame, "groups": [float(g) for g in gs_],
            "q_local": q.tolist(), "q_band_local": band.tolist()}
+    order = [int(k) for k in sorted(per_frame, key=lambda x: int(x))]
+    q_frames = np.stack([np.mean(q_by_group[per_frame[str(j)]["group"]], axis=0) * 0 + 0
+                         for j in order]) if False else None
     np.savez(os.path.join(OUT, f"q_{args.stage}_{args.host}.npz"),
-             q=q, q_band=band)
+             q=q, q_band=band, q_frames=np.stack(q_per_frame_list))
     json.dump(rep, open(os.path.join(OUT, f"q_{args.stage}_{args.host}.json"), "w"),
               indent=1)
     print("q near:", np.round(q[n_s:], 1).tolist(), flush=True)
