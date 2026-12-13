@@ -1,0 +1,70 @@
+{
+  "scene": "head",
+  "n_train": 180,
+  "rotations": {
+    "0.0": 45,
+    "90.0": 45,
+    "180.0": 45,
+    "270.0": 45
+  },
+  "depth": {
+    "n_components": 56,
+    "n_frames_with_components": 56,
+    "per_group": {
+      "0": {
+        "n_frames": 45,
+        "n_components": 20,
+        "views_with_components": 20,
+        "accepted": 1
+      },
+      "90": {
+        "n_frames": 45,
+        "n_components": 15,
+        "views_with_components": 15,
+        "accepted": 1
+      },
+      "180": {
+        "n_frames": 45,
+        "n_components": 12,
+        "views_with_components": 12,
+        "accepted": 1
+      },
+      "270": {
+        "n_frames": 45,
+        "n_components": 9,
+        "views_with_components": 9,
+        "accepted": 1
+      }
+    },
+    "n_merged": 1,
+    "n_strict": 1
+  },
+  "strict": [
+    {
+      "center": [
+        -0.5291722478176436,
+        0.04549098682058346,
+        0.5397215379589693
+      ],
+      "support_all": 54,
+      "support_groups": 4,
+      "median_reproj_px": 1.7083520951196143,
+      "max_intersection_deg": 58.17535705495793
+    }
+  ],
+  "geometry": {
+    "n_selected": 3,
+    "hit_max": 53,
+    "hit_hist": {
+      "0": 4603,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "31": 1,
+      "53": 1
+    },
+    "reproj_median_px": 1.0,
+    "reproj_p90_px": 10.331939601898197,
+    "valid": true
+  }
+}

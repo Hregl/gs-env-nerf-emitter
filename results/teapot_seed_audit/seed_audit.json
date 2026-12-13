@@ -1,0 +1,172 @@
+{
+  "seeds": [
+    "42",
+    "43",
+    "44",
+    "45"
+  ],
+  "rows": {
+    "42": {
+      "gs": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomest",
+        "lythwood": 21.527576446533203,
+        "ballroom": 23.342212677001953,
+        "cathedral_prerotate": 22.171770095825195,
+        "novel": 22.285076141357422,
+        "relight_mean": 22.34718640645345
+      },
+      "nerf": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_mappair_shared_nerf",
+        "lythwood": 21.49913215637207,
+        "ballroom": 23.544540405273438,
+        "cathedral_prerotate": 22.388545989990234,
+        "novel": 22.26363754272461,
+        "relight_mean": 22.477406183878582
+      },
+      "d_relight": {
+        "lythwood": 0.028444290161132812,
+        "ballroom": -0.20232772827148438,
+        "cathedral_prerotate": -0.21677589416503906
+      },
+      "d_mean": -0.13021977742513258,
+      "d_novel": 0.0214385986328125
+    },
+    "43": {
+      "gs": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomest_s43",
+        "lythwood": 21.272184371948242,
+        "ballroom": 23.115161895751953,
+        "cathedral_prerotate": 22.177581787109375,
+        "novel": 22.03166961669922,
+        "relight_mean": 22.18830935160319
+      },
+      "nerf": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_mappair_shared_nerf_s43",
+        "lythwood": 22.193702697753906,
+        "ballroom": 23.708541870117188,
+        "cathedral_prerotate": 22.670303344726562,
+        "novel": 22.65284538269043,
+        "relight_mean": 22.857515970865887
+      },
+      "d_relight": {
+        "lythwood": -0.9215183258056641,
+        "ballroom": -0.5933799743652344,
+        "cathedral_prerotate": -0.4927215576171875
+      },
+      "d_mean": -0.6692066192626953,
+      "d_novel": -0.6211757659912109
+    },
+    "44": {
+      "gs": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomest_s44",
+        "lythwood": 21.306324005126953,
+        "ballroom": 23.02267837524414,
+        "cathedral_prerotate": 22.122453689575195,
+        "novel": 21.991235733032227,
+        "relight_mean": 22.150485356648762
+      },
+      "nerf": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_mappair_shared_nerf_s44",
+        "lythwood": 22.03280258178711,
+        "ballroom": 23.735198974609375,
+        "cathedral_prerotate": 22.7264404296875,
+        "novel": 22.59537124633789,
+        "relight_mean": 22.831480662027996
+      },
+      "d_relight": {
+        "lythwood": -0.7264785766601562,
+        "ballroom": -0.7125205993652344,
+        "cathedral_prerotate": -0.6039867401123047
+      },
+      "d_mean": -0.6809953053792341,
+      "d_novel": -0.6041355133056641
+    },
+    "45": {
+      "gs": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomest_s45",
+        "lythwood": 20.751066207885742,
+        "ballroom": 23.0629825592041,
+        "cathedral_prerotate": 22.1082763671875,
+        "novel": 21.538713455200195,
+        "relight_mean": 21.97410837809245
+      },
+      "nerf": {
+        "exp": "teapot-unirough-0.2_bedroom_v2_mappair_shared_nerf_s45",
+        "lythwood": 21.944297790527344,
+        "ballroom": 23.690702438354492,
+        "cathedral_prerotate": 22.553035736083984,
+        "novel": 22.256385803222656,
+        "relight_mean": 22.729345321655273
+      },
+      "d_relight": {
+        "lythwood": -1.1932315826416016,
+        "ballroom": -0.6277198791503906,
+        "cathedral_prerotate": -0.4447593688964844
+      },
+      "d_mean": -0.7552369435628243,
+      "d_novel": -0.7176723480224609
+    }
+  },
+  "d_mean_list": [
+    -0.13021977742513258,
+    -0.6692066192626953,
+    -0.6809953053792341,
+    -0.7552369435628243
+  ],
+  "d_novel_list": [
+    0.0214385986328125,
+    -0.6211757659912109,
+    -0.6041355133056641,
+    -0.7176723480224609
+  ],
+  "summary": {
+    "d_relight_mean": -0.5589146614074716,
+    "d_relight_min": -0.7552369435628243,
+    "d_relight_max": -0.13021977742513258,
+    "d_novel_mean": -0.48038625717163086,
+    "d_novel_min": -0.7176723480224609,
+    "d_novel_max": 0.0214385986328125
+  },
+  "step_times": {
+    "42": {
+      "gs": null,
+      "nerf": null
+    },
+    "43": {
+      "gs": null,
+      "nerf": null
+    },
+    "44": {
+      "gs": {
+        "n": 21,
+        "mean_s": 33.904761904761905,
+        "median_s": 34.0,
+        "min_s": 33.0,
+        "max_s": 35.0
+      },
+      "nerf": {
+        "n": 21,
+        "mean_s": 34.19047619047619,
+        "median_s": 34.0,
+        "min_s": 34.0,
+        "max_s": 35.0
+      }
+    },
+    "45": {
+      "gs": {
+        "n": 21,
+        "mean_s": 33.857142857142854,
+        "median_s": 34.0,
+        "min_s": 33.0,
+        "max_s": 34.0
+      },
+      "nerf": {
+        "n": 21,
+        "mean_s": 34.142857142857146,
+        "median_s": 34.0,
+        "min_s": 34.0,
+        "max_s": 35.0
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "map": {
+    "relight": {
+      "lythwood": 19.41801643371582,
+      "ballroom": 21.795459747314453,
+      "cathedral_prerotate": 20.46273422241211
+    },
+    "relight_mean": 20.55873680114746,
+    "materials": {
+      "ckpt": "step-000002023.ckpt",
+      "rough": 0.4560503661632538,
+      "alb": [
+        0.668975830078125,
+        0.6446284055709839,
+        0.37054985761642456
+      ]
+    },
+    "step2000_sha256": "1a63f5c386610feadb2722fe8c26ccdbb6af622efd713f4752d38785662677f2"
+  },
+  "gsmap": {
+    "relight": {
+      "lythwood": 19.411340713500977,
+      "ballroom": 21.78857421875,
+      "cathedral_prerotate": 20.436662673950195
+    },
+    "relight_mean": 20.545525868733723,
+    "materials": {
+      "ckpt": "step-000002023.ckpt",
+      "rough": 0.44493579864501953,
+      "alb": [
+        0.7023987174034119,
+        0.6849821209907532,
+        0.4388540983200073
+      ]
+    },
+    "step2000_sha256": "1a63f5c386610feadb2722fe8c26ccdbb6af622efd713f4752d38785662677f2"
+  },
+  "shared_init_checkpoint": {
+    "path": "outputs/synthetic/teapot-unirough-0.2_bedroom_v2_mappair_init/sdf-nerfacto/v1/nerfstudio_models/step-000001999.ckpt",
+    "sha256": "1a63f5c386610feadb2722fe8c26ccdbb6af622efd713f4752d38785662677f2",
+    "note": "both arms loaded this file with --load-dir/--load-step 1999"
+  },
+  "shared_init_at_step2000": true
+}

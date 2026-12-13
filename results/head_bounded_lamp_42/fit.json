@@ -1,0 +1,24 @@
+{
+  "boundary_center": [
+    -0.5291722478176436,
+    0.04549098682058346,
+    0.5397215379589693
+  ],
+  "boundary_u": [
+    -0.6988295025281885,
+    0.0600757953963979,
+    0.7127609874310564
+  ],
+  "boundary_depth": 0.7572265422441842,
+  "boundary_radius": 0.026364929037408606,
+  "boundary_theta_deg": 1.9941049333004446,
+  "n_local": 13,
+  "n_rays": 2371612,
+  "n_lamp_rays": 12693,
+  "emission_mean": 1.3623516853249809,
+  "emission_max": 1111.8986994062036,
+  "ridge": 4.104017334847863e-05,
+  "wall_total_s": 24.817199230194092,
+  "wall_accum_s": 17.193439245224,
+  "out": "D:/projPaperNew/results/head_bounded_lamp_42\\head_bounded_light.pt"
+}

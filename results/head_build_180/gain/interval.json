@@ -1,0 +1,54 @@
+{
+  "groups": {
+    "0.0": {
+      "n_frames": 19,
+      "disk_core_ratio": 0.37627486861355386,
+      "disk_ring": 524202.0391785945,
+      "g_low_core_better": 0.7309638044870007,
+      "g_high_ring_lower": 1.3748027154181557,
+      "interval": [
+        0.7309638044870007,
+        1.3748027154181557
+      ]
+    },
+    "90.0": {
+      "n_frames": 15,
+      "disk_core_ratio": 0.40490075097349704,
+      "disk_ring": 445609.47719602234,
+      "g_low_core_better": 0.7315559831688302,
+      "g_high_ring_lower": 1.2952656059528123,
+      "interval": [
+        0.7315559831688302,
+        1.2952656059528123
+      ]
+    },
+    "180.0": {
+      "n_frames": 12,
+      "disk_core_ratio": 0.39303767801725087,
+      "disk_ring": 285977.17458864447,
+      "g_low_core_better": 0.7437487495860001,
+      "g_high_ring_lower": 1.1391892647519162,
+      "interval": [
+        0.7437487495860001,
+        1.1391892647519162
+      ]
+    },
+    "270.0": {
+      "n_frames": 9,
+      "disk_core_ratio": 0.5364039170308114,
+      "disk_ring": 250820.04875100762,
+      "g_low_core_better": 0.7655039005488246,
+      "g_high_ring_lower": 1.127718601302429,
+      "interval": [
+        0.7655039005488246,
+        1.127718601302429
+      ]
+    }
+  },
+  "common_interval": [
+    0.7655039005488246,
+    1.127718601302429
+  ],
+  "g_selected_midpoint": 0.95,
+  "rule": "midpoint of the intersection of the four groups' intervals, rounded to 0.01"
+}

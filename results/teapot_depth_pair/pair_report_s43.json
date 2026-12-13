@@ -1,0 +1,39 @@
+{
+  "A": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_g1_s43",
+    "lythwood": 19.842416763305664,
+    "ballroom": 21.928098678588867,
+    "cathedral_prerotate": 20.912090301513672,
+    "novel": 20.307479858398438,
+    "ckpt": "D:/projPaperNew/third_party/nerf-emitter-main\\outputs/synthetic\\teapot-unirough-0.2_bedroom_v2_brightcal_g1_s43\\sdf-nerfacto/v1\\nerfstudio_models\\step-000002023.ckpt",
+    "rough": 0.43652334809303284,
+    "alb": [
+      0.7454165816307068,
+      0.7353098392486572,
+      0.48081153631210327
+    ],
+    "relight_mean": 20.894201914469402
+  },
+  "Bm": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_depthBm_s43",
+    "lythwood": 20.335712432861328,
+    "ballroom": 22.440471649169922,
+    "cathedral_prerotate": 21.657852172851562,
+    "novel": 20.864564895629883,
+    "ckpt": "D:/projPaperNew/third_party/nerf-emitter-main\\outputs/synthetic\\teapot-unirough-0.2_bedroom_v2_brightcal_depthBm_s43\\sdf-nerfacto/v1\\nerfstudio_models\\step-000002023.ckpt",
+    "rough": 0.4315825402736664,
+    "alb": [
+      0.7515820860862732,
+      0.7412282228469849,
+      0.4714716374874115
+    ],
+    "relight_mean": 21.478012084960938
+  },
+  "delta": {
+    "lythwood": 0.49329566955566406,
+    "ballroom": 0.5123729705810547,
+    "cathedral_prerotate": 0.7457618713378906
+  },
+  "delta_mean": 0.5838101704915353,
+  "novel_delta": 0.5570850372314453
+}

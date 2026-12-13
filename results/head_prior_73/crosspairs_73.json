@@ -1,0 +1,34 @@
+{
+  "0028_0191": {
+    "hits": 56369,
+    "projected": 56302,
+    "depth_ok": 10289,
+    "depth_ok_frac": 0.18252940445989818,
+    "depth_err_median": 0.045096974937032464,
+    "roundtrip_median_px": 2.2661716669256093
+  },
+  "0191_0028": {
+    "hits": 47687,
+    "projected": 46412,
+    "depth_ok": 7110,
+    "depth_ok_frac": 0.14909723824103005,
+    "depth_err_median": 0.05361953253909052,
+    "roundtrip_median_px": 1.8703927917784304
+  },
+  "0116_0141": {
+    "hits": 49853,
+    "projected": 49853,
+    "depth_ok": 28408,
+    "depth_ok_frac": 0.5698353158285359,
+    "depth_err_median": 0.0025227529905924584,
+    "roundtrip_median_px": 0.48565983498847665
+  },
+  "0091_0054": {
+    "hits": 51756,
+    "projected": 51750,
+    "depth_ok": 48915,
+    "depth_ok_frac": 0.9451078135868305,
+    "depth_err_median": 0.0003886232579904947,
+    "roundtrip_median_px": 0.41957826024239436
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "n_local": 13,
+  "theta_deg": 1.9941049333004446,
+  "sigma_deg": 0.6647016444334816,
+  "spacing_deg": 1.1512970200333723,
+  "depth": 0.7572265422441842,
+  "n_rays": 2371612,
+  "n_lamp_rays": 12693,
+  "emission_mean": 1.2670726100349101,
+  "emission_max": 1030.5428396161856,
+  "ridge": 4.104994944806233e-05,
+  "wall_total_s": 24.48429012298584,
+  "wall_accum_s": 16.890689373016357,
+  "out": "D:/projPaperNew/results/head_local_lamp_41\\head_local_light.pt"
+}

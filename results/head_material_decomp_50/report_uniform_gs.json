@@ -1,0 +1,103 @@
+{
+  "arm": "gs",
+  "step": 2319,
+  "spp": 256,
+  "seeds": [
+    2,
+    3
+  ],
+  "cameras": {
+    "0000": {
+      "stats": {
+        "interior": {
+          "n_px": 69339,
+          "uni_hp_rms": 0.05843951925635338,
+          "uni_seed_noise": 0.06800010800361633,
+          "uni_seed_corr": 0.18952958285808563,
+          "corr_uni_lyth_const": 0.27417200803756714,
+          "corr_uni_lyth_orig": 0.27093905210494995,
+          "corr_uni_normal": 0.1417083740234375
+        },
+        "contour": {
+          "n_px": 6676,
+          "uni_hp_rms": 0.37251996994018555,
+          "uni_seed_noise": 0.06589940190315247,
+          "uni_seed_corr": 0.7517131567001343,
+          "corr_uni_lyth_const": 0.36776092648506165,
+          "corr_uni_lyth_orig": 0.4024892747402191,
+          "corr_uni_normal": -0.0320906862616539
+        }
+      },
+      "wall_s": 37.13751935958862
+    },
+    "0006": {
+      "stats": {
+        "interior": {
+          "n_px": 98220,
+          "uni_hp_rms": 0.05114993453025818,
+          "uni_seed_noise": 0.06530828773975372,
+          "uni_seed_corr": 0.09992168843746185,
+          "corr_uni_lyth_const": 0.032988712191581726,
+          "corr_uni_lyth_orig": 0.02746814489364624,
+          "corr_uni_normal": -0.0007548777502961457
+        },
+        "contour": {
+          "n_px": 9928,
+          "uni_hp_rms": 0.40538454055786133,
+          "uni_seed_noise": 0.06694307178258896,
+          "uni_seed_corr": 0.8240987062454224,
+          "corr_uni_lyth_const": -0.0694756731390953,
+          "corr_uni_lyth_orig": -0.025216393172740936,
+          "corr_uni_normal": 0.05243204906582832
+        }
+      },
+      "wall_s": 37.41311860084534
+    },
+    "0012": {
+      "stats": {
+        "interior": {
+          "n_px": 76997,
+          "uni_hp_rms": 0.05879819020628929,
+          "uni_seed_noise": 0.06799431145191193,
+          "uni_seed_corr": 0.1947190761566162,
+          "corr_uni_lyth_const": 0.15161126852035522,
+          "corr_uni_lyth_orig": 0.11250187456607819,
+          "corr_uni_normal": 0.18264034390449524
+        },
+        "contour": {
+          "n_px": 8390,
+          "uni_hp_rms": 0.35160577297210693,
+          "uni_seed_noise": 0.06407002359628677,
+          "uni_seed_corr": 0.7401753664016724,
+          "corr_uni_lyth_const": 0.02627650834619999,
+          "corr_uni_lyth_orig": 0.048361774533987045,
+          "corr_uni_normal": -0.08648284524679184
+        }
+      },
+      "wall_s": 38.168402910232544
+    },
+    "0018": {
+      "stats": {
+        "interior": {
+          "n_px": 69028,
+          "uni_hp_rms": 0.05869640037417412,
+          "uni_seed_noise": 0.06840277463197708,
+          "uni_seed_corr": 0.18739990890026093,
+          "corr_uni_lyth_const": 0.20436470210552216,
+          "corr_uni_lyth_orig": 0.1963563710451126,
+          "corr_uni_normal": 0.062294915318489075
+        },
+        "contour": {
+          "n_px": 7162,
+          "uni_hp_rms": 0.37606969475746155,
+          "uni_seed_noise": 0.06739947199821472,
+          "uni_seed_corr": 0.7314649820327759,
+          "corr_uni_lyth_const": 0.038380034267902374,
+          "corr_uni_lyth_orig": 0.08144862949848175,
+          "corr_uni_normal": -0.05382172390818596
+        }
+      },
+      "wall_s": 36.9879035949707
+    }
+  }
+}

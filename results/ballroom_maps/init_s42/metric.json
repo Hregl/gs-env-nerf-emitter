@@ -1,0 +1,19 @@
+{
+  "experiment_name": "teapot-unirough-0.2_bedroom_v2_brightcal_initscale",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\teapot-unirough-0.2_bedroom_v2_brightcal_initscale\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002023.ckpt",
+  "results": {
+    "psnr": 21.712604522705078,
+    "psnr_std": 1.2540531158447266,
+    "ssim": 0.9532670974731445,
+    "ssim_std": 0.009093865752220154,
+    "lpips": 0.08135341107845306,
+    "lpips_std": 0.01556629128754139,
+    "mape": 0.09560449421405792,
+    "mape_std": 0.10386280715465546,
+    "num_rays_per_sec": 165192.734375,
+    "num_rays_per_sec_std": 8970.900390625,
+    "fps": 0.6301602721214294,
+    "fps_std": 0.03422126919031143
+  }
+}

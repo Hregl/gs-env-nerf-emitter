@@ -1,0 +1,30 @@
+{
+  "M": 256,
+  "n_points_target": 150,
+  "regions": {
+    "2": {
+      "n": 150,
+      "E_ratio_90_180": 1.6677384164250333,
+      "light_effect_fixed_wo90": 0.09644287253341526,
+      "light_effect_fixed_wo180": 0.21609842702862514,
+      "view_effect_fixed_90": 0.0011691879278895264,
+      "view_effect_fixed_180": -0.03387594474595561,
+      "real_resid_90": -0.15945190960352024,
+      "real_resid_180": -0.14886475532534912,
+      "frac_pred_gt_obs_90": 0.08,
+      "frac_pred_gt_obs_180": 0.24
+    },
+    "5": {
+      "n": 150,
+      "E_ratio_90_180": 1.0523851966750448,
+      "light_effect_fixed_wo90": 0.0,
+      "light_effect_fixed_wo180": 0.07487702489265707,
+      "view_effect_fixed_90": -0.0012285076453170231,
+      "view_effect_fixed_180": -0.02396270800544793,
+      "real_resid_90": -0.19617435917058546,
+      "real_resid_180": -0.6578707566881713,
+      "frac_pred_gt_obs_90": 0.0,
+      "frac_pred_gt_obs_180": 0.06
+    }
+  }
+}

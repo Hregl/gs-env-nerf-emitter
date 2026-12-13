@@ -1,0 +1,18 @@
+{
+  "frame": "0129",
+  "n": 3565,
+  "lobe": {
+    "n": 1156,
+    "shade_vs_offline_median": 96.67811584472656,
+    "shade_vs_offline_p90": 145.16102600097656,
+    "shade_vs_gt_median": 97.13789367675781,
+    "shade_vs_gt_p90": 144.78028106689453
+  },
+  "control": {
+    "n": 2362,
+    "shade_vs_offline_median": 99.02312469482422,
+    "shade_vs_offline_p90": 153.8178680419922,
+    "shade_vs_gt_median": 98.46156311035156,
+    "shade_vs_gt_p90": 154.0869140625
+  }
+}

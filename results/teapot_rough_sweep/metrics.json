@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "GS 0.3097": {
+      "experiment": "teapot-unirough-0.2_bedroom_v2_brightcal_s16est_s43_u320",
+      "relight": {
+        "lythwood": {
+          "psnr": 27.192670822143555,
+          "ssim": 0.966505229473114,
+          "lpips": 0.04950697720050812
+        },
+        "ballroom": {
+          "psnr": 27.3825626373291,
+          "ssim": 0.9669209122657776,
+          "lpips": 0.06035662814974785
+        },
+        "cathedral_prerotate": {
+          "psnr": 27.427780151367188,
+          "ssim": 0.9655073881149292,
+          "lpips": 0.06414086371660233
+        }
+      },
+      "mean_psnr": 27.33433787027995
+    },
+    "GS 0.2436": {
+      "experiment": "teapot-unirough-0.2_bedroom_v2_brightcal_s16est_s43_u320_r2436",
+      "relight": {
+        "lythwood": {
+          "psnr": 26.974973678588867,
+          "ssim": 0.9659118056297302,
+          "lpips": 0.05054929107427597
+        },
+        "ballroom": {
+          "psnr": 27.323152542114258,
+          "ssim": 0.9660172462463379,
+          "lpips": 0.06090434640645981
+        },
+        "cathedral_prerotate": {
+          "psnr": 27.23655891418457,
+          "ssim": 0.9645738005638123,
+          "lpips": 0.06537210196256638
+        }
+      },
+      "mean_psnr": 27.1782283782959
+    },
+    "GS 0.2000": {
+      "experiment": "teapot-unirough-0.2_bedroom_v2_brightcal_s16est_s43_u320_r2000",
+      "relight": {
+        "lythwood": {
+          "psnr": 26.751466751098633,
+          "ssim": 0.9653505682945251,
+          "lpips": 0.05147470161318779
+        },
+        "ballroom": {
+          "psnr": 27.077301025390625,
+          "ssim": 0.9647791981697083,
+          "lpips": 0.062380820512771606
+        },
+        "cathedral_prerotate": {
+          "psnr": 26.97300148010254,
+          "ssim": 0.9635720252990723,
+          "lpips": 0.0668240338563919
+        }
+      },
+      "mean_psnr": 26.933923085530598
+    }
+  },
+  "envs": [
+    "lythwood",
+    "ballroom",
+    "cathedral_prerotate"
+  ],
+  "gain_vs_trained": {
+    "GS 0.2436": -0.15610949198405066,
+    "GS 0.2000": -0.4004147847493513
+  },
+  "gain_per_env": {
+    "GS 0.2436": {
+      "lythwood": -0.2176971435546875,
+      "ballroom": -0.05941009521484375,
+      "cathedral_prerotate": -0.1912212371826172
+    },
+    "GS 0.2000": {
+      "lythwood": -0.4412040710449219,
+      "ballroom": -0.30526161193847656,
+      "cathedral_prerotate": -0.45477867126464844
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "experiment_name": "pair_gs",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\pair_gs\\sdf-nerfacto\\pair_anneal\\nerfstudio_models\\step-000000120.ckpt",
+  "results": {
+    "psnr": 19.902626037597656,
+    "psnr_std": 1.129481554031372,
+    "ssim": 0.7769189476966858,
+    "ssim_std": 0.026748524978756905,
+    "lpips": 0.3121718764305115,
+    "lpips_std": 0.036334771662950516,
+    "mape": 0.3397029936313629,
+    "mape_std": 0.061119358986616135,
+    "num_rays_per_sec": 960994.375,
+    "num_rays_per_sec_std": 147466.21875,
+    "fps": 3.665902614593506,
+    "fps_std": 0.5625389814376831
+  }
+}

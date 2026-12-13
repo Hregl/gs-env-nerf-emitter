@@ -1,0 +1,118 @@
+{
+  "spp": 32,
+  "seed": 6789,
+  "mask": {
+    "seed": 12345,
+    "spp": 64
+  },
+  "views": {
+    "19": {
+      "image": {
+        "fg_mae_teacher": 0.2470189098551641,
+        "fg_mae_centre": 0.45100432753819236,
+        "fg_mae_between": 0.2660482566173309,
+        "fg_means": [
+          0.2894246367530487,
+          0.5553129924493125
+        ],
+        "highlight_px": 275,
+        "highlight_obs_mean": 0.18765676042347243,
+        "highlight_teacher_mean": 6.02966181361314,
+        "highlight_centre_mean": 6.039427100781238,
+        "highlight_mae_teacher": 5.842005053189668,
+        "highlight_mae_centre": 5.851770340357766
+      },
+      "paths": {
+        "surface": {
+          "n": 35947,
+          "sum_wL_surface": 6711.790620267601,
+          "sum_wL_centre": 16766.641218554912,
+          "weighted_gain_centre": 1.4980876441414412,
+          "relL1_centre_vs_surface": 1.8615519897551513,
+          "corr": -0.020743016844893193,
+          "means": [
+            0.2859402228014992,
+            0.7103615650606399
+          ]
+        },
+        "background": {
+          "n": 229840,
+          "sum_wL": 161453.65372479265
+        }
+      },
+      "camera_idx": 135
+    },
+    "89": {
+      "image": {
+        "fg_mae_teacher": 0.5586334492479295,
+        "fg_mae_centre": 0.6142983317398814,
+        "fg_mae_between": 0.7061995023290343,
+        "fg_means": [
+          1.0187967739568968,
+          0.3852298554784364
+        ],
+        "highlight_px": 367,
+        "highlight_obs_mean": 1.692230266186457,
+        "highlight_teacher_mean": 2.6076128113064088,
+        "highlight_centre_mean": 0.4895993063901361,
+        "highlight_mae_teacher": 1.5017486962808684,
+        "highlight_mae_centre": 1.3694955313833705
+      },
+      "paths": {
+        "surface": {
+          "n": 36188,
+          "sum_wL_surface": 34684.521783098244,
+          "sum_wL_centre": 13422.814857232801,
+          "weighted_gain_centre": -0.6130027410735781,
+          "relL1_centre_vs_surface": 0.986686341333198,
+          "corr": 0.23987560187639445,
+          "means": [
+            22.924580680513447,
+            0.6068879295870575
+          ]
+        },
+        "background": {
+          "n": 229606,
+          "sum_wL": 63084.3865549571
+        }
+      },
+      "camera_idx": 89
+    },
+    "179": {
+      "image": {
+        "fg_mae_teacher": 0.20808097191420005,
+        "fg_mae_centre": 0.31805038290676857,
+        "fg_mae_between": 0.2920477812621547,
+        "fg_means": [
+          0.3360441621598465,
+          0.45410046998583997
+        ],
+        "highlight_px": 335,
+        "highlight_obs_mean": 1.0556895827031254,
+        "highlight_teacher_mean": 2.0120741791393035,
+        "highlight_centre_mean": 0.4989764585275555,
+        "highlight_mae_teacher": 1.3007005592038976,
+        "highlight_mae_centre": 0.581531756641853
+      },
+      "paths": {
+        "surface": {
+          "n": 30767,
+          "sum_wL_surface": 12596.52438501739,
+          "sum_wL_centre": 14600.52563738856,
+          "weighted_gain_centre": 0.1590916026610307,
+          "relL1_centre_vs_surface": 1.0022722379164564,
+          "corr": -0.023867349362121662,
+          "means": [
+            11.922779836873774,
+            0.716849864366438
+          ]
+        },
+        "background": {
+          "n": 235100,
+          "sum_wL": 97418.0458205246
+        }
+      },
+      "camera_idx": 179
+    }
+  }
+}

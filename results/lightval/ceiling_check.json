@@ -1,0 +1,52 @@
+{
+  "positions": {
+    "pos0": {
+      "resid_full": 0.0982717317053351,
+      "resid_ceil_gt": 0.0076230834288633365,
+      "ceil_reduction": 0.922428522459328,
+      "resid_full_hi": 0.0982717317053351,
+      "resid_ceil_gt_hi": 0.0076230834288633365,
+      "floor_max_abs_pixel_change": 0.0,
+      "floor_mean_abs_pixel_change": 0.0,
+      "ceil_dirs": 4440,
+      "floor_dirs": 5302
+    },
+    "posL": {
+      "resid_full": 0.1009150767681486,
+      "resid_ceil_gt": 0.007306283530732732,
+      "ceil_reduction": 0.9275996831720315,
+      "resid_full_hi": 0.1009150767681486,
+      "resid_ceil_gt_hi": 0.007306283530732732,
+      "floor_max_abs_pixel_change": 0.0,
+      "floor_mean_abs_pixel_change": 0.0,
+      "ceil_dirs": 4319,
+      "floor_dirs": 5114
+    },
+    "posR": {
+      "resid_full": 0.08757545805841643,
+      "resid_ceil_gt": 0.008237673845400778,
+      "ceil_reduction": 0.9059362745221851,
+      "resid_full_hi": 0.08757545805841643,
+      "resid_ceil_gt_hi": 0.008237673845400778,
+      "floor_max_abs_pixel_change": 0.0,
+      "floor_mean_abs_pixel_change": 0.0,
+      "ceil_dirs": 4319,
+      "floor_dirs": 5177
+    }
+  },
+  "below_horizon_spot": {
+    "mirror_dir": [
+      0.8660254037844386,
+      0.0,
+      -0.5
+    ],
+    "n_spot_dirs": 14,
+    "sphere_integral": 0.0
+  },
+  "ceiling_coverage": {
+    "sampled_pixels_stride4": 164,
+    "views_with_ceiling": 6,
+    "max_pixels_one_view": 67,
+    "mean_pixels_when_seen": 27.333333333333332
+  }
+}

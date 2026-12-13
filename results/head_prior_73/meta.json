@@ -1,0 +1,69 @@
+{
+  "frames": {
+    "0004": {
+      "group": 0,
+      "dir": "view_0004"
+    },
+    "0016": {
+      "group": 0,
+      "dir": "view_0016"
+    },
+    "0028": {
+      "group": 0,
+      "dir": "view_0028"
+    },
+    "0041": {
+      "group": 0,
+      "dir": "view_0041"
+    },
+    "0054": {
+      "group": 90,
+      "dir": "view_0054"
+    },
+    "0066": {
+      "group": 90,
+      "dir": "view_0066"
+    },
+    "0078": {
+      "group": 90,
+      "dir": "view_0078"
+    },
+    "0091": {
+      "group": 90,
+      "dir": "view_0091"
+    },
+    "0104": {
+      "group": 180,
+      "dir": "view_0104"
+    },
+    "0116": {
+      "group": 180,
+      "dir": "view_0116"
+    },
+    "0128": {
+      "group": 180,
+      "dir": "view_0128"
+    },
+    "0141": {
+      "group": 180,
+      "dir": "view_0141"
+    },
+    "0154": {
+      "group": 270,
+      "dir": "view_0154"
+    },
+    "0166": {
+      "group": 270,
+      "dir": "view_0166"
+    },
+    "0178": {
+      "group": 270,
+      "dir": "view_0178"
+    },
+    "0191": {
+      "group": 270,
+      "dir": "view_0191"
+    }
+  },
+  "note": "sRGB-encoded PNG from linear EXR; one frame per clip"
+}

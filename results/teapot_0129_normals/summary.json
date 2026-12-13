@@ -1,0 +1,38 @@
+{
+  "frame": "0129",
+  "spp": 64,
+  "identity_hook": {
+    "max_abs": 0.6675115823745728,
+    "mean_abs": 0.006226744037121534
+  },
+  "none": {
+    "lobe_signed_mean": 0.09241707623004913,
+    "lobe_mae": 0.11591091006994247,
+    "control_signed_mean": 0.0065871491096913815,
+    "control_mae": 0.021578386425971985
+  },
+  "gs": {
+    "lobe_signed_mean": -0.04144752025604248,
+    "lobe_mae": 0.08311933279037476,
+    "control_signed_mean": 0.0055922032333910465,
+    "control_mae": 0.022438809275627136,
+    "delta_vs_none": {
+      "lobe_signed_mean": -0.1338645964860916,
+      "lobe_mae": -0.03279157727956772,
+      "control_signed_mean": -0.000994945876300335,
+      "control_mae": 0.0008604228496551514
+    }
+  },
+  "gt": {
+    "lobe_signed_mean": -0.044232212007045746,
+    "lobe_mae": 0.0778060257434845,
+    "control_signed_mean": 0.005558841861784458,
+    "control_mae": 0.02227243408560753,
+    "delta_vs_none": {
+      "lobe_signed_mean": -0.13664928823709488,
+      "lobe_mae": -0.03810488432645798,
+      "control_signed_mean": -0.0010283072479069233,
+      "control_mae": 0.0006940476596355438
+    }
+  }
+}

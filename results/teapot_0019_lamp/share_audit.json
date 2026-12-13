@@ -1,0 +1,19 @@
+{
+  "n_paths": 2930,
+  "w_sum": 2930.0,
+  "total_rel_change": 0.9209760555508564,
+  "share_A": 0.969884192896126,
+  "share_B": 0.9916726092306136,
+  "moved_contribution_ratio_fullshell": 1.9641307186446582,
+  "moved_contribution_rel_change_fullshell": 0.9641307186446582,
+  "implied_from_share_and_total": 1.9641307191421276,
+  "subset_ratio_common_paths": 1.2935968526636912,
+  "subset_rel_change_common_paths": 0.2935968526636912,
+  "hit_fraction_A": 0.6395904436860068,
+  "hit_fraction_B": 0.9914675767918089,
+  "subset_mean_per_hit_path_A": 37.404180016881504,
+  "subset_mean_per_hit_path_B": 31.21350498098925,
+  "subset_ratio_weighted_per_hit_path": 0.8344924275014654,
+  "subset_mean_over_all_paths_A": 23.923357009887695,
+  "subset_mean_over_all_paths_B": 30.947179794311523
+}

@@ -1,0 +1,64 @@
+{
+  "rows": {
+    "disk_only": {
+      "n_px": 304,
+      "share": 0.08904510837727006,
+      "near_disk_mean": 9811.135070800781,
+      "near_ellipse_mean": 1053.9056205749512,
+      "d_near_mean": -8757.22945022583,
+      "shell_disk_mean": 0.00034220701626780153,
+      "shell_ellipse_mean": 0.000837910279727341,
+      "d_shell_mean": 0.0004957032634595395,
+      "d_total_mean": -8757.228954522567,
+      "obs_mean": 11.28078307211399
+    },
+    "both": {
+      "n_px": 301,
+      "share": 0.08816637375512595,
+      "near_disk_mean": 13999.835250854492,
+      "near_ellipse_mean": 15199.414764404297,
+      "d_near_mean": 1199.5795135498047,
+      "shell_disk_mean": 6.449283773690695e-06,
+      "shell_ellipse_mean": 6.449284228438046e-06,
+      "d_shell_mean": 4.547473508864641e-13,
+      "d_total_mean": 1199.5795135498065,
+      "obs_mean": 20.856082171201706
+    },
+    "ellipse_only": {
+      "n_px": 252,
+      "share": 0.07381370826010544,
+      "near_disk_mean": 397.05129766464233,
+      "near_ellipse_mean": 8195.872398376465,
+      "d_near_mean": 7798.8211007118225,
+      "shell_disk_mean": 0.6875557818784728,
+      "shell_ellipse_mean": 0.0002169845119084357,
+      "d_shell_mean": -0.6873387973665643,
+      "d_total_mean": 7798.133761914456,
+      "obs_mean": 9.922162620350718
+    },
+    "neither": {
+      "n_px": 2557,
+      "share": 0.7489748096074985,
+      "near_disk_mean": 965.431282043457,
+      "near_ellipse_mean": 905.5125999450684,
+      "d_near_mean": -59.91868209838867,
+      "shell_disk_mean": 197.78360852599144,
+      "shell_ellipse_mean": 85.35206688567996,
+      "d_shell_mean": -112.43154164031148,
+      "d_total_mean": -172.35022373870015,
+      "obs_mean": 31.049237579107285
+    }
+  },
+  "total": {
+    "near_disk_mean": 25173.452901363373,
+    "near_ellipse_mean": 25354.70538330078,
+    "d_near_mean": 181.25248193740845,
+    "shell_disk_mean": 198.47151296416996,
+    "shell_ellipse_mean": 85.35312822975582,
+    "d_shell_mean": -113.11838473441414,
+    "d_total_mean": 68.13409720299569,
+    "obs_mean": 73.1082654427737
+  },
+  "n_frames": 16,
+  "forward_ring_delta_reference": 204.4039306640625
+}

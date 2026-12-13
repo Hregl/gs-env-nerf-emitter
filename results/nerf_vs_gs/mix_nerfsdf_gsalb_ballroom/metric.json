@@ -1,0 +1,19 @@
+{
+  "experiment_name": "mix_nerfsdf_gsalb",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\mix_nerfsdf_gsalb\\sdf-nerfacto\\pair_k16_24\\nerfstudio_models\\step-000000047.ckpt",
+  "results": {
+    "psnr": 24.797889709472656,
+    "psnr_std": 1.0489190816879272,
+    "ssim": 0.8089996576309204,
+    "ssim_std": 0.02560226060450077,
+    "lpips": 0.2758023738861084,
+    "lpips_std": 0.030138246715068817,
+    "mape": 0.1582401692867279,
+    "mape_std": 0.03468913957476616,
+    "num_rays_per_sec": 961415.375,
+    "num_rays_per_sec_std": 132371.1875,
+    "fps": 3.667508602142334,
+    "fps_std": 0.5049560070037842
+  }
+}

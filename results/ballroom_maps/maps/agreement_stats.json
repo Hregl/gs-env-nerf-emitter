@@ -1,0 +1,9 @@
+{
+  "mean_map_corr": 0.19423158663924747,
+  "strong_thr": 0.001993159421031907,
+  "strong_frac": 0.054229492689212,
+  "strong_components": 414,
+  "strong_largest_share": 0.11037593984962406,
+  "degraded_frac": 0.012509479967706948,
+  "degraded_components": 173
+}

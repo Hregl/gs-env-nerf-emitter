@@ -1,0 +1,29 @@
+{
+  "n_rays": 2371612,
+  "n_lamp_rays": 12693,
+  "n_selected": 3,
+  "selected_hits": [
+    31,
+    53,
+    3
+  ],
+  "depth": 0.7572265422441842,
+  "emission_mean": 0.2424470292479414,
+  "emission_max": 569.6716200658482,
+  "ridge": 4.1098737226732154e-05,
+  "L": 9744.51568137845,
+  "wall_accum_s": 23.654484272003174,
+  "wall_total_s": 31.18848991394043,
+  "out": "D:/projPaperNew/results/head_rule_light_40\\head_rule_light.pt",
+  "candidate": {
+    "center": [
+      -0.5291722478176436,
+      0.04549098682058346,
+      0.5397215379589693
+    ],
+    "support_all": 54,
+    "support_groups": 4,
+    "median_reproj_px": 1.7083520951196143,
+    "max_intersection_deg": 58.17535705495793
+  }
+}

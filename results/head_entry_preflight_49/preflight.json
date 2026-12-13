@@ -1,0 +1,20 @@
+{
+  "entry_vs_query": {
+    "max_abs": 8.940696716308594e-08,
+    "mean_abs": 5.789679890025323e-11,
+    "n": 256
+  },
+  "paths_vs_query": {
+    "max_abs": 0.00048828125,
+    "mean_abs": 7.334700402594763e-09,
+    "n": 266256
+  },
+  "gradient_outside": {
+    "n_outside": 33,
+    "max_abs_go_diff": 0.0,
+    "max_abs_gd_diff": 0.0,
+    "max_abs_go_local": 3.679328593183528,
+    "max_abs_gd_local": 5.173407467375813,
+    "max_abs_go_shell": 3.679328593183528
+  }
+}

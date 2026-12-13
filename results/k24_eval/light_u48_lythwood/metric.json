@@ -1,0 +1,19 @@
+{
+  "experiment_name": "pair_gs_k16_light",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\pair_gs_k16_light\\sdf-nerfacto\\pair_k16_light\\nerfstudio_models\\step-000000047.ckpt",
+  "results": {
+    "psnr": 20.845399856567383,
+    "psnr_std": 0.5099311470985413,
+    "ssim": 0.7867061495780945,
+    "ssim_std": 0.030350225046277046,
+    "lpips": 0.2509829103946686,
+    "lpips_std": 0.03486514464020729,
+    "mape": 0.3353160619735718,
+    "mape_std": 0.1461300104856491,
+    "num_rays_per_sec": 890645.8125,
+    "num_rays_per_sec_std": 97272.7109375,
+    "fps": 3.3975441455841064,
+    "fps_std": 0.3710659444332123
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "ring_px": 5,
+  "envs": {
+    "lythwood": {
+      "pixels": 1102281,
+      "psnr_gs_float": 26.964970257749904,
+      "psnr_nerf_float": 20.200335186771024,
+      "psnr_gap_float": 6.76463507097888,
+      "regions": {
+        "contour": {
+          "share": 0.13176222759895162,
+          "gs_signed_lum_residual": -0.015023549726098522,
+          "nerf_signed_lum_residual": -0.032064501703208605,
+          "sse_gs": 2841.258457183838,
+          "sse_nerf": 15203.237228393555,
+          "sse_diff_gs_minus_nerf": -12361.978771209717,
+          "share_of_sse_gap": 0.47170627645597984,
+          "region_psnr_gap": 7.284253307640927
+        },
+        "low20": {
+          "share": 0.1736553564835101,
+          "gs_signed_lum_residual": -0.012395047097463271,
+          "nerf_signed_lum_residual": -0.007834029642228053,
+          "sse_gs": 1078.0550150871277,
+          "sse_nerf": 7168.62091255188,
+          "sse_diff_gs_minus_nerf": -6090.565897464752,
+          "share_of_sse_gap": 0.2324027741977533,
+          "region_psnr_gap": 8.227946906032532
+        },
+        "mid60": {
+          "share": 0.5587731259089107,
+          "gs_signed_lum_residual": -0.01517913002063398,
+          "nerf_signed_lum_residual": -0.019246975755945073,
+          "sse_gs": 2525.94242477417,
+          "sse_nerf": 9461.853149414062,
+          "sse_diff_gs_minus_nerf": -6935.910724639893,
+          "share_of_sse_gap": 0.26465929786019343,
+          "region_psnr_gap": 5.735527561801721
+        },
+        "high20": {
+          "share": 0.13580929000862757,
+          "gs_signed_lum_residual": -0.008035733261821902,
+          "nerf_signed_lum_residual": -0.01623954304075273,
+          "sse_gs": 581.7520294189453,
+          "sse_nerf": 1400.238091468811,
+          "sse_diff_gs_minus_nerf": -818.4860620498657,
+          "share_of_sse_gap": 0.031231651486073438,
+          "region_psnr_gap": 3.8146398085453193
+        }
+      },
+      "psnr_gs_official": 27.192670822143555,
+      "psnr_nerf_official": 28.875886917114258
+    },
+    "ballroom": {
+      "pixels": 1102281,
+      "psnr_gs_float": 27.26508592338987,
+      "psnr_nerf_float": 21.976191324554666,
+      "psnr_gap_float": 5.288894598835203,
+      "regions": {
+        "contour": {
+          "share": 0.13176222759895162,
+          "gs_signed_lum_residual": -0.027124609104197703,
+          "nerf_signed_lum_residual": -0.04155035584077285,
+          "sse_gs": 1386.3814811706543,
+          "sse_nerf": 6310.5811767578125,
+          "sse_diff_gs_minus_nerf": -4924.199695587158,
+          "share_of_sse_gap": 0.32150275978923726,
+          "region_psnr_gap": 6.581866091154675
+        },
+        "low20": {
+          "share": 0.1736562636931962,
+          "gs_signed_lum_residual": -0.007798775695023405,
+          "nerf_signed_lum_residual": -0.003036863587712692,
+          "sse_gs": 718.9801511764526,
+          "sse_nerf": 3874.5556983947754,
+          "sse_diff_gs_minus_nerf": -3155.5755472183228,
+          "share_of_sse_gap": 0.20602865640548557,
+          "region_psnr_gap": 7.315050074249831
+        },
+        "mid60": {
+          "share": 0.5209288738534004,
+          "gs_signed_lum_residual": -0.024909305059308388,
+          "nerf_signed_lum_residual": -0.036712884264358855,
+          "sse_gs": 2177.184497833252,
+          "sse_nerf": 6514.404144287109,
+          "sse_diff_gs_minus_nerf": -4337.219646453857,
+          "share_of_sse_gap": 0.2831786223854076,
+          "region_psnr_gap": 4.759794647141998
+        },
+        "high20": {
+          "share": 0.17365263485445182,
+          "gs_signed_lum_residual": -0.034682546683339394,
+          "nerf_signed_lum_residual": -0.05517146079355685,
+          "sse_gs": 2029.50634765625,
+          "sse_nerf": 4928.708740234375,
+          "sse_diff_gs_minus_nerf": -2899.202392578125,
+          "share_of_sse_gap": 0.1892899614198696,
+          "region_psnr_gap": 3.8534274048957347
+        }
+      },
+      "psnr_gs_official": 27.3825626373291,
+      "psnr_nerf_official": 29.275697708129883
+    },
+    "cathedral_prerotate": {
+      "pixels": 1102281,
+      "psnr_gs_float": 27.260336607468865,
+      "psnr_nerf_float": 21.232404778685282,
+      "psnr_gap_float": 6.027931828783583,
+      "regions": {
+        "contour": {
+          "share": 0.13176222759895162,
+          "gs_signed_lum_residual": -0.023800498417089137,
+          "nerf_signed_lum_residual": -0.03968044372644323,
+          "sse_gs": 1804.9712257385254,
+          "sse_nerf": 8909.663787841797,
+          "sse_diff_gs_minus_nerf": -7104.6925621032715,
+          "share_of_sse_gap": 0.36073688289573075,
+          "region_psnr_gap": 6.933910330354321
+        },
+        "low20": {
+          "share": 0.1736562636931962,
+          "gs_signed_lum_residual": -0.009268156216106672,
+          "nerf_signed_lum_residual": -0.0004487322488543713,
+          "sse_gs": 717.4257550239563,
+          "sse_nerf": 4189.3495807647705,
+          "sse_diff_gs_minus_nerf": -3471.923825740814,
+          "share_of_sse_gap": 0.17628503522162067,
+          "region_psnr_gap": 7.663696381747398
+        },
+        "mid60": {
+          "share": 0.5209288738534004,
+          "gs_signed_lum_residual": -0.023765139319767526,
+          "nerf_signed_lum_residual": -0.03006643014704782,
+          "sse_gs": 2376.65145111084,
+          "sse_nerf": 8573.719268798828,
+          "sse_diff_gs_minus_nerf": -6197.067817687988,
+          "share_of_sse_gap": 0.31465273241667385,
+          "region_psnr_gap": 5.572037644611777
+        },
+        "high20": {
+          "share": 0.17365263485445182,
+          "gs_signed_lum_residual": -0.028215573158285285,
+          "nerf_signed_lum_residual": -0.0420863533301019,
+          "sse_gs": 1540.8301239013672,
+          "sse_nerf": 4462.089515686035,
+          "sse_diff_gs_minus_nerf": -2921.259391784668,
+          "share_of_sse_gap": 0.14832534946597475,
+          "region_psnr_gap": 4.617835180729661
+        }
+      },
+      "psnr_gs_official": 27.427780151367188,
+      "psnr_nerf_official": 29.146940231323242
+    }
+  }
+}

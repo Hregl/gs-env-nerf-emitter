@@ -1,0 +1,14 @@
+{
+  "n_shell": 4557,
+  "n_local": 63,
+  "n_original_near": 51,
+  "centers_max_abs_diff": 0.0,
+  "scales_max_abs_diff": 0.0,
+  "quats_max_abs_diff": 0.0,
+  "opacities_max_abs_diff": 0.0,
+  "shell_emission_max_abs_diff_vs_original": 0.0,
+  "local_emission_max_abs_diff_vs_candidate": 0.0,
+  "shell_emission_mean_original": 0.4995286464691162,
+  "shell_emission_mean_candidate": 0.5421162843704224,
+  "local_emission_mean": 98.02637481689453
+}

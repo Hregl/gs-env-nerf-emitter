@@ -1,0 +1,162 @@
+{
+  "scene": "teapot",
+  "n_train": 180,
+  "rotations": {
+    "0.0": 45,
+    "90.0": 45,
+    "180.0": 45,
+    "270.0": 45
+  },
+  "depth": {
+    "n_components": 261,
+    "n_frames_with_components": 80,
+    "per_group": {
+      "0": {
+        "n_frames": 45,
+        "n_components": 56,
+        "views_with_components": 18,
+        "accepted": 11
+      },
+      "90": {
+        "n_frames": 45,
+        "n_components": 60,
+        "views_with_components": 21,
+        "accepted": 19
+      },
+      "180": {
+        "n_frames": 45,
+        "n_components": 81,
+        "views_with_components": 22,
+        "accepted": 17
+      },
+      "270": {
+        "n_frames": 45,
+        "n_components": 64,
+        "views_with_components": 19,
+        "accepted": 21
+      }
+    },
+    "n_merged": 39,
+    "n_strict": 7
+  },
+  "strict": [
+    {
+      "center": [
+        0.433116925017995,
+        0.31945316194156576,
+        0.3471778535831236
+      ],
+      "support_all": 61,
+      "support_groups": 4,
+      "median_reproj_px": 0.9993728707326311,
+      "max_intersection_deg": 69.11002414296514
+    },
+    {
+      "center": [
+        0.31150973348798716,
+        0.4350157159076641,
+        0.3429147202972603
+      ],
+      "support_all": 59,
+      "support_groups": 4,
+      "median_reproj_px": 2.909070743449324,
+      "max_intersection_deg": 72.33853722691593
+    },
+    {
+      "center": [
+        0.545713478238876,
+        0.43128815303076296,
+        0.3476761759565146
+      ],
+      "support_all": 48,
+      "support_groups": 4,
+      "median_reproj_px": 5.801344910927706,
+      "max_intersection_deg": 52.93817362642668
+    },
+    {
+      "center": [
+        0.43378285621684654,
+        0.5575700055756422,
+        0.3548687875285251
+      ],
+      "support_all": 43,
+      "support_groups": 4,
+      "median_reproj_px": 8.135368775543231,
+      "max_intersection_deg": 54.39375509940862
+    },
+    {
+      "center": [
+        0.3741096586072814,
+        0.48727432483016675,
+        0.35457339192952103
+      ],
+      "support_all": 31,
+      "support_groups": 3,
+      "median_reproj_px": 9.325592856516227,
+      "max_intersection_deg": 52.605835791862205
+    },
+    {
+      "center": [
+        0.6087565855154522,
+        0.4752816022476245,
+        0.3909664929531671
+      ],
+      "support_all": 31,
+      "support_groups": 4,
+      "median_reproj_px": 7.8687827537795885,
+      "max_intersection_deg": 48.57068155428728
+    },
+    {
+      "center": [
+        0.6871235384181152,
+        0.45341021571487894,
+        0.40385555077606117
+      ],
+      "support_all": 24,
+      "support_groups": 2,
+      "median_reproj_px": 13.374310650382505,
+      "max_intersection_deg": 33.18881922962352
+    }
+  ],
+  "geometry": {
+    "n_selected": 51,
+    "hit_max": 76,
+    "hit_hist": {
+      "0": 4544,
+      "1": 8,
+      "2": 5,
+      "3": 2,
+      "4": 5,
+      "6": 3,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 3,
+      "11": 5,
+      "12": 1,
+      "13": 1,
+      "15": 1,
+      "19": 2,
+      "22": 2,
+      "23": 1,
+      "25": 1,
+      "28": 1,
+      "33": 2,
+      "36": 1,
+      "43": 1,
+      "45": 1,
+      "48": 1,
+      "53": 1,
+      "65": 1,
+      "70": 1,
+      "72": 4,
+      "73": 1,
+      "74": 1,
+      "75": 1,
+      "76": 1
+    },
+    "reproj_median_px": 2.196899890899658,
+    "reproj_p90_px": 30.168994140625003,
+    "valid": true
+  }
+}

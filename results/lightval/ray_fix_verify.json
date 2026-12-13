@@ -1,0 +1,34 @@
+{
+  "9": {
+    "n_bright_sampled": 649,
+    "n_lamp_ray": 648,
+    "n_intersection": 648,
+    "iou": 0.9984591679506933,
+    "bright_median": 22.66666603088379,
+    "lamp_ray_median": 22.66666603088379
+  },
+  "2": {
+    "n_bright_sampled": 0,
+    "n_lamp_ray": 0,
+    "n_intersection": 0,
+    "iou": 0.0,
+    "bright_median": null,
+    "lamp_ray_median": null
+  },
+  "25": {
+    "n_bright_sampled": 0,
+    "n_lamp_ray": 0,
+    "n_intersection": 0,
+    "iou": 0.0,
+    "bright_median": null,
+    "lamp_ray_median": null
+  },
+  "70": {
+    "n_bright_sampled": 0,
+    "n_lamp_ray": 0,
+    "n_intersection": 0,
+    "iou": 0.0,
+    "bright_median": null,
+    "lamp_ray_median": null
+  }
+}

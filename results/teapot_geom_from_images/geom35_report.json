@@ -1,0 +1,61 @@
+{
+  "Bm_ref": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_depthBm",
+    "lythwood": 20.98077392578125,
+    "ballroom": 22.347761154174805,
+    "cathedral_prerotate": 21.24884605407715,
+    "relight_mean": 21.525793711344402,
+    "novel": 21.056198120117188,
+    "rough": 0.4348372519016266
+  },
+  "geom_est": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomest",
+    "lythwood": 21.527576446533203,
+    "ballroom": 23.342212677001953,
+    "cathedral_prerotate": 22.171770095825195,
+    "relight_mean": 22.34718640645345,
+    "novel": 22.285076141357422,
+    "rough": 0.44228869676589966
+  },
+  "geom_gt": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomgt",
+    "lythwood": 19.95999526977539,
+    "ballroom": 21.590505599975586,
+    "cathedral_prerotate": 20.370508193969727,
+    "relight_mean": 20.640336354573567,
+    "novel": 21.32733917236328,
+    "rough": 0.43701523542404175
+  },
+  "NeRF": {
+    "lythwood": 21.499,
+    "ballroom": 23.545,
+    "cathedral_prerotate": 22.389,
+    "mean": 22.478,
+    "novel": 22.264
+  },
+  "ref34": {
+    "relight_mean": 22.28,
+    "novel": 21.772
+  },
+  "wall": {
+    "geom_s": 20.476470708847046,
+    "est_s": 258.06945633888245,
+    "geom_est": {
+      "train_s": 836,
+      "total_s": 1388
+    },
+    "geom_gt": {
+      "train_s": 837,
+      "total_s": 1389
+    }
+  },
+  "geometry": {
+    "n_selected": 51,
+    "reprojection": {
+      "median_px": 2.196899890899658,
+      "p90_px": 30.168994140625003,
+      "frac_within_5px": 0.6164149330293531
+    },
+    "sha256": "8278f82be2a341e798a213d8c4c34f64e446d98dede23ab9f77e33e2e8ae7138"
+  }
+}

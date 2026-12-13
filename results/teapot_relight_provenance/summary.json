@@ -1,0 +1,30 @@
+{
+  "protocol": {
+    "spp_effective": 64,
+    "n_seeds": 8,
+    "frame": 0,
+    "emitter_xml": "scenes/emitters/ballroom/scene.xml",
+    "test_data": "data/instant-ngp/relight_evaluate/teapot-unirough-0.2_in_ballroom",
+    "guiding_type": "emitter_xml"
+  },
+  "gs_null_vs_gs_psnr": 145.71821221752418,
+  "gs_null_vs_gs_max_abs": 4.76837158203125e-07,
+  "gs_null_vs_gs_mean_abs": 3.1492390917264856e-08,
+  "seed_noise_mean_abs": {
+    "base_64spp": 0.03952249139547348,
+    "r2000_64spp": 0.03951391577720642
+  },
+  "roughness_effect_mean_abs": 0.014118349179625511,
+  "crop_box": [
+    0,
+    142,
+    132,
+    276
+  ],
+  "highfreq_laplacian_std": {
+    "base_64spp": 0.18026436865329742,
+    "base_512spp": 0.0787036269903183,
+    "r2000_64spp": 0.19828596711158752,
+    "r2000_512spp": 0.10877873003482819
+  }
+}

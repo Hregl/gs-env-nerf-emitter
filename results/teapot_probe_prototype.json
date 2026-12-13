@@ -1,0 +1,10 @@
+{
+  "K": 12,
+  "ndir": 1024,
+  "npts": 200,
+  "relL1_probe_vs_nerf": 0.7944325431659731,
+  "relL1_centre_shell_vs_nerf": 0.8798004637944359,
+  "teacher_cost_s": 0.42441892623901367,
+  "shell_query_cost_s": 63.987282037734985,
+  "n_field_evals": 25600
+}

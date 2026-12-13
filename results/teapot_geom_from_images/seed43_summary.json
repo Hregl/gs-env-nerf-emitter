@@ -1,0 +1,80 @@
+{
+  "geom_est_s43": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomest_s43",
+    "lythwood": 21.272184371948242,
+    "ballroom": 23.115161895751953,
+    "cathedral_prerotate": 22.177581787109375,
+    "relight_mean": 22.18830935160319,
+    "novel": 22.03166961669922,
+    "rough": 0.4438371956348419
+  },
+  "geom_gt_s43": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomgt_s43",
+    "lythwood": 20.015609741210938,
+    "ballroom": 21.628250122070312,
+    "cathedral_prerotate": 20.690269470214844,
+    "relight_mean": 20.778043111165363,
+    "novel": 21.581010818481445,
+    "rough": 0.4356119930744171
+  },
+  "nerf_s43": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_mappair_shared_nerf_s43",
+    "lythwood": 22.193702697753906,
+    "ballroom": 23.708541870117188,
+    "cathedral_prerotate": 22.670303344726562,
+    "relight_mean": 22.857515970865887,
+    "novel": 22.65284538269043,
+    "rough": 0.43017423152923584
+  },
+  "geom_est_s42": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomest",
+    "lythwood": 21.527576446533203,
+    "ballroom": 23.342212677001953,
+    "cathedral_prerotate": 22.171770095825195,
+    "relight_mean": 22.34718640645345,
+    "novel": 22.285076141357422,
+    "rough": 0.44228869676589966
+  },
+  "geom_gt_s42": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_brightcal_geomgt",
+    "lythwood": 19.95999526977539,
+    "ballroom": 21.590505599975586,
+    "cathedral_prerotate": 20.370508193969727,
+    "relight_mean": 20.640336354573567,
+    "novel": 21.32733917236328,
+    "rough": 0.43701523542404175
+  },
+  "nerf_s42": {
+    "exp": "teapot-unirough-0.2_bedroom_v2_mappair_shared_nerf",
+    "lythwood": 21.49913215637207,
+    "ballroom": 23.544540405273438,
+    "cathedral_prerotate": 22.388545989990234,
+    "relight_mean": 22.477406183878582,
+    "novel": 22.26363754272461,
+    "rough": 0.4293934404850006
+  },
+  "delta_est_minus_gt_s43": {
+    "lythwood": 1.2565746307373047,
+    "ballroom": 1.4869117736816406,
+    "cathedral_prerotate": 1.4873123168945312,
+    "relight_mean": 1.410266240437828,
+    "novel": 0.45065879821777344
+  },
+  "delta_gs_minus_nerf_s43": {
+    "lythwood": -0.9215183258056641,
+    "ballroom": -0.5933799743652344,
+    "cathedral_prerotate": -0.4927215576171875,
+    "relight_mean": -0.6692066192626953,
+    "novel": -0.6211757659912109
+  },
+  "walls": [
+    {
+      "train_s": 846,
+      "total_s": 1398
+    },
+    {
+      "train_s": 838,
+      "total_s": 1391
+    }
+  ]
+}

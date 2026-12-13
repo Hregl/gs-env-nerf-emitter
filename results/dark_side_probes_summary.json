@@ -1,0 +1,532 @@
+{
+  "n_spp": 256,
+  "seeds": [
+    0,
+    1
+  ],
+  "bin_deg": 45.0,
+  "estimator_note": "cosine-weighted hemisphere sampling; the near lamp is a small solid angle, so the absolute scale is not reliable (probe/render 0.02-9x) and the seed variance is large; the 16x16 render also averages the pixel footprint while the probe uses the centre ray",
+  "probes": [
+    {
+      "camera": 102,
+      "u": 5,
+      "v": 14,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        0.67,
+        0.7,
+        -0.22
+      ],
+      "rendered_pred_g": 0.0333,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.0286,
+            0.0122
+          ],
+          "totals_g": {
+            "lamp": 3.189,
+            "shell": 4.121,
+            "nerf": 5.175
+          },
+          "top_bin": {
+            "az": 112.5,
+            "el": 22.5,
+            "n": 9,
+            "dgs_nerf_gb": [
+              1.8786,
+              0.9193
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.0192,
+            0.0072
+          ],
+          "totals_g": {
+            "lamp": 0.153,
+            "shell": 4.766,
+            "nerf": 5.429
+          },
+          "top_bin": {
+            "az": 22.5,
+            "el": -22.5,
+            "n": 32,
+            "dgs_nerf_gb": [
+              0.086,
+              0.043
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": false,
+      "same_azimuth": false,
+      "probe_over_render": [
+        0.43,
+        0.29
+      ]
+    },
+    {
+      "camera": 102,
+      "u": 4,
+      "v": 14,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        0.78,
+        0.54,
+        0.32
+      ],
+      "rendered_pred_g": 0.0136,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.0278,
+            0.0116
+          ],
+          "totals_g": {
+            "lamp": 3.786,
+            "shell": 3.324,
+            "nerf": 4.767
+          },
+          "top_bin": {
+            "az": 112.5,
+            "el": 22.5,
+            "n": 13,
+            "dgs_nerf_gb": [
+              3.5292,
+              1.7707
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.0362,
+            0.016
+          ],
+          "totals_g": {
+            "lamp": 5.611,
+            "shell": 3.668,
+            "nerf": 4.632
+          },
+          "top_bin": {
+            "az": 112.5,
+            "el": 22.5,
+            "n": 18,
+            "dgs_nerf_gb": [
+              5.4037,
+              2.7766
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": true,
+      "same_azimuth": true,
+      "probe_over_render": [
+        1.02,
+        1.33
+      ]
+    },
+    {
+      "camera": 102,
+      "u": 5,
+      "v": 13,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        0.55,
+        0.83,
+        0.09
+      ],
+      "rendered_pred_g": 0.0137,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.0407,
+            0.0183
+          ],
+          "totals_g": {
+            "lamp": 6.168,
+            "shell": 4.242,
+            "nerf": 5.046
+          },
+          "top_bin": {
+            "az": 112.5,
+            "el": 22.5,
+            "n": 13,
+            "dgs_nerf_gb": [
+              3.2477,
+              1.5752
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.0461,
+            0.0212
+          ],
+          "totals_g": {
+            "lamp": 8.055,
+            "shell": 3.74,
+            "nerf": 5.937
+          },
+          "top_bin": {
+            "az": 112.5,
+            "el": 67.5,
+            "n": 7,
+            "dgs_nerf_gb": [
+              5.6855,
+              2.8674
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": false,
+      "same_azimuth": true,
+      "probe_over_render": [
+        1.49,
+        1.68
+      ]
+    },
+    {
+      "camera": 167,
+      "u": 5,
+      "v": 13,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        0.11,
+        -0.99,
+        -0.02
+      ],
+      "rendered_pred_g": 0.0744,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.003,
+            0.0008
+          ],
+          "totals_g": {
+            "lamp": 0.0,
+            "shell": 0.773,
+            "nerf": 0.208
+          },
+          "top_bin": {
+            "az": 202.5,
+            "el": -22.5,
+            "n": 19,
+            "dgs_nerf_gb": [
+              0.0703,
+              0.0342
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.003,
+            0.0007
+          ],
+          "totals_g": {
+            "lamp": 0.0,
+            "shell": 0.77,
+            "nerf": 0.218
+          },
+          "top_bin": {
+            "az": 247.5,
+            "el": 67.5,
+            "n": 13,
+            "dgs_nerf_gb": [
+              0.0838,
+              0.0274
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": false,
+      "same_azimuth": false,
+      "probe_over_render": [
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "camera": 167,
+      "u": 4,
+      "v": 13,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        0.07,
+        -1.0,
+        -0.03
+      ],
+      "rendered_pred_g": 0.0359,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.0031,
+            0.0009
+          ],
+          "totals_g": {
+            "lamp": 0.0,
+            "shell": 0.799,
+            "nerf": 0.337
+          },
+          "top_bin": {
+            "az": 202.5,
+            "el": -22.5,
+            "n": 21,
+            "dgs_nerf_gb": [
+              0.0798,
+              0.038
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.0029,
+            0.0007
+          ],
+          "totals_g": {
+            "lamp": 0.0,
+            "shell": 0.737,
+            "nerf": 0.311
+          },
+          "top_bin": {
+            "az": 247.5,
+            "el": 67.5,
+            "n": 13,
+            "dgs_nerf_gb": [
+              0.0717,
+              0.0225
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": false,
+      "same_azimuth": false,
+      "probe_over_render": [
+        0.04,
+        0.04
+      ]
+    },
+    {
+      "camera": 167,
+      "u": 6,
+      "v": 13,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        -0.01,
+        -0.99,
+        0.13
+      ],
+      "rendered_pred_g": 0.027,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.0035,
+            0.001
+          ],
+          "totals_g": {
+            "lamp": 0.0,
+            "shell": 0.886,
+            "nerf": 0.452
+          },
+          "top_bin": {
+            "az": 202.5,
+            "el": -22.5,
+            "n": 23,
+            "dgs_nerf_gb": [
+              0.0963,
+              0.0462
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.0036,
+            0.001
+          ],
+          "totals_g": {
+            "lamp": 0.0,
+            "shell": 0.915,
+            "nerf": 0.478
+          },
+          "top_bin": {
+            "az": 247.5,
+            "el": 67.5,
+            "n": 17,
+            "dgs_nerf_gb": [
+              0.1236,
+              0.0422
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": false,
+      "same_azimuth": false,
+      "probe_over_render": [
+        0.06,
+        0.07
+      ]
+    },
+    {
+      "camera": 172,
+      "u": 8,
+      "v": 9,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        0.96,
+        -0.01,
+        -0.29
+      ],
+      "rendered_pred_g": 0.5063,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.0345,
+            0.0158
+          ],
+          "totals_g": {
+            "lamp": 6.876,
+            "shell": 1.966,
+            "nerf": 3.281
+          },
+          "top_bin": {
+            "az": 22.5,
+            "el": 22.5,
+            "n": 24,
+            "dgs_nerf_gb": [
+              2.6867,
+              1.425
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.0846,
+            0.0404
+          ],
+          "totals_g": {
+            "lamp": 19.16,
+            "shell": 2.492,
+            "nerf": 3.704
+          },
+          "top_bin": {
+            "az": 22.5,
+            "el": -22.5,
+            "n": 42,
+            "dgs_nerf_gb": [
+              6.3519,
+              3.2327
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": false,
+      "same_azimuth": true,
+      "probe_over_render": [
+        0.03,
+        0.08
+      ]
+    },
+    {
+      "camera": 172,
+      "u": 9,
+      "v": 13,
+      "sub": [
+        0.5,
+        0.5
+      ],
+      "normal": [
+        0.28,
+        0.69,
+        -0.67
+      ],
+      "rendered_pred_g": 0.4877,
+      "seeds": [
+        {
+          "seed": 0,
+          "mean_E_gb": [
+            0.0457,
+            0.0207
+          ],
+          "totals_g": {
+            "lamp": 8.481,
+            "shell": 3.228,
+            "nerf": 5.223
+          },
+          "top_bin": {
+            "az": 67.5,
+            "el": 22.5,
+            "n": 12,
+            "dgs_nerf_gb": [
+              7.2042,
+              3.5952
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "mean_E_gb": [
+            0.0776,
+            0.037
+          ],
+          "totals_g": {
+            "lamp": 15.994,
+            "shell": 3.86,
+            "nerf": 6.395
+          },
+          "top_bin": {
+            "az": 67.5,
+            "el": 22.5,
+            "n": 21,
+            "dgs_nerf_gb": [
+              14.9162,
+              7.5478
+            ]
+          }
+        }
+      ],
+      "top_bin_same_across_seeds": true,
+      "same_azimuth": true,
+      "probe_over_render": [
+        0.05,
+        0.08
+      ]
+    }
+  ],
+  "verdict": "no stable shell direction across seeds and probes; the lamp-affected controls share a coarse low-elevation azimuth band (az ~22-68 deg, |el|<=22 deg) but with 1.5-2x magnitude variation between seeds"
+}

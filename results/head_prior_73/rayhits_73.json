@@ -1,0 +1,80 @@
+{
+  "step": 2319,
+  "frames": {
+    "0016": {
+      "group": 0.0,
+      "hit_frac": 0.16350936889648438,
+      "iou_mask": 0.9951928659343722,
+      "precision_mask": 0.9997900286960782,
+      "recall_mask": 0.9954009105268048,
+      "alpha_frac": 0.16344833374023438,
+      "hit_vs_alpha_iou": 0.9967850153760134,
+      "mask_vs_alpha_iou": 0.9944970743939816,
+      "reproj": {
+        "u_coef": [
+          -255.9999656264068,
+          -3.3750549164324184e-06,
+          255.99999912557743
+        ],
+        "v_coef": [
+          -2.224190536002858e-06,
+          -255.99996262155372,
+          255.99999375427134
+        ],
+        "rms_px": 2.3441637363776528e-05
+      },
+      "prior_input_max_abs_diff": 0.001960782396661885,
+      "prior_input_mean_abs_diff": 0.000979507545428008
+    },
+    "0141": {
+      "group": 180.0,
+      "hit_frac": 0.3337860107421875,
+      "iou_mask": 0.9962855352361419,
+      "precision_mask": 0.9993028571428572,
+      "recall_mask": 0.9969784730456992,
+      "alpha_frac": 0.333740234375,
+      "hit_vs_alpha_iou": 0.9978992076359235,
+      "mask_vs_alpha_iou": 0.9958304378040306,
+      "reproj": {
+        "u_coef": [
+          -255.9999477444728,
+          -9.399394684805884e-08,
+          256.0000002567782
+        ],
+        "v_coef": [
+          8.022253429964338e-08,
+          -255.99995036921672,
+          256.00000011775194
+        ],
+        "rms_px": 2.0519938558595285e-05
+      },
+      "prior_input_max_abs_diff": 0.0019607680679106093,
+      "prior_input_mean_abs_diff": 0.0009797063247698155
+    }
+  },
+  "cross_0016_0141": {
+    "projected": 42863,
+    "depth_ok": 0,
+    "n_a_hits": 42863,
+    "roundtrip_median_px": null,
+    "roundtrip_p95_px": null
+  },
+  "cross": {
+    "0016_0141": {
+      "hits": 42863,
+      "projected": 42863,
+      "depth_ok": 0,
+      "depth_ok_frac": 0.0,
+      "roundtrip_median_px": null,
+      "roundtrip_p95_px": null
+    },
+    "0141_0016": {
+      "hits": 87500,
+      "projected": 87500,
+      "depth_ok": 0,
+      "depth_ok_frac": 0.0,
+      "roundtrip_median_px": null,
+      "roundtrip_p95_px": null
+    }
+  }
+}

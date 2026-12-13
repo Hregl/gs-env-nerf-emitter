@@ -1,0 +1,34 @@
+{
+  "positions": {
+    "pos0": {
+      "resid_full": 0.0982717317053351,
+      "resid_floor_gt": 0.0982717317053351,
+      "reduction": 0.0,
+      "resid_full_hi": 0.0982717317053351,
+      "resid_floor_gt_hi": 0.0982717317053351,
+      "floor_dirs": 5302
+    },
+    "posL": {
+      "resid_full": 0.1009150767681486,
+      "resid_floor_gt": 0.1009150767681486,
+      "reduction": 0.0,
+      "resid_full_hi": 0.1009150767681486,
+      "resid_floor_gt_hi": 0.1009150767681486,
+      "floor_dirs": 5114
+    },
+    "posR": {
+      "resid_full": 0.08757545805841643,
+      "resid_floor_gt": 0.08757545805841643,
+      "reduction": 0.0,
+      "resid_full_hi": 0.08757545805841643,
+      "resid_floor_gt_hi": 0.08757545805841643,
+      "floor_dirs": 5177
+    }
+  },
+  "coverage": {
+    "train_cells": 36,
+    "held_cells": 53,
+    "shared_cells": 28,
+    "held_shared_frac": 0.5283018867924528
+  }
+}

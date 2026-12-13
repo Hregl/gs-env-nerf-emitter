@@ -1,0 +1,70 @@
+{
+  "g1_equals_near4k_centers": true,
+  "g1_equals_near4k_scales": true,
+  "g1_equals_near4k_quats": true,
+  "g1_equals_near4k_opacities": true,
+  "g1_equals_near4k_sh": true,
+  "moved_rows_match_build_centers": true,
+  "moved_rows_match_build_scales": true,
+  "quats_equal": true,
+  "opacities_equal": true,
+  "radiance_ratio_A_over_Bm_median": [
+    0.9966825708825559,
+    0.996212203199915,
+    0.9957668033803859
+  ],
+  "radiance_ratio_std": [
+    2232017667.3294225,
+    2447084284.2354784,
+    5495599589.733882
+  ],
+  "n_moved": 16,
+  "moved_rows": [
+    973,
+    981,
+    1015,
+    1028,
+    1036,
+    1062,
+    1070,
+    1083,
+    1117,
+    1125,
+    1172,
+    1214,
+    1261,
+    1303,
+    1316,
+    1358
+  ],
+  "depth_range": [
+    0.635505698275761,
+    0.9169617694623261
+  ],
+  "scale_per_channel": [
+    0.9966825726865618,
+    0.9962122068581204,
+    0.9957668264514123
+  ],
+  "sha256": {
+    "A_g1": "ab3feb46391afe4fbee496b6c4a944307a95c2b0378e90c9a43420ae4b4bfe16",
+    "A_orig": "89092cd64735a171f1554239ee8b9cfeaa7dd42aca62d68d37bfa7be1d9a62b4",
+    "B": "1dc3cc3f138bd4b2c9d8d3397d8eb475a9ce4d19f5d306f739ae390b81e26c0c",
+    "Bm": "d2667b368d1ee25d49a5bea39265176db8863ddec3b705cddb4f8951341642f7",
+    "step1999": "1a63f5c386610feadb2722fe8c26ccdbb6af622efd713f4752d38785662677f2"
+  },
+  "sizes": {
+    "A_g1": 260363,
+    "A_orig": 260150,
+    "B": 260555,
+    "Bm": 260803,
+    "step1999": 180149287
+  },
+  "provenance": {
+    "light_radiance": "captured GT map env.exr (both arms; no per-Gaussian fit)",
+    "light_depth": "A: fixed radius 1.5 GL; Bm: 16 lamp Gaussians at depths measured from the training images (7 validated emitters, 0.636-0.917 GL)",
+    "object_init": "step-1999 from teapot-unirough-0.2_bedroom_v2_mappair_init",
+    "training": "24 updates, seed 42/43, frozen lights, SDF + base colour + roughness",
+    "A_protocol_reuse": "brightcal_g1: seed 42, load step 1999, 24 updates, same opt config; final checkpoint step-2023 sha 8a21e7f5cc13eac4"
+  }
+}

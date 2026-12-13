@@ -1,0 +1,187 @@
+{
+  "frames": [
+    {
+      "group": 0,
+      "train_index": 0,
+      "dLda_shared": -0.0011619925498962402,
+      "dLda_self": -0.007497966289520264,
+      "lp_shared": 0.23221439123153687,
+      "lm_shared": 0.2323305904865265
+    },
+    {
+      "group": 0,
+      "train_index": 10,
+      "dLda_shared": 0.011521875858306885,
+      "dLda_self": 0.0036156177520751953,
+      "lp_shared": 0.3030015230178833,
+      "lm_shared": 0.3018493354320526
+    },
+    {
+      "group": 0,
+      "train_index": 20,
+      "dLda_shared": 0.007642656564712524,
+      "dLda_self": 0.0008367002010345459,
+      "lp_shared": 0.2224494069814682,
+      "lm_shared": 0.22168514132499695
+    },
+    {
+      "group": 0,
+      "train_index": 30,
+      "dLda_shared": -0.033365488052368164,
+      "dLda_self": -0.037970542907714844,
+      "lp_shared": 0.31219279766082764,
+      "lm_shared": 0.31552934646606445
+    },
+    {
+      "group": 90,
+      "train_index": 45,
+      "dLda_shared": 0.007503032684326172,
+      "dLda_self": 0.001080632209777832,
+      "lp_shared": 0.19402770698070526,
+      "lm_shared": 0.19327740371227264
+    },
+    {
+      "group": 90,
+      "train_index": 55,
+      "dLda_shared": -0.014671236276626587,
+      "dLda_self": -0.019333362579345703,
+      "lp_shared": 0.22686532139778137,
+      "lm_shared": 0.22833244502544403
+    },
+    {
+      "group": 90,
+      "train_index": 65,
+      "dLda_shared": 0.020916461944580078,
+      "dLda_self": 0.01201719045639038,
+      "lp_shared": 0.20840835571289062,
+      "lm_shared": 0.20631670951843262
+    },
+    {
+      "group": 90,
+      "train_index": 75,
+      "dLda_shared": 0.01650691032409668,
+      "dLda_self": 0.008608996868133545,
+      "lp_shared": 0.19959156215190887,
+      "lm_shared": 0.1979408711194992
+    },
+    {
+      "group": 180,
+      "train_index": 90,
+      "dLda_shared": -0.02471625804901123,
+      "dLda_self": -0.029769539833068848,
+      "lp_shared": 0.27943283319473267,
+      "lm_shared": 0.2819044589996338
+    },
+    {
+      "group": 180,
+      "train_index": 100,
+      "dLda_shared": -0.04109412431716919,
+      "dLda_self": -0.04442483186721802,
+      "lp_shared": 0.2984689772129059,
+      "lm_shared": 0.3025783896446228
+    },
+    {
+      "group": 180,
+      "train_index": 110,
+      "dLda_shared": -0.011906027793884277,
+      "dLda_self": -0.015329718589782715,
+      "lp_shared": 0.1852867603302002,
+      "lm_shared": 0.18647736310958862
+    },
+    {
+      "group": 180,
+      "train_index": 120,
+      "dLda_shared": 0.015231519937515259,
+      "dLda_self": 0.007811188697814941,
+      "lp_shared": 0.2291519045829773,
+      "lm_shared": 0.22762875258922577
+    },
+    {
+      "group": 270,
+      "train_index": 135,
+      "dLda_shared": -0.0052769482135772705,
+      "dLda_self": -0.010617077350616455,
+      "lp_shared": 0.20126035809516907,
+      "lm_shared": 0.2017880529165268
+    },
+    {
+      "group": 270,
+      "train_index": 145,
+      "dLda_shared": 0.013380348682403564,
+      "dLda_self": 0.00457271933555603,
+      "lp_shared": 0.2194085419178009,
+      "lm_shared": 0.21807050704956055
+    },
+    {
+      "group": 270,
+      "train_index": 155,
+      "dLda_shared": 0.008299797773361206,
+      "dLda_self": 0.0019820034503936768,
+      "lp_shared": 0.2393008917570114,
+      "lm_shared": 0.2384709119796753
+    },
+    {
+      "group": 270,
+      "train_index": 165,
+      "dLda_shared": -0.028790533542633057,
+      "dLda_self": -0.032566189765930176,
+      "lp_shared": 0.2402939796447754,
+      "lm_shared": 0.2431730329990387
+    }
+  ],
+  "groups": {
+    "0": {
+      "mean": -0.0038407370448112488,
+      "median": 0.003240332007408142,
+      "signs": [
+        -1,
+        1,
+        1,
+        -1
+      ]
+    },
+    "90": {
+      "mean": 0.007563792169094086,
+      "median": 0.012004971504211426,
+      "signs": [
+        1,
+        -1,
+        1,
+        1
+      ]
+    },
+    "180": {
+      "mean": -0.01562122255563736,
+      "median": -0.018311142921447754,
+      "signs": [
+        -1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    "270": {
+      "mean": -0.003096833825111389,
+      "median": 0.0015114247798919678,
+      "signs": [
+        -1,
+        1,
+        1,
+        -1
+      ]
+    }
+  },
+  "autograd": {
+    "90": {
+      "frame": 55,
+      "error": "TypeError('backward_from(): the argument does not depend on the input variable(s) being differentiated. Raising an exception since this is usually indicative of a bug (for example, you may have forgotten to call dr.enable_grad(..)). If this is expected behavior, skip the call to backward_from(..) if dr.grad_enabled(..) returns False.')"
+    },
+    "180": {
+      "frame": 100,
+      "error": "TypeError('backward_from(): the argument does not depend on the input variable(s) being differentiated. Raising an exception since this is usually indicative of a bug (for example, you may have forgotten to call dr.enable_grad(..)). If this is expected behavior, skip the call to backward_from(..) if dr.grad_enabled(..) returns False.')"
+    }
+  },
+  "all_mean": -0.003748750314116478,
+  "all_median": 0.003170520067214966,
+  "frac_negative": 0.5
+}

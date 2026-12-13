@@ -1,0 +1,19 @@
+{
+  "experiment_name": "pair_init_exact",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\pair_init_exact\\sdf-nerfacto\\pair_anneal\\nerfstudio_models\\step-000000000.ckpt",
+  "results": {
+    "psnr": 20.90643310546875,
+    "psnr_std": 0.5332751870155334,
+    "ssim": 0.8164708614349365,
+    "ssim_std": 0.029597260057926178,
+    "lpips": 0.25847291946411133,
+    "lpips_std": 0.03480122238397598,
+    "mape": 0.2605721950531006,
+    "mape_std": 0.07407384365797043,
+    "num_rays_per_sec": 977559.125,
+    "num_rays_per_sec_std": 131512.0,
+    "fps": 3.7290921211242676,
+    "fps_std": 0.501678466796875
+  }
+}

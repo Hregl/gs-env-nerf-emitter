@@ -1,0 +1,11 @@
+{
+  "frame": "0129",
+  "n_lobe_pixels": 1191,
+  "frame_psnr_original_256spp_denoise": 27.453693389892578,
+  "frame_psnr_lobe_replaced_by_gt": 29.49311637878418,
+  "frame_psnr_whole_frame_gt": Infinity,
+  "frame_gain": 2.0394229888916016,
+  "mean20_original": 27.702086353302,
+  "mean20_with_lobe_fixed": 27.80405750274658,
+  "mean20_gain": 0.10197114944458008
+}

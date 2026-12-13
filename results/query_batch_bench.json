@@ -1,0 +1,37 @@
+{
+  "n_rays": 192000,
+  "ray_source": "D:/projPaperNew/results/real_rays_diag.pt",
+  "chunk_size": 256,
+  "runs": {
+    "400": {
+      "calls": 480,
+      "total_s": 68.0755955,
+      "us_per_ray": 354.5603932291667,
+      "max_abs_diff_vs_first": 0.0
+    },
+    "800": {
+      "calls": 240,
+      "total_s": 67.68137420000001,
+      "us_per_ray": 352.5071572916667,
+      "max_abs_diff_vs_first": 0.0
+    },
+    "1600": {
+      "calls": 120,
+      "total_s": 66.4560056,
+      "us_per_ray": 346.12502916666665,
+      "max_abs_diff_vs_first": 0.0
+    },
+    "3200": {
+      "calls": 60,
+      "total_s": 66.06919789999998,
+      "us_per_ray": 344.11040572916653,
+      "max_abs_diff_vs_first": 0.0
+    },
+    "6400": {
+      "calls": 30,
+      "total_s": 65.57096459999997,
+      "us_per_ray": 341.5154406249998,
+      "max_abs_diff_vs_first": 0.0
+    }
+  }
+}

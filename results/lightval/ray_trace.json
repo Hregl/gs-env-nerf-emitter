@@ -1,0 +1,40 @@
+{
+  "frame": 9,
+  "pixel": [
+    312,
+    0
+  ],
+  "ray_dir": [
+    -0.9586507457894722,
+    0.20483887197491188,
+    0.19755957108005368
+  ],
+  "first_shape": "ShapePtr",
+  "has_emitter": true,
+  "hit_p": [
+    -1.9800000190734863,
+    0.4861301779747009,
+    1.3203356266021729
+  ],
+  "Le": "AttributeError(\"'mitsuba.cuda_ad_rgb.SurfaceInteraction3f' object has no attribute 'copy'\")",
+  "render64_pixel": [
+    0.6059531569480896,
+    0.5574769973754883,
+    0.4847624599933624
+  ],
+  "exr_pixel": [
+    0.6059531569480896,
+    0.5574769973754883,
+    0.4847624599933624
+  ],
+  "spherical_pixel": [
+    183,
+    55
+  ],
+  "spherical_value": [
+    19.169757843017578,
+    17.636180877685547,
+    15.335807800292969
+  ],
+  "neg_control_occluded": null
+}

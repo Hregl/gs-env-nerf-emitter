@@ -1,0 +1,89 @@
+{
+  "frozen_gs3": {
+    "path": "D:\\projPaperNew\\results\\teapot_env_gs3.pt",
+    "sha256": "cb70b198f98d2079ce7119c63f9a55febbc6678d303156539ea6a39523c9953c",
+    "n": 24000,
+    "meta": {
+      "n_far": 24000,
+      "n_near": 0,
+      "source": "emitter.eval (learned NeRF field, scene frame)",
+      "radius": 10.0,
+      "n": 24000,
+      "scale": 0.12585803615949473
+    }
+  },
+  "map_shell": {
+    "path": "D:\\projPaperNew\\results\\teapot_env_gs.pt",
+    "sha256": "27629b5ab71e05c546144292ae5f00fd06e6d8fe0f3d6d973cd01928a48ed4d5",
+    "n": 18432,
+    "meta": {
+      "n_far": 18432,
+      "n_near": 0,
+      "source": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\data\\instant-ngp\\teapot-unirough-0.2_in_bedroom_v2_rotated\\env.exr",
+      "radius": 10.0,
+      "n": 18432,
+      "scale": 0.1436170711352259
+    }
+  },
+  "map_shell_spectrum": {
+    "path": "D:\\projPaperNew\\results\\teapot_env_gs2.pt",
+    "sha256": "8281ba3d7dc805e1aaa43a12116cf22863d6de76b5b1b3ed98ebe714d4e34b2e",
+    "n": 24000,
+    "meta": {
+      "n_far": 24000,
+      "n_near": 0,
+      "source": "emitter.eval_spectrum (map, scene frame)",
+      "radius": 10.0,
+      "n": 24000,
+      "scale": 0.12585803615949473
+    }
+  },
+  "frozen_run": {
+    "experiment": "teapot-unirough-0.2_bedroom_v2_gs_frozen",
+    "config": "outputs/synthetic/teapot-unirough-0.2_bedroom_v2_gs_frozen/sdf-nerfacto/v1/config.yml",
+    "gs_env_checkpoint": "results/teapot_env_gs3.pt",
+    "max_num_iterations": 2320,
+    "no_update_nerf": true,
+    "save_only_latest_checkpoint": false,
+    "relight_psnr": {
+      "lythwood": null,
+      "ballroom": null,
+      "cathedral_prerotate": null
+    },
+    "note": "relight values in RESULTS.md 2.74 (mean 13.94)"
+  },
+  "pose": {
+    "formula": "to_world = translate(0.5) @ rotate(axis=(0,1,0), angle=rotations[view]) @ translate(-0.5)",
+    "view19": {
+      "rotation": 270,
+      "train_idx": 135,
+      "matrix": [
+        [
+          0,
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "applies_to": "Rotater.apply_sdf_scene (environment) and apply_mi_sensor (sensor); ray bundle also rotated by camera_idx via get_ray_bundle(rotater)"
+  }
+}

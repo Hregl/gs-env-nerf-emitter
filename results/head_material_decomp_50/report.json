@@ -1,0 +1,221 @@
+{
+  "config": {
+    "xml": "scenes/emitters/lythwood/scene.xml",
+    "cameras": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "spp": 64,
+    "seeds": [
+      0,
+      1
+    ],
+    "neutral": 0.5,
+    "sigma_px": 4.0
+  },
+  "arms": {
+    "gs": {
+      "step": 2319,
+      "cameras": {
+        "0000": {
+          "stats": {
+            "interior": {
+              "n_px": 69339,
+              "albedo_mean": [
+                0.5076883435249329,
+                0.36537495255470276,
+                0.33151209354400635
+              ],
+              "albedo_hp_rms": 0.02001948468387127,
+              "orig_hp_rms_seedmean": 0.04391414299607277,
+              "const_hp_rms_seedmean": 0.061224907636642456,
+              "const_reduction": -0.3941956613412172,
+              "seed_noise_rms": 0.026262734085321426,
+              "fixed_over_noise": 1.6721085799142648,
+              "corr_orig_albedo": 0.01778799295425415,
+              "corr_const_albedo": 0.008090276271104813,
+              "corr_orig_const": 0.8603180646896362,
+              "orig_mean": 0.31298622488975525,
+              "const_mean": 0.4672836363315582,
+              "normal_hp_rms": 0.04226444661617279,
+              "corr_const_normal": 0.21761293709278107,
+              "corr_orig_normal": 0.18988019227981567
+            },
+            "contour": {
+              "n_px": 6668,
+              "albedo_mean": [
+                0.4403896927833557,
+                0.3140386641025543,
+                0.2840503752231598
+              ],
+              "albedo_hp_rms": 0.10137063264846802,
+              "orig_hp_rms_seedmean": 0.3707657754421234,
+              "const_hp_rms_seedmean": 0.3564128875732422,
+              "const_reduction": 0.03871146912566559,
+              "seed_noise_rms": 0.026262734085321426,
+              "fixed_over_noise": 14.117561950617665,
+              "corr_orig_albedo": -0.2814294099807739,
+              "corr_const_albedo": -0.259379506111145,
+              "corr_orig_const": 0.9856734871864319,
+              "orig_mean": 0.3883184790611267,
+              "const_mean": 0.5038252472877502,
+              "normal_hp_rms": 0.10282767564058304,
+              "corr_const_normal": 0.31560471653938293,
+              "corr_orig_normal": 0.2987365424633026
+            }
+          },
+          "wall_s": 2.749865770339966
+        },
+        "0006": {
+          "stats": {
+            "interior": {
+              "n_px": 98220,
+              "albedo_mean": [
+                0.4368242621421814,
+                0.3587218225002289,
+                0.3440767824649811
+              ],
+              "albedo_hp_rms": 0.006387645844370127,
+              "orig_hp_rms_seedmean": 0.04248442500829697,
+              "const_hp_rms_seedmean": 0.06342799961566925,
+              "const_reduction": -0.4929706499095168,
+              "seed_noise_rms": 0.0319201722741127,
+              "fixed_over_noise": 1.3309585124874745,
+              "corr_orig_albedo": 0.005949653219431639,
+              "corr_const_albedo": 0.008333067409694195,
+              "corr_orig_const": 0.8669994473457336,
+              "orig_mean": 0.3721010982990265,
+              "const_mean": 0.5987495183944702,
+              "normal_hp_rms": 0.03803892433643341,
+              "corr_const_normal": 0.19626285135746002,
+              "corr_orig_normal": 0.1192852035164833
+            },
+            "contour": {
+              "n_px": 9908,
+              "albedo_mean": [
+                0.41580072045326233,
+                0.3052867352962494,
+                0.28048112988471985
+              ],
+              "albedo_hp_rms": 0.09655777364969254,
+              "orig_hp_rms_seedmean": 0.12189361453056335,
+              "const_hp_rms_seedmean": 0.1567693054676056,
+              "const_reduction": -0.28611581559342114,
+              "seed_noise_rms": 0.0319201722741127,
+              "fixed_over_noise": 3.8187016499725854,
+              "corr_orig_albedo": -0.15765725076198578,
+              "corr_const_albedo": -0.008584711700677872,
+              "corr_orig_const": 0.928170382976532,
+              "orig_mean": 0.4707324504852295,
+              "const_mean": 0.6774843335151672,
+              "normal_hp_rms": 0.10650629550218582,
+              "corr_const_normal": 0.18381039798259735,
+              "corr_orig_normal": 0.10318487137556076
+            }
+          },
+          "wall_s": 1.946749210357666
+        },
+        "0012": {
+          "stats": {
+            "interior": {
+              "n_px": 76997,
+              "albedo_mean": [
+                0.47297823429107666,
+                0.2993340790271759,
+                0.2685849964618683
+              ],
+              "albedo_hp_rms": 0.020245898514986038,
+              "orig_hp_rms_seedmean": 0.045886483043432236,
+              "const_hp_rms_seedmean": 0.06030254438519478,
+              "const_reduction": -0.31416792888915723,
+              "seed_noise_rms": 0.028381651267409325,
+              "fixed_over_noise": 1.6167657974193956,
+              "corr_orig_albedo": 0.062237489968538284,
+              "corr_const_albedo": 0.05063991621136665,
+              "corr_orig_const": 0.8478922247886658,
+              "orig_mean": 0.3361111283302307,
+              "const_mean": 0.4836537837982178,
+              "normal_hp_rms": 0.03863224387168884,
+              "corr_const_normal": 0.3272542953491211,
+              "corr_orig_normal": 0.28008130192756653
+            },
+            "contour": {
+              "n_px": 8361,
+              "albedo_mean": [
+                0.4607776701450348,
+                0.36186516284942627,
+                0.34184467792510986
+              ],
+              "albedo_hp_rms": 0.1182093694806099,
+              "orig_hp_rms_seedmean": 0.2280384600162506,
+              "const_hp_rms_seedmean": 0.24957968294620514,
+              "const_reduction": -0.09446311349594039,
+              "seed_noise_rms": 0.028381651267409325,
+              "fixed_over_noise": 8.034714325382025,
+              "corr_orig_albedo": -0.12627573311328888,
+              "corr_const_albedo": -0.08749336749315262,
+              "corr_orig_const": 0.9729796648025513,
+              "orig_mean": 0.45567888021469116,
+              "const_mean": 0.5860317349433899,
+              "normal_hp_rms": 0.08749682456254959,
+              "corr_const_normal": -0.16922339797019958,
+              "corr_orig_normal": -0.2003721445798874
+            }
+          },
+          "wall_s": 1.9262332916259766
+        },
+        "0018": {
+          "stats": {
+            "interior": {
+              "n_px": 69028,
+              "albedo_mean": [
+                0.5366742610931396,
+                0.4116944372653961,
+                0.37553226947784424
+              ],
+              "albedo_hp_rms": 0.015418149530887604,
+              "orig_hp_rms_seedmean": 0.04698607325553894,
+              "const_hp_rms_seedmean": 0.06306537240743637,
+              "const_reduction": -0.34221415065797034,
+              "seed_noise_rms": 0.027919460088014603,
+              "fixed_over_noise": 1.6829148238331924,
+              "corr_orig_albedo": 0.033582404255867004,
+              "corr_const_albedo": 0.01390751451253891,
+              "corr_orig_const": 0.8534427881240845,
+              "orig_mean": 0.3523678183555603,
+              "const_mean": 0.5155665874481201,
+              "normal_hp_rms": 0.040727972984313965,
+              "corr_const_normal": 0.2067701667547226,
+              "corr_orig_normal": 0.17323991656303406
+            },
+            "contour": {
+              "n_px": 7130,
+              "albedo_mean": [
+                0.4749585688114166,
+                0.3369241952896118,
+                0.30553779006004333
+              ],
+              "albedo_hp_rms": 0.10690625011920929,
+              "orig_hp_rms_seedmean": 0.3067651689052582,
+              "const_hp_rms_seedmean": 0.3143950402736664,
+              "const_reduction": -0.024872026363477406,
+              "seed_noise_rms": 0.027919460088014603,
+              "fixed_over_noise": 10.987503624289202,
+              "corr_orig_albedo": -0.07213373482227325,
+              "corr_const_albedo": -0.0310028288513422,
+              "corr_orig_const": 0.982489287853241,
+              "orig_mean": 0.4239283800125122,
+              "const_mean": 0.5649718046188354,
+              "normal_hp_rms": 0.11524117738008499,
+              "corr_const_normal": 0.3022385239601135,
+              "corr_orig_normal": 0.28886470198631287
+            }
+          },
+          "wall_s": 1.6206614971160889
+        }
+      }
+    }
+  }
+}

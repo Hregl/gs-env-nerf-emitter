@@ -1,0 +1,19 @@
+{
+  "experiment_name": "pair_nerf_ctrl",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\pair_nerf_ctrl\\sdf-nerfacto\\pair_nerf_ctrl\\nerfstudio_models\\step-000000047.ckpt",
+  "results": {
+    "psnr": 22.51712989807129,
+    "psnr_std": 0.8774266839027405,
+    "ssim": 0.7959343194961548,
+    "ssim_std": 0.029565447941422462,
+    "lpips": 0.2353607714176178,
+    "lpips_std": 0.03588968142867088,
+    "mape": 0.23702462017536163,
+    "mape_std": 0.11106522381305695,
+    "num_rays_per_sec": 915195.25,
+    "num_rays_per_sec_std": 154959.140625,
+    "fps": 3.4911928176879883,
+    "fps_std": 0.5911222100257874
+  }
+}

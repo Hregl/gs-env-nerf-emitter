@@ -1,0 +1,26 @@
+{
+  "disk": {
+    "iou": NaN,
+    "missed": NaN,
+    "over": NaN,
+    "obs_area": NaN,
+    "disk_area": NaN,
+    "n": 0,
+    "train_iou": 0.4211121712179028
+  },
+  "ellipse": {
+    "iou": NaN,
+    "missed": NaN,
+    "over": NaN,
+    "obs_area": NaN,
+    "disk_area": NaN,
+    "n": 0,
+    "train_iou": 0.5505141448625683
+  },
+  "ellipse_params": {
+    "a": 0.03742697688100237,
+    "b": 0.014512814948077263,
+    "phi": 1.641497627502477,
+    "axis_ratio": 2.578891621984121
+  }
+}

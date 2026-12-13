@@ -1,0 +1,148 @@
+{
+  "n_points": {
+    "lobe": 71491,
+    "control": 137939
+  },
+  "frames": {
+    "0009": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0019": {
+      "visible_frac": 0.5916409058482885,
+      "lobe_mean_residual": 0.054683420807123184,
+      "lobe_frac_over_0.05": 0.30853252003688203,
+      "control_mean_residual": 0.14226317405700684,
+      "control_frac_over_0.05": 0.6244551122882525
+    },
+    "0029": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0039": {
+      "visible_frac": 1.0,
+      "lobe_mean_residual": 0.040075719356536865,
+      "lobe_frac_over_0.05": 0.3498202570952987,
+      "control_mean_residual": -0.02192225307226181,
+      "control_frac_over_0.05": 0.19325933927315697
+    },
+    "0049": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0059": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0069": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0079": {
+      "visible_frac": 1.0,
+      "lobe_mean_residual": 0.3268606960773468,
+      "lobe_frac_over_0.05": 0.8661230084905792,
+      "control_mean_residual": 0.22111348807811737,
+      "control_frac_over_0.05": 0.6426173888457941
+    },
+    "0089": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0099": {
+      "visible_frac": 1.0,
+      "lobe_mean_residual": -0.06741412729024887,
+      "lobe_frac_over_0.05": 0.2208249989509169,
+      "control_mean_residual": -0.13890144228935242,
+      "control_frac_over_0.05": 0.03552294854972125
+    },
+    "0109": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0119": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0129": {
+      "visible_frac": 0.5914730525520695,
+      "lobe_mean_residual": 0.05779537931084633,
+      "lobe_frac_over_0.05": 0.33174884710890384,
+      "control_mean_residual": 0.14843501150608063,
+      "control_frac_over_0.05": 0.6261352022193021
+    },
+    "0139": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0149": {
+      "visible_frac": 0.8964345162328126,
+      "lobe_mean_residual": 0.13919512927532196,
+      "lobe_frac_over_0.05": 0.38528874810804065,
+      "control_mean_residual": 0.16156701743602753,
+      "control_frac_over_0.05": 0.3876455122309243
+    },
+    "0159": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0169": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0179": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    },
+    "0189": {
+      "visible_frac": 1.0,
+      "lobe_mean_residual": 0.2936131954193115,
+      "lobe_frac_over_0.05": 0.7375333958120602,
+      "control_mean_residual": 0.30548980832099915,
+      "control_frac_over_0.05": 0.7896099000282734
+    },
+    "0198": {
+      "visible_frac": 0.0,
+      "lobe_mean_residual": null,
+      "lobe_frac_over_0.05": null,
+      "control_mean_residual": null,
+      "control_frac_over_0.05": null
+    }
+  }
+}

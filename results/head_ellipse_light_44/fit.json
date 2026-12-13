@@ -1,0 +1,15 @@
+{
+  "n_local": 13,
+  "n_shell": 4608,
+  "a": 0.015343082956007063,
+  "b": 0.04068288363755133,
+  "phi": 0.17315394314857846,
+  "depth": 0.7548677481506089,
+  "n_rays": 2172559,
+  "n_lamp_rays": 10065,
+  "emission_mean": 1.7169665973835904,
+  "emission_max": 1190.0381169127168,
+  "ridge": 3.762207866835644e-05,
+  "wall_total_s": 25.19381046295166,
+  "out": "D:/projPaperNew/results/head_ellipse_light_44\\head_ellipse_light.pt"
+}

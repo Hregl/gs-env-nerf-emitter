@@ -1,0 +1,333 @@
+{
+  "gradient_wall_s": 85.26963376998901,
+  "grad_norm": 0.003376749577000737,
+  "cos_recovered": 1.0,
+  "direction_norm": 0.9999999403953552,
+  "alpha_means": {
+    "0.0": {
+      "0002": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0017": {
+        "core_n": 575,
+        "ring_n": 2505,
+        "core_obs": 83.74419205365786,
+        "core_rnd": 37.59275781294759,
+        "core_sse": 3005.448951894914,
+        "ring_obs": 1.8283315404452036,
+        "ring_rnd": 8.44735779544523,
+        "ring_sse": 258.4492964665649
+      },
+      "0032": {
+        "core_n": 1090,
+        "ring_n": 3472,
+        "core_obs": 85.11222265294906,
+        "core_rnd": 49.84869082635542,
+        "core_sse": 2060.5027919745025,
+        "ring_obs": 1.2062697529388677,
+        "ring_rnd": 6.003276047943636,
+        "ring_sse": 102.35926180827003
+      },
+      "0046": {
+        "core_n": 179,
+        "ring_n": 1816,
+        "core_obs": 76.52325796441657,
+        "core_rnd": 40.03479336193074,
+        "core_sse": 2320.146711918126,
+        "ring_obs": 1.6639366813071288,
+        "ring_rnd": 6.962933193344702,
+        "ring_sse": 97.04987212028747
+      },
+      "0052": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0067": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0082": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0096": {
+        "core_n": 203,
+        "ring_n": 1642,
+        "core_obs": 83.09084700777117,
+        "core_rnd": 10.527300417684215,
+        "core_sse": 5711.630780198648,
+        "ring_obs": 5.3554674187050875,
+        "ring_rnd": 3.328389481671356,
+        "ring_sse": 6.7713098099331175
+      },
+      "0102": {
+        "core_n": 803,
+        "ring_n": 2896,
+        "core_obs": 84.13457838591769,
+        "core_rnd": 32.13080996494652,
+        "core_sse": 3789.7442307126844,
+        "ring_obs": 2.8169072472945267,
+        "ring_rnd": 8.925736495477782,
+        "ring_sse": 209.12004952431747
+      },
+      "0117": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0132": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0146": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0152": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0167": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0182": {
+        "core_n": 346,
+        "ring_n": 911,
+        "core_obs": 88.15409543407362,
+        "core_rnd": 6.571084518358817,
+        "core_sse": 6838.667752138275,
+        "ring_obs": 4.052177051961579,
+        "ring_rnd": 2.051277408536768,
+        "ring_sse": 6.020702514050248
+      },
+      "0196": {
+        "core_n": 513,
+        "ring_n": 1990,
+        "core_obs": 86.56653830036068,
+        "core_rnd": 49.85257569471177,
+        "core_sse": 2289.9660650175983,
+        "ring_obs": 0.5599467280014544,
+        "ring_rnd": 5.162391801050136,
+        "ring_sse": 80.44314332901013
+      }
+    },
+    "0.01": {
+      "0002": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0017": {
+        "core_n": 575,
+        "ring_n": 2505,
+        "core_obs": 83.74419205365786,
+        "core_rnd": 37.48297225776038,
+        "core_sse": 3016.8560469814684,
+        "ring_obs": 1.8283315404452036,
+        "ring_rnd": 8.370431995297364,
+        "ring_sse": 256.0857502014784
+      },
+      "0032": {
+        "core_n": 1090,
+        "ring_n": 3472,
+        "core_obs": 85.11222265294906,
+        "core_rnd": 49.82580874558025,
+        "core_sse": 2069.7120156417955,
+        "ring_obs": 1.2062697529388677,
+        "ring_rnd": 5.9728963102270445,
+        "ring_sse": 102.19296194219437
+      },
+      "0046": {
+        "core_n": 179,
+        "ring_n": 1816,
+        "core_obs": 76.52325796441657,
+        "core_rnd": 39.87033959701021,
+        "core_sse": 2339.5143867306733,
+        "ring_obs": 1.6639366813071288,
+        "ring_rnd": 6.870585253717824,
+        "ring_sse": 94.72267053883337
+      },
+      "0052": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0067": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0082": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0096": {
+        "core_n": 203,
+        "ring_n": 1642,
+        "core_obs": 83.09084700777117,
+        "core_rnd": 10.53423185215278,
+        "core_sse": 5711.012523592992,
+        "ring_obs": 5.3554674187050875,
+        "ring_rnd": 3.3284009160006596,
+        "ring_sse": 6.771296478295218
+      },
+      "0102": {
+        "core_n": 803,
+        "ring_n": 2896,
+        "core_obs": 84.13457838591769,
+        "core_rnd": 32.07736112134059,
+        "core_sse": 3795.719125158518,
+        "ring_obs": 2.8169072472945267,
+        "ring_rnd": 8.844596464604207,
+        "ring_sse": 206.84039161081128
+      },
+      "0117": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0132": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0146": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0152": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0167": {
+        "core_n": 0,
+        "ring_n": 0,
+        "core_obs": null,
+        "core_rnd": null,
+        "core_sse": null,
+        "ring_obs": null,
+        "ring_rnd": null,
+        "ring_sse": null
+      },
+      "0182": {
+        "core_n": 346,
+        "ring_n": 911,
+        "core_obs": 88.15409543407362,
+        "core_rnd": 6.57108451773769,
+        "core_sse": 6838.667752052573,
+        "ring_obs": 4.052177051961579,
+        "ring_rnd": 2.0512774111659344,
+        "ring_sse": 6.020702515417921
+      },
+      "0196": {
+        "core_n": 513,
+        "ring_n": 1990,
+        "core_obs": 86.56653830036068,
+        "core_rnd": 49.93347850783322,
+        "core_sse": 2286.6929753165714,
+        "ring_obs": 0.5599467280014544,
+        "ring_rnd": 5.137855427562217,
+        "ring_sse": 80.18270008105989
+      }
+    }
+  },
+  "wall_s": 136.1005253791809
+}

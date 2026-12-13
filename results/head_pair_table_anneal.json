@@ -1,0 +1,62 @@
+{
+  "common_init": {
+    "tag": "pair_anneal_nerf_s0",
+    "checkpoint": "nerf_s0",
+    "chamfer_to_v3": 0.005939303005098556,
+    "chamfer_to_hull": 0.11112403703299534,
+    "heldout_fg_psnr": 30.192783359130704,
+    "heldout_full_psnr": 31.46275447195859,
+    "heldout_fg_other_light": 21.65650863677915,
+    "relight": {
+      "ballroom": 23.333017349243164,
+      "cathedral_prerotate": 23.202381134033203,
+      "lythwood": 20.8017520904541
+    }
+  },
+  "nerf_light": {
+    "tag": "pair_anneal_nerf_s239",
+    "checkpoint": "nerf_s239",
+    "chamfer_to_v3": 0.008756589530952645,
+    "chamfer_to_hull": 0.11019233585140101,
+    "heldout_fg_psnr": 29.885644916586692,
+    "heldout_full_psnr": 31.666644490566814,
+    "heldout_fg_other_light": null,
+    "relight": {
+      "ballroom": 23.603527069091797,
+      "cathedral_prerotate": 22.630748748779297,
+      "lythwood": 20.207767486572266
+    },
+    "d_chamfer_v3": 0.002817286525854089,
+    "d_chamfer_hull": -0.0009317011815943299,
+    "d_heldout_fg": -0.30713844254401224,
+    "heldout_same_light_init": 30.192783359130704,
+    "d_relight": {
+      "ballroom": 0.2705097198486328,
+      "cathedral_prerotate": -0.5716323852539062,
+      "lythwood": -0.5939846038818359
+    }
+  },
+  "gs_light": {
+    "tag": "pair_anneal_gs_s239",
+    "checkpoint": "gs_s239",
+    "chamfer_to_v3": 0.007697131893700331,
+    "chamfer_to_hull": 0.10969514973366098,
+    "heldout_fg_psnr": 20.025721460415028,
+    "heldout_full_psnr": 18.41126606062642,
+    "heldout_fg_other_light": 21.65650863677915,
+    "relight": {
+      "ballroom": 19.830631256103516,
+      "cathedral_prerotate": 19.518604278564453,
+      "lythwood": 17.80086326599121
+    },
+    "d_chamfer_v3": 0.001757828888601775,
+    "d_chamfer_hull": -0.0014288872993343527,
+    "d_heldout_fg": -1.630787176364123,
+    "heldout_same_light_init": 21.65650863677915,
+    "d_relight": {
+      "ballroom": -3.5023860931396484,
+      "cathedral_prerotate": -3.68377685546875,
+      "lythwood": -3.0008888244628906
+    }
+  }
+}

@@ -1,0 +1,935 @@
+{
+ "step": 48,
+ "ops": [
+  {
+   "key": "aten::empty",
+   "count": 233500,
+   "cpu_us": 436937.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::to",
+   "count": 130613,
+   "cpu_us": 880349.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::lift_fresh",
+   "count": 24,
+   "cpu_us": 4.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::detach_",
+   "count": 12,
+   "cpu_us": 210.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "detach_",
+   "count": 12,
+   "cpu_us": 29.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::eye",
+   "count": 36,
+   "cpu_us": 1744.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::resize_",
+   "count": 177312,
+   "cpu_us": 375264.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::zero_",
+   "count": 100092,
+   "cpu_us": 1482374.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::fill_",
+   "count": 138227,
+   "cpu_us": 1559698.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::as_strided",
+   "count": 1101365,
+   "cpu_us": 628289.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::unsqueeze",
+   "count": 328766,
+   "cpu_us": 5160740.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::slice",
+   "count": 251251,
+   "cpu_us": 4658664.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::tile",
+   "count": 18,
+   "cpu_us": 230.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::repeat",
+   "count": 18,
+   "cpu_us": 1924.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::expand",
+   "count": 36303,
+   "cpu_us": 803204.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::alias",
+   "count": 18,
+   "cpu_us": 15.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::unfold",
+   "count": 54,
+   "cpu_us": 743.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::expand_as",
+   "count": 594,
+   "cpu_us": 10395.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::copy_",
+   "count": 78344,
+   "cpu_us": 1428613.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::index",
+   "count": 17846,
+   "cpu_us": 993270.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::_to_copy",
+   "count": 56835,
+   "cpu_us": 1858628.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::empty_strided",
+   "count": 141824,
+   "cpu_us": 416245.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::reshape",
+   "count": 38450,
+   "cpu_us": 704990.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::_reshape_alias",
+   "count": 36499,
+   "cpu_us": 56683.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::broadcast_to",
+   "count": 108,
+   "cpu_us": 1720.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::matmul",
+   "count": 72,
+   "cpu_us": 5662.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::bmm",
+   "count": 6182,
+   "cpu_us": 371589.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::_unsafe_view",
+   "count": 2695,
+   "cpu_us": 6315.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::add",
+   "count": 128191,
+   "cpu_us": 2114366.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::cat",
+   "count": 5294,
+   "cpu_us": 216321.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::select",
+   "count": 61121,
+   "cpu_us": 1093669.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::item",
+   "count": 40269,
+   "cpu_us": 694898.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::_local_scalar_dense",
+   "count": 40269,
+   "cpu_us": 3604834.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::mm",
+   "count": 24,
+   "cpu_us": 1101.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::clone",
+   "count": 4327,
+   "cpu_us": 146666.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::div",
+   "count": 14981,
+   "cpu_us": 268659.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::mul",
+   "count": 289333,
+   "cpu_us": 4545389.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::t",
+   "count": 5613,
+   "cpu_us": 78176.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::transpose",
+   "count": 6489,
+   "cpu_us": 94950.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::flatten",
+   "count": 1164,
+   "cpu_us": 12257.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::empty_like",
+   "count": 89220,
+   "cpu_us": 1414413.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::arange",
+   "count": 624,
+   "cpu_us": 17231.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::zeros_like",
+   "count": 73549,
+   "cpu_us": 2189522.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::detach",
+   "count": 204,
+   "cpu_us": 2596.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "detach",
+   "count": 204,
+   "cpu_us": 611.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::resolve_conj",
+   "count": 12,
+   "cpu_us": 0.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::resolve_neg",
+   "count": 12,
+   "cpu_us": 0.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::eq",
+   "count": 36288,
+   "cpu_us": 519075.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::is_nonzero",
+   "count": 38557,
+   "cpu_us": 587677.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::contiguous",
+   "count": 1344,
+   "cpu_us": 18566.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::sub",
+   "count": 62896,
+   "cpu_us": 970744.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::linalg_vector_norm",
+   "count": 901,
+   "cpu_us": 35164.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::atan2",
+   "count": 576,
+   "cpu_us": 18324.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::remainder",
+   "count": 876,
+   "cpu_us": 42142.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::clamp",
+   "count": 48599,
+   "cpu_us": 1487890.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::asin",
+   "count": 1152,
+   "cpu_us": 20510.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::clamp_min",
+   "count": 576,
+   "cpu_us": 14919.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::sum",
+   "count": 27573,
+   "cpu_us": 908150.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::cos",
+   "count": 576,
+   "cpu_us": 8804.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::full_like",
+   "count": 8463,
+   "cpu_us": 268691.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::where",
+   "count": 158734,
+   "cpu_us": 7571989.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::ge",
+   "count": 1644,
+   "cpu_us": 33100.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::topk",
+   "count": 3205,
+   "cpu_us": 167662.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::gather",
+   "count": 71050,
+   "cpu_us": 3596079.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::gt",
+   "count": 86376,
+   "cpu_us": 1598303.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::__or__",
+   "count": 576,
+   "cpu_us": 6493.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::bitwise_or",
+   "count": 576,
+   "cpu_us": 14344.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::mean",
+   "count": 10,
+   "cpu_us": 6977.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::new_zeros",
+   "count": 10400,
+   "cpu_us": 328334.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::new_empty",
+   "count": 13354,
+   "cpu_us": 196084.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::bitwise_not",
+   "count": 576,
+   "cpu_us": 19843.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::any",
+   "count": 37777,
+   "cpu_us": 1342394.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::nonzero_numpy",
+   "count": 576,
+   "cpu_us": 16191.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::nonzero",
+   "count": 4263,
+   "cpu_us": 586809.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::set_",
+   "count": 4263,
+   "cpu_us": 63131.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::unbind",
+   "count": 576,
+   "cpu_us": 10746.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::ones_like",
+   "count": 2629,
+   "cpu_us": 76419.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::stack",
+   "count": 5258,
+   "cpu_us": 516463.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::einsum",
+   "count": 40712,
+   "cpu_us": 3923968.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::permute",
+   "count": 99826,
+   "cpu_us": 1595486.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::view",
+   "count": 46162,
+   "cpu_us": 152679.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::__and__",
+   "count": 82270,
+   "cpu_us": 1177858.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::bitwise_and",
+   "count": 82270,
+   "cpu_us": 1296282.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::sqrt",
+   "count": 2629,
+   "cpu_us": 47177.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::neg",
+   "count": 11670,
+   "cpu_us": 182060.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::exp",
+   "count": 2629,
+   "cpu_us": 44411.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::narrow",
+   "count": 2629,
+   "cpu_us": 44210.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::new_ones",
+   "count": 2954,
+   "cpu_us": 87733.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::zeros",
+   "count": 16125,
+   "cpu_us": 507267.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::squeeze",
+   "count": 83165,
+   "cpu_us": 1434065.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::isfinite",
+   "count": 35454,
+   "cpu_us": 2187630.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::abs",
+   "count": 70908,
+   "cpu_us": 2068919.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::ne",
+   "count": 35454,
+   "cpu_us": 639882.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::rsub",
+   "count": 35454,
+   "cpu_us": 689658.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::index_put_",
+   "count": 2971,
+   "cpu_us": 57581.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::_index_put_impl_",
+   "count": 3271,
+   "cpu_us": 237167.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::full",
+   "count": 325,
+   "cpu_us": 10220.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::index_select",
+   "count": 1335,
+   "cpu_us": 88041.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::add_",
+   "count": 23986,
+   "cpu_us": 314664.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::is_same_size",
+   "count": 96,
+   "cpu_us": 150.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: IndexPutBackward0",
+   "count": 438,
+   "cpu_us": 12700.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "IndexPutBackward0",
+   "count": 438,
+   "cpu_us": 19535.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::index_put",
+   "count": 342,
+   "cpu_us": 10362.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: struct torch::autograd::CopyBackwards",
+   "count": 54,
+   "cpu_us": 994.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "struct torch::autograd::CopyBackwards",
+   "count": 54,
+   "cpu_us": 826.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: AddBackward0",
+   "count": 6358,
+   "cpu_us": 110649.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "AddBackward0",
+   "count": 6358,
+   "cpu_us": 4114.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: WhereBackward0",
+   "count": 17760,
+   "cpu_us": 377854.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "WhereBackward0",
+   "count": 17760,
+   "cpu_us": 373491.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::scalar_tensor",
+   "count": 23734,
+   "cpu_us": 689798.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: MulBackward0",
+   "count": 19950,
+   "cpu_us": 667524.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "MulBackward0",
+   "count": 19950,
+   "cpu_us": 514488.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: UnsqueezeBackward0",
+   "count": 13592,
+   "cpu_us": 217848.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "UnsqueezeBackward0",
+   "count": 13592,
+   "cpu_us": 204996.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: SliceBackward0",
+   "count": 13154,
+   "cpu_us": 436115.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "SliceBackward0",
+   "count": 13154,
+   "cpu_us": 221137.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::slice_backward",
+   "count": 13154,
+   "cpu_us": 641426.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: SqueezeBackward1",
+   "count": 5920,
+   "cpu_us": 99602.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "SqueezeBackward1",
+   "count": 5920,
+   "cpu_us": 92857.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: GatherBackward0",
+   "count": 5920,
+   "cpu_us": 219975.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "GatherBackward0",
+   "count": 5920,
+   "cpu_us": 102497.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::gather_backward",
+   "count": 5920,
+   "cpu_us": 181485.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::scatter_add_",
+   "count": 5920,
+   "cpu_us": 307438.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: RsubBackward1",
+   "count": 5482,
+   "cpu_us": 95519.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "RsubBackward1",
+   "count": 5482,
+   "cpu_us": 85784.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: ClampBackward1",
+   "count": 930,
+   "cpu_us": 19226.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "ClampBackward1",
+   "count": 930,
+   "cpu_us": 45336.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::le",
+   "count": 438,
+   "cpu_us": 10429.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: ExpBackward0",
+   "count": 438,
+   "cpu_us": 7946.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "ExpBackward0",
+   "count": 438,
+   "cpu_us": 7500.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: SumBackward1",
+   "count": 1314,
+   "cpu_us": 21033.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "SumBackward1",
+   "count": 1314,
+   "cpu_us": 37507.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: DivBackward0",
+   "count": 1368,
+   "cpu_us": 29311.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "DivBackward0",
+   "count": 1368,
+   "cpu_us": 51446.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: NegBackward0",
+   "count": 438,
+   "cpu_us": 7890.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "NegBackward0",
+   "count": 438,
+   "cpu_us": 6412.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: ViewBackward0",
+   "count": 1758,
+   "cpu_us": 28001.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "ViewBackward0",
+   "count": 1758,
+   "cpu_us": 26004.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: PermuteBackward0",
+   "count": 2628,
+   "cpu_us": 38487.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "PermuteBackward0",
+   "count": 2628,
+   "cpu_us": 35091.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: BmmBackward0",
+   "count": 876,
+   "cpu_us": 17656.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "BmmBackward0",
+   "count": 876,
+   "cpu_us": 27724.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: ReshapeAliasBackward0",
+   "count": 1068,
+   "cpu_us": 15523.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "ReshapeAliasBackward0",
+   "count": 1068,
+   "cpu_us": 13824.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: SubBackward0",
+   "count": 438,
+   "cpu_us": 18959.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "SubBackward0",
+   "count": 438,
+   "cpu_us": 114.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: LinalgVectorNormBackward0",
+   "count": 54,
+   "cpu_us": 2033.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "LinalgVectorNormBackward0",
+   "count": 54,
+   "cpu_us": 3144.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::masked_fill_",
+   "count": 54,
+   "cpu_us": 1766.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: IndexBackward0",
+   "count": 300,
+   "cpu_us": 9487.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "IndexBackward0",
+   "count": 300,
+   "cpu_us": 10548.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::divide_",
+   "count": 300,
+   "cpu_us": 4656.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::div_",
+   "count": 300,
+   "cpu_us": 16092.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad",
+   "count": 192,
+   "cpu_us": 302.0,
+   "cuda_us": 0.0
+  },
+  {
+   "key": "aten::view_as",
+   "count": 149,
+   "cpu_us": 2549.0,
+   "cuda_us": 0.0
+  }
+ ]
+}

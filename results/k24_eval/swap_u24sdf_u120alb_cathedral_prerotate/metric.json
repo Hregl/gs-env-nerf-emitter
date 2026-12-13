@@ -1,0 +1,19 @@
+{
+  "experiment_name": "mix_u24sdf_u120alb",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\mix_u24sdf_u120alb\\sdf-nerfacto\\pair_k16_24\\nerfstudio_models\\step-000000023.ckpt",
+  "results": {
+    "psnr": 21.703227996826172,
+    "psnr_std": 1.4797075986862183,
+    "ssim": 0.791748583316803,
+    "ssim_std": 0.01463264413177967,
+    "lpips": 0.2739941477775574,
+    "lpips_std": 0.032480716705322266,
+    "mape": 0.2623277008533478,
+    "mape_std": 0.03155720233917236,
+    "num_rays_per_sec": 887848.4375,
+    "num_rays_per_sec_std": 112427.765625,
+    "fps": 3.3868730068206787,
+    "fps_std": 0.42887789011001587
+  }
+}

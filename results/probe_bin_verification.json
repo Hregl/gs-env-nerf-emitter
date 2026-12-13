@@ -1,0 +1,380 @@
+{
+  "n_spp": 256,
+  "bin_deg": 45.0,
+  "rows": [
+    {
+      "camera": 102,
+      "u": 5,
+      "v": 14,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 4.121402155625137,
+        "lamp": 3.189040668268934,
+        "nerf": 5.175329764829562
+      },
+      "total_stored": {
+        "shell": 4.121402155625137,
+        "lamp": 3.189040668268934,
+        "nerf": 5.175329764829562
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 2.6645352591003757e-15,
+      "mean_E_from_raw": 0.028556417280836213,
+      "mean_E_stored": 0.028556417280836213,
+      "mean_nerf_from_raw": 0.020216131893865476
+    },
+    {
+      "camera": 102,
+      "u": 5,
+      "v": 14,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 4.766270795253309,
+        "lamp": 0.15318737162759805,
+        "nerf": 5.4289948988955885
+      },
+      "total_stored": {
+        "shell": 4.766270795253309,
+        "lamp": 0.15318737162759805,
+        "nerf": 5.4289948988955885
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 0.0,
+      "mean_E_from_raw": 0.019216633464378543,
+      "mean_E_stored": 0.019216633464378543,
+      "mean_nerf_from_raw": 0.021207011323810893
+    },
+    {
+      "camera": 102,
+      "u": 4,
+      "v": 14,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 3.323810099257879,
+        "lamp": 3.785601035516107,
+        "nerf": 4.76726942886936
+      },
+      "total_stored": {
+        "shell": 3.323810099257879,
+        "lamp": 3.785601035516107,
+        "nerf": 4.76726942886936
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 3.552713678800501e-15,
+      "mean_E_from_raw": 0.027771137245210884,
+      "mean_E_stored": 0.027771137245210884,
+      "mean_nerf_from_raw": 0.01862214620652094
+    },
+    {
+      "camera": 102,
+      "u": 4,
+      "v": 14,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 3.6677791629688627,
+        "lamp": 5.611297600820047,
+        "nerf": 4.631627007966512
+      },
+      "total_stored": {
+        "shell": 3.6677791629688627,
+        "lamp": 5.611297600820047,
+        "nerf": 4.631627007966512
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 3.552713678800501e-15,
+      "mean_E_from_raw": 0.03624639360855043,
+      "mean_E_stored": 0.03624639360855043,
+      "mean_nerf_from_raw": 0.018092292999869187
+    },
+    {
+      "camera": 102,
+      "u": 5,
+      "v": 13,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 4.241758137043634,
+        "lamp": 6.168348302156449,
+        "nerf": 5.046072547529716
+      },
+      "total_stored": {
+        "shell": 4.241758137043634,
+        "lamp": 6.168348302156449,
+        "nerf": 5.046072547529716
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 3.552713678800501e-15,
+      "mean_E_from_raw": 0.040664478278125325,
+      "mean_E_stored": 0.040664478278125325,
+      "mean_nerf_from_raw": 0.019711220888787954
+    },
+    {
+      "camera": 102,
+      "u": 5,
+      "v": 13,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 3.7398031085403103,
+        "lamp": 8.055097197516034,
+        "nerf": 5.936856793214619
+      },
+      "total_stored": {
+        "shell": 3.7398031085403103,
+        "lamp": 8.055097197516034,
+        "nerf": 5.936856793214619
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 8.881784197001252e-16,
+      "mean_E_from_raw": 0.0460738293205326,
+      "mean_E_stored": 0.0460738293205326,
+      "mean_nerf_from_raw": 0.023190846848494606
+    },
+    {
+      "camera": 167,
+      "u": 5,
+      "v": 13,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 0.7734996870846593,
+        "lamp": 0.0,
+        "nerf": 0.20763641263629373
+      },
+      "total_stored": {
+        "shell": 0.7734996870846593,
+        "lamp": 0.0,
+        "nerf": 0.20763641263629373
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 1.1102230246251565e-16,
+      "mean_E_from_raw": 0.0030214831526744505,
+      "mean_E_stored": 0.0030214831526744505,
+      "mean_nerf_from_raw": 0.0008110797368605224
+    },
+    {
+      "camera": 167,
+      "u": 5,
+      "v": 13,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 0.7696501093030306,
+        "lamp": 0.0,
+        "nerf": 0.21833948450697896
+      },
+      "total_stored": {
+        "shell": 0.7696501093030306,
+        "lamp": 0.0,
+        "nerf": 0.21833948450697896
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 3.3306690738754696e-16,
+      "mean_E_from_raw": 0.003006445739464963,
+      "mean_E_stored": 0.003006445739464963,
+      "mean_nerf_from_raw": 0.0008528886113553866
+    },
+    {
+      "camera": 167,
+      "u": 4,
+      "v": 13,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 0.7987943869014199,
+        "lamp": 0.0,
+        "nerf": 0.3369370426387005
+      },
+      "total_stored": {
+        "shell": 0.7987943869014199,
+        "lamp": 0.0,
+        "nerf": 0.3369370426387005
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 1.1102230246251565e-16,
+      "mean_E_from_raw": 0.0031202905738336715,
+      "mean_E_stored": 0.0031202905738336715,
+      "mean_nerf_from_raw": 0.0013161603228074238
+    },
+    {
+      "camera": 167,
+      "u": 4,
+      "v": 13,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 0.7366752922344452,
+        "lamp": 0.0,
+        "nerf": 0.31119888914424915
+      },
+      "total_stored": {
+        "shell": 0.7366752922344452,
+        "lamp": 0.0,
+        "nerf": 0.31119888914424915
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 4.440892098500626e-16,
+      "mean_E_from_raw": 0.0028776378602908014,
+      "mean_E_stored": 0.0028776378602908014,
+      "mean_nerf_from_raw": 0.0012156206607197232
+    },
+    {
+      "camera": 167,
+      "u": 6,
+      "v": 13,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 0.8857908254058843,
+        "lamp": 0.0,
+        "nerf": 0.45200357532315294
+      },
+      "total_stored": {
+        "shell": 0.8857908254058843,
+        "lamp": 0.0,
+        "nerf": 0.45200357532315294
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 1.1102230246251565e-16,
+      "mean_E_from_raw": 0.0034601204117417354,
+      "mean_E_stored": 0.0034601204117417354,
+      "mean_nerf_from_raw": 0.0017656389661060662
+    },
+    {
+      "camera": 167,
+      "u": 6,
+      "v": 13,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 0.9152809775503232,
+        "lamp": 0.0,
+        "nerf": 0.4778015212137704
+      },
+      "total_stored": {
+        "shell": 0.9152809775503232,
+        "lamp": 0.0,
+        "nerf": 0.4778015212137704
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 2.220446049250313e-16,
+      "mean_E_from_raw": 0.00357531631855595,
+      "mean_E_stored": 0.00357531631855595,
+      "mean_nerf_from_raw": 0.0018664121922412906
+    },
+    {
+      "camera": 172,
+      "u": 8,
+      "v": 9,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 1.966165212736556,
+        "lamp": 6.875703636583608,
+        "nerf": 3.2809065744009422
+      },
+      "total_stored": {
+        "shell": 1.966165212736556,
+        "lamp": 6.875703636583608,
+        "nerf": 3.2809065744009422
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 2.6645352591003757e-15,
+      "mean_E_from_raw": 0.03453855019265689,
+      "mean_E_stored": 0.03453855019265689,
+      "mean_nerf_from_raw": 0.01281604130625368
+    },
+    {
+      "camera": 172,
+      "u": 8,
+      "v": 9,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 2.4919636252960586,
+        "lamp": 19.159537984003837,
+        "nerf": 3.7042908585021945
+      },
+      "total_stored": {
+        "shell": 2.4919636252960586,
+        "lamp": 19.159537984003837,
+        "nerf": 3.7042908585021945
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 3.552713678800501e-15,
+      "mean_E_from_raw": 0.08457617816132772,
+      "mean_E_stored": 0.08457617816132772,
+      "mean_nerf_from_raw": 0.014469886166024197
+    },
+    {
+      "camera": 172,
+      "u": 9,
+      "v": 13,
+      "seed": 0,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 3.2281443545994137,
+        "lamp": 8.481166108906523,
+        "nerf": 5.223153949054443
+      },
+      "total_stored": {
+        "shell": 3.2281443545994137,
+        "lamp": 8.481166108906523,
+        "nerf": 5.223153949054443
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 3.552713678800501e-15,
+      "mean_E_from_raw": 0.04573949399807006,
+      "mean_E_stored": 0.04573949399807006,
+      "mean_nerf_from_raw": 0.020402945113493918
+    },
+    {
+      "camera": 172,
+      "u": 9,
+      "v": 13,
+      "seed": 1,
+      "n_dirs": 256,
+      "total_from_raw": {
+        "shell": 3.8598027573901637,
+        "lamp": 15.994091448184781,
+        "nerf": 6.395209490979347
+      },
+      "total_stored": {
+        "shell": 3.8598027573901637,
+        "lamp": 15.994091448184781,
+        "nerf": 6.395209490979347
+      },
+      "total_raw_minus_stored_max": 0.0,
+      "bin_sum_minus_total_max": 2.6645352591003757e-15,
+      "mean_E_from_raw": 0.07755427424052713,
+      "mean_E_stored": 0.07755427424052713,
+      "mean_nerf_from_raw": 0.024981287074138075
+    }
+  ],
+  "cam102_4_14_bin112_22": {
+    "seed0": {
+      "n_samples": 13,
+      "shell_g": 0.049438296771744175,
+      "lamp_g": 3.6708156825089935,
+      "nerf_g": 0.1910215954517009,
+      "gs_g": 3.720253979280738,
+      "d_gs_nerf_g": 3.529232383829037,
+      "shell_share_of_gs": 0.013288957433304707,
+      "bin_share_of_total_d_gs_nerf_g": 1.506839818842605
+    },
+    "seed1": {
+      "n_samples": 18,
+      "shell_g": 0.05990671162053572,
+      "lamp_g": 5.611297600820047,
+      "nerf_g": 0.267533376676073,
+      "gs_g": 5.671204312440582,
+      "d_gs_nerf_g": 5.403670935764509,
+      "shell_share_of_gs": 0.010563313948877127,
+      "bin_share_of_total_d_gs_nerf_g": 1.1627174514355332
+    }
+  }
+}

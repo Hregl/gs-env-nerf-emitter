@@ -1,0 +1,147 @@
+{
+  "ring_px": 5,
+  "source": "official eval 8-bit masked-img PNGs (GT | prediction); official metric is the main number",
+  "envs": {
+    "lythwood": {
+      "pixels": 1102281,
+      "psnr_gs_png": 27.165775299100424,
+      "psnr_nerf_png": 28.851418673683717,
+      "psnr_gap_png": -1.685643374583293,
+      "psnr_gs_official": 27.192670822143555,
+      "psnr_nerf_official": 28.875886917114258,
+      "psnr_gap_official": -1.6832160949707031,
+      "regions": {
+        "contour": {
+          "share": 0.13176222759895162,
+          "gs_signed_lum_residual": -0.013750731434102192,
+          "nerf_signed_lum_residual": 0.004685791373406354,
+          "sse_gs": 2498.1183280944824,
+          "sse_nerf": 1907.38032913208,
+          "sse_diff_gs_minus_nerf": 590.7379989624023,
+          "share_of_sse_gap": 0.2805816396351619
+        },
+        "low20": {
+          "share": 0.17584717508511896,
+          "gs_signed_lum_residual": -0.012370891255864448,
+          "nerf_signed_lum_residual": 0.01331902980068891,
+          "sse_gs": 1087.8256611824036,
+          "sse_nerf": 1065.8918416500092,
+          "sse_diff_gs_minus_nerf": 21.93381953239441,
+          "share_of_sse_gap": 0.010417862163379558
+        },
+        "mid60": {
+          "share": 0.5591087934927663,
+          "gs_signed_lum_residual": -0.015370261920132987,
+          "nerf_signed_lum_residual": 0.008402089964543743,
+          "sse_gs": 2551.7537689208984,
+          "sse_nerf": 1401.0943984985352,
+          "sse_diff_gs_minus_nerf": 1150.6593704223633,
+          "share_of_sse_gap": 0.5465263676650974
+        },
+        "high20": {
+          "share": 0.13328180382316307,
+          "gs_signed_lum_residual": -0.00817913503221146,
+          "nerf_signed_lum_residual": 0.0021879179727374394,
+          "sse_gs": 576.0471067428589,
+          "sse_nerf": 233.9732530117035,
+          "sse_diff_gs_minus_nerf": 342.0738537311554,
+          "share_of_sse_gap": 0.16247413053636114
+        }
+      }
+    },
+    "ballroom": {
+      "pixels": 1102281,
+      "psnr_gs_png": 27.367509797665026,
+      "psnr_nerf_png": 29.2531564077442,
+      "psnr_gap_png": -1.8856466100791742,
+      "psnr_gs_official": 27.3825626373291,
+      "psnr_nerf_official": 29.275697708129883,
+      "psnr_gap_official": -1.8931350708007812,
+      "regions": {
+        "contour": {
+          "share": 0.13176222759895162,
+          "gs_signed_lum_residual": -0.025809416191365772,
+          "nerf_signed_lum_residual": 0.007271675661059839,
+          "sse_gs": 1221.823829650879,
+          "sse_nerf": 851.1507186889648,
+          "sse_diff_gs_minus_nerf": 370.67311096191406,
+          "share_of_sse_gap": 0.1781285221216597
+        },
+        "low20": {
+          "share": 0.17404182780978716,
+          "gs_signed_lum_residual": -0.007797261731715314,
+          "nerf_signed_lum_residual": 0.015760026638476636,
+          "sse_gs": 721.117486000061,
+          "sse_nerf": 709.8981142044067,
+          "sse_diff_gs_minus_nerf": 11.219371795654297,
+          "share_of_sse_gap": 0.005391516292906048
+        },
+        "mid60": {
+          "share": 0.5209497396761805,
+          "gs_signed_lum_residual": -0.02492724300454095,
+          "nerf_signed_lum_residual": 0.01668857208606483,
+          "sse_gs": 2183.8918266296387,
+          "sse_nerf": 1364.7101593017578,
+          "sse_diff_gs_minus_nerf": 819.1816673278809,
+          "share_of_sse_gap": 0.3936611948236662
+        },
+        "high20": {
+          "share": 0.17324620491508064,
+          "gs_signed_lum_residual": -0.03476213535682665,
+          "nerf_signed_lum_residual": 0.01778029716330854,
+          "sse_gs": 2038.3537940979004,
+          "sse_nerf": 1158.4972400665283,
+          "sse_diff_gs_minus_nerf": 879.8565540313721,
+          "share_of_sse_gap": 0.42281876676176805
+        }
+      }
+    },
+    "cathedral_prerotate": {
+      "pixels": 1102281,
+      "psnr_gs_png": 27.412488380558926,
+      "psnr_nerf_png": 29.12537229095334,
+      "psnr_gap_png": -1.7128839103944138,
+      "psnr_gs_official": 27.427780151367188,
+      "psnr_nerf_official": 29.146940231323242,
+      "psnr_gap_official": -1.7191600799560547,
+      "regions": {
+        "contour": {
+          "share": 0.13176222759895162,
+          "gs_signed_lum_residual": -0.022573820590358958,
+          "nerf_signed_lum_residual": 0.005278110149573361,
+          "sse_gs": 1577.0193557739258,
+          "sse_nerf": 1123.3786315917969,
+          "sse_diff_gs_minus_nerf": 453.6407241821289,
+          "share_of_sse_gap": 0.24879946774378348
+        },
+        "low20": {
+          "share": 0.17446640194288027,
+          "gs_signed_lum_residual": -0.009248633516887298,
+          "nerf_signed_lum_residual": 0.011280164588651985,
+          "sse_gs": 719.7871589660645,
+          "sse_nerf": 774.1687173843384,
+          "sse_diff_gs_minus_nerf": -54.381558418273926,
+          "share_of_sse_gap": -0.029825591196508003
+        },
+        "mid60": {
+          "share": 0.520360053380218,
+          "gs_signed_lum_residual": -0.023800490588481337,
+          "nerf_signed_lum_residual": 0.014842284985142189,
+          "sse_gs": 2383.73966217041,
+          "sse_nerf": 1594.2456378936768,
+          "sse_diff_gs_minus_nerf": 789.4940242767334,
+          "share_of_sse_gap": 0.4329983675541603
+        },
+        "high20": {
+          "share": 0.17341131707795018,
+          "gs_signed_lum_residual": -0.0283006877277716,
+          "nerf_signed_lum_residual": 0.01679874116583583,
+          "sse_gs": 1548.8780517578125,
+          "sse_nerf": 914.3125333786011,
+          "sse_diff_gs_minus_nerf": 634.5655183792114,
+          "share_of_sse_gap": 0.3480277558985642
+        }
+      }
+    }
+  }
+}

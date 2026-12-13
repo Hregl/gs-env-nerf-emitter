@@ -1,0 +1,34 @@
+{
+  "n_rays": 737280,
+  "n_selected": 222824,
+  "recon_max": 1.9539925233402755e-14,
+  "recon_mean": 2.2362572173986145e-16,
+  "e_synthetic_LS": 25.0,
+  "e_real_all_selected": 5.7191147744628985,
+  "regions": {
+    "core": {
+      "n": 24172,
+      "grad_push_at_e25_mean": 0.029964992890201932,
+      "grad_push_at_e25_sum": 724.3138081419611,
+      "e_region_LS": 5.3726277402556555
+    },
+    "edge": {
+      "n": 13138,
+      "grad_push_at_e25_mean": 0.026585203876893032,
+      "grad_push_at_e25_sum": 349.27640853462066,
+      "e_region_LS": 5.610964241688103
+    },
+    "ring": {
+      "n": 13956,
+      "grad_push_at_e25_mean": 0.02506451184576587,
+      "grad_push_at_e25_sum": 349.8003273195085,
+      "e_region_LS": 10.648024266088143
+    },
+    "rest": {
+      "n": 171558,
+      "grad_push_at_e25_mean": 1.9203372408771853e-05,
+      "grad_push_at_e25_sum": 3.2944921637040814,
+      "e_region_LS": 0.47486518615307616
+    }
+  }
+}

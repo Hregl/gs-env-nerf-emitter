@@ -1,0 +1,45 @@
+{
+  "pixel": {
+    "camera": 167,
+    "u": 5,
+    "v": 13
+  },
+  "n_calls_recorded": 48,
+  "saved_pixel_g": 0.0743580088019371,
+  "match_abs_diff_g": 0.00977354496717453,
+  "matched_result_g": 0.06458446383476257,
+  "matched_sample": {
+    "wavefront_index": 210,
+    "wavefront_len": 400,
+    "si_p": [
+      0.629546582698822,
+      0.5040895938873291,
+      0.40808573365211487
+    ],
+    "si_wi": [
+      -0.7291235327720642,
+      -0.5969598889350891,
+      0.3346904218196869
+    ],
+    "incident_az_el": [
+      219.3084312340474,
+      19.553714640421035
+    ],
+    "det": null,
+    "guiding": 5.02916145324707,
+    "active_s": 1.0,
+    "result_rgb": [
+      0.06458446383476257,
+      0.06458446383476257,
+      0.06458446383476257
+    ]
+  },
+  "accounts": {
+    "recorded_result_g": 0.06458446383476257,
+    "film_weight": 1.0,
+    "account1_diff": -0.00977354496717453,
+    "direct_term_g": 0.06458446383476257,
+    "direction_bins_sum_g": 0.06458446383476257,
+    "note": "one film sample per pixel (spp1); the integrator samples one strategy (emitter or BSDF) per sample with an MIS weight and has no indirect term; the direct term is carried by the one recorded direction"
+  }
+}

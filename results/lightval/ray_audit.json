@@ -1,0 +1,456 @@
+{
+  "sha_B": "f6bb89b0f473717e1e7df9969677d2851c3450be4cabad3f3c1839accd76ab87",
+  "n_lamp": 87,
+  "rows": [
+    {
+      "pos": "pos0",
+      "kind": "core",
+      "mitsuba_hit_lamp": true,
+      "nearest_lamp_center_dist": 0.05528914293296033,
+      "hit_p": [
+        -1.9800000190734863,
+        0.0,
+        1.3000000715255737
+      ],
+      "gt_lum": 23.617446899414062,
+      "actual_rgb": [
+        1.4323137179276537,
+        1.3152150274301675,
+        1.1432841359916155
+      ],
+      "actual_lum": 1.3276967986680697,
+      "W_query_rgb": [
+        0.1389446484588666,
+        0.1389446484588666,
+        0.1389446484588666
+      ],
+      "W_query_lum": 0.1389446484588666,
+      "W_full_rgb": [
+        0.1389446484588665,
+        0.1389446484588665,
+        0.1389446484588665
+      ],
+      "W_full_lum": 0.13894464845886648,
+      "full_lum": 1.327696798668069,
+      "full_depth8_lum": 1.327696798668069,
+      "account": {
+        "cand": 2,
+        "lamp_in_cand": 2,
+        "lamp_hit": 2,
+        "lamp_selected": 2,
+        "alpha_sum": 0.1389446484588666,
+        "W_lamp": 0.1389446484588666,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 2,
+        "lamp_in_cand": 2,
+        "lamp_hit": 2,
+        "lamp_selected": 2,
+        "alpha_sum": 0.1389446484588666,
+        "W_lamp": 0.1389446484588666,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "pos0",
+      "kind": "edge",
+      "mitsuba_hit_lamp": true,
+      "nearest_lamp_center_dist": 0.027550694555246617,
+      "hit_p": [
+        -1.9800000190734863,
+        0.4699999988079071,
+        1.3000000715255737
+      ],
+      "gt_lum": 23.208599090576172,
+      "actual_rgb": [
+        4.982317308876054,
+        4.592080665327757,
+        4.007396971135795
+      ],
+      "actual_lum": 4.632830813025464,
+      "W_query_rgb": [
+        0.5557756350051352,
+        0.5557756350051349,
+        0.5557756350051352
+      ],
+      "W_query_lum": 0.5557756350051349,
+      "W_full_rgb": [
+        0.5557756350051352,
+        0.5557756350051349,
+        0.5557756350051352
+      ],
+      "W_full_lum": 0.5557756350051349,
+      "full_lum": 4.632830813025464,
+      "full_depth8_lum": 4.790589480287997,
+      "account": {
+        "cand": 5,
+        "lamp_in_cand": 1,
+        "lamp_hit": 1,
+        "lamp_selected": 1,
+        "alpha_sum": 0.6974013590174335,
+        "W_lamp": 0.555775635005135,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 5,
+        "lamp_in_cand": 1,
+        "lamp_hit": 1,
+        "lamp_selected": 1,
+        "alpha_sum": 0.7287997398656686,
+        "W_lamp": 0.555775635005135,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "pos0",
+      "kind": "outside",
+      "mitsuba_hit_lamp": false,
+      "nearest_lamp_center_dist": 0.2578863097784222,
+      "hit_p": [
+        -2.0,
+        0.7575757503509521,
+        1.3010101318359375
+      ],
+      "gt_lum": 0.19353505969047546,
+      "actual_rgb": [
+        4.903236166126366,
+        4.497338510473489,
+        3.929768018405522
+      ],
+      "actual_lum": 4.5426537625379835,
+      "W_query_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "W_query_lum": 0.0,
+      "W_full_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "W_full_lum": 0.0,
+      "full_lum": 4.5426537625379835,
+      "full_depth8_lum": 5.057006142392254,
+      "account": {
+        "cand": 8,
+        "lamp_in_cand": 0,
+        "lamp_hit": 0,
+        "lamp_selected": 0,
+        "alpha_sum": 0.80329363380569,
+        "W_lamp": 0.0,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 8,
+        "lamp_in_cand": 0,
+        "lamp_hit": 0,
+        "lamp_selected": 0,
+        "alpha_sum": 0.9160864881694384,
+        "W_lamp": 0.0,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "posL",
+      "kind": "core",
+      "mitsuba_hit_lamp": true,
+      "nearest_lamp_center_dist": 0.05525984998956904,
+      "hit_p": [
+        -1.9800000190734863,
+        0.0,
+        1.3000000715255737
+      ],
+      "gt_lum": 25.705900192260742,
+      "actual_rgb": [
+        1.4345398703230348,
+        1.3172512697760779,
+        1.145053681673838
+      ],
+      "actual_lum": 1.3297541603913792,
+      "W_query_rgb": [
+        0.1391714958826023,
+        0.1391714958826023,
+        0.1391714958826023
+      ],
+      "W_query_lum": 0.1391714958826023,
+      "W_full_rgb": [
+        0.1391714958826023,
+        0.1391714958826023,
+        0.1391714958826023
+      ],
+      "W_full_lum": 0.1391714958826023,
+      "full_lum": 1.3297541603913792,
+      "full_depth8_lum": 1.3297541603913792,
+      "account": {
+        "cand": 111,
+        "lamp_in_cand": 81,
+        "lamp_hit": 81,
+        "lamp_selected": 2,
+        "alpha_sum": 0.1391714958826023,
+        "W_lamp": 0.1391714958826023,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 111,
+        "lamp_in_cand": 81,
+        "lamp_hit": 81,
+        "lamp_selected": 2,
+        "alpha_sum": 0.1391714958826023,
+        "W_lamp": 0.1391714958826023,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "posL",
+      "kind": "edge",
+      "mitsuba_hit_lamp": true,
+      "nearest_lamp_center_dist": 0.027550537921076187,
+      "hit_p": [
+        -1.9800000190734863,
+        0.4699999988079071,
+        1.3000000715255737
+      ],
+      "gt_lum": 25.67038345336914,
+      "actual_rgb": [
+        5.221233011802751,
+        4.810820433888198,
+        4.197100320603667
+      ],
+      "actual_lum": 4.853763555773688,
+      "W_query_rgb": [
+        0.5557790228784514,
+        0.5557790228784514,
+        0.5557790228784515
+      ],
+      "W_query_lum": 0.5557790228784514,
+      "W_full_rgb": [
+        0.5557790228784514,
+        0.5557790228784514,
+        0.5557790228784515
+      ],
+      "W_full_lum": 0.5557790228784514,
+      "full_lum": 4.853763555773688,
+      "full_depth8_lum": 5.032872255775459,
+      "account": {
+        "cand": 112,
+        "lamp_in_cand": 34,
+        "lamp_hit": 34,
+        "lamp_selected": 1,
+        "alpha_sum": 0.7364381194663765,
+        "W_lamp": 0.5557790228784514,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 112,
+        "lamp_in_cand": 34,
+        "lamp_hit": 34,
+        "lamp_selected": 1,
+        "alpha_sum": 0.772000410229981,
+        "W_lamp": 0.5557790228784514,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "posL",
+      "kind": "outside",
+      "mitsuba_hit_lamp": false,
+      "nearest_lamp_center_dist": 0.2458302335996661,
+      "hit_p": [
+        -2.0,
+        0.7601351141929626,
+        1.3013514280319214
+      ],
+      "gt_lum": 0.19036665558815002,
+      "actual_rgb": [
+        4.775619883888285,
+        4.3815512384332775,
+        3.8355727675295634
+      ],
+      "actual_lum": 4.425910586857763,
+      "W_query_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "W_query_lum": 0.0,
+      "W_full_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "W_full_lum": 0.0,
+      "full_lum": 4.425910586857763,
+      "full_depth8_lum": 5.0602169021128285,
+      "account": {
+        "cand": 110,
+        "lamp_in_cand": 6,
+        "lamp_hit": 6,
+        "lamp_selected": 0,
+        "alpha_sum": 0.7901800849444767,
+        "W_lamp": 0.0,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 110,
+        "lamp_in_cand": 6,
+        "lamp_hit": 6,
+        "lamp_selected": 0,
+        "alpha_sum": 0.9195617986023399,
+        "W_lamp": 0.0,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "posR",
+      "kind": "core",
+      "mitsuba_hit_lamp": true,
+      "nearest_lamp_center_dist": 0.055302624657171236,
+      "hit_p": [
+        -1.9800000190734863,
+        0.0,
+        1.3000000715255737
+      ],
+      "gt_lum": 23.208602905273438,
+      "actual_rgb": [
+        1.431290534969018,
+        1.3142791304712094,
+        1.1424708180323147
+      ],
+      "actual_lum": 1.3267511949093551,
+      "W_query_rgb": [
+        0.13884038545690022,
+        0.13884038545690022,
+        0.13884038545690022
+      ],
+      "W_query_lum": 0.1388403854569002,
+      "W_full_rgb": [
+        0.13884038545690017,
+        0.13884038545690017,
+        0.13884038545690017
+      ],
+      "W_full_lum": 0.13884038545690017,
+      "full_lum": 1.3267511949093547,
+      "full_depth8_lum": 1.3267511949093547,
+      "account": {
+        "cand": 112,
+        "lamp_in_cand": 81,
+        "lamp_hit": 81,
+        "lamp_selected": 2,
+        "alpha_sum": 0.13884038545690022,
+        "W_lamp": 0.13884038545690022,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 112,
+        "lamp_in_cand": 81,
+        "lamp_hit": 81,
+        "lamp_selected": 2,
+        "alpha_sum": 0.13884038545690022,
+        "W_lamp": 0.13884038545690022,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "posR",
+      "kind": "edge",
+      "mitsuba_hit_lamp": true,
+      "nearest_lamp_center_dist": 0.027550771161278804,
+      "hit_p": [
+        -1.9800000190734863,
+        0.4699999988079071,
+        1.3000000715255737
+      ],
+      "gt_lum": 22.828960418701172,
+      "actual_rgb": [
+        4.851526023733273,
+        4.472334443133556,
+        3.9035463652359677
+      ],
+      "actual_lum": 4.51188407394485,
+      "W_query_rgb": [
+        0.5557739780777076,
+        0.5557739780777075,
+        0.5557739780777077
+      ],
+      "W_query_lum": 0.5557739780777075,
+      "W_full_rgb": [
+        0.5557739780777076,
+        0.5557739780777075,
+        0.5557739780777077
+      ],
+      "W_full_lum": 0.5557739780777075,
+      "full_lum": 4.51188407394485,
+      "full_depth8_lum": 4.6417723374774456,
+      "account": {
+        "cand": 112,
+        "lamp_in_cand": 56,
+        "lamp_hit": 56,
+        "lamp_selected": 1,
+        "alpha_sum": 0.6760311521966748,
+        "W_lamp": 0.5557739780777076,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 112,
+        "lamp_in_cand": 56,
+        "lamp_hit": 56,
+        "lamp_selected": 1,
+        "alpha_sum": 0.7020187745989445,
+        "W_lamp": 0.5557739780777076,
+        "fallback": false
+      }
+    },
+    {
+      "pos": "posR",
+      "kind": "outside",
+      "mitsuba_hit_lamp": false,
+      "nearest_lamp_center_dist": 0.2640500159285008,
+      "hit_p": [
+        -1.9999998807907104,
+        0.756048321723938,
+        1.3008065223693848
+      ],
+      "gt_lum": 0.1581118106842041,
+      "actual_rgb": [
+        4.785424763875147,
+        4.389299375434412,
+        3.8358240025484722
+      ],
+      "actual_lum": 4.433554711094547,
+      "W_query_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "W_query_lum": 0.0,
+      "W_full_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "W_full_lum": 0.0,
+      "full_lum": 4.433554711094547,
+      "full_depth8_lum": 5.030606144493974,
+      "account": {
+        "cand": 108,
+        "lamp_in_cand": 36,
+        "lamp_hit": 36,
+        "lamp_selected": 0,
+        "alpha_sum": 0.784125953434727,
+        "W_lamp": 0.0,
+        "fallback": false
+      },
+      "account_depth8": {
+        "cand": 108,
+        "lamp_in_cand": 36,
+        "lamp_hit": 36,
+        "lamp_selected": 0,
+        "alpha_sum": 0.9143498991364464,
+        "W_lamp": 0.0,
+        "fallback": false
+      }
+    }
+  ]
+}

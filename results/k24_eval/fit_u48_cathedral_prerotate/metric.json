@@ -1,0 +1,19 @@
+{
+  "experiment_name": "pair_gs_k16_fitlamp",
+  "method_name": "sdf-nerfacto",
+  "checkpoint": "outputs\\synthetic\\pair_gs_k16_fitlamp\\sdf-nerfacto\\pair_k16_fitlamp\\nerfstudio_models\\step-000000047.ckpt",
+  "results": {
+    "psnr": 23.319061279296875,
+    "psnr_std": 0.8756797909736633,
+    "ssim": 0.8040325045585632,
+    "ssim_std": 0.013805324211716652,
+    "lpips": 0.27520889043807983,
+    "lpips_std": 0.03162878751754761,
+    "mape": 0.2065814882516861,
+    "mape_std": 0.05661141499876976,
+    "num_rays_per_sec": 981932.6875,
+    "num_rays_per_sec_std": 145459.4375,
+    "fps": 3.7457759380340576,
+    "fps_std": 0.5548837184906006
+  }
+}

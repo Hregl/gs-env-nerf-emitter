@@ -1,0 +1,50 @@
+{
+  "protocol": "relight, 20 frames, 512x512 spp8, official env maps; step-239 checkpoints; init = pre-first-step tensors",
+  "results": {
+    "pair_anneal_nerf_s239": {
+      "ballroom": 23.603527069091797,
+      "cathedral_prerotate": 22.630748748779297,
+      "lythwood": 20.207767486572266,
+      "mean": 22.147347768147785
+    },
+    "pair_mix_nerf_sdf_gs_alb_s239": {
+      "ballroom": 20.190080642700195,
+      "cathedral_prerotate": 19.84016990661621,
+      "lythwood": 17.956138610839844,
+      "mean": 19.32879638671875
+    },
+    "pair_anneal_gs_s239": {
+      "ballroom": 19.830631256103516,
+      "cathedral_prerotate": 19.518604278564453,
+      "lythwood": 17.80086326599121,
+      "mean": 19.05003293355306
+    },
+    "pair_mix_gs_sdf_nerf_alb_s239": {
+      "ballroom": 23.701671600341797,
+      "cathedral_prerotate": 22.550640106201172,
+      "lythwood": 20.250524520874023,
+      "mean": 22.167612075805664
+    },
+    "pair_init_exact_s0": {
+      "ballroom": 23.352235794067383,
+      "cathedral_prerotate": 23.24410057067871,
+      "lythwood": 20.90643310546875,
+      "mean": 22.50092315673828
+    }
+  },
+  "swap_semantics": "all deltas are 'replace the NeRF-trained parameter by the GS-trained parameter', fixed condition given",
+  "albedo_nerf_to_gs": {
+    "fixed_nerf_sdf": -2.8185513814290353,
+    "fixed_gs_sdf": -3.1175791422526054
+  },
+  "sdf_nerf_to_gs": {
+    "fixed_nerf_albedo": 0.02026430765787879,
+    "fixed_gs_albedo": -0.2787634531656913
+  },
+  "fraction_of_endpoint_gap_from_albedo_fixed_nerf_sdf": 0.9099983475841369,
+  "init_baseline": {
+    "pre_step_mean": 22.50092315673828,
+    "saved_s0_mean": 22.445716857910156,
+    "note": "saved s0 is one optimizer step past the init"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "n_obs": 179,
+  "n_frames": 98,
+  "clusters": [
+    {
+      "n": 77,
+      "frames": 46,
+      "mean_dir": [
+        -0.22606220732627244,
+        -0.8490784402948391,
+        0.47745332823769987
+      ],
+      "azimuth_deg": -104.90881608001307,
+      "scatter_rms_deg": 46.88328048321871,
+      "scatter_max_deg": 82.63710394622102,
+      "camera_baseline_median": 0.6211452706988347,
+      "implied_depth_lower_bound": 0.5815975383927091
+    },
+    {
+      "n": 102,
+      "frames": 60,
+      "mean_dir": [
+        0.5677270894262002,
+        0.5105039810346237,
+        0.6458108370718595
+      ],
+      "azimuth_deg": 41.962089373311706,
+      "scatter_rms_deg": 62.08438954616954,
+      "scatter_max_deg": 136.7754608011226,
+      "camera_baseline_median": 0.6201356582524526,
+      "implied_depth_lower_bound": 0.328561284915445
+    }
+  ],
+  "camera_baseline_median": 0.6871459350608221,
+  "parallax_expected_deg": {
+    "0.5": 53.95858587154996,
+    "1.0": 34.49474531208773,
+    "1.5": 24.612387333828917,
+    "2.0": 18.96133600438955,
+    "5.0": 7.825094471375071
+  },
+  "localisable_gaussians": 0,
+  "conclusion": "no finite-depth support: canonical-direction scatter is at the blob-centroid measurement level; the background is an environment at infinity in this dataset",
+  "max_cluster_scatter_deg": 62.08438954616954
+}

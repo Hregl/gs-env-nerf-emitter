@@ -1,0 +1,301 @@
+{
+  "frames": [
+    170,
+    77,
+    40,
+    105,
+    44,
+    16,
+    160,
+    95
+  ],
+  "spp": 64,
+  "per_frame": [
+    {
+      "j": 77,
+      "obs_centroid": [
+        36.51637764932563,
+        477.71868978805395
+      ],
+      "bkg": 0.079776830971241,
+      "old": {
+        "centroid": [
+          36.629390494537546,
+          475.56879615472246
+        ],
+        "offset_px": 2.1528619411894847,
+        "obs_integral": 382714.875,
+        "pred_integral": 423745.5625,
+        "obs_area20": 519,
+        "pred_area20": 3089,
+        "obs_area_half": 437,
+        "pred_area_half": 544,
+        "obs_width": 1.5,
+        "obs_ring_mean": 0.15000541508197784,
+        "width_orig": 6.75,
+        "ring_integral": 117902.8671875,
+        "ring_mean": 166.0603790283203,
+        "width_aligned": 7.0,
+        "ring_integral_aligned": 121214.109375,
+        "ring_mean_aligned": 170.72409057617188
+      },
+      "new": {
+        "centroid": [
+          37.06698034868155,
+          474.862517732087
+        ],
+        "offset_px": 2.9087595544878897,
+        "obs_integral": 382714.875,
+        "pred_integral": 282897.6875,
+        "obs_area20": 519,
+        "pred_area20": 1315,
+        "obs_area_half": 437,
+        "pred_area_half": 245,
+        "obs_width": 1.5,
+        "obs_ring_mean": 0.15000541508197784,
+        "width_orig": 5.0,
+        "ring_integral": 77999.125,
+        "ring_mean": 109.85792541503906,
+        "width_aligned": 6.125,
+        "ring_integral_aligned": 80355.703125,
+        "ring_mean_aligned": 113.17704772949219
+      }
+    },
+    {
+      "j": 40,
+      "obs_centroid": [
+        41.33463035019455,
+        463.4571984435798
+      ],
+      "bkg": 0.0760858952999115,
+      "old": {
+        "centroid": [
+          40.10472432370034,
+          462.40542442583126
+        ],
+        "offset_px": 1.6183007811954067,
+        "obs_integral": 382304.625,
+        "pred_integral": 370677.3125,
+        "obs_area20": 514,
+        "pred_area20": 2589,
+        "obs_area_half": 421,
+        "pred_area_half": 460,
+        "obs_width": 1.5,
+        "obs_ring_mean": 0.13947106897830963,
+        "width_orig": 6.5,
+        "ring_integral": 110039.796875,
+        "ring_mean": 154.7676544189453,
+        "width_aligned": 7.0,
+        "ring_integral_aligned": 112918.8046875,
+        "ring_mean_aligned": 158.81687927246094
+      },
+      "new": {
+        "centroid": [
+          40.4192917853589,
+          462.62945830354744
+        ],
+        "offset_px": 1.2340982244927499,
+        "obs_integral": 382304.625,
+        "pred_integral": 278801.1875,
+        "obs_area20": 514,
+        "pred_area20": 1237,
+        "obs_area_half": 421,
+        "pred_area_half": 227,
+        "obs_width": 1.5,
+        "obs_ring_mean": 0.13947106897830963,
+        "width_orig": 4.75,
+        "ring_integral": 90963.7265625,
+        "ring_mean": 127.93772888183594,
+        "width_aligned": 4.25,
+        "ring_integral_aligned": 92944.171875,
+        "ring_mean_aligned": 130.72315979003906
+      }
+    },
+    {
+      "j": 105,
+      "obs_centroid": [
+        48.36206896551724,
+        86.45474137931035
+      ],
+      "bkg": 0.08675844222307205,
+      "old": {
+        "centroid": [
+          44.21906031975587,
+          86.38434779914162
+        ],
+        "offset_px": 4.143606628890154,
+        "obs_integral": 331348.3125,
+        "pred_integral": 314520.46875,
+        "obs_area20": 464,
+        "pred_area20": 2341,
+        "obs_area_half": 394,
+        "pred_area_half": 388,
+        "obs_width": 1.75,
+        "obs_ring_mean": 0.16012714803218842,
+        "width_orig": 6.5,
+        "ring_integral": 96954.0859375,
+        "ring_mean": 134.4716796875,
+        "width_aligned": 6.0,
+        "ring_integral_aligned": 98182.3515625,
+        "ring_mean_aligned": 136.1752471923828
+      },
+      "new": {
+        "centroid": [
+          46.58221431424564,
+          89.44417260226462
+        ],
+        "offset_px": 3.479163924914574,
+        "obs_integral": 331348.3125,
+        "pred_integral": 174455.59375,
+        "obs_area20": 464,
+        "pred_area20": 940,
+        "obs_area_half": 394,
+        "pred_area_half": 160,
+        "obs_width": 1.75,
+        "obs_ring_mean": 0.16012714803218842,
+        "width_orig": 5.25,
+        "ring_integral": 61842.109375,
+        "ring_mean": 85.77268981933594,
+        "width_aligned": 3.75,
+        "ring_integral_aligned": 55670.7578125,
+        "ring_mean_aligned": 77.2132568359375
+      }
+    },
+    {
+      "j": 44,
+      "obs_centroid": [
+        62.36057692307692,
+        444.0168269230769
+      ],
+      "bkg": 0.07699006795883179,
+      "old": {
+        "centroid": [
+          61.32078505131163,
+          441.9483379060776
+        ],
+        "offset_px": 2.315127199536977,
+        "obs_integral": 302731.25,
+        "pred_integral": 315033.75,
+        "obs_area20": 416,
+        "pred_area20": 2343,
+        "obs_area_half": 328,
+        "pred_area_half": 373,
+        "obs_width": 1.75,
+        "obs_ring_mean": 0.16252028942108154,
+        "width_orig": 6.375,
+        "ring_integral": 97785.3125,
+        "ring_mean": 150.43894958496094,
+        "width_aligned": 7.0,
+        "ring_integral_aligned": 101305.109375,
+        "ring_mean_aligned": 155.85401916503906
+      },
+      "new": {
+        "centroid": [
+          61.526123550835045,
+          442.3307450832369
+        ],
+        "offset_px": 1.8812720167706136,
+        "obs_integral": 302731.25,
+        "pred_integral": 202143.953125,
+        "obs_area20": 416,
+        "pred_area20": 968,
+        "obs_area_half": 328,
+        "pred_area_half": 197,
+        "obs_width": 1.75,
+        "obs_ring_mean": 0.16252028942108154,
+        "width_orig": 4.0,
+        "ring_integral": 66460.125,
+        "ring_mean": 102.24634552001953,
+        "width_aligned": 4.5,
+        "ring_integral_aligned": 68887.96875,
+        "ring_mean_aligned": 105.98149108886719
+      }
+    },
+    {
+      "j": 16,
+      "obs_centroid": [
+        57.48655256723716,
+        107.07334963325184
+      ],
+      "bkg": 0.09606195986270905,
+      "old": {
+        "centroid": [
+          53.62428957275793,
+          106.89984114117898
+        ],
+        "offset_px": 3.8661583820822796,
+        "obs_integral": 287541.875,
+        "pred_integral": 269930.25,
+        "obs_area20": 409,
+        "pred_area20": 2002,
+        "obs_area_half": 344,
+        "pred_area_half": 333,
+        "obs_width": 1.75,
+        "obs_ring_mean": 0.08533759415149689,
+        "width_orig": 6.25,
+        "ring_integral": 89352.0703125,
+        "ring_mean": 131.0147705078125,
+        "width_aligned": 6.5,
+        "ring_integral_aligned": 90327.171875,
+        "ring_mean_aligned": 132.4445343017578
+      },
+      "new": {
+        "centroid": [
+          55.57495194044802,
+          109.65053383489554
+        ],
+        "offset_px": 3.2087529299624404,
+        "obs_integral": 287541.875,
+        "pred_integral": 152525.15625,
+        "obs_area20": 409,
+        "pred_area20": 808,
+        "obs_area_half": 344,
+        "pred_area_half": 145,
+        "obs_width": 1.75,
+        "obs_ring_mean": 0.08533759415149689,
+        "width_orig": 4.625,
+        "ring_integral": 54066.0859375,
+        "ring_mean": 79.27578735351562,
+        "width_aligned": 4.25,
+        "ring_integral_aligned": 49169.375,
+        "ring_mean_aligned": 72.09585571289062
+      }
+    }
+  ],
+  "means": {
+    "old": {
+      "offset_px": 2.8192109865788604,
+      "pred_integral": 338781.46875,
+      "obs_integral": 337328.1875,
+      "pred_area20": 2472.8,
+      "obs_area20": 464.4,
+      "pred_area_half": 419.6,
+      "obs_area_half": 384.8,
+      "obs_width": 1.65,
+      "width_orig": 6.475,
+      "width_aligned": 6.7,
+      "ring_integral": 102406.8265625,
+      "ring_integral_aligned": 104789.509375,
+      "ring_mean": 147.3506866455078,
+      "ring_mean_aligned": 150.8029541015625,
+      "obs_ring_mean": 0.13949230313301086
+    },
+    "new": {
+      "offset_px": 2.542409330125653,
+      "pred_integral": 218164.715625,
+      "obs_integral": 337328.1875,
+      "pred_area20": 1053.6,
+      "obs_area20": 464.4,
+      "pred_area_half": 194.8,
+      "obs_area_half": 384.8,
+      "obs_width": 1.65,
+      "width_orig": 4.725,
+      "width_aligned": 4.575,
+      "ring_integral": 70266.234375,
+      "ring_integral_aligned": 69405.5953125,
+      "ring_mean": 101.01809539794922,
+      "ring_mean_aligned": 99.83816223144531,
+      "obs_ring_mean": 0.13949230313301086
+    }
+  }
+}
