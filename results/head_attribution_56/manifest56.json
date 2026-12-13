@@ -1,0 +1,135 @@
+{
+ "files": {
+  "eval_config_gs": {
+   "path": "D:/projPaperNew/third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/eval_config.yml",
+   "sha256": "76af8693b0d3b7b13770a188be0d9e88dd71547da1173a65e18d2b9ba4130c21",
+   "size": 10996
+  },
+  "eval_config_nerf": {
+   "path": "D:/projPaperNew/third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/eval_config.yml",
+   "sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+   "size": 10935
+  },
+  "ckpt_gs": {
+   "path": "D:/projPaperNew/third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "e5a2b4bed6068bb9e9a3e5d36345ec0b5f5466f2259e7bc511c866dbefff1dea",
+   "size": 444390819
+  },
+  "ckpt_nerf": {
+   "path": "D:/projPaperNew/third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+   "size": 444391395
+  }
+ },
+ "lights": {
+  "A": {
+   "path": "D:/projPaperNew/results/head_capacity_55/lights/A.pt",
+   "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": true,
+   "nonDC_sh_equal_A": true
+  },
+  "B": {
+   "path": "D:/projPaperNew/results/head_capacity_55/lights/B.pt",
+   "sha256": "64bfdfe1bc36a816f2e7e9b95226514c62b0fbb3e6931f4c0ed161f8acd06c78",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": false,
+   "nonDC_sh_equal_A": true
+  },
+  "F": {
+   "path": "D:/projPaperNew/results/head_capacity_55/lights/F.pt",
+   "sha256": "c8cf02836b30ae1f631da8510861475b2f2f7831bf4633f864dde67db69fd48c",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": false,
+   "nonDC_sh_equal_A": true
+  },
+  "P": {
+   "path": "D:/projPaperNew/results/head_capacity_55/lights/P.pt",
+   "sha256": "b9fcf01f3ade69e0389a0794cdf44e1a967355fd15dbefb6e82fe49a7f488b32",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": false,
+   "nonDC_sh_equal_A": true
+  },
+  "Gn": {
+   "path": "D:/projPaperNew/results/head_attribution_56/lights/Gn.pt",
+   "sha256": "ba3f355bf71547a9434da53f9e22ca83115d12ace12e13fed18539b334b4aa7b",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": false,
+   "nonDC_sh_equal_A": true
+  },
+  "Un": {
+   "path": "D:/projPaperNew/results/head_attribution_56/lights/Un.pt",
+   "sha256": "55f33fadce295ad9c76ce754a4d9f863491540efd88375e04d126b26a461163b",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": false,
+   "nonDC_sh_equal_A": true
+  },
+  "H": {
+   "path": "D:/projPaperNew/results/head_attribution_56/lights/H.pt",
+   "sha256": "3ec1c19a994d90de296375e5fd401f7ed19957c008f2a14046777a6b0a22d9df",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": false,
+   "nonDC_sh_equal_A": true
+  },
+  "S": {
+   "path": "D:/projPaperNew/results/head_attribution_56/lights/S.pt",
+   "sha256": "dbce99e447412272db282a462b2d18a6fde9736ad739015a89712da55ce7becd",
+   "centers_equal_A": true,
+   "scales_equal_A": true,
+   "quats_equal_A": true,
+   "opacities_equal_A": true,
+   "meta_equal_A": false,
+   "nonDC_sh_equal_A": true
+  }
+ },
+ "fixed_tensors": {
+  "centers": {
+   "shape": [
+    4618,
+    3
+   ],
+   "sha256_numpy": "c5795d83b0fdd76d"
+  },
+  "scales": {
+   "shape": [
+    4618,
+    3
+   ],
+   "sha256_numpy": "2a8317d587d414cc"
+  },
+  "quats": {
+   "shape": [
+    4618,
+    4
+   ],
+   "sha256_numpy": "d9e55551efc6dc27"
+  },
+  "opacities": {
+   "shape": [
+    4618
+   ],
+   "sha256_numpy": "ebe40092dc67e383"
+  }
+ }
+}

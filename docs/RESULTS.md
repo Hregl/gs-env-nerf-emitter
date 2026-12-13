@@ -15712,3 +15712,237 @@ run.
 * **G/U integral.** G and U were rebuilt from the converged q (their integral
   mismatch was 3.0e-5 with the pre-rerun q); all four G/U formal renders were
   redone. Score change was <= 6e-4 dB, as expected.
+
+---
+
+
+### 5.6 Corrected near-lamp control, restored integral and the ellipse replacement
+
+**Question.** With the near-only construction fixed, does a uniform near-lamp
+gain explain B? Does moving F's distribution onto A's integral (H) relieve the
+180-degree failure? How much error remains when the ellipse interior is
+replaced by the NeRF light (M)? Baseline `86014d2`; no training, no ratio
+search, no per-view tuning, no sealed views; the NeRF light is a diagnostic
+only.
+
+#### 5.6.0 External audit reproduced
+
+`Head_5_6/test_head56.py` passes (4 tests). `Head_5_6/head56.py --repo` gives
+**0 differences** against the shipped `audit56.json`: archived G and U each
+changed **4,596 rows, 4,591 of them shell** (near-only 5), the §5.4/§5.5 lamp
+core/ring values, the §5.5 paired F-A/P-A/F-P tables and the §4.64 64-spp
+historical diagnostics all reproduce. The audit also confirms
+`old_GU_valid_as_near_only = false`.
+
+#### 5.6.1 The G/U construction error, fixed at the source
+
+`experiments/head_55_lib.py` scaled the whole 4,618-row table (`e0*g`,
+`b/g`); the far field was dimmed by 0.8236 (G) or brightened by 1.214 (U).
+The fix scales only rows 4605:4618, and both calls assert that the shell
+emission is byte-identical. `experiments/test_head56_lights.py` covers the
+near-only arithmetic and the shell guard; the build script additionally
+rejects the archived whole-table G (**shell SH changed**, 13,766 shell bytes)
+and a synthetic one-coefficient shell edit.
+
+New lights (`results/head_attribution_56/lights/`, SH bytes of all fixed
+tensors equal to A, non-DC SH equal, shell changes 0):
+
+| light | construction | changed near rows | calib integral rel | group rel max | reload max abs |
+|---|---|---|---:|---:|---:|
+| Gn | g*A, g=[0.823574, 0.823343, 0.823040] | 4607,4610,4611,4613,4614 | 1.9e-8 | 2.0 % | 5.3e-5 |
+| Un | B/g | 4607,4610,4611,4613,4614 | 2.7e-8 | 2.0 % | 7.7e-5 |
+| H | F/h, 1/h=[1.152941,1.200496,1.184813] | 10 rows (5 formerly dark) | 2.7e-8 | **3.8 %** | 1.2e-4 |
+
+Calibration integrals match B/A/A to <= 2.7e-8 (bar 1e-5). On the independent
+check sets the overall drift is 0.15-0.20 % (bar 1 %); per group Gn/Un stay
+<= 2.0 %, H reaches **3.83 %** at 270 degrees, above the 3 % per-group bar,
+so H is reported as a drifted pairing. `Pcalc` reproduces the archived P to
+1e-6. Empty-frame checks: no shell rows change in any new light.
+
+Image-level linearity on 0104, 0116, 0128 and 0166 (native render of S with
+the near emissions zeroed, same seed, un-denoised, un-clipped; identity
+I_L ~ I_S + r*(I_ref - I_S) with r = g for Gn, 1/g for Un, 1/h for H, h for
+P; relative L1 over all / foreground / near-lamp component verbatim in
+`linear56_32.json`): with **float32** raw storage every nonzero component is
+at **4.8-5.3e-8**, below the 1e-5 bar; the foreground relative L1 is
+4.4-5.3e-8 and the full image 5.3e-9 to 4.0e-8. The earlier float16 batch
+gave a uniform 2.2-2.6e-4 on the same frames and lights, i.e. exactly the
+float16 spacing (2^-11 = 4.9e-4); the residual was storage precision, not a
+sampler, cache, RGB-coupling or vMF error. The float32 check was run on the
+GS host (the deployment host); on the NeRF host the float16 batch is also at
+the same storage floor (2.2-2.5e-4), and the identity is host-independent
+because the renderer code path is shared.
+
+#### 5.6.2 Core/ring masks: L20 reproduces, S20 measures another region
+
+The two conventions:
+
+* **L20** core = non-foreground pixels with linear luminance Y > 20. The EXR
+  is HDR: Y reaches 1,996 on frame 0016 and 1,696 on 0128, while dark frames
+  stay below 1. Non-empty exactly on the **eight lamp-visible frames** 0016
+  (149 px), 0041 (97), 0054 (131), 0078 (113), 0091 (311), 0116 (465),
+  0128 (51), 0178 (156); empty (NA) on the other eight.
+* **S20** (§5.5 convention) core = sRGB*255 luminance > 20: ~166k-220k px on
+  every frame, i.e. the bright background, not the lamp.
+
+With L20, seed-averaged, un-clipped linear squared error, the §5.4 archived
+table reproduces exactly: A 583,219.5 / 11,233.9 / 53,046.7 against the
+errata values 583,219.46 / 11,233.95 / 53,046.72; B -8.4 % / -23.6 %,
+C -15.6 % / -4.5 %, L +6.2 % / +18.3 %. **The §5.5 erratum that withdrew
+this table was wrong** (it tested frame 0004, which has no lamp) and is
+retracted in §5.6.7. The "average the two seeds then compute the MSE" versus
+"MSE per seed then average" difference is <= 0.11 % for every light and mask.
+
+#### 5.6.3 Experiment 1 (corrected): near-lamp total versus distribution
+
+Gn and Un are the corrected near-only lights. Formal paired PSNR
+(16 frames x 2 seeds):
+
+| comparison | GS | NeRF |
+|---|---:|---:|
+| Gn-A (dim only) | **+0.047** [-0.365,+0.448] | **+0.486** [+0.181,+0.785] |
+| Un-A (shape only, A total) | **-0.030** [-0.046,-0.014] | **-0.031** [-0.047,-0.016] |
+| B-A | +0.038 [-0.374,+0.441] | +0.469 [+0.163,+0.772] |
+| B-Gn | **-0.008** [-0.023,+0.006] | **-0.016** [-0.033,-0.002] |
+| B-Un | +0.068 | +0.500 |
+
+Corrected decomposition (level = 0.5[(Gn-A)+(B-Un)], spatial =
+0.5[(Un-A)+(B-Gn)], interaction = (B-Gn)-(Un-A)):
+
+| term | GS | NeRF |
+|---|---:|---:|
+| level | **+0.057** | **+0.493** |
+| spatial | -0.019 | -0.024 |
+| interaction | +0.021 | +0.015 |
+| sum | +0.038 | +0.469 |
+
+Locked rule 1 passes on both hosts: mean|B-Gn| = 0.0242 / 0.0231 dB (bar
+0.05), mean|Un-A| = 0.0306 / 0.0344 dB (bar 0.05), RMS(B-Gn)/RMS(B-A) =
+0.029 / 0.038 (bar 0.25), and the 180-degree loss has the same sign and size
+(B-A -1.213/-0.608, Gn-A -1.189/-0.574). **The uniform near-lamp dimming
+reproduces B; the spatial redistribution contributes nothing at equal
+integral.** The §5.5 statement to the contrary was entirely the far-field
+scaling error.
+
+#### 5.6.4 H: F's distribution on A's integral
+
+H = F/h (near rows only, 1/h = [1.152941, 1.200496, 1.184813]; 10 rows,
+5 of them formerly dark). Calibration to A is 2.7e-8, but the independent
+per-group drift reaches 3.83 % (270 deg), above the 3 % bar: H is a drifted
+pairing.
+
+| comparison | GS | NeRF |
+|---|---:|---:|
+| H-A | +0.157 [+0.066,+0.249] | +0.241 [+0.175,+0.312] |
+| H group means | +0.208/+0.159/+0.108/+0.153 | +0.326/+0.320/+0.188/+0.127 |
+| H-F 180 deg (seeds) | +1.005 (+1.012/+0.999) | +0.403 (+0.404/+0.402) |
+| F-A 180 deg | -0.898 | -0.215 |
+
+Restoring F's integral removes the 180-degree failure on both hosts and makes
+every group positive. The locked "relief" test passes (H-F positive in the
+180 group on both hosts and both seeds; H-A 180 >= -0.10). The candidate test
+does **not**: H-A is +0.157 on GS (below +0.20), mean LPIPS rises on both
+hosts (0.03401 vs 0.03311; 0.02832 vs 0.02720), and the L20 lamp ring is
++67.4 % (core -14.2 %, ring5 +28.5 %). H is therefore a mechanism result, not
+a deployable light.
+
+#### 5.6.5 M: the ellipse interior replaced by the NeRF light
+
+M is a separate read-only NeRF model instance; on identical rays its radiance
+matches the native NeRF host bit-for-bit (max diff 0.0). The mixed-path base
+(all-GS) reproduces the standalone A render exactly (max diff 0.0), so M/A/F/H
+share the same sampler. N (all NeRF) and R (ellipse A, rest NeRF) give
+I_A + I_N ~ I_M + I_R with relative L1 1.6e-5 (max 1.5e-3) at 256 spp on 0104.
+M changes 9.2 % of pixels; F/H differ from A only inside the same support
+(0.1 % rim pixels outside).
+
+| comparison | GS | NeRF |
+|---|---:|---:|
+| M-A | **+2.056** [+0.975,+3.158] | **+3.494** [+2.149,+4.809] |
+| M-F | **+1.789** [+0.870,+2.723] | **+2.796** [+1.610,+3.993] |
+| M-H | **+1.899** [+0.843,+2.961] | **+3.254** [+1.931,+4.553] |
+| 180 deg M-A / M-F / M-H | +0.449/+1.347/+0.341 | +0.717/+0.931/+0.528 |
+| 0104 M-A / M-F / M-H | +1.11/+3.34/+0.66 | +1.56/+1.65/+1.01 |
+| 0116 M-A / M-F / M-H | +0.64/+1.77/+0.64 | +0.93/+1.85/+0.72 |
+
+Every 180-degree comparison is >= +0.20 dB on both hosts and both seeds; 0104
+and 0116 are positive separately, no single frame decides a sign. The raw
+(un-denoised) foreground deltas are M-A +2.396/+3.331 and M-F +1.235/+2.146,
+so the gain does not depend on the denoiser. On 0104 the ellipse region holds
+**95.1 %** of A's foreground SSE (0116 84.8 %, 0128 11.1 %, 0141 25.4 %);
+M removes 56.5 % (0104) and 27.3 % (0116) of the total foreground error.
+L20 lamp metrics: M core -60.8 %, ring15 -99.4 %.
+
+#### 5.6.6 Decision under the locked rules
+
+1. **Uniform scaling reproduces B.** All of mean|B-Gn| <= 0.05, mean|Un-A|
+   <= 0.05, RMS(B-Gn)/RMS(B-A) <= 0.25 and the 180-degree direction test pass
+   on both hosts. B is a near-lamp *total* effect; the §5.5 spatial account is
+   withdrawn.
+2. **H relieves the 180-degree conflict but is not deployable.** H-F is
+   positive in the 180-degree group on both hosts and both seeds; H-A is
+   +0.108/+0.188 there. But GS H-A +0.157 misses the +0.20 bar, mean LPIPS
+   rises on both hosts, and the L20 lamp ring is +67.4 %. So F's 180-degree
+   loss is mostly an integral deficit (mechanism), not a shape defect.
+3. **M's advantage is consistent.** M-A, M-F and M-H are each >= +0.20 dB in
+   the 180-degree group on both hosts and both seeds, and 0104/0116 are
+   positive separately. Rule 3's condition for locating the intra-ellipse
+   residual is met. M is a diagnostic bound, not an attainable GS
+   parameterisation, and the gains are measured with the GS sampler and the
+   same object, so they are not a sampler or geometry artefact.
+4. Rule 4's fallback (group/lamp-constrained refits) is not triggered because
+   M does have a consistent extra gain; the intra-ellipse residual is the
+   first target, and the group/lamp constraints remain the fallback if the
+   residual turns out to be shape-constrained rather than direction-limited.
+
+#### 5.6.7 §5.5 errata (independent)
+
+* **G/U construction.** §5.5 scaled the whole 4,618-row table; 4,591 shell
+  rows changed in each of G and U. Every §5.5 G/U number and the
+  "dimming fails / spatial term works" interpretation are withdrawn. The
+  near-only control gives Gn-A +0.047/+0.486, Un-A -0.030/-0.031, i.e. the
+  opposite conclusion: the level term explains B, the spatial term is neutral
+  to slightly negative.
+* **Core/ring withdrawal is itself withdrawn.** §5.5.1 item 5 and the
+  corresponding §5.5.7 bullet claimed the §5.4 table was unreproducible. It
+  was a frame-0004 check (a frame with no lamp) and a mask re-specification
+  that turned the lamp region into the bright background. With the L20 mask
+  the archived values reproduce to < 0.01 % (A 583,219.5 vs 583,219.46;
+  11,233.9 vs 11,233.95; 53,046.7 vs 53,046.72) on both hosts and both seeds,
+  and the §5.4 rule-2 PASS (C core -15.6 %, ring -4.5 %) stands. The §5.5 S20
+  numbers remain valid only as an S20-region (bright-background) diagnostic.
+* **The 0128 ring.** Under S20 the ring15 of 0128 has 736 px; its mean
+  squared linear error is 198.6 for A and 2,596 for F (sums 1.46e5 vs
+  1.91e6, 13.1x; frame-averaged over the 16 frames mask56 reports A 30.4 vs
+  F 173.9). Nine pixels at rows 116-121, columns 297-302 carry 99.98 % of
+  F's ring error: the observation is 0.0 there, A is 0.0 on seven of them
+  and 340.4/173.9 on two, F is 27.8-769.9. Ray attribution on 62 pixels
+  (51 L20 + the 11 ring15 pixels with the largest |F-A|) reproduces the A
+  render (corr 0.9885, mean ratio 0.979, unflipped Mitsuba film
+  convention; the y-flipped mapping gives 0.19/1.6e-4 and is rejected).
+  All 62 rays first hit near row 4615 at depth 2 (first-emission 0,
+  beta 0.03-0.55), i.e. they pass through the near-lamp Gaussian support,
+  not the far field; the compositor's direct emission on them is only ~0.1,
+  so the measured radiance is host shading. F's near design lights five
+  formerly dark rows (4605, 4606, 4609, 4612, 4616, e up to 2709) while
+  dimming the four bright rows (4610 x0.017, 4611 x0.29, 4613 x0.24, 4614
+  x0.03). The halo is therefore real as a render and real as an
+  out-of-support light leak from the newly lit near rows, seen through the
+  near-lamp support; under L20 the same frame improves (core -63.7 %, ring15
+  -52.8 %), so it lies outside the lamp-face support and does not touch the
+  lamp-face metrics, but it is a genuine cost of F's fit and not a metric
+  artefact.
+* **F/LPIPS and 180 degrees.** §5.5's F facts stand: F-A 6/8 groups positive,
+  F-P 8/8, F lights 5 of the 8 formerly dark rows, and the 3001 leave-group
+  ordering F < T,P in 4/4 and F < A in 3/4. §5.5's rule-1 failure (180 deg,
+  NeRF LPIPS, S20 ring) also stands as written; this round adds the L20
+  counterpart (lamp ring +18.4 %).
+
+#### 5.6.6b Cost
+
+512 formal images took 1,692 s of rendering: pure-GS lights 1.78-1.86 s per
+image (58 s per light-host), M 13.6-13.9 s per image (7.6x, the NeRF light is
+queried only on ellipse rays). One OptiX denoise and one official metric pass
+per image. The N/R diagnostics cost 72-78 s per frame at 256 spp. On the GS
+host M builds a second read-only NeRF pipeline; the 16 GB card held both
+without OOM. Pipeline load is 40-90 s per run (two loads for M on GS).

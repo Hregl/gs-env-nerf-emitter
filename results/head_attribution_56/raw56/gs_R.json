@@ -1,0 +1,30 @@
+{
+ "host": "gs",
+ "light": "R",
+ "mix": "rest_nerf",
+ "mode": "raw",
+ "spp": 256,
+ "spp_per_batch": 64,
+ "seeds": [
+  1
+ ],
+ "seed_sequences": {
+  "1": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "frames": {
+  "0104": {
+   "group": 180.0,
+   "file": "0104",
+   "seeds": {
+    "1": {
+     "wall_s": 78.88323919999999
+    }
+   }
+  }
+ }
+}

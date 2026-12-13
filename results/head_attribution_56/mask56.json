@@ -1,0 +1,1147 @@
+{
+ "frames": {
+  "0004": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0004.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0004.png",
+   "exr_sha": "3d21ad3a48d488e2",
+   "mask_sha": "0e1d25bf422148c7",
+   "fg_px": 46616,
+   "Y_max": 0.74525087890625,
+   "Y_pct": [
+    0.03817937971635256,
+    0.25571452199622996,
+    0.2742991210281849,
+    0.2765911965072155
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.1254422004951783,
+    0.09172328788664674,
+    0.03612812002763224
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 191110,
+     "ring15": 21002,
+     "ring5": 11738
+    }
+   }
+  },
+  "0016": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0016.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0016.png",
+   "exr_sha": "c2f7726f191a1782",
+   "mask_sha": "6aea8c02312d41c4",
+   "fg_px": 43052,
+   "Y_max": 1996.46735703125,
+   "Y_pct": [
+    0.09493952960856258,
+    0.3001732667456412,
+    8.35204723826315,
+    1996.46735703125
+   ],
+   "Ygt20_px": 149,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.5826753321200813,
+    0.5580206609225162,
+    0.26813840924221904
+   ],
+   "px": {
+    "L20": {
+     "core": 149,
+     "ring15": 658,
+     "ring5": 148
+    },
+    "S20": {
+     "core": 206013,
+     "ring15": 12344,
+     "ring5": 10276
+    }
+   }
+  },
+  "0028": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0028.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0028.png",
+   "exr_sha": "41858bb91fea82df",
+   "mask_sha": "e5d084baf4a63113",
+   "fg_px": 56528,
+   "Y_max": 0.5485669677734375,
+   "Y_pct": [
+    0.1278723032988608,
+    0.37328549917951226,
+    0.40696590932075805,
+    0.46672140931189054
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.14250823402233515,
+    0.1154920641717434,
+    0.045128657570841835
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 174593,
+     "ring15": 13099,
+     "ring5": 4374
+    }
+   }
+  },
+  "0041": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0041.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0041.png",
+   "exr_sha": "56177f7158a7500a",
+   "mask_sha": "ec2a4026a2d6eb94",
+   "fg_px": 28586,
+   "Y_max": 1304.6261721801757,
+   "Y_pct": [
+    0.09102068182528018,
+    0.2992627613856939,
+    2.811569653451685,
+    1304.6261721801757
+   ],
+   "Ygt20_px": 97,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.40136126792275406,
+    0.3665148404101177,
+    0.17101963208037002
+   ],
+   "px": {
+    "L20": {
+     "core": 97,
+     "ring15": 421,
+     "ring5": 98
+    },
+    "S20": {
+     "core": 213808,
+     "ring15": 16007,
+     "ring5": 9719
+    }
+   }
+  },
+  "0054": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0054.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0054.png",
+   "exr_sha": "7ef2465e4609f429",
+   "mask_sha": "899bd70657331431",
+   "fg_px": 52379,
+   "Y_max": 1167.6389248901366,
+   "Y_pct": [
+    0.08426971366778016,
+    0.3217707190924574,
+    6.99620530010332,
+    1167.6389248901366
+   ],
+   "Ygt20_px": 131,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.5301819350591312,
+    0.4924003482572512,
+    0.23412738878906042
+   ],
+   "px": {
+    "L20": {
+     "core": 131,
+     "ring15": 483,
+     "ring5": 119
+    },
+    "S20": {
+     "core": 199028,
+     "ring15": 10542,
+     "ring5": 6672
+    }
+   }
+  },
+  "0066": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0066.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0066.png",
+   "exr_sha": "a2a28b35b7b0fae8",
+   "mask_sha": "fdbbc89d67e83997",
+   "fg_px": 34614,
+   "Y_max": 0.6018564941406249,
+   "Y_pct": [
+    0.07385908698923885,
+    0.2474785679325461,
+    0.26798072616834956,
+    0.29822859485447406
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.11976157241423113,
+    0.09284502297504615,
+    0.03981488427710006
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 202833,
+     "ring15": 14411,
+     "ring5": 7931
+    }
+   }
+  },
+  "0078": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0078.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0078.png",
+   "exr_sha": "b141b510bdfec09e",
+   "mask_sha": "2f463b2c8d25e494",
+   "fg_px": 40071,
+   "Y_max": 1587.3842993530272,
+   "Y_pct": [
+    0.1185866328150034,
+    0.34609874964553117,
+    3.094990816782778,
+    1587.3842993530272
+   ],
+   "Ygt20_px": 113,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.4639722360696408,
+    0.44123805806790356,
+    0.20764604655591742
+   ],
+   "px": {
+    "L20": {
+     "core": 113,
+     "ring15": 602,
+     "ring5": 132
+    },
+    "S20": {
+     "core": 220175,
+     "ring15": 1898,
+     "ring5": 1653
+    }
+   }
+  },
+  "0091": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0091.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0091.png",
+   "exr_sha": "c79383bedf97f68a",
+   "mask_sha": "295c72b20cfa9310",
+   "fg_px": 51899,
+   "Y_max": 1715.8672362548828,
+   "Y_pct": [
+    0.0598870362997055,
+    0.5743028510845897,
+    897.7433569266361,
+    1715.8672362548828
+   ],
+   "Ygt20_px": 311,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    1.0936036891993173,
+    1.0582247204154984,
+    0.5144569263049747
+   ],
+   "px": {
+    "L20": {
+     "core": 311,
+     "ring15": 924,
+     "ring5": 224
+    },
+    "S20": {
+     "core": 191350,
+     "ring15": 15026,
+     "ring5": 8499
+    }
+   }
+  },
+  "0104": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0104.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0104.png",
+   "exr_sha": "7ef64910db4e9a5d",
+   "mask_sha": "5ed1a91a6ce0ae4c",
+   "fg_px": 31250,
+   "Y_max": 0.6124026551276446,
+   "Y_pct": [
+    0.11650809425339102,
+    0.3231847958016247,
+    0.362617701245207,
+    0.41353936225026844
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.1422711563964949,
+    0.11557753861151987,
+    0.04678675930432587
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 201647,
+     "ring15": 12104,
+     "ring5": 4195
+    }
+   }
+  },
+  "0116": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0116.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0116.png",
+   "exr_sha": "62949fb874720e38",
+   "mask_sha": "313be6d16f94e161",
+   "fg_px": 49924,
+   "Y_max": 1151.604600756836,
+   "Y_pct": [
+    0.08954470491353422,
+    0.3737211973595917,
+    925.3306265090771,
+    1151.604600756836
+   ],
+   "Ygt20_px": 465,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    1.6485502834349006,
+    1.6140531545897223,
+    0.7920525219419183
+   ],
+   "px": {
+    "L20": {
+     "core": 465,
+     "ring15": 1253,
+     "ring5": 289
+    },
+    "S20": {
+     "core": 190333,
+     "ring15": 13806,
+     "ring5": 7602
+    }
+   }
+  },
+  "0128": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0128.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0128.png",
+   "exr_sha": "99ce2e48dd2d261f",
+   "mask_sha": "8d60c51eb0a042a7",
+   "fg_px": 95544,
+   "Y_max": 1695.6594693725585,
+   "Y_pct": [
+    0.12325290133729577,
+    0.37780432798457164,
+    2.9721239009939406,
+    1695.6594693725585
+   ],
+   "Ygt20_px": 51,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.2531713062540284,
+    0.2309108707809795,
+    0.10342455403438125
+   ],
+   "px": {
+    "L20": {
+     "core": 51,
+     "ring15": 434,
+     "ring5": 84
+    },
+    "S20": {
+     "core": 165864,
+     "ring15": 736,
+     "ring5": 687
+    }
+   }
+  },
+  "0141": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0141.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0141.png",
+   "exr_sha": "176d2f2e50241341",
+   "mask_sha": "d85f2dec33a7714c",
+   "fg_px": 87704,
+   "Y_max": 12.713507082939149,
+   "Y_pct": [
+    0.0990129976619035,
+    0.3252349587490253,
+    0.5069689557713174,
+    12.713507082939149
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.11097541740594319,
+    0.07569019462217996,
+    0.02538340008751011
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 167531,
+     "ring15": 5901,
+     "ring5": 4201
+    }
+   }
+  },
+  "0154": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0154.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0154.png",
+   "exr_sha": "ad88fa6267c18b61",
+   "mask_sha": "c7f0b2e9f64808d8",
+   "fg_px": 56842,
+   "Y_max": 14.081082122516632,
+   "Y_pct": [
+    0.11698563885390759,
+    0.27826559414947016,
+    0.7946409308892728,
+    14.081082122516632
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.12422129958416828,
+    0.09580876148557826,
+    0.03551212108286356
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 202393,
+     "ring15": 2312,
+     "ring5": 1327
+    }
+   }
+  },
+  "0166": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0166.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0166.png",
+   "exr_sha": "bdb3f1474d269a8a",
+   "mask_sha": "a93661d4cea0c477",
+   "fg_px": 50122,
+   "Y_max": 0.4471290956497192,
+   "Y_pct": [
+    0.11518048420920968,
+    0.23068178138541454,
+    0.32054111422279263,
+    0.4384165050767362
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.12021815801788183,
+    0.09464757309295302,
+    0.03946712404904901
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 183460,
+     "ring15": 4175,
+     "ring5": 1257
+    }
+   }
+  },
+  "0178": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0178.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0178.png",
+   "exr_sha": "e536c9a0fcdf24d5",
+   "mask_sha": "cad87540d03436c7",
+   "fg_px": 41284,
+   "Y_max": 1522.477121435547,
+   "Y_pct": [
+    0.11390520766414702,
+    0.3246076358875857,
+    7.81951922913367,
+    1522.477121435547
+   ],
+   "Ygt20_px": 156,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.6603012239357353,
+    0.6254066379064078,
+    0.3049614743964872
+   ],
+   "px": {
+    "L20": {
+     "core": 156,
+     "ring15": 630,
+     "ring5": 140
+    },
+    "S20": {
+     "core": 211090,
+     "ring15": 6970,
+     "ring5": 4593
+    }
+   }
+  },
+  "0191": {
+   "shape": [
+    512,
+    512,
+    3
+   ],
+   "dtype": "float32",
+   "order": "EXR BGR->RGB",
+   "exr": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\images\\0191.exr",
+   "mask_png": "D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated\\masks\\0191.png",
+   "exr_sha": "ccd8c328889f9ddd",
+   "mask_sha": "e545976793c98616",
+   "fg_px": 47880,
+   "Y_max": 0.5623395263671875,
+   "Y_pct": [
+    0.08861588144749402,
+    0.21504294914454222,
+    0.2433258222935893,
+    0.29773251085877417
+   ],
+   "Ygt20_px": 0,
+   "fg_px_render": null,
+   "n_px": 262144,
+   "channel_mean": [
+    0.12510894923059634,
+    0.09333520505694892,
+    0.03880355950891091
+   ],
+   "px": {
+    "L20": {
+     "core": 0,
+     "ring15": 0,
+     "ring5": 0
+    },
+    "S20": {
+     "core": 194479,
+     "ring15": 15374,
+     "ring5": 7330
+    }
+   }
+  }
+ },
+ "metric_definition": "mean squared LINEAR luminance error over the mask",
+ "batch_check": {
+  "note": "training batch images are read by the datamanager; the fit used the EXR directly (head_fit_55.obs_masked)"
+ },
+ "lights": {
+  "A": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_A_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 583219.4644729958,
+     "ring15": 11233.9454157632,
+     "ring5": 53046.71705349407
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 582672.1939183136,
+      "ring15": 11189.914003005491,
+      "ring5": 52823.11524901843
+     },
+     "1001": {
+      "core": 583921.1021299332,
+      "ring15": 11302.4604861848,
+      "ring5": 53381.29243272444
+     }
+    },
+    "S20": {
+     "core": 281.9967236512182,
+     "ring15": 30.38912526276262,
+     "ring5": 40.37929612047998
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 281.93767571104127,
+      "ring15": 29.86934192214401,
+      "ring5": 39.786798346588085
+     },
+     "1001": {
+      "core": 282.13773249604003,
+      "ring15": 30.948890029353265,
+      "ring5": 41.01640665965759
+     }
+    }
+   }
+  },
+  "B": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_B_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 534411.564373266,
+     "ring15": 8585.816395870577,
+     "ring5": 41090.51456187403
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 534101.5317015521,
+      "ring15": 8506.231352617535,
+      "ring5": 40702.98284141753
+     },
+     "1001": {
+      "core": 534812.5197212532,
+      "ring15": 8679.746042979777,
+      "ring5": 41544.07406615626
+     }
+    },
+    "S20": {
+     "core": 263.4263107577147,
+     "ring15": 30.389125260474955,
+     "ring5": 40.37929611633334
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 263.3019320071397,
+      "ring15": 29.86934191843032,
+      "ring5": 39.78679833965286
+     },
+     "1001": {
+      "core": 263.6001644641747,
+      "ring15": 30.948890028308735,
+      "ring5": 41.01640665792273
+     }
+    }
+   }
+  },
+  "T": {
+   "path": "D:/projPaperNew/results/head_capacity_55/eval\\gs_T_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 497383.5306397527,
+     "ring15": 5527.564350514693,
+     "ring5": 26098.270732449702
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 497158.5732374032,
+      "ring15": 5506.422284571285,
+      "ring5": 25990.74285499139
+     },
+     "1001": {
+      "core": 497684.49321259116,
+      "ring15": 5560.770940573344,
+      "ring5": 26260.477759993602
+     }
+    },
+    "S20": {
+     "core": 248.40983089689408,
+     "ring15": 15.021378750477218,
+     "ring5": 19.964450911657078
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 248.37347254922946,
+      "ring15": 14.763490147295833,
+      "ring5": 19.670006901921013
+     },
+     "1001": {
+      "core": 248.48658050317076,
+      "ring15": 15.298986210602813,
+      "ring5": 20.280898771137473
+     }
+    }
+   }
+  },
+  "F": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_F_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 480837.606425546,
+     "ring15": 13295.673483665028,
+     "ring5": 48187.452407932535
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 481005.7744782901,
+      "ring15": 13285.656561496127,
+      "ring5": 48150.11788883072
+     },
+     "1001": {
+      "core": 480774.7288981597,
+      "ring15": 13309.613032302837,
+      "ring5": 48237.37760418541
+     }
+    },
+    "S20": {
+     "core": 267.2142134401695,
+     "ring15": 173.9184316525605,
+     "ring5": 191.16961227885565
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 267.24923271702465,
+      "ring15": 173.15459537483133,
+      "ring5": 190.3613132533719
+     },
+     "1001": {
+      "core": 267.2179891776984,
+      "ring15": 174.70764314489946,
+      "ring5": 192.00779096951197
+     }
+    }
+   }
+  },
+  "P": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_P_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 523957.9362869372,
+     "ring15": 7938.298006874717,
+     "ring5": 37482.872616461165
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 523602.499884473,
+      "ring15": 7907.832603008807,
+      "ring5": 37328.2606690253
+     },
+     "1001": {
+      "core": 524422.3825121024,
+      "ring15": 7986.071120596335,
+      "ring5": 37715.93534104659
+     }
+    },
+    "S20": {
+     "core": 258.67003878877966,
+     "ring15": 21.515887563314653,
+     "ring5": 28.59173214120339
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 258.6250202914124,
+      "ring15": 21.147452621649904,
+      "ring5": 28.171440564079283
+     },
+     "1001": {
+      "core": 258.7730085142657,
+      "ring15": 21.912527431086872,
+      "ring5": 29.043495576177346
+     }
+    }
+   }
+  },
+  "Gn": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_Gn_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 519289.0270767633,
+     "ring15": 7608.021824484024,
+     "ring5": 35923.07899874654
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 518953.502230244,
+      "ring15": 7578.953097733065,
+      "ring5": 35775.349352833575
+     },
+     "1001": {
+      "core": 519728.8822545739,
+      "ring15": 7653.688104285184,
+      "ring5": 36146.03356648874
+     }
+    },
+    "S20": {
+     "core": 256.8463379495765,
+     "ring15": 20.623433545996654,
+     "ring5": 27.407275193913527
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 256.8029567855387,
+      "ring15": 20.273449124812203,
+      "ring5": 27.008968499208855
+     },
+     "1001": {
+      "core": 256.94521355160265,
+      "ring15": 21.00049595986653,
+      "ring5": 27.83578634183772
+     }
+    }
+   }
+  },
+  "Un": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_Un_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 602189.8299837294,
+     "ring15": 12675.984977290165,
+     "ring5": 60667.51633806773
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 601683.5160726982,
+      "ring15": 12558.774354174828,
+      "ring5": 60096.69373223573
+     },
+     "1001": {
+      "core": 602830.2015678444,
+      "ring15": 12814.318421397322,
+      "ring5": 61335.562408682985
+     }
+    },
+    "S20": {
+     "core": 288.9819603830093,
+     "ring15": 44.79496692978471,
+     "ring5": 59.51678276386022
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 288.80344196423357,
+      "ring15": 44.027044304478125,
+      "ring5": 58.64131557346849
+     },
+     "1001": {
+      "core": 289.23336578666965,
+      "ring15": 45.621971053291844,
+      "ring5": 60.458159338765796
+     }
+    }
+   }
+  },
+  "H": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_H_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 500307.21719763917,
+     "ring15": 18806.251018447365,
+     "ring5": 68168.24277358517
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 500515.9063198729,
+      "ring15": 18791.554559649525,
+      "ring5": 68112.86469584877
+     },
+     "1001": {
+      "core": 500247.65419509774,
+      "ring15": 18826.50163844752,
+      "ring5": 68241.4366038642
+     }
+    },
+    "S20": {
+     "core": 279.3490889330161,
+     "ring15": 245.96587183154622,
+     "ring5": 270.35032178250924
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 279.3856144959931,
+      "ring15": 244.83480258965605,
+      "ring5": 269.1519641113811
+     },
+     "1001": {
+      "core": 279.367536660323,
+      "ring15": 247.13290834390804,
+      "ring5": 271.5910093085334
+     }
+    }
+   }
+  },
+  "M": {
+   "path": "D:/projPaperNew/results/head_attribution_56\\eval\\gs_M_lin.npz",
+   "seeds": [
+    "1",
+    "1001"
+   ],
+   "na": [
+    "0004:L20:core_empty",
+    "0028:L20:core_empty",
+    "0066:L20:core_empty",
+    "0104:L20:core_empty",
+    "0141:L20:core_empty",
+    "0154:L20:core_empty",
+    "0166:L20:core_empty",
+    "0191:L20:core_empty"
+   ],
+   "metrics": {
+    "L20": {
+     "core": 228753.4619885222,
+     "ring15": 64.09930166084234,
+     "ring5": 268.5440035578283
+    },
+    "L20_per_seed": {
+     "1": {
+      "core": 228770.75918062218,
+      "ring15": 63.175215700981354,
+      "ring5": 264.1001953148424
+     },
+     "1001": {
+      "core": 228782.59092811093,
+      "ring15": 65.4679139654829,
+      "ring5": 274.8872335094098
+     }
+    },
+    "S20": {
+     "core": 136.26694704649293,
+     "ring15": 0.07556640346573582,
+     "ring5": 0.11032527610476706
+    },
+    "S20_per_seed": {
+     "1": {
+      "core": 136.28707944306498,
+      "ring15": 0.07553106870193685,
+      "ring5": 0.11026477690322911
+     },
+     "1001": {
+      "core": 136.26629307658197,
+      "ring15": 0.07560429671926319,
+      "ring5": 0.11038977907087208
+     }
+    }
+   }
+  }
+ },
+ "L20_archive_check": {
+  "archived_A_core": 582672,
+  "note": "recomputed on the 16 frames, seed mean, linear error, L20 mask"
+ }
+}

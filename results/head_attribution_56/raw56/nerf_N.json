@@ -1,0 +1,30 @@
+{
+ "host": "nerf",
+ "light": "N",
+ "mix": "full",
+ "mode": "raw",
+ "spp": 256,
+ "spp_per_batch": 64,
+ "seeds": [
+  1
+ ],
+ "seed_sequences": {
+  "1": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "frames": {
+  "0141": {
+   "group": 180.0,
+   "file": "0141",
+   "seeds": {
+    "1": {
+     "wall_s": 71.60957780000001
+    }
+   }
+  }
+ }
+}

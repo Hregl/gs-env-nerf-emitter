@@ -58,8 +58,16 @@ def lights_from_q(q, meta=None):
     EA = sum(float(q[i]) * e0[4605 + i] for i in range(13))
     EB = sum(float(q[i]) * b[4605 + i] for i in range(13))
     g = EB / EA
-    e["G"] = e0 * g
-    e["U"] = b / g
+    # §5.6 fix: scale ONLY the 13 near rows.  Scaling the whole table also
+    # rescaled the 4,591 shell rows, which silently changed the far-field
+    # light (the entire basis of the §5.5 G/U near-lamp control was wrong).
+    e["G"] = e0.clone()
+    e["G"][4605:4618] = e0[4605:4618] * g
+    e["U"] = b.clone()
+    e["U"][4605:4618] = b[4605:4618] / g
+    for tag in ("G", "U"):
+        assert torch.equal(e[tag][:4605], e0[:4605]), \
+            f"shell changed in {tag}: scaling must be near-only"
     return e, g, EA, EB
 
 
