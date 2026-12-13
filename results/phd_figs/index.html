@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>博士申请 · 研究经历图表</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --page: #f9f9f9;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e7e7e7;
+    --baseline: #c2c2c2;
+    --border: rgba(11,11,11,0.10);
+    --good-text: #006c10;
+    --series-1: #257de0;   /* blue  — primary entity */
+    --series-2: #f47230;   /* orange — second entity */
+    --series-3: #00b894;   /* aqua   — third entity */
+    --emph-bar: #257de0;
+    --deemph: #c9d4de;     /* de-emphasis fill for context bars */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1: #191919; --page: #0b0b0b;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --baseline: #474747;
+      --border: rgba(255,255,255,0.10);
+      --good-text: #53c556;
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+      --emph-bar: #338ced; --deemph: #324054;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --page: #0b0b0b;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --baseline: #474747;
+    --border: rgba(255,255,255,0.10);
+    --good-text: #53c556;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --emph-bar: #338ced; --deemph: #324054;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page); color: var(--text-primary);
+    padding: 28px; font-size: 13px; line-height: 1.5;
+  }
+  .fig {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px 20px 14px; margin: 0 auto 26px;
+    max-width: 760px;
+  }
+  .fig h2 { font-size: 14.5px; font-weight: 650; margin-bottom: 2px; }
+  .fig .sub { color: var(--text-secondary); font-size: 12px; margin-bottom: 14px; }
+  .chart { position: relative; }
+  .chart svg { display: block; }
+  svg text { font-family: inherit; }
+  .legend {
+    display: flex; gap: 18px; margin-bottom: 8px; flex-wrap: wrap;
+    color: var(--text-secondary); font-size: 12px;
+  }
+  .legend .item { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .note { color: var(--text-secondary); font-size: 11.5px; margin-top: 10px; }
+  .tbl { margin-top: 10px; border-collapse: collapse; font-size: 11.5px; }
+  .tbl th, .tbl td { text-align: right; padding: 3px 10px; border-bottom: 1px solid var(--grid); }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl thead th { color: var(--text-secondary); font-weight: 600; border-bottom: 1px solid var(--baseline); }
+  td { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="viz-root" id="root"></div>
+
+<figure class="fig">
+  <h2>图 1 · 训练质量随墙钟的变化（Teapot，GS 轨迹）</h2>
+  <div class="sub">同一原始 GS 训练轨迹上三个已保存检查点，16 个内部相机，正式 256 spp 协议。末段 70 次更新占全程 59% 墙钟，贡献了全部增益。</div>
+  <div class="legend">
+    <span class="item"><span class="swatch" style="background:var(--series-1)"></span>前景 PSNR（左轴）</span>
+    <span class="item"><span class="swatch" style="background:var(--deemph)"></span>累计墙钟（顶部刻度）</span>
+  </div>
+  <div class="chart" id="chart1"></div>
+  <p class="note">u160→u250（90 次更新，2 h 47 m）：−0.18 dB；u250→u320（70 次更新，7 h 25 m）：+3.23 dB，16/16 帧改善，四个旋转组全部为正。</p>
+</figure>
+
+<figure class="fig">
+  <h2>图 2 · 协议桥接：同一候选光的增益如何随评测口径消失</h2>
+  <div class="sub">Head 场景，同一候选光源相对原灯的配对 ΔPSNR。前两根是同一批 16 个内部相机，只换渲染协议；第三根是 §4.71 的 20 个封存新视角正式评测。</div>
+  <div class="chart" id="chart2"></div>
+  <p class="note">内部 64 spp 的 +0.46 dB 在正式 256 spp＋去噪＋官方前景评分下降为 +0.03 dB（低于 +0.10 dB 预算线），正式新视角为 −0.66 dB。64 spp 回放复现旧分数至 4.5e-7，说明旧结果在其口径内可复现，问题在于预测正式质量。</p>
+</figure>
+
+<figure class="fig">
+  <h2>图 3 · 末段单步耗时剖析与等价优化</h2>
+  <div class="sub">Teapot 0.5 分辨率阶段单步约 408 s 的组成（原位 CUDA 事件，单流），以及四元数等价替换后的单步墙钟。加速经 1677 万真实训练射线逐位一致性验证。</div>
+  <div class="chart" id="chart3"></div>
+  <p class="note">查询替换前后：整步 408→346 s（−15.2%）；一步后 SDF/基色参数变化落在原实现重复运行的自然波动带内（SDF 最大差 2.15e-5 vs 波动带 4.11e-5）。</p>
+</figure>
+
+<figure class="fig">
+  <h2>图 4 · 基色四格分解：可追回的只有全局标度</h2>
+  <div class="sub">固定 GS 几何与粗糙度、同一 lythwood 重光照，将“所存 64³ 材质资产”的空间分布与每通道均值分别替换。每格为四台相机 × 两种子的均值相对原生 GS 基线的 ΔPSNR。</div>
+  <div class="chart" id="chart4"></div>
+  <p class="note">B（仅换通道均值）是唯一优于原生的组合（+0.25 dB，4/4 相机）；换入空间分布的 C 与完整交换 D 在全部相机退化。GS 自身经同一 64³ 路径往返损失 −0.57 dB，占 C−A 的约 37%。</p>
+</figure>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+    if (parent) {
+      parent.appendChild(e);
+      if (tag === "svg") {
+        // Chrome/Edge ignore the height attribute on an svg with a viewBox
+        // when width is a percentage; set the inline style instead.
+        if (attrs && attrs.height) e.style.height = attrs.height + "px";
+      }
+    }
+    return e;
+  }
+  function css(v) { return getComputedStyle(document.getElementById("root")).getPropertyValue(v).trim(); }
+  const fmt = (x, d) => x.toFixed(d === undefined ? 1 : d);
+
+  // ---------- Fig 1: quality vs wall clock (line + emphasis) ----------
+  (function () {
+    const W = 700, H = 300, mL = 52, mR = 16, mT = 18, mB = 40;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", height: H }, document.getElementById("chart1"));
+    const pts = [ // [cumulative hours, psnr, label, sublabel]
+      [0,    26.524, "u160", "2.13 h"],        // cumulative ~ (12.50-10.21)h before u160
+      [2.79, 26.346, "u250", "+2 h 47 m"],
+      [10.21, 29.577, "u320", "+7 h 25 m"]];
+    const xMin = -0.3, xMax = 10.8, yMin = 26.0, yMax = 30.0;
+    const X = h => mL + (h - xMin) / (xMax - xMin) * (W - mL - mR);
+    const Y = p => mT + (yMax - p) / (yMax - yMin) * (H - mT - mB);
+    // gridlines
+    for (let p = 26; p <= 30; p += 1) {
+      el("line", { x1: mL, x2: W - mR, y1: Y(p), y2: Y(p), stroke: css("--grid"), "stroke-width": 1 }, svg);
+      el("text", { x: mL - 8, y: Y(p) + 4, fill: css("--text-secondary"), "font-size": 11, "text-anchor": "end" }, svg).textContent = p.toFixed(1);
+    }
+    el("text", { x: (mL + W - mR) / 2, y: H - 6, fill: css("--text-secondary"), "font-size": 11, "text-anchor": "middle" }, svg).textContent = "累计训练墙钟（小时）";
+    el("text", { x: 14, y: (mT + H - mB) / 2, fill: css("--text-secondary"), "font-size": 11, "text-anchor": "middle", transform: `rotate(-90 14 ${(mT + H - mB) / 2})` }, svg).textContent = "前景 PSNR（dB）";
+    // baseline
+    el("line", { x1: mL, x2: W - mR, y1: H - mB, y2: H - mB, stroke: css("--baseline"), "stroke-width": 1 }, svg);
+    // the flat segment in de-emphasis, the rising segment emphasized
+    el("line", { x1: X(pts[0][0]), y1: Y(pts[0][1]), x2: X(pts[1][0]), y2: Y(pts[1][1]), stroke: css("--series-1"), "stroke-width": 2, opacity: 0.45 }, svg);
+    el("line", { x1: X(pts[1][0]), y1: Y(pts[1][1]), x2: X(pts[2][0]), y2: Y(pts[2][1]), stroke: css("--series-1"), "stroke-width": 2.5 }, svg);
+    pts.forEach(p => {
+      el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 5, fill: css("--surface-1"), stroke: css("--series-1"), "stroke-width": 2 }, svg);
+      el("text", { x: X(p[0]) + (p[2] === "u320" ? -10 : 10), y: Y(p[1]) - 12, fill: css("--text-primary"), "font-size": 12.5, "font-weight": 650, "text-anchor": p[2] === "u320" ? "end" : "start" }, svg).textContent = p[2] + "  " + p[1].toFixed(2);
+    });
+    // cumulative-hours labels under the points
+    pts.forEach(p => {
+      el("text", { x: X(p[0]) + (p[2] === "u320" ? -10 : 10), y: Y(p[1]) + 16, fill: css("--text-secondary"), "font-size": 10.5, "text-anchor": p[2] === "u320" ? "end" : "start" }, svg).textContent = p[3];
+    });
+    // budget callout on the last segment
+    el("rect", { x: X(pts[1][0]), y: mT, width: X(pts[2][0]) - X(pts[1][0]), height: H - mT - mB, fill: css("--series-1"), opacity: 0.06 }, svg);
+    el("text", { x: (X(pts[1][0]) + X(pts[2][0])) / 2, y: mT + 14, fill: css("--text-secondary"), "font-size": 10.5, "text-anchor": "middle" }, svg).textContent = "末段：59% 墙钟 → +3.23 dB";
+  })();
+
+  // ---------- Fig 2: protocol bridge (3 bars, diverging about zero) ----------
+  (function () {
+    const W = 700, H = 240, mL = 150, mR = 90, mT = 14, mB = 46;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", height: H }, document.getElementById("chart2"));
+    const rows = [
+      ["内部 16 相机 · 64 spp（原口径）",  0.4598, "5"],
+      ["内部 16 相机 · 正式 256 spp＋去噪", 0.0268, "2"],
+      ["20 个封存新视角 · 正式协议",       -0.6605, "6/20 帧改善"]];
+    const vMin = -0.85, vMax = 0.55, zero = mL + (0 - vMin) / (vMax - vMin) * (W - mL - mR);
+    const bw = 30, gap = 14, rh = bw + gap;
+    const Y = i => mT + 10 + i * rh;
+    const X = v => zero + (v - 0) / (vMax - vMin) * (W - mL - mR) * 1;
+    // zero baseline + budget line
+    el("line", { x1: zero, x2: zero, y1: mT, y2: H - mB + 6, stroke: css("--baseline"), "stroke-width": 1 }, svg);
+    const xb = X(0.10);
+    el("line", { x1: xb, x2: xb, y1: mT, y2: H - mB + 6, stroke: css("--text-secondary"), "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+    el("text", { x: xb, y: H - mB + 20, fill: css("--text-secondary"), "font-size": 10.5, "text-anchor": "middle" }, svg).textContent = "+0.10 dB 预算线";
+    rows.forEach((r, i) => {
+      const v = r[1], x0 = Math.min(zero, X(v)), w = Math.abs(X(v) - zero);
+      const up = v >= 0;
+      const g = el("g", { class: "row", "data-name": r[0], "data-val": v.toFixed(4) }, svg);
+      el("rect", { x: x0, y: Y(i), width: Math.max(w, 2), height: bw, rx: 2,
+                   fill: up ? css("--series-1") : css("--series-2") }, g);
+      el("text", { x: mL - 12, y: Y(i) + bw / 2 + 4, fill: css("--text-primary"), "font-size": 12, "text-anchor": "end" }, g).textContent = r[0];
+      const val = el("text", { x: up ? X(v) + 8 : X(v) - 8, y: Y(i) + bw / 2 + 4,
+                               fill: up ? css("--good-text") : css("--series-2"), "font-size": 12.5, "font-weight": 650,
+                               "text-anchor": up ? "start" : "end" }, g);
+      val.textContent = (v >= 0 ? "+" : "") + v.toFixed(3) + " dB";
+      if (r[2]) el("text", { x: up ? X(v) + 8 : X(v) - 8, y: Y(i) + bw / 2 + 20,
+                             fill: css("--text-secondary"), "font-size": 10.5,
+                             "text-anchor": up ? "start" : "end" }, g).textContent = r[2];
+    });
+    el("text", { x: zero, y: H - 6, fill: css("--text-secondary"), "font-size": 11, "text-anchor": "middle" }, svg).textContent = "ΔPSNR（候选灯 − 原灯，配对）";
+    // delta annotations between bars
+    const ann = [["协议切换：−0.433 dB", (X(0.4598) + zero) / 2], ["视角切换：−0.687 dB", (X(0.0268) + X(-0.6605)) / 2]];
+  })();
+
+  // ---------- Fig 3: step-time breakdown (stacked) + before/after ----------
+  (function () {
+    const W = 700, H = 250, mL = 150, mR = 30, mT = 14, mB = 40;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", height: H }, document.getElementById("chart3"));
+    const rows = [
+      ["优化前（408 s/步）", [["前向查询", 288.4, "--series-1"], ["反向查询", 93.2, "--series-2"], ["其他（SDF·着色·优化器）", 26.0, "--series-3"]]],
+      ["四元数替换后（346 s/步）", [["前向查询", 200.1, "--series-1"], ["反向查询", 127.6, "--series-2"], ["其他", 18.0, "--series-3"]]]];
+    const vMax = 430, x0 = mL, xw = W - mL - mR;
+    const bw = 30, gap = 26, rh = bw + gap;
+    const Y = i => mT + 12 + i * rh;
+    rows.forEach((r, i) => {
+      let acc = 0;
+      r[1].forEach((seg, j) => {
+        const w = seg[1] / vMax * xw;
+        const g = el("g", { class: "seg", "data-name": seg[0], "data-val": seg[1].toFixed(1) + " s" }, svg);
+        // 2px surface gap between stacked segments
+        const gx = j === 0 ? 0 : 1.5;
+        el("rect", { x: x0 + acc + (j ? 0.75 : 0), y: Y(i), width: Math.max(w - (j ? 1.5 : 0), 1), height: bw, rx: 2,
+                     fill: css(seg[2]) }, g);
+        acc += w;
+      });
+      el("text", { x: mL - 12, y: Y(i) + bw / 2 + 4, fill: css("--text-primary"), "font-size": 12, "text-anchor": "end" }, svg).textContent = r[0];
+      el("text", { x: x0 + acc + 8, y: Y(i) + bw / 2 + 4, fill: css("--text-primary"), "font-size": 12.5, "font-weight": 650 }, svg).textContent = r[1].reduce((a, s) => a + s[1], 0).toFixed(0) + " s";
+    });
+    // axis
+    for (let v = 0; v <= 400; v += 100) {
+      const x = x0 + v / vMax * xw;
+      el("line", { x1: x, x2: x, y1: mT + 8, y2: Y(rows.length - 1) + bw + 6, stroke: css("--grid"), "stroke-width": 1 }, svg);
+      el("text", { x: x, y: Y(rows.length - 1) + bw + 22, fill: css("--text-secondary"), "font-size": 11, "text-anchor": "middle" }, svg).textContent = v + " s";
+    }
+    el("text", { x: (x0 + x0 + xw) / 2, y: H - 4, fill: css("--text-secondary"), "font-size": 11, "text-anchor": "middle" }, svg).textContent = "单步设备耗时组成（s）";
+    // inline legend with direct values
+    const leg = el("g", {}, svg);
+    const names = [["前向查询", "--series-1", "288→200 s"], ["反向查询", "--series-2", "93→128 s*"], ["其他", "--series-3", "26→18 s*"]];
+    names.forEach((n, j) => {
+      const lx = x0 + j * 175;
+      el("rect", { x: lx, y: mT - 4, width: 10, height: 10, rx: 2, fill: css(n[1]) }, svg);
+      el("text", { x: lx + 16, y: mT + 5, fill: css("--text-secondary"), "font-size": 11.5 }, svg).textContent = n[0] + "  " + n[2];
+    });
+  })();
+
+  // ---------- Fig 4: four-cell decomposition (diverging bars about zero) ----------
+  (function () {
+    const W = 700, H = 260, mL = 210, mR = 110, mT = 14, mB = 42;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", height: H }, document.getElementById("chart4"));
+    const rows = [
+      ["B　GS 空间分布 × NeRF 通道均值", 0.2521, "+0.25 dB", true,  "4/4 相机改善"],
+      ["C　NeRF 空间分布 × GS 均值", -1.5319, "−1.53 dB", false, "0/4"],
+      ["D　完整交换（空间 + 均值）", -1.9789, "−1.98 dB", false, "0/4"]];
+    const vMin = -2.6, vMax = 0.7;
+    const zero = mL + (0 - vMin) / (vMax - vMin) * (W - mL - mR);
+    const X = v => mL + (v - vMin) / (vMax - vMin) * (W - mL - mR);
+    const bw = 30, gap = 16, rh = bw + gap;
+    const Y = i => mT + 10 + i * rh;
+    el("line", { x1: zero, x2: zero, y1: mT, y2: H - mB + 6, stroke: css("--baseline"), "stroke-width": 1 }, svg);
+    rows.forEach((r, i) => {
+      const v = r[1], up = v >= 0;
+      const g = el("g", { class: "row", "data-name": r[0], "data-val": v.toFixed(4) }, svg);
+      el("rect", { x: Math.min(zero, X(v)), y: Y(i), width: Math.max(Math.abs(X(v) - zero), 2), height: bw, rx: 2,
+                   fill: up ? css("--series-1") : css("--series-2") }, g);
+      el("text", { x: mL - 12, y: Y(i) + bw / 2 + 4, fill: css("--text-primary"), "font-size": 12, "text-anchor": "end" }, g).textContent = r[0];
+      el("text", { x: up ? X(v) + 8 : X(v) - 8, y: Y(i) + bw / 2 + 4,
+                   fill: up ? css("--good-text") : css("--series-2"), "font-size": 12.5, "font-weight": 650,
+                   "text-anchor": up ? "start" : "end" }, g).textContent = r[2];
+      el("text", { x: up ? X(v) + 8 : X(v) - 8, y: Y(i) + bw / 2 + 19, fill: css("--text-secondary"), "font-size": 10.5,
+                   "text-anchor": up ? "start" : "end" }, g).textContent = r[4];
+    });
+    // E control reference line
+    el("line", { x1: X(-0.567), x2: X(-0.567), y1: mT, y2: H - mB + 6, stroke: css("--text-secondary"), "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+    el("text", { x: X(-0.567), y: H - mB + 18, fill: css("--text-secondary"), "font-size": 10.5, "text-anchor": "middle" }, svg).textContent = "E：GS 自身经 64³ 路径 −0.57 dB";
+    el("text", { x: zero, y: H - 6, fill: css("--text-secondary"), "font-size": 11, "text-anchor": "middle" }, svg).textContent = "ΔPSNR 相对原生 GS 基线（dB）";
+  })();
+})();
+</script>
+</body>
+</html>
