@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.exr binary
+*.vol binary
+*.hdr binary
+*.png binary
+*.npz binary
+*.pt binary
+*.ckpt binary
