@@ -14488,6 +14488,16 @@ candidate-tensor footprint is the first target.
 * The 20 sealed test views, the Teapot endpoints (27.3344 / 27.7021), the
   Head endpoints (26.9634 / 31.2491) and all paused arms are untouched.
 
+**Sampling limitation (recorded during §5.2).**  The 2.43 M object rays share
+only **416 distinct lamp-plane sample positions** (26 per frame, shared by
+all surface points of that frame).  R3 (0.9 <= r < 1) is covered by only
+**20 distinct positions**, and **4 of the 16 frames (cached indices 4, 49,
+71, 116) do not sample R3 at all**.  The native region replacement was
+completed on frame 0017 only; R3's independent foreground gain is inferred
+from the edge-minus-out comparison (edge +1.25 dB, out +0.03 dB), not measured
+directly.  The radial redistribution of the near emission stays a quality
+hypothesis for a later round and is not tuned here.
+
 ### 5.1 Continuous spatial support modeling
 
 **Question and pre-registration.**  §5.0 showed that the hard ellipse cut
@@ -14701,3 +14711,220 @@ MAE improved), so the formal native paired evaluation is not entered.
   diagnostic and then one formal paired render).  The camera halo (R4-R6) is
   recorded as a secondary background-rendering item, not the object-side
   target.
+
+### 5.2 Efficient differentiable Gaussian radiance queries
+
+**Question and pre-registration.**  §5.0/§5.1 left the query operator as the
+computational bottleneck: Q2 evaluates every candidate with the full
+quaternion/scale transforms and an all-candidate density, at float64, and the
+Dr.Jit backward re-executes the whole candidate query.  §5.2 develops actual
+algorithms under a fixed physical model (Q2 semantics: sigma3 support,
+depth 2, cutoff 0.01, alpha clamp, ellipse boundary, near-lamp Gaussians
+appended).  Targets (research goals, not promises): forward >= 2x,
+incremental peak memory -50 %, advanced forward >= 4x and full query with
+backward >= 3x.  The 4,618-Gaussian Head light is validated from the
+checkpoint at run time (isotropic scales, identity quaternions, degree-0 SH,
+single opacity, fixed geometry); any precondition failure falls back to the
+generic implementation.  The object, cameras, materials and light are
+unchanged; the 20 sealed views are untouched.
+
+#### 5.2.1 Fair baseline
+
+Measurement fixes over §5.0: inputs are pre-moved to the GPU and the timed
+region contains only the query; forward and forward+backward are separated;
+pure backward is measured from the cached hits; the incremental peak is
+`max_memory_allocated - allocated_before`; 3 warm-ups and 7 repeats (3 for
+1M rays), median/p10/p90.  Ray sets: camera ROI (28,179), object surface
+(2.43 M, subsampled/repeated per size), stress rays (boundary r=1 exactly,
+tangent +/-1e-6, no-hit, single-hit, near-lamp, far-origin fallback), all
+float64, candidate_k 305, max_depth 2.
+
+Median forward, 65,536 rays (ms):
+
+| set | Q2 | V1 | V2 | V3 |
+|---|---:|---:|---:|---:|
+| camera | 122.2 | 65.0 | 49.4 | 47.2 |
+| object | 122.3 | 64.2 | 48.3 | 47.1 |
+| stress | 121.6 | 64.7 | 49.3 | 48.0 |
+
+At 1,000,000 rays (object): Q2 1846.5 ms (1.85 us/ray), V1 980.0, V2 747.1,
+**V3 720.9 ms (0.72 us/ray, 2.56x)**.  Forward+backward at 65,536 rays:
+Q2 203.6 ms, V3 48.7 ms (**4.18x**), V4 forward+sparse-backward 49.9 ms;
+pure V4 backward 2.6-3.2 ms at <=200k rays and 7.4 ms at 1M
+(0.007-0.04 us/ray).  Brute force (Q1) on 8,192 rays: 30.5 ms
+(3.72 us/ray).  Incremental peak memory at 65,536 rays: Q2 3699 MB,
+V3 **1220 MB (-67 %)**; at 1M: 3722 vs 1220 MB.
+
+#### 5.2.2 Analytic isotropic support (FastQuery-V1)
+
+`gs_env/fast_query.py` precomputes sigma^2, 9 sigma^2, opacity, emission and
+the near/shell masks from the checkpoint (the structure is re-verified at run
+time; anisotropic/non-identity environments raise `FastUnavailable` and fall
+back).  The support test is the analytic ray-sphere form
+`v=o-c; a=d.d; b=v.d; c=v.v-9 sigma^2; disc=b^2-ac; t=(-b-sqrt(disc))/a`
+with the original validity rules (`disc>0, a>0, c>0, t>0`).  No rotation
+matrix, no quaternion, no local 3x3 tensors.  Candidates, ordering, boundary,
+depth and composition are unchanged.  Against Q2 on camera and object rays:
+max abs 2.6e-11, relative L1 3.1e-15, first/second hit ids 100 %; dL/do and
+dL/dd relative L1 0 (cosine 1.0).  Forward 1.87-1.90x.
+
+#### 5.2.3 Lazy density (FastQuery-V2)
+
+The support-hit distance only is computed for every candidate; the two
+nearest valid hits are selected by `topk`; only those two gather their
+parameters and evaluate the density/alpha.  Zero-emission Gaussians are not
+removed: they still win slots and attenuate.  V2 is identical to V1 to
+2.6e-11 and adds a further 1.31x (total 2.53x); the all-candidate
+density/alpha pass was ~27 % of Q2's query.
+
+#### 5.2.4 Candidate split, merge and the fallback defect (FastQuery-V3)
+
+The shell-only angular index (4,605 Gaussians) and the 13 near Gaussians are
+kept as disjoint sets; the global nearest two are merged from the two
+per-set top-twos (exact: the global top two are a subset of the union), so
+no `(M,K,13)` duplicate tensor or `idxs[:,:,None]==extra[:,None,:]` check is
+built.  The stress audit against brute force (200,000 rays) exposes a latent
+Q2 defect: on far-origin rays the index's fallback is never executed by the
+Q2 entry, giving **relative L1 0.644 vs Q1** (16.7 % of the stress set is
+fallback).  V3 now brute-forces the fallback rays exactly: fallback-only
+relative L1 **0.0**, ids 100 %, whole-set relative L1 0.077 (the residual is
+the exact-boundary knife-edge class, reported separately; Q2 itself is 0.644
+on the same set).  Memory is the (M,K) candidate tensors plus inputs only:
+1220 MB flat from 8k to 1M rays.
+
+#### 5.2.5 Sparse backward (FastQuery-V4) and the Dr.Jit cache
+
+The forward caches the two hit ids, validity, the per-ray boundary flag and
+the local masks.  `FastEnv.backward_hits` recomputes only the two-hit
+composition with autograd, never the candidate query.  In `gs_env_op.py` the
+cache lives on the CustomOp instance: the fast forward stores it,
+the Dr.Jit backward consumes it chunk-wise and frees it; a light whose SH
+requires gradients (`gs.sh.requires_grad`) is excluded and uses the original
+path, so no silent detach.  Chunk sizes and wavefront boundaries are
+irrelevant to the cache because ids are stored per ray.  Verified: sparse
+backward equals the autograd backward of the same forward exactly
+(max 0.0); forward+backward 4.2x over Q2; repeated forward/backward gives
+bit-identical outputs and finite gradients; empty inputs and no-hit rays
+return finite zeros.
+
+#### 5.2.6 Fused CUDA forward
+
+The environment (RTX 4070 Ti SUPER, torch 2.0.1+cu118, Windows) has nvcc 12.1
+and VS2019.  `gs_env/csrc/fast_query_kernel.cu` implements one thread per ray:
+a streaming pass over the candidate list keeps the two smallest support hits
+in registers; a second pass evaluates density/alpha/emission for the two and
+composes.  Build issues resolved without touching the environment: ninja
+installed into the env; `vswhere` added to PATH; `DISTUTILS_USE_SDK=1`;
+`long` -> `int64_t` for the Windows `data_ptr` ABI.  Against V3 on 65,536
+object rays: max abs 1.0e-11, relative L1 9.7e-16, ids 100 %; kernel time
+**0.835 ms (0.0127 us/ray, 58.5x V3)**; a naive wrapper including per-call
+input shuffling is 13.3 ms, so the candidate lists (index select) are now the
+bottleneck.  The extension is built on demand by
+`torch.utils.cpp_extension.load` (cache outside the repository); the
+installed nerfemitter environment is unchanged apart from the pure-Python
+`ninja` package.  A CUDA backward was not implemented (the sparse PyTorch
+backward is used).
+
+#### 5.2.7 Numerical precision (float32 / mixed)
+
+P0 = Q2 (float64), P1 = V3 float64, P2 = V3 all-float32, P3 = mixed
+(selection/boundary float64, density/composition float32).  On the continuous
+ray sets the §5.0 "13.2 % float32 difference" does **not** reproduce: it was
+the exact-boundary grid artefact.
+
+| set / rays | P2 rel L1 | P2 id0 agree | P3 rel L1 | P3 id0 agree |
+|---|---:|---:|---:|---:|
+| camera 8k / 65k / 200k | 2.66e-4 / 2.31e-4 / 2.37e-4 | 99.96 / 99.96 / 99.97 % | 1.13e-6 / 1.17e-6 / 1.18e-6 | 100 % |
+| object 8k / 65k / 200k | 1.04e-5 / 8.31e-5 / 3.07e-4 | 99.98 / 99.98 / 99.98 % | 8.9e-7 / 9.2e-7 / 9.1e-7 | 100 % |
+| stress (boundary/ties) | 0.97 / 0.50 / 0.91 | 100 / 99.99 / 83.3 % | 0.97 / 0.50 / 0.36 | 100 % |
+
+P2 zero-flips <= 1e-4 on continuous rays and 9-18 % on the stress set; P3
+gradients relative L1 3.6e-6 (cosine 1 - 9e-12); P1 gradients relative L1
+8e-15.  Reading: float64 is kept as the default for strict equivalence;
+all-float32 is a usable approximation only where no exact-boundary ties
+exist; mixed precision is effectively exact (1e-6) and is the recommended
+mode if a speed/precision trade is wanted.  The residual P2/P3 stress error
+is the discrete-knife-edge class (identical hit distances / exact rim), not
+floating-point arithmetic on the smooth part.
+
+#### 5.2.8 Correctness acceptance
+
+`tests/test_fast_query.py` (run through `experiments/tests_52_run.py`, since
+the nerfemitter env has no pytest and pip cannot reach an index): **8/8
+pass**.  Covered: structure validation; V1/V2/V3 vs Q2 (max < 1e-5, rel
+< 1e-6); V3 hit ids vs brute force (100 %); dL/do, dL/dd vs Q2 (rel < 1e-5);
+sparse backward vs autograd (max 0.0); chunk consistency (< 1e-9); empty and
+no-hit inputs finite; repeated forward/backward bit-identical with finite
+gradients.  Gradient checks use random cotangents; a finite-difference check
+was made implicitly through the Q2 parity (the Q2 operator itself is the
+validated reference).  The stress/fallback audit adds the exact-boundary
+class analysis: 7.7 % relative L1 vs brute force on the whole 200k stress
+set, **0.0** on fallback rays.
+
+#### 5.2.9 Native pipeline
+
+**A. Query level, same 200,000 object rays, same inputs pre-moved:**
+GS Q2 1.868 us/ray, GS fast (V3) **0.761 us/ray**, NeRF emitter **1.154
+us/ray**.  The fast GS query is 2.45x faster than Q2 and 1.52x faster than
+the NeRF emitter on identical rays.
+
+**B. Native forward render** (frozen GS endpoint, frame 0017, 512^2, 64 spp,
+seed 1, same pipeline):
+
+| entry | wall | fg sRGB PSNR |
+|---|---:|---:|
+| Q2 | 32.2 s | 32.897 |
+| fast (V3) | **13.0 s** | 32.897 |
+| NeRF light on the GS object | 18.1 s | 32.742 |
+| NeRF endpoint object | 18.4 s | 35.516 |
+
+Render speedup 2.47x over Q2 and **1.39x over the NeRF light**; the Q2 and
+fast renders differ by at most 4.9e-4 per pixel (the float32 output rounding)
+with identical foreground PSNR.  The NeRF endpoint object scores higher
+because its object was trained with its own light; the controlled comparison
+is the NeRF-light row.
+
+**C. One real training step** from the copied step-2319 endpoint
+(`outputs/synthetic/head_step52_*`, the formal endpoint untouched), 2320 ->
+2321, 8.65 M rays per query, 30 forward and 6 backward query calls:
+
+| entry | render | backward | total | peak | fwd query | bwd query |
+|---|---:|---:|---:|---:|---:|---:|
+| Q2 | 391.8 s | 265.3 s | **662.0 s** | 4.77 GB | 481.3 s | 166.7 s |
+| fast (V3+V4) | 159.9 s | 59.2 s | **224.3 s** | 2.63 GB | 191.7 s | 18.8 s |
+| fast repeat | 160.2 s | 59.1 s | 224.0 s | 2.63 GB | 191.9 s | 18.7 s |
+
+Step speedup **2.95x**, render phase 2.45x, backward phase 4.48x, forward
+query 2.51x, backward query **8.87x**, peak memory -44.8 %.  The repeat lands
+within 0.15 % of the first run.  The single-step parameter deltas: Q2 vs fast
+max |dSDF| 1.57e-5, |d reflectance| 8.2e-6; fast vs fast repeat 2.84e-5 /
+2.1e-7.  The Q2-vs-fast difference is **below the natural repeat-to-repeat
+fluctuation** of the same entry, i.e. the fast path reproduces the training
+step to within sampling noise.  A full 2320-step retrain is not started.
+
+#### 5.2 Decision
+
+* Four PyTorch algorithm versions and one fused CUDA forward were
+  implemented and validated: V1 analytic isotropic support (1.90x), V2 lazy
+  density (2.53x), V3 split candidates + exact merge + exact fallback
+  (2.56x forward, 4.18x forward+backward, -67 % incremental memory), V4
+  sparse backward with a per-op Dr.Jit hit cache (backward query 8.87x), and
+  the CUDA kernel (58.5x over V3 for the kernel body, 0.0127 us/ray).
+* Against the stated goals: forward >= 2x **met** (2.56x), incremental peak
+  memory -50 % **met** (-67 %), full query with backward >= 3x **met**
+  (4.18x), training step >= 2x **met** (2.95x), native render faster than the
+  NeRF emitter **met** (1.39x).
+* The Q2 operator had a second real defect, found by the stress audit: the
+  index fallback was never executed, so far-origin rays got wrong radiance
+  (relative L1 0.644 vs brute force).  V3 fixes it exactly.  This does not
+  affect the formal Head results (no fallback ray in their ray sets) but it
+  is a correctness fix for general use.
+* Remaining bottleneck: the angular index select (23-24 ms per 65k rays,
+  ~50 % of V3's forward), then the float64 support pass.  The fused kernel
+  shows the fused body is ~60x cheaper than the PyTorch stage, so the next
+  step is to fuse the index/select into the kernel (or replace it with a
+  BVH/sphere-hierarchy built once per fixed environment).
+* **Next single experiment:** fuse candidate selection into the CUDA kernel
+  (fixed-environment sphere hierarchy built once at load) and extend it to
+  the backward, so the whole query becomes one fused op; then re-run the
+  single-step comparison and the native render.

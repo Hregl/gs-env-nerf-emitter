@@ -131,7 +131,34 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
             # wavefronts (index.select alone allocates (m, candidate_k) int64),
             # so the query is evaluated in bounded ray chunks and concatenated.
             _FCH = int(os.environ.get("GS_OP_FORWARD_CHUNK", "65536"))
-            if o.shape[0] > _FCH:
+            # §5.2 fast isotropic path (see gs_env/fast_query.py).  Only used
+            # when the entry requests it, an index exists and the light is
+            # frozen; otherwise the original query runs unchanged.
+            _fast_env = None
+            if (os.environ.get("GS_FAST_QUERY", "0") == "1" and index is not None
+                    and not gs.sh.requires_grad and not _probe):
+                try:
+                    from gs_env import fast_query as _fq
+                    _fast_env = _fq.get_fast(gs, index)
+                except Exception as _fe:
+                    print("[gsfast] unavailable:", repr(_fe)[:200], flush=True)
+                    _fast_env = None
+            if _fast_env is not None:
+                _fmode = os.environ.get("GS_FAST_MODE", "v3")
+                _outs = []
+                _auxs = []
+                for _st in range(0, o.shape[0], _FCH):
+                    _en = min(_st + _FCH, o.shape[0])
+                    _L, _aux = _fast_env.forward(o[_st:_en], d[_st:_en], cfg, mode=_fmode)
+                    _outs.append(_L.float())
+                    _auxs.append({k: _aux[k] for k in ("ids", "valid", "keep", "local")})
+                self.res_torch = torch.cat(_outs, 0) if len(_outs) > 1 else _outs[0]
+                self._fast_env = _fast_env
+                self._fast_aux = {k: torch.cat([a[k] for a in _auxs], 0)
+                                  for k in ("ids", "valid", "keep", "local")}
+                self._fast_o = o.detach()
+                self._fast_d = d.detach()
+            elif o.shape[0] > _FCH:
                 _outs = []
                 for _st in range(0, o.shape[0], _FCH):
                     _en = min(_st + _FCH, o.shape[0])
@@ -186,6 +213,32 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                             {"chunk": _CH_ev,
                              "chunks": (int(o.shape[0]) + _CH_ev - 1) // _CH_ev,
                              "sh_req": bool(gs.sh.requires_grad)})
+            # §5.2 sparse backward: when the forward used the fast path, the
+            # hit ids are cached on this op instance; recompute only the two
+            # selected hits instead of the full candidate query.
+            if (getattr(self, "_fast_env", None) is not None
+                    and getattr(self, "_fast_aux", None) is not None):
+                _fe = self._fast_env
+                _CHf = int(os.environ.get("GS_OP_BACKWARD_CHUNK", "32768"))
+                go = torch.zeros_like(o)
+                gd = torch.zeros_like(d)
+                for _st in range(0, o.shape[0], _CHf):
+                    _en = min(_st + _CHf, o.shape[0])
+                    _aux = {k: self._fast_aux[k][_st:_en]
+                            for k in ("ids", "valid", "keep", "local")}
+                    with torch.enable_grad():
+                        _go, _gd = _fe.backward_hits(o[_st:_en], d[_st:_en],
+                                                     grad_out[_st:_en], _aux, cfg)
+                    if _go is not None:
+                        go[_st:_en] = _go
+                    if _gd is not None:
+                        gd[_st:_en] = _gd
+                self.set_grad_in('args', (torch_to_drjit(go.t().contiguous()),
+                                          torch_to_drjit(gd.t().contiguous())))
+                self._fast_aux = None
+                self._fast_env = None
+                _ev_finish(_ev)
+                return
             from gs_env.query import query, query_indexed
             _trace_b = os.environ.get("GS_TRACE") == "1"
             if _trace_b:

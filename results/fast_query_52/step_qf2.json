@@ -1,0 +1,92 @@
+{
+ "q2": "D:/projPaperNew/third_party/nerf-emitter-main\\outputs\\synthetic\\head_step52_q2\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002320.ckpt",
+ "fast2": "D:/projPaperNew/third_party/nerf-emitter-main\\outputs\\synthetic\\head_step52_fast2\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002320.ckpt",
+ "top": [
+  {
+   "key": "SamplingIntegrator.sdf.data",
+   "max": 2.8288806788623333e-05,
+   "mean": 7.696695503156548e-10,
+   "n": 16777216,
+   "ref_abs_max": 0.6869211196899414
+  },
+  {
+   "key": "diffuse-bsdf.reflectance.volume.data",
+   "max": 8.165836334228516e-06,
+   "mean": 6.7650572643795925e-12,
+   "n": 50331648,
+   "ref_abs_max": 1.0
+  },
+  {
+   "key": "vmf.position",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 192,
+   "ref_abs_max": 1.3829751014709473
+  },
+  {
+   "key": "vmf.weight",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 64,
+   "ref_abs_max": 0.17316512763500214
+  },
+  {
+   "key": "vmf.std",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 64,
+   "ref_abs_max": 0.030383985489606857
+  },
+  {
+   "key": "seed",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 1,
+   "ref_abs_max": 2773440.0
+  },
+  {
+   "key": "datamanager.rotater.torch_gl2mi",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 16,
+   "ref_abs_max": 1.5001499652862549
+  },
+  {
+   "key": "datamanager.rotater.torch_mi2gl",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 16,
+   "ref_abs_max": 1.0
+  },
+  {
+   "key": "datamanager.rotater.torch_transforms",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 64,
+   "ref_abs_max": 1.0
+  },
+  {
+   "key": "datamanager.rotater.center",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 3,
+   "ref_abs_max": 0.0
+  },
+  {
+   "key": "datamanager.rotater.radius",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 1,
+   "ref_abs_max": 0.5772925615310669
+  },
+  {
+   "key": "_model.rotater.torch_gl2mi",
+   "max": 0.0,
+   "mean": 0.0,
+   "n": 16,
+   "ref_abs_max": 1.5001499652862549
+  }
+ ],
+ "n_tensors": 65,
+ "global_max": 2.8288806788623333e-05
+}
