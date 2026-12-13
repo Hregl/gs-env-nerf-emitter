@@ -15211,3 +15211,227 @@ budget: the radial redistribution of the near-lamp emission at the inner rim
 the formal 256-spp protocol, followed - if it qualifies - by one 2320-step
 retrain whose wall time drops from ~12.5 h to ~1.6 h (extrapolated from the
 10.4x step speedup; explicitly an estimate, not a measurement).
+
+*Erratum (recorded in §5.4.6): the four-frame render means, the direction-index
+statistics, the index build time and the one-step Delta-theta wording in this
+section are corrected there; the raw JSON is unchanged.*
+
+### 5.4 Energy-preserving near-field Gaussian emission redistribution
+
+**Hypothesis (single, pre-registered).**  With geometry, absorption and the
+total near-lamp radiance integral fixed, moving part of the emission from the
+two short-axis ends to the currently dark centre Gaussian lowers the
+training-side foreground error of both frozen objects.  beta = 0.5, D =
+{4610, 4614}, centre = 4612, H = {4607, 4611, 4613}; only the DC emission of
+the near rows changes.  No retraining, no sealed views, no change to the
+formal endpoints.
+
+#### 5.4.0 Candidate validation
+
+* SHA256 of the light, both endpoint checkpoints and the eval config recorded
+  before the round and re-checked afterwards (unchanged).
+* The near rows were identified from geometry, not row numbers: projecting
+  each centre onto the ellipse local basis gives centre 4612 at (0, 0), the
+  short-axis ends at Y/b = -1 / +1 (4610, 4614), and exactly five rows with
+  non-zero linear RGB (4607, 4610, 4611, 4613, 4614); all other rows are
+  exactly zero (no floating-point residue column).
+* Cache policy: `get_shell` keys on `centers.data_ptr()`, so an in-place SH
+  edit could keep the old packed emission.  Every candidate is loaded into a
+  fresh `GaussianEnv` with `_shell_cuda` / `_fast` cleared; the recovery test
+  below runs exactly that path.  No live CustomOp was ever modified.
+* **A -> C -> A recovery** on 60,000 continuous object rays (a fresh env per
+  load, same rays): A and A (reloaded) are **bit-identical** (max 0, rel L1 0,
+  hit ids 100 %); under C 7.7 % of the rays change, hits are unchanged, and
+  the 1,152 rays whose first hit is the centre rise from 93.3 to 765.3
+  (8.2x).  Against the independent brute force the shell path gives rel L1
+  1.7e-15 under A and 1.7e-15 under C (a Deployed rebuilt from the C light),
+  so the switch is exact and the cache is fresh.
+* The §5.0 origin equal-area check on the real checkpoint reproduces the
+  reference: K=2 41.84 % / 507.70 (ref 41.743 / 508.295), K=4 8.06 / 533.06
+  (8.050 / 533.521), K=8 0.81 / 540.33 (0.806 / 540.764), K=13 0.81 / 540.39
+  (0.806 / 540.825).
+* **External pilot reproduced.**  `Head_5_4/head54_pilot.py --repo` was run
+  and compared field-by-field with its shipped `pilot54.json`: **0
+  differences** (5 seeds x 100,000 rays).  Its geometric results: baseline
+  radial [0.5167, 0.3188, 0.1645]; the centre's response is **99.87 % R1**
+  (origin probe) and 86.9 % R1 on the 64-sphere probe; the frozen-energy
+  ratio is 1.000 (origin) and 0.9498 (sphere_64, i.e. an origin-normalised
+  match does not preserve the integral on a different probe set).  The pilot
+  uses the §4.69-era rows and luminance only and is a diagnostic, not a
+  deployed parameter.
+
+#### 5.4.1 Integral calibration
+
+Calibration set: 32 frames, 8 per rotation group at the midpoints of the
+sorted octiles of the 164 non-internal frames; 256 visible GS-object surface
+origins per frame; stratified equal-area samples over R1/R2/R3 (r^2 uniform,
+independent per origin and seed).  Two perturbation seeds; the per-frame
+estimate doubles the per-band count until the two seeds agree to 0.5 %
+(64 -> 512).  **13 of 32 frames converged at 512; the rest ended at
+0.50-0.73 %** and are marked unconverged (`q_calib_gs.json`), which bounds the
+integral uncertainty at ~0.5-0.7 %.
+
+Per-row response q_j (luminance-solid-angle integral) and its radial split:
+
+| row | q_j | R1 share | R2 | R3 |
+|---|---:|---:|---:|---:|
+| 4612 (centre) | 1.893e-4 | **0.966** | 0.033 | 0.001 |
+| 4610 (end) | 1.053e-4 | 0.343 | 0.399 | 0.258 |
+| 4614 (end) | 1.005e-4 | 0.331 | 0.405 | 0.264 |
+| 4607 | 1.949e-4 | 0.620 | 0.266 | 0.114 |
+| 4611 | 2.039e-4 | 0.641 | 0.251 | 0.108 |
+| 4613 | 1.990e-4 | 0.634 | 0.256 | 0.110 |
+
+Band totals R1/R2/R3 = 0.4971 / 0.3182 / 0.1847.  The centre is far more
+core-selective than the short-axis ends (0.966 vs 0.33-0.34 in R1), so the
+premise of the hypothesis holds.  E = sum_j q_j e_j under A is
+[1.229156, 1.222016, 0.613030].
+
+#### 5.4.2 The four lights
+
+| light | operation | e(4607) | e(4610) | e(4611) | e(4612) | e(4613) | e(4614) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A | base | 165.2 | 2088.4 | 2231.8 | 0 | 1551.9 | 2129.9 |
+| B | D x 0.5 | 165.2 | 1044.2 | 2231.8 | 0 | 1551.9 | 1064.9 |
+| C | B + M/q_c on 4612 | 165.2 | 1044.2 | 2231.8 | **1145.8** | 1551.9 | 1064.9 |
+| L | B + H x 1.273 | 210.2 | 1044.2 | 2840.4 | 0 | 1975.1 | 1064.9 |
+
+M = beta * sum_{j in D} q_j e_j = [0.2169, 0.2159, 0.1085]; the centre
+receives M/q_c = [1145.8, 1140.6, 573.2]; the H scale is
+[1.2727, 1.2732, 1.2740].  The write-back (e -> sh_dc -> reload) changes e by
+at most 5.9e-5 (relative ~3e-8).
+
+Energy checks (relative deviation of the calibrated integral per channel):
+
+| set | B | C | L |
+|---|---:|---:|---:|
+| calibration (32 frames, q_calib) | 1.76e-1 | **3.5e-9** | **1.4e-8** |
+| GS object, 16 internal frames | 1.75e-1 | 2.46e-3 | 2.46e-3 |
+| NeRF object, 16 internal frames | 1.75e-1 | 2.47e-3 | 2.63e-3 |
+
+C and L preserve the near-lamp integral to 1e-8 on the fitting set and to
+0.25 % on the independent frames (bar: 1 %); the residual is the q_c
+uncertainty.  B removes 17.6 % of the integral by design.
+
+#### 5.4.3 Formal 256-spp evaluation
+
+2 frozen objects (GS endpoint, NeRF endpoint with the same GS lights) x 4
+lights x 16 internal frames x start seeds 1 / 1001 = **256 scored images**;
+512^2, 256 spp, spp_per_batch 64 (seed sequences 1-4 and 1001-1004), box
+filter, one plain OptiX denoise, eval_use_mask, the official
+`get_image_metrics_and_images` on a cloned batch, plus the foreground sRGB
+MAE.  LPIPS is not available in this metric path and is reported as missing.
+The un-denoised linear RGB and the denoised images are kept locally.
+
+| host | light | PSNR | fg PSNR | fg MAE | SSIM |
+|---|---|---:|---:|---:|---:|
+| GS object | A | 30.8115 | 30.4828 | 0.02073 | 0.98300 |
+| | B | 30.8498 | 30.5220 | 0.02085 | 0.98347 |
+| | C | 30.8431 | 30.5155 | 0.02059 | 0.98255 |
+| | L | 30.7737 | 30.4468 | 0.02087 | 0.98280 |
+| NeRF object | A | 29.4595 | 29.0604 | 0.02997 | 0.98361 |
+| | B | **29.9287** | 29.5078 | 0.02751 | 0.98413 |
+| | C | 29.5066 | 29.1069 | 0.02968 | 0.98300 |
+| | L | 29.4197 | 29.0229 | 0.03007 | 0.98325 |
+
+Paired per-frame deltas (seed-averaged; descriptive 95 % interval from 10,000
+resamples of frames within rotation groups):
+
+| pair | GS object | seeds 1 / 1001 | NeRF object | seeds 1 / 1001 |
+|---|---:|---:|---:|---:|
+| C - A | +0.0317 [+0.008, +0.057] (10 up / 6 down) | +0.026 / +0.037 | +0.0471 [+0.024, +0.073] (11 / 5) | +0.055 / +0.039 |
+| B - A | +0.0401 [-0.370, +0.447] (8 / 8) | +0.031 / +0.045 | **+0.4698** [+0.162, +0.778] (13 / 3) | +0.474 / +0.465 |
+| L - A | -0.0381 [-0.060, -0.018] (1 / 15) | -0.038 / -0.038 | -0.0399 (3 / 13) | -0.040 / -0.040 |
+| C - B | -0.0084 [-0.417, +0.415] (10 / 6) | | **-0.4227** [-0.737, -0.114] (3 / 13) | |
+| C - L | +0.0697 [+0.034, +0.110] (14 / 2) | +0.069 / +0.070 | +0.0871 [+0.057, +0.118] (16 / 0) | +0.087 / +0.087 |
+
+Worst C-A frames: GS 0091 -0.043, 0116 -0.041, 0054 -0.022 dB; NeRF 0078
+-0.015, 0128 -0.014 dB.  Best: GS 0104 +0.126, 0191 +0.111, 0004 +0.109;
+NeRF 0104 +0.144, 0004 +0.118, 0191 +0.115.
+
+Lamp-visible / hidden split (C-A, seed mean): GS -0.007 / +0.070 dB;
+NeRF +0.016 / +0.078 dB.  B-A: GS +0.011 / +0.066; NeRF +0.450 / +0.488.
+
+Rotation groups (foreground PSNR): GS A 30.72/30.19/32.14/30.20 for
+0/90/180/270 deg, B 31.23/30.26/30.93/30.98, C 30.76/30.19/32.16/30.27; NeRF
+A 27.11/30.02/33.76/26.95, B 28.04/30.52/33.15/28.01, C 27.18/30.06/33.79/27.00.
+B is the only light that improves some groups by half a decibel, and it also
+destroys others (GS 180: -1.21 dB).
+
+Lamp-region linear luminance MSE (identical on both hosts; un-denoised
+images; core = observed background luminance > 20, rings = 5 / 15 px
+dilations):
+
+| light | core | ring 15 | ring 5 |
+|---|---:|---:|---:|
+| A | 582,672 | 11,190 | 52,823 |
+| B | 534,102 (-8.3 %) | 8,506 (-24.0 %) | 40,703 (-23.0 %) |
+| C | **491,907 (-15.6 %)** | **10,651 (-4.8 %)** | **49,377 (-6.5 %)** |
+| L | 618,809 (+6.2 %) | 13,157 (+17.6 %) | 63,131 (+19.5 %) |
+
+C improves the lamp's own appearance (core -15.6 %) while L degrades it and
+fails the <= 2 % core/ring rule (core +6.2 %).
+
+#### 5.4.4 Decision (locked rules)
+
+1. **C - A >= +0.20 dB on each object and each seed: FAILS.**  +0.032 dB (GS)
+   and +0.047 dB (NeRF), both seeds positive but an order of magnitude below
+   the bar; MAE moves in the right direction (-1.4e-4 / -2.9e-4).
+2. Energy and lamp-region checks: **PASS** (0.25 % integral deviation, core
+   -15.6 %, ring -4.8 %).
+3. Attribution to the centre emission: **FAILS.**  C beats L on both objects
+   (+0.070 / +0.087 dB) but does not beat the dimming control B: it ties on
+   the GS object (-0.008 dB) and loses by 0.42 dB on the NeRF object, where B
+   alone is +0.47 dB.  The surviving explanation is dimming, not
+   redistribution.
+
+**Result: the centre-relighting transfer is rejected.**  It changes the
+radial distribution exactly as designed, preserves the integral, improves the
+lamp's own core appearance, and still does not improve the foreground beyond
+the dimming control; on the NeRF object it undoes most of B's gain.  Per the
+pre-registered rule, this specific transfer scheme ends here; no retraining
+is started, beta is not re-searched and the 64-spp path is not reopened.  The
+result does not extend to "all 13 rows are representationally useless": H-row
+redistribution (L) is also negative, and the only positive control is
+dimming, which itself is unbalanced across rotation groups.
+
+The camera-side / object-side separation of §5.1-§5.3 persists: the largest
+background improvement (C, core -15.6 %) coexists with the smallest
+foreground effect.
+
+#### 5.4.5 Cost
+
+256 formal images at 256 spp + denoise took 1.81-1.87 s per image
+(58 s per light-host, 465 s of rendering) on the §5.3 shell backend; the same
+protocol on the V3 operator would cost ~52 s per image (extrapolated from the
+64-spp 13 s), so this evaluation was only affordable after §5.3.  Peak memory
+unchanged from §5.3 (2.2 GB step / 6 MB query).
+
+#### 5.4.6 §5.3 archive errata (independent of the main experiment)
+
+* `render_summary.json` mixed 0017 into the means.  Recomputed on the common
+  four frames with both seeds: **shell 0.57281 s, V3 16.67944 s, NeRF light
+  18.26957 s; ratios 29.12x / 31.89x**.  0017 separately: V3 13.2176 s,
+  shell 0.5564 s (23.8x).
+* Index statistics: exit index 128x64 k_bin 22, mean **18.3699**, max 22;
+  the direction index control is k_bin 337, mean **325.0933**, max 337 (the
+  §5.3 text's "~219 / 379" was a stale build and is corrected).  The 1M 152x
+  is the complete forward query versus V3; the exit-over-direction ratio at
+  1M is 4.78x.
+* Index build: **4.42 s** (`shell_index.json`) and **4.61 s**
+  (`cuda_shell.json`) — the §5.3 text's "0.09 s" was wrong.  Distinguish the
+  index table (0.72 MB), the retained dense keep tensor, the query
+  incremental peak (6.0 MB) and the process peak.
+* The NeRF query timing (1.154 us/ray) is at 200,000 rays.  Forward and
+  forward+backward medians are separately measured and must not be
+  subtracted to obtain a "pure backward" number.
+* `validation.json` totals **1,600,000 inputs**, but the camera and object
+  classes repeat the unique ray sets (28,179 camera rays; object rays
+  subsampled from 2,428,322) to reach the requested counts; the exact-ellipse
+  stress class is reported separately and is not bit-identical.
+* One-step comparison as Delta-theta = theta(2320) - theta(2319), float64:
+  V3 vs V3-repeat SDF rel L1 2.4e-5 (cosine 0.9999997), shell vs V3 3.5e-5
+  (cosine 0.9999993), shell vs V3-repeat 3.2e-5.  The shell update is
+  therefore of the same order as the repeat-to-repeat band (1.5x its L1), not
+  strictly inside it; the §5.3 "within the band" wording is softened.  The
+  22.01 s figure is one continuation step at mi_step 320.
