@@ -1,0 +1,24 @@
+{
+ "n": 224,
+ "obs_mean": 267.3911992166173,
+ "K2": {
+  "model_boundary_mean": 0.0,
+  "model_no_boundary_mean": 321.2659436837478,
+  "obs_mean": 267.3911992166173,
+  "mae_boundary": 267.3911992166173,
+  "mae_no_boundary": 453.4140834688342,
+  "obs_bright_frac": 0.3080357142857143,
+  "model_boundary_bright_frac": 0.0,
+  "model_no_boundary_bright_frac": 0.32589285714285715
+ },
+ "K13": {
+  "model_boundary_mean": 0.07668095154051488,
+  "model_no_boundary_mean": 393.8183915611444,
+  "obs_mean": 267.3911992166173,
+  "mae_boundary": 267.34066134507685,
+  "mae_no_boundary": 503.1456555609523,
+  "obs_bright_frac": 0.3080357142857143,
+  "model_boundary_bright_frac": 0.0,
+  "model_no_boundary_bright_frac": 0.45089285714285715
+ }
+}

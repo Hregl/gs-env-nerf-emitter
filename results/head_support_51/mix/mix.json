@@ -1,0 +1,67 @@
+{
+ "modes": {
+  "0017|base_q2|1": {
+   "fg_psnr": 32.897,
+   "fg_mae": 0.01445
+  },
+  "0017|base_q2|2": {
+   "fg_psnr": 32.956,
+   "fg_mae": 0.01443
+  },
+  "0017|full_nerf|1": {
+   "fg_psnr": 32.742,
+   "fg_mae": 0.01678
+  },
+  "0017|full_nerf|2": {
+   "fg_psnr": 32.686,
+   "fg_mae": 0.01696
+  },
+  "0017|core_nerf|1": {
+   "fg_psnr": 33.64,
+   "fg_mae": 0.01411
+  },
+  "0017|core_nerf|2": {
+   "fg_psnr": 33.45,
+   "fg_mae": 0.01419
+  },
+  "0017|edge_nerf|1": {
+   "fg_psnr": 34.145,
+   "fg_mae": 0.01341
+  },
+  "0017|edge_nerf|2": {
+   "fg_psnr": 34.213,
+   "fg_mae": 0.0135
+  },
+  "0017|out_nerf|1": {
+   "fg_psnr": 32.962,
+   "fg_mae": 0.01428
+  },
+  "0017|out_nerf|2": {
+   "fg_psnr": 32.946,
+   "fg_mae": 0.01433
+  }
+ },
+ "summary": {
+  "base_q2": {
+   "fg_psnr": 32.926500000000004,
+   "n": 2
+  },
+  "full_nerf": {
+   "fg_psnr": 32.714,
+   "n": 2
+  },
+  "core_nerf": {
+   "fg_psnr": 33.545,
+   "n": 2
+  },
+  "edge_nerf": {
+   "fg_psnr": 34.179,
+   "n": 2
+  },
+  "out_nerf": {
+   "fg_psnr": 32.954,
+   "n": 2
+  }
+ },
+ "note": "frame 0017 complete (2 seeds); 0185 stopped after the attribution was established"
+}

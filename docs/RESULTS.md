@@ -14229,3 +14229,475 @@ additive.  Four diagnostic cameras only; formal Teapot scores remain
   training observations alone.  The absolute base/light split cannot be
   independently pinned from this capture; reopening it requires a reference
   measurement recorded with the linear images (§4.38).
+
+## Round 5 — Gaussian Emitter Representation and Acceleration
+
+### 5.0 Gaussian compositing truncation and near-field visibility
+
+**Question and pre-registration.**  The Head GS capture light (4,605 shell +
+13 near-lamp Gaussians at r=0.757, 5 of them emissive, opacity 0.95) is
+evaluated at depth K=2.  Three hypotheses were pre-registered: **H1** the
+depth-2 cap truncates valid emission; **H2** the 8 zero-emission near
+Gaussians occupy slots and attenuate (unintended occlusion); **H3** the
+§4.49 ellipse rule zeroes emission only after ordering, so outside-ellipse
+rays keep absorption without emission.  The angular index's conservativeness
+was checked alongside.  Decision rules (locked): A, a depth/visibility
+candidate improves both frozen objects under the formal protocol (+0.2 dB,
+two seeds, no group regression) -> §5.1 adaptive near/far compositing; B,
+operator effects are real but do not explain the quality gap -> stop depth,
+move to near-lamp geometry/opacity; C, an implementation defect exists ->
+fix it, keep the original results and build a strict paired comparison; D,
+truncation is small or non-beneficial -> close and move to a new near-field
+representation.
+
+#### 5.0.1 Independent geometry diagnosis (reference reproduction)
+
+A NumPy re-implementation of the deployed rules (sigma3 support hit, peak
+density, alpha clamp 0.9999, nearest-hit order, cutoff 0.01, depth K, §4.49
+boundary) was written from the specification, not from `gs_env.query`.
+100,000 equal-area samples of the locked ellipse are shot from the GL origin;
+rays composite the 13 near Gaussians only (the reference protocol).  Five
+sampling seeds:
+
+| K | zero-radiance rays (ref 41.743 / 8.050 / 0.806 / 0.806 %) | mean luminance (ref 508.295 / 533.521 / 540.764 / 540.825) |
+|---|---:|---:|
+| 2 | 41.55-41.84 % | 507.7-514.9 |
+| 4 | 7.94-8.06 % | 533.1-540.4 |
+| 8 | 0.755-0.811 % | 540.3-547.7 |
+| 13 | 0.755-0.811 % | 540.4-547.7 |
+
+The external numbers are reproduced within sampling noise (binomial SE 0.16 %
+at K=2 and 0.009 % at K=8; mean SE ~2).  The independent NumPy compositor and
+the PyTorch query agree to 4.5e-13 max / 2e-17 relative on the near set.  The
+K profile (seed 0, 100k): zero fraction 60.9 / 41.8 / 26.9 / 8.1 / 0.8 % and
+mean 447.7 / 507.7 / 526.3 / 533.1 / 540.3 for K = 1 / 2 / 3 / 4 / 8; the
+near-lamp radiance is converged by K=8 (K=13 changes the mean by 0.06).
+Classes at K=2: 41.0 % of rays are zero at K=2 but lit at K=13, 0.81 % are
+zero at every depth, 46.7 % change by >1 %; the truncated energy is **6.05 %**
+of the near-lamp total.  The first hit is a zero-emission Gaussian for
+**61 %** of rays.
+
+#### 5.0.2 Query operator audit (Q0 / Q1 / Q2)
+
+Three operators on identical rays: **Q0** the deployed bounded entry (angular
+index + §4.49 patch, imported from `tools/head_gs_bounded_eval.py`); **Q1**
+brute force over all 4,618 Gaussians with the same support/order/boundary/
+depth; **Q2** the far field from the index with all 13 near Gaussians
+appended to every candidate set and de-duplicated.  Ray sets: 20k ellipse
+probes; 11,119 §4.65 camera lamp-face rays; 50k object-surface rays from the
+regenerated §4.65 grid (160k for the NeRF diagnostic).
+
+| ray set | candidate miss (of valid) | rays with a miss | first hit missing | Q0 vs Q1 radiance MAE | Q2 vs Q1 |
+|---|---:|---:|---:|---:|---:|
+| ellipse | 0 | 0 | 0 | **0** (first/second ID 1.0; dL/do, dL/dd 0) | 0 |
+| camera lamp face | 1.73 % | 9.99 % | **6.77 %** (second 5.26 %) | **27.86** (rel L1 5.9 %, max 2000) | **0** |
+| object surface | 0 | 0 | 0 | 0 on non-boundary rays | 0 |
+
+**Finding (implementation defect, category C).**  `AngularIndex` builds every
+Gaussian's cone as `asin((B + s) / R)` with the **global environment radius
+R = 1.5**, not the Gaussian's own radius.  The 13 near Gaussians sit at
+r = 0.757, where the conservative cone is `asin((B + s) / r)`; the deployed
+24.68° cone is too small.  The pipeline contains a mixed-index branch that
+appends the near Gaussians to every bin, but it keys on `meta['n_far']` /
+`meta['n_near']`, while the Head light stores `n_shell` / `n_local`, so the
+branch **never activates**.  Consequences are confined to rays whose origin
+is far from the scene centre relative to the lamp: camera-side lamp rays
+(6.8 % of their first hits) and the light fit that used them.  Object-surface
+rays are unaffected (origins <= 0.41; zero misses, Q0 == Q1 exactly on all
+non-boundary rays), so the formal Head endpoints, §4.63's frozen-object
+swap and the GS-vs-NeRF conclusions are unaffected on the object side.  A
+second latent defect: the bounded entry ignores the index's fallback flag
+and never brute-forces far-origin rays (fallback is 0 on today's sets, so it
+does not bite yet).
+
+Boundary ties: four of the 37 lamp-grid points have `gx^2 + gy^2 = 1`
+exactly; rays through them flip between inside and outside with float
+rounding (13.7 % of object rays within 1e-3 of the rim, MAE 105 between Q0
+and Q1).  This is a numerical knife-edge of the §4.49 rule on exact-boundary
+rays, not a candidate miss.  A corrected entry that appends the near
+Gaussians is kept at `tools/head_gs_bounded_q2_eval.py`; on identical rays it
+reproduces brute force exactly (MAE 0, first/second-hit agreement 1.0) and
+its gradients are identical where the candidate sets agree.  On the 64
+camera rays where the two candidate sets differ the radiance gradient also
+changes (dL/do 0.81 relative L1, dL/dd 0.81), so the defect was visible to
+the light fit that used those rays.
+
+#### 5.0.3 Real-ray compositing analysis
+
+**Camera lamp-face observations** (11,119 rays, all inside the ellipse; the
+GS values stored by §4.65 reproduce with the same mean, 479.60):
+
+| variant | MAE vs obs | rel L1 | zero predicted | bright rays (obs>50) predicted zero | bright observed energy lost |
+|---|---:|---:|---:|---:|---:|
+| Q0 K2 (deployed) | 486.4 | 0.845 | 37.2 % | 16.7 % | 24.4 % |
+| Q2 K2 (= brute force) | 483.6 | 0.840 | 38.3 % | 17.5 % | 25.7 % |
+| Q2 K4 | 501.8 | 0.872 | 5.8 % | 2.8 % | 4.0 % |
+| Q2 K8 | 509.6 | 0.885 | 0.0 % | 0.0 % | 0.0 % |
+| near-lamp only K2 | 483.6 | 0.840 | 38.3 % | 17.5 % | 25.7 % |
+| zero-emission rows removed, K2 | 553.2 | 0.961 | 0.0 % | 0.0 % | 0.0 % |
+| zero-emission rows removed, K8 | 619.5 | 1.076 | 0.0 % | 0.0 % | 0.0 % |
+
+Four-class split at K=2: bright-and-zero 1,854 rays (24.4 % of the observed
+bright energy), bright-and-nonzero 5,502, dim-and-zero 2,284, dim-and-nonzero
+1,479.  At Q2 K8 no bright ray is lost (bright energy recovered 4.72 -> 5.48
+M of 6.39 M observed), yet the per-ray MAE worsens because the added emission
+lands on dim rays (3,763 dim rays become lit).  Depth 2 truncates real bright
+energy on camera rays; depth 8 recovers it but distributes it wrongly.
+
+**Object-surface rays** (160k stratified rays; NeRF's transplanted capture
+light along the same rays is a **diagnostic reference only**, mean 152.6):
+
+| variant | mean | MAE vs NeRF (non-boundary) | rel L1 | zero rays | rays closer than deployed |
+|---|---:|---:|---:|---:|---:|
+| Q0 K2 = Q2 K2 | 500.3 | 466.0 | 3.34 | 45.9 % | - |
+| Q2 K4 | 543.0 | 501.8 | 3.54 | 8.4 % | 13.3 % |
+| Q2 K8 | 551.3 | 508.6 | 3.58 | 1.3 % | 18.8 % |
+| Q2 K13 | 551.4 | 508.7 | 3.58 | 0.0 % | 18.8 % |
+| zero rows removed, K2 | 787.7 | 699.2 | 4.63 | 1.7 % | 15.1 % |
+| zero rows removed, K8 | 839.0 | 750.3 | 4.92 | 0.0 % | 14.6 % |
+
+Truncation on object rays: zero fraction 62.4 / 45.9 / 28.9 / 14.2 / 8.1 %
+for K = 1 / 2 / 3 / 4 / 8; first hit zero-emission 61.1 %, first two both
+zero 44.6 %; effective depth 7.57 and transmitted beta 0.043 at K=13; the
+K=2-to-13 truncated energy is **9.28 %**.  Fixed-parameter deepening moves
+the light **away** from the NeRF reference (466 -> 509 on non-boundary rays)
+and no ray majority improves.  Removing the zero-emission Gaussians' opacity
+(keeping the same slots) overshoots strongly (699/750), i.e. their
+attenuation is a physically meaningful part of the fitted light: **H2
+rejected**.
+
+#### 5.0.4 Depth ablation with re-fit emission (normal equations)
+
+The deployed emissions were fitted **under depth 2**, so fixed-parameter
+deepening is not a fair test of H1.  The linear model y = L_shell(K) +
+sum_j W_j(K) m_j is exact (alpha and beta depend only on geometry); W_j is
+the composited weight of near Gaussian j, m_j >= 0 its luminance emission.
+The normal equations A = W^T W + ridge I, b = W^T y are solved with NNLS
+(ridge 1e-3) and validated against an explicit-matrix NNLS (max abs 0.0026).
+Supervision: the 11,119 camera lamp-face pixels; **4-fold leave-one-rotation-
+group-out** cross-validation; the object-side diagnostic applies each fold's
+emission to the 160k object rays and averages.
+
+| K | held-out camera MAE | rel L1 | object MAE vs NeRF (nb) | rays closer than deployed |
+|---|---:|---:|---:|---:|
+| 2 | **354.8** | 0.616 | 488.5 | 41.4 % |
+| 4 | 362.7 | 0.630 | 449.5 | 43.2 % |
+| 8 | 368.2 | 0.639 | **438.4** | 43.7 % |
+| 13 | 368.1 | 0.639 | 438.4 | 43.7 % |
+
+The refit improves the camera fit over the deployed light (486 -> 355 at
+K=2) but makes the object-side agreement worse than the deployed light at
+K=2; deeper refits improve the object-side diagnostic while degrading the
+camera fit.  All 13 rows become positive (means 139-1071).  No depth has a
+stable advantage across the two references, and no refit wins a per-ray
+majority against the deployed light: H1 is **not supported as the
+explanation of the quality gap** (category B).
+
+#### 5.0.2b H3: the ellipse boundary as an absorbing halo
+
+Synthetic rings on the lamp plane (20k rays each; near-lamp only and full
+model): inside (m<0.9) and the inner rim (0.9< m <1.0) are unchanged by the
+boundary rule; the outer rim (1.0< m <1.1) is zeroed completely — mean
+luminance 0.00 (K=2) / 0.02 (K=13) with the rule, 395 / 416 without it (full
+model), i.e. the near Gaussians absorb the shell light while emitting
+nothing.  224 camera rays over 180 frames cross just outside the ellipse
+(1< m <1.15) and are unoccluded: the observation keeps **30.8 % of them
+bright** (mean 267), the model with the rule renders all of them black
+(MAE = obs mean), the model without the rule matches the bright fraction
+(32.6 %) but overshoots the magnitude (mean 321/394, MAE 453).  The hard
+ellipse cut therefore removes a small but real observed bright population
+just outside the fitted footprint: H3 is **partially confirmed as a
+footprint/geometry issue**, not a compositing-depth issue.
+
+#### 5.0.5 Native paired entry check (debug level)
+
+Three internal frames of the frozen GS endpoint were rendered at 64 spp with
+the same seed, once through the deployed entry and once through the Q2
+entry.  Frame 0004 (no lamp) and file 0017 (409 lamp pixels) are
+**bit-identical** between Q0 and Q2 (foreground PSNR 21.021 / 32.897 in both,
+max difference 0.0; file 0017's 252 §4.65 lamp-face rays have no Q0/Q2
+difference either).  The index defect bites only where the camera geometry
+produces large centre-to-lamp angular offsets (per-frame lamp-ray change
+counts: cached frame 167 -> file 0185, 218 of 298 rays, max 2000; 117
+180/186; 77 197/391).  File 0185 (137 lamp pixels) was rendered with both
+entries: **foreground identical** (PSNR 30.82896 vs 30.82896, difference
+3e-7 dB; zero foreground pixels changed by >1e-4) while the **background
+lamp changed** (mean |ΔsRGB| 0.296 over the lamp pixels, max 1.0).  The
+correction therefore does exactly what the audit predicted: it repairs the
+camera-side lamp rendering and leaves the object illumination untouched.
+The paired 256-spp formal render was **not** run: the correction has no
+object-side effect and no candidate cleared the diagnostic bar (decision
+rules), so the §5.0.5 budget was not spent.  The renders are saved as
+`entrypair_*.npz` and the comparison is in `results/head_compositing_50/
+figures/fig_entrypair.png`.
+
+#### 5.0.6 Speed baseline and the fused-kernel facts
+
+200k object rays, float64, candidate_k 305, RTX 4070 Ti SUPER:
+
+| item | time | per ray |
+|---|---:|---:|
+| Q0 forward, K=2 | 351 ms | 1.76 us |
+| Q2 forward, K=2 | 369 ms | 1.84 us |
+| Q0 forward, K=8 | 360 ms | 1.80 us |
+| Q1 brute force, K=2 (32k) | 633 ms | 19.3 us |
+| backward, K=2 (32k) | 96 ms | 3.0 us |
+| index select alone | 74 ms | 0.37 us (21 % of the query) |
+
+Stage split (32k rays, 305 candidates): gather 3.3, coordinate transforms
+21.0, support hit 9.2, density 9.4, sort 1.2 ms; the float64 einsum
+coordinate transform dominates.  Peak memory 5.37 GB at 200k rays (float64
+candidate tensors); brute force 3.06 GB at 64k.  float32 is 25 % faster but
+changes the result by 13.2 % mean relative L1 (the depth-2 two-slot race is
+ill-conditioned: a 3e-8 direction perturbation already flips slot occupancy;
+this is also why exact-boundary rays flip).  All 4,618 Gaussians are
+isotropic (shell scale 0.04309, near 0.008785, all three axes equal),
+identity quaternion, degree-0 SH, one opacity (0.95) and fixed geometry, so
+an analytic ray-sphere support, constant per-Gaussian emission and a fused
+candidate gather/composite kernel are directly feasible; the 5.4 GB
+candidate-tensor footprint is the first target.
+
+#### 5.0 Decision
+
+* **C (implementation):** the angular index is not conservative for the near
+  Gaussians (global-radius cone; the mixed-index branch never activates
+  because the metadata keys differ).  Scope: camera-side rays and the
+  camera-based light fit; object-side illumination is exact (verified on
+  three ray populations and a native paired entry check).  The fix is
+  `tools/head_gs_bounded_q2_eval.py` (append the 13 near Gaussians); it is
+  exact against brute force and costs ~5 % query time.  Existing formal
+  Head results remain valid on the object side; future camera-side fitting
+  or background rendering must use the corrected entry.
+* **H1 (category B):** depth-2 truncation is real (45.9 % zero object rays,
+  9.3 % truncated energy; 24 % of the bright camera-lamp energy) but neither
+  fixed-parameter deepening nor a depth refit produces a stable improvement
+  across the camera and NeRF references; no formal render candidate.  Stop
+  increasing depth.
+* **H2: rejected.**  The zero-emission Gaussians' attenuation is needed
+  (removing it degrades both references by 30-60 %).
+* **H3: partially confirmed** as an absorbing halo / hard footprint that
+  clips observed bright light outside the ellipse; a geometry/representation
+  issue to address next, not a compositing-depth issue.
+* **Next single experiment:** a **soft / learned near-lamp footprint**
+  (per-Gaussian emission envelope replacing the hard ellipse cut), fitted on
+  the training-side lamp pixels under the corrected entry, evaluated with
+  the formal paired frozen-object protocol (16 frames, 256 spp, two seeds).
+  Expected payoff: the clipped bright population (30.8 % of outside-rim
+  observed pixels) plus a smoother penumbra, without touching object
+  training.
+* The 20 sealed test views, the Teapot endpoints (27.3344 / 27.7021), the
+  Head endpoints (26.9634 / 31.2491) and all paused arms are untouched.
+
+### 5.1 Continuous spatial support modeling
+
+**Question and pre-registration.**  §5.0 showed that the hard ellipse cut
+deletes observed light just outside the fitted lamp footprint and that
+deepening the compositing does not pay.  §5.1 asks whether the *shape* of the
+near-lamp support (hard vs continuous, emission vs occlusion) is a real
+lever for the object illumination or only a camera-side symptom.  Decision
+rules (locked): A, a candidate improves both frozen objects under the formal
+protocol (+0.2 dB, two seeds, no group regression); B, camera-side gain
+without object-side gain -> close background-only support tuning; C, hard
+boundary removal helps but continuity does not -> keep the simple filter;
+D, the boundary regions contribute little to the foreground, or no candidate
+is stable -> close the line and move to query acceleration; E, a stable gain
+with a large cost -> keep as a precision candidate.
+
+Q2 (the §5.0 corrected entry) is the correctness baseline everywhere.
+max_depth stays 2, the 4,605 shell + 13 near Gaussians, their geometry,
+opacity and emission, the SDF/BSDF and the samplers are unchanged.
+
+#### 5.1.1 Continuous sampling and radial attribution
+
+The 7x7 lamp grid (whose points could sit exactly on the ellipse) is replaced
+by continuous sampling.  Camera side: every training frame, background
+pixels whose ray positively crosses the lamp plane with r < 1.6 (pixel-centre
+rays, SDF-occlusion tested, dense window): **28,179 rays over 68 frames**.
+Object side: 93,397 GS-endpoint surface points (93,035 NeRF-endpoint) times
+26 equal-area random points on the lamp plane inside r < 2.0: **2.43 M /
+2.42 M rays**.  Every object ray is positively intersecting and every
+camera ROI ray is positive by construction, so the boundary rule applies to
+all analysed rays (R0, the no-positive-intersection class, is empty in these
+populations); the effective hit count is at most 2 everywhere by the depth
+cap, and the transmittance enters through the composited weights; the solid-angle weight of each sample (dA |D.u| / t^2)
+is used for energies.  Radial bins R1..R7 = 0.7 / 0.9 / 1.0 / 1.1 / 1.3 /
+1.6.
+
+**Camera ROI** (mean luminance per region; Q2 = variant A; the NeRF capture
+light along the same rays is a diagnostic, mean 247.5):
+
+| region | n | obs | Q2 | NeRF | Q2 MAE | NeRF MAE | obs energy |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R1 r<0.7 | 5,522 | 728.3 | 571.1 | 581.0 | 501.5 | 164.9 | 43.8 % |
+| R2 0.7-0.9 | 3,520 | 477.6 | 394.9 | 353.5 | 468.4 | 136.1 | 18.3 % |
+| R3 0.9-1.0 | 2,080 | 336.6 | 348.4 | 250.5 | 461.2 | 98.4 | 7.6 % |
+| R4 1.0-1.1 | 2,332 | 262.3 | 0.0 | 193.8 | 262.3 | 77.6 | 6.7 % |
+| R5 1.1-1.3 | 5,260 | 204.1 | 0.0 | 147.0 | 204.1 | 62.7 | 11.7 % |
+| R6 1.3-1.6 | 9,465 | 114.7 | 0.0 | 81.9 | 114.7 | 36.5 | 11.8 % |
+
+Overall the Q2 light gives MAE **289.2** on the camera ROI against the
+observation, the NeRF light **87.0** (corr 0.94).  R4-R6 carry 30.2 % of the
+observed ROI energy; Q2 renders all of it black (the hard cut zeroes the near
+emission and the shell is dark there: L_shell mean 0.0-0.8 per region).  The
+outside light is **missing lamp emission**, not a dark background.
+
+**Object side** (solid-angle weighted; identical on both endpoints):
+
+| region | weight share | NeRF energy | Q2 energy | Q2 wMAE | Q2 error share |
+|---|---:|---:|---:|---:|---:|
+| R1 r<0.7 | 10.96 % | 65.4 % | 51.3 % | 576.3 | **51.6 %** |
+| R2 0.7-0.9 | 8.79 % | 19.0 % | 33.9 % | 414.4 | **29.8 %** |
+| R3 0.9-1.0 | 4.73 % | 5.2 % | 14.8 % | 362.3 | **14.0 %** |
+| R4 1.0-1.1 | 5.27 % | 3.1 % | 0.0 % | 31.8 | 1.4 % |
+| R5 1.1-1.3 | 11.73 % | 4.7 % | 0.0 % | 21.6 | 2.1 % |
+| R6 1.3-1.6 | 22.46 % | 2.2 % | 0.0 % | 5.3 | 1.0 % |
+| R7 1.6+ | 36.06 % | 0.4 % | 0.03 % | 0.65 | 0.2 % |
+
+The object-side light-model disagreement is **95.4 % in R1-R3** and **4.4 %
+in R4-R6**.  Q2's near emission is outward-shifted relative to the NeRF
+light: energy shares R1 51 % vs 65 %, R2 34 % vs 19 %, R3 15 % vs 5 %.
+
+#### 5.1.2 Native region replacement (diagnostic, 64 spp)
+
+The frozen GS endpoint is rendered with the Q2 GS light as the base, and a
+radial region of the lamp plane is replaced by the NeRF capture light
+(mixed-light mechanism of §4.64, Q2 entry).  Frame 0017 (a lamp-visible
+training frame), seeds 1/2, 512^2, 64 spp, foreground sRGB PSNR:
+
+| mode | seed 1 | seed 2 | mean | delta vs base | fg MAE |
+|---|---:|---:|---:|---:|---:|
+| base (Q2 GS) | 32.897 | 32.956 | 32.927 | - | 0.01444 |
+| full NeRF | 32.742 | 32.686 | 32.714 | **-0.21** | 0.01687 |
+| core r<0.9 -> NeRF | 33.640 | 33.450 | 33.545 | **+0.62** | 0.01415 |
+| edge 0.9-1.3 -> NeRF | 34.145 | 34.213 | 34.179 | **+1.25** | 0.01346 |
+| out 1.0-1.3 -> NeRF | 32.962 | 32.946 | 32.954 | **+0.03** | 0.01431 |
+
+The outside-halo replacement (out) has **no native foreground effect**; the
+gain of the edge replacement comes from the **inner rim R3 (0.9 <= r < 1.0,
+inside the ellipse)**, and the core replacement is second.  The full NeRF
+light is slightly worse on this frame, consistent with the per-frame spread
+of §4.63.  The second frame (0185) was stopped after the attribution was
+established; 64 spp is debug-level and not an acceptance metric.
+
+#### 5.1.3 Support-domain variants
+
+Four compositions, all under the deployed depth-2 ordering (Q2 candidates):
+L_full without the ellipse clipping; L_shell with the 13 near Gaussians
+removed; L_near and L_far_att accumulated under L_full's ordering and
+transmittance.  Identities: L_full = L_near + L_far_att (max abs 0.0) and
+L_A = L_far_att + H(r) L_near equals Q2 on the same rays (max abs 0.0).
+Variants: A (Q2), B = H L_full + (1-H) L_shell, C = L_far_att + G(r,tau)
+L_near, D = G L_full + (1-G) L_shell, with H = 1{r<=1}, G =
+sigmoid((1-r)/tau), tau in {0.025, 0.05, 0.1, 0.2}.
+
+Camera ROI (MAE vs observation) and object rays (weighted MAE vs the NeRF
+diagnostic, GS endpoint):
+
+| variant | camera all | camera core r<0.9 | camera outer 1.0-1.6 | object wMAE |
+|---|---:|---:|---:|---:|
+| A (Q2) | 289.16 | 488.65 | 162.44 | 122.35 |
+| B (hard + shell) | 289.09 | 488.65 | 162.32 | 122.38 |
+| C tau=0.025 | 286.28 | 488.35 | 163.74 | **120.42** |
+| C tau=0.05 | 284.42 | 484.70 | 166.37 | 120.97 |
+| C tau=0.1 | **282.91** | 471.26 | 173.92 | 123.13 |
+| C tau=0.2 | 284.27 | **446.61** | 190.75 | 127.76 |
+| D tau=0.05 | 284.37 | 484.69 | 166.30 | 121.00 |
+| D tau=0.1 | 282.87 | 471.25 | 173.87 | 123.17 |
+
+B is identical to A because the shell is dark outside the ellipse (the hard
+boundary's *occlusion* alone removes almost nothing on these rays; the loss
+is the suppressed near emission).  The soft variants trade the core against
+the outer halo: tau=0.2 improves the core by 8.6 % but worsens the outer by
+17.4 %, and the total ROI energy ratio stays 0.57-0.58 in every case -- the
+missing 43 % is in the outer regions where the restored light is too weak.
+The object side prefers the sharpest tau (0.025, -1.6 %); the camera side
+prefers tau=0.1 (-2.2 %): the two references rank the taus oppositely.
+
+#### 5.1.4 Energy matching
+
+The near-lamp emitted energy is measured on a fixed probe set (400 object
+surface points x 512 Fibonacci directions, equal solid angle).  The soft
+boundary reduces the emitted near energy by 4.4 % (tau=0.025) to 14.7 %
+(tau=0.2); the matching scales are 1.046 / 1.083 / 1.141 / 1.172.  Scaling
+the near emission back to the Q2 energy and repeating the comparison:
+
+| variant | camera MAE (matched) | object MAE, unweighted (matched, GS) |
+|---|---:|---:|
+| A (Q2) | 289.16 | 111.46 |
+| B matched tau=0.05 | 299.21 | 119.75 |
+| C matched tau=0.025 | 291.61 | 113.61 |
+| C matched tau=0.1 | 298.95 | 127.27 |
+| C matched tau=0.2 | 302.50 | 136.92 |
+
+With the probe-set scale, every variant is **worse** than A on both
+references: the probe scale leaves 3-22 % extra near energy on the evaluation
+populations (the probe integrates the whole sphere, the ray sets concentrate
+on the lamp side).  A stricter control matches the near energy **on each
+evaluation population itself** (training-side rays only; no sealed view):
+s_pop = 1.02/1.01/0.99/0.96 on the object rays and 1.00/1.00/1.00/1.00 on
+the camera ROI for tau = 0.025/0.05/0.1/0.2.  Under this exact matching the
+camera MAE becomes 286.2 / 284.2 / **282.4** / 283.8 (A 289.2) and the
+object-side MAE 110.9 / 111.5 / 112.6 / 114.7 (A 111.5, GS endpoint;
+NeRF endpoint 110.4 / 111.0 / 112.1 / 114.1 vs A 110.9).  So a **small real
+spatial-redistribution effect exists on the camera side** (-2.3 % at
+tau=0.1), while the object side is flat to negative unless tau is very small
+(-0.5 % at tau=0.025).  The §5.1.3 gains are therefore mostly, but not
+entirely, an energy effect; they remain far below the pre-registered bar and
+rank the taus oppositely on the two references.  This is the §5.1.4
+decoupling the pre-registration asked for.
+
+#### 5.1.5b Native soft-support screen (64 spp)
+
+Before the formal protocol, the soft entry (`tools/head_gs_bounded_soft_eval.py`,
+variant C with G(r,tau) on the near emission, occlusion unchanged) is rendered
+on the same frame and seeds as the attribution:
+
+| variant | seed 1 | seed 2 | mean | delta | fg MAE |
+|---|---:|---:|---:|---:|---:|
+| Q2 base | 32.897 | 32.956 | 32.927 | - | 0.01444 |
+| C tau=0.1 raw | 33.031 | 33.180 | 33.106 | **+0.18** | 0.01432 |
+| C tau=0.1, energy x1.141 | 32.365 | 32.552 | 32.458 | **-0.47** | 0.01493 |
+| C tau=0.2 raw | 32.037 | 32.347 | 32.192 | **-0.73** | 0.01492 |
+
+The raw tau=0.1 gain is below the pre-registered +0.20 dB bar and **inverts
+under energy matching**, exactly as §5.1.4 predicts: the soft boundary helps
+by dimming the rim, not by redistributing it.  tau=0.2 overshoots the dimming
+(the NeRF R3/Q2 R3 ratio is 0.72; G(0.95,0.2)=0.56).  Both seeds agree in
+sign.  The formal 256-spp paired protocol (§5.1.6) is therefore **not
+entered**: no candidate clears the gate.
+
+#### 5.1.5 Tau selection
+
+4-fold leave-one-rotation-group-out on the camera side: every group improves
+for raw tau <= 0.1 (group 0 297.6 -> 290.8, 90 288.2 -> 281.3, 180 301.7 ->
+297.1, 270 268.1 -> 262.0 at tau=0.1); the object side ranks tau=0.025 first
+and tau>=0.1 negative.  Under energy matching no tau is positive on either
+side.  No candidate meets the §5.1.6 gate (both objects, +0.2 dB, two seeds,
+MAE improved), so the formal native paired evaluation is not entered.
+
+#### 5.1 Decision
+
+* The hard support boundary is a **camera-side symptom**: R4-R6 hold 30 % of
+  the observed ROI energy and Q2 renders them black, and the NeRF light
+  explains them with MAE 87 vs Q2 289.  On the object side the same regions
+  carry only **4.4 %** of the light-model disagreement; the native
+  replacement confirms it (outside-halo -> NeRF +0.03 dB).  The native gain
+  sits at the **inner rim R3 (0.9 <= r < 1.0)**: edge replacement +1.25 dB,
+  core replacement +0.62 dB.  Q2 is outward-shifted relative to the NeRF
+  light (energy shares R1 51 % vs 65 %, R3 15 % vs 5 %).
+* Soft emission boundaries and mixed support-shell blending change mostly the
+  total emitted energy: with exact population energy matching the camera side
+  keeps a <=2.3 % gain while the object side is flat to negative; the native
+  screen's raw +0.18 dB inverts to -0.47 dB when energy-matched.  The
+  support-shape line is closed (category D/B); no learnable anisotropic
+  support is pursued.
+* The native soft-support screen confirms the energy interpretation: raw
+  tau=0.1 gives +0.18 dB (below the +0.20 bar), the energy-matched control
+  -0.47 dB, tau=0.2 -0.73 dB.  The §5.1.6 native paired protocol is
+  therefore not run (no qualifying candidate, category D/B).
+* **Next single experiment:** an energy-preserving **radial redistribution of
+  the near-lamp emission at the rim** (per-row/per-radial-bin re-fitting
+  under Q2, camera supervision as in §4.48, evaluated on the object-ray NeRF
+  diagnostic and then one formal paired render).  The camera halo (R4-R6) is
+  recorded as a secondary background-rendering item, not the object-side
+  target.

@@ -1,0 +1,34 @@
+{
+ "rim_in": {
+  "2": {
+   "mean_boundary": 436.4835256418299,
+   "mean_no": 436.4835256418299,
+   "shell_share_no": 0.38074999999999903,
+   "energy_kept": 1.0,
+   "mean_local_share": 436.4835256418299
+  },
+  "13": {
+   "mean_boundary": 459.9145390483606,
+   "mean_no": 459.9145390483606,
+   "shell_share_no": 0.9999999999955752,
+   "energy_kept": 1.0,
+   "mean_local_share": 459.9145390483606
+  }
+ },
+ "rim_out": {
+  "2": {
+   "mean_boundary": 0.0,
+   "mean_no": 395.212108700955,
+   "shell_share_no": 0.3519999999999991,
+   "energy_kept": 0.0,
+   "mean_local_share": 395.212108700955
+  },
+  "13": {
+   "mean_boundary": 0.020018022686291888,
+   "mean_no": 416.0567245452447,
+   "shell_share_no": 0.9999999999831646,
+   "energy_kept": 4.8113686200293586e-05,
+   "mean_local_share": 416.0567245452447
+  }
+ }
+}

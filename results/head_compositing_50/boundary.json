@@ -1,0 +1,74 @@
+{
+ "inside": {
+  "2": {
+   "mean_boundary": 507.4730623911822,
+   "mean_no_boundary": 507.4730623911822,
+   "zero_boundary": 0.4177,
+   "zero_no_boundary": 0.4177,
+   "energy_kept_frac": 1.0,
+   "rays_changed": 0.0
+  },
+  "13": {
+   "mean_boundary": 539.5534973455627,
+   "mean_no_boundary": 539.5534973455627,
+   "zero_boundary": 0.00765,
+   "zero_no_boundary": 0.00765,
+   "energy_kept_frac": 1.0,
+   "rays_changed": 0.0
+  }
+ },
+ "rim_in": {
+  "2": {
+   "mean_boundary": 438.66228193499074,
+   "mean_no_boundary": 438.66228193499074,
+   "zero_boundary": 0.62585,
+   "zero_no_boundary": 0.62585,
+   "energy_kept_frac": 1.0,
+   "rays_changed": 0.0
+  },
+  "13": {
+   "mean_boundary": 462.20201335657805,
+   "mean_no_boundary": 462.20201335657805,
+   "zero_boundary": 0.04575,
+   "zero_no_boundary": 0.04575,
+   "energy_kept_frac": 1.0,
+   "rays_changed": 0.0
+  }
+ },
+ "rim_out": {
+  "2": {
+   "mean_boundary": 0.0,
+   "mean_no_boundary": 398.8638222115971,
+   "zero_boundary": 1.0,
+   "zero_no_boundary": 0.6519,
+   "energy_kept_frac": 0.0,
+   "rays_changed": 0.3481
+  },
+  "13": {
+   "mean_boundary": 0.0,
+   "mean_no_boundary": 419.85385546795214,
+   "zero_boundary": 1.0,
+   "zero_no_boundary": 0.2646,
+   "energy_kept_frac": 0.0,
+   "rays_changed": 0.7354
+  }
+ },
+ "far_out": {
+  "2": {
+   "mean_boundary": 0.0,
+   "mean_no_boundary": 288.4005530030659,
+   "zero_boundary": 1.0,
+   "zero_no_boundary": 0.68975,
+   "energy_kept_frac": 0.0,
+   "rays_changed": 0.31025
+  },
+  "13": {
+   "mean_boundary": 0.0,
+   "mean_no_boundary": 301.9121966147515,
+   "zero_boundary": 1.0,
+   "zero_no_boundary": 0.50145,
+   "energy_kept_frac": 0.0,
+   "rays_changed": 0.49855
+  }
+ }
+}
