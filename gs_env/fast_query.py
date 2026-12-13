@@ -75,6 +75,7 @@ class FastEnv:
         self.index_full = index_full
         self.index_shell = index_shell
         self.near_append = near_append
+        self.candidate_fn = None      # optional (o, d, cand_k) -> (ids, mask, fb)
         self.last_aux = None
 
     # ------------------------------------------------------------------ utils
@@ -261,7 +262,10 @@ class FastEnv:
             aux = {"ids": gsel, "valid": vsel, "keep": keep, "local": is_local,
                    "mode": mode, "fb": fb}
         else:
-            gidx, mask, fb = self._candidates_split(o, d, cand_k)
+            if self.candidate_fn is not None:
+                gidx, mask, fb = self.candidate_fn(o, d, cand_k)
+            else:
+                gidx, mask, fb = self._candidates_split(o, d, cand_k)
             c = self.centers[gidx]
             t_f, v_f = self._hit(o, d, c, self.sigma2[gidx], self.support2[gidx])
             v_f = v_f & mask
@@ -288,17 +292,25 @@ class FastEnv:
 
     # ---------------------------------------------------------------- backward
     def backward_hits(self, o, d, grad_out, aux_slice, cfg):
-        """dL/do, dL/dd using the cached hit ids (no candidate re-query)."""
-        oo = o.detach().clone().requires_grad_(True)
-        dd = d.detach().clone().requires_grad_(True)
+        """dL/do, dL/dd using the cached hit ids (no candidate re-query).
+
+        The native Dr.Jit wavefront delivers float32 rays; the composition is
+        re-run in float64 (the same precision as the forward) and the
+        gradients are cast back to the input dtype, so d.d and every other
+        intermediate keeps the forward's dtype semantics.
+        """
+        dt = o.dtype
+        oo = o.detach().to(torch.float64).clone().requires_grad_(True)
+        dd = d.detach().to(torch.float64).clone().requires_grad_(True)
+        g_out = grad_out.to(torch.float64)
         L = self._compose(oo, dd, aux_slice["ids"], aux_slice["valid"],
                           aux_slice["keep"], aux_slice["local"], cfg)
-        go, gd = torch.autograd.grad(L, (oo, dd), grad_out, allow_unused=True)
+        go, gd = torch.autograd.grad(L, (oo, dd), g_out, allow_unused=True)
         if go is None:
             go = torch.zeros_like(oo)
         if gd is None:
             gd = torch.zeros_like(dd)
-        return go, gd
+        return go.to(dt), gd.to(dt)
 
 
 # ---------------------------------------------------------------- op hook

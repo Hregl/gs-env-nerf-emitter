@@ -61,3 +61,6 @@ third_party/nerf-emitter-main/.gitmodules
 
 # stray empty file from a redirect
 /third_party/nerf-emitter-main/True
+
+# §5.3 CUDA extension build cache
+gs_env/csrc/_build/

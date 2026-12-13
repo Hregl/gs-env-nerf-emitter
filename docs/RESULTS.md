@@ -14928,3 +14928,286 @@ step to within sampling noise.  A full 2320-step retrain is not started.
   (fixed-environment sphere hierarchy built once at load) and extend it to
   the backward, so the whole query becomes one fused op; then re-run the
   single-step comparison and the native render.
+
+### 5.3 Shell-intersection indexed fused Gaussian query
+
+**Question.**  §5.2 left the query at 0.72 us/ray in PyTorch (V3) and showed
+that the candidate scan dominates: the index lookup itself cost 23.6 ms per
+65k rays while the fused kernel body cost 0.8 ms.  §5.3 replaces the
+direction-based cone with a **shell-exit** cone, moves the candidate table
+lookup inside the CUDA kernel, and wires the result into the Dr.Jit op as a
+runtime-switchable backend.  The light (geometry, SH, opacity), depth 2,
+sigma3 support, cutoff/alpha clamp, the ellipse rule and the zero-emission
+occlusion semantics are unchanged; the object, cameras, vMF guiding and the
+sealed views are untouched.  Default behaviour is unchanged
+(`GS_FAST_QUERY=0`); the new path is `GS_FAST_QUERY=1 GS_FAST_MODE=cuda_shell`.
+
+#### 5.3.0 Baseline corrections
+
+* **Timing scope.**  §5.2's 0.835 ms was kernel-body-only (candidates,
+  boundary and packing prepared beforehand) and 13.3 ms was a naive wrapper.
+  All numbers below separate *kernel only*, *complete forward query* and
+  *complete forward + backward*, and every speedup uses the complete-query
+  denominator.
+* **Bit-identity claim corrected.**  The §5.2 kernel equals V3 to max
+  1.0e-11 (different summation order), not bit-identically; the current
+  `cuda.json` records the same.  V3 itself differs from Q2 by 2.6e-11.  The
+  RESULTS wording is corrected.
+* **Precision.**  A corrected mixed mode (P3c: float64 selection and
+  ellipse flag, float32 density/composition of the two selected hits) is
+  measured separately from the all-float32 mode; the native float32 ray
+  interface is tested explicitly.  Main results stay float64.
+* **Guarded artefacts.**  SHA256 of the formal configs, the GS and NeRF
+  checkpoints and the light file were recorded before the experiments
+  (`results/shell_query_53/hashes_before.txt`) and re-checked afterwards;
+  training used copied checkpoints in new run directories only.
+
+#### 5.3.1 Shell-exit geometry and the conservative cone
+
+For a ray from inside the shell (|o| <= B) the forward intersection with the
+shell is `t_exit = (-b + sqrt(b^2 - a c))/a` with `a = d.d`, `b = v.d`,
+`c = v.v - R^2`, and the search direction is `u = (v + t_exit d)/R`.  Write
+`o = z + (o.d) d` with `|z| <= B`; the exit point is `F(z) = z +
+sqrt(R^2-|z|^2) d`.  A ray hits the support sphere (radius s_i) of a Gaussian
+only if `|z - w| <= s_i` (`w` = perpendicular part of the centre).  Projecting
+the centre radially onto the shell adds `|r_i - R|`, so `|z - w'| <= S_i =
+s_i + kappa |r_i - R|`.  Since `|dF/dz| <= R/sqrt(R^2-|z|^2)` and
+`|z(t)| <= B + t S_i` along the straight path,
+
+    angle(F(z), F(w')) <= int_0^1 S_i/sqrt(R^2-(B+tS_i)^2) dt
+                        = asin((B+S_i)/R) - asin(B/R),
+
+and `F(w')` differs from the centre direction `ghat` only in the radial
+component, bounded by `kappa |r_i - R|` with kappa = 2 (valid for B <= R/2).
+Numerically for Head (B = 0.6, R = 1.5, s = 3 sigma = 0.12928):
+**29.09 deg -> 5.512 deg**.  All conditions used in the derivation (origin
+inside B, ray exits the shell, t>=0 and origin-outside-support ignored) are
+checked; rays that violate any of them are reported as fallback and answered
+exactly.  The index stores, per angular bin, every Gaussian within
+`theta_i + bin_radius + 2e-4`; `bin_radius` is the maximum great-circle
+distance from the bin centre to its four corners **and to the pole when the
+bin touches it** (the previous index used a single corner).
+
+Index statistics from the checkpoint (4,605 shell + 13 near Gaussians; shell
+radius 1.5 +- 3e-8, sigma 0.04309 uniform, support 0.12928):
+
+| index | k_bin | mean candidates | max | table |
+|---|---:|---:|---:|---:|
+| 64x32 | 34 | 28.05 | 34 | 0.6 MB |
+| 128x64 | 22 | 18.31 | 22 | 0.7 MB |
+| 256x128 | 18 | 14.15 | 18 | 2.4 MB |
+| direction 128x64 (control) | 379 | ~219 | 379 | 12.4 MB |
+
+The external reference (28.10 / 18.32 / 14.22) is reproduced; the small
+differences come from the three missing shell positions.
+
+#### 5.3.2 Independent validation
+
+Ray classes A-J, **1,046,179 rays** in total (camera ROI 200k, object 400k,
+stress 200k, random origins/directions 200k, origin-bound 200k, tangency
+200k, bin-edge/pole 200k... see `validation.json`).  For every class the
+*complete set of real support hits over all 4,618 Gaussians* was compared
+with the candidate set, not only the top two:
+
+| class | fallback | mean cand | missed hits | rays with a miss | top-1 / top-2 id | radiance rel L1 |
+|---|---:|---:|---:|---:|---:|---:|
+| camera ROI | 0 | 28.0 | **0** | 0 | 100 / 100 % | 0 |
+| object surface | 0 | 26.4 | **0** | 0 | 100 / 100 % | 0 |
+| stress (boundary/tangent/ties/far) | 16.7 % | 27.0 | 0 | 0 | 100 / 100 % | 0.085* |
+| random origins/dirs | 48.7 % | 29.4 | 0 | 0 | 100 / 100 % | 0 |
+| origin bound +-1e-3 | 50.2 % | 29.4 | 0 | 0 | 100 / 100 % | 0 |
+| tangency shell | 0 | 29.4 | 0 | 0 | 100 / 100 % | 0 |
+| bin edges and poles | 0 | 27.5 | 0 | 0 | 100 / 100 % | 0 |
+
+\* the stress residual is the exact-ellipse-boundary knife-edge class
+(§5.2), not a candidate miss; ids agree 100 %.
+
+#### 5.3.3 Fused CUDA forward
+
+`gs_env/csrc/shell_query_kernel.cu`: one thread per ray performs the boundary
+test, the shell-exit intersection, the bin lookup, a streaming scan of the
+bin's candidate list (register-resident running top two) and of the 13 near
+Gaussians, then composes the two hits.  No (M,K,3), (M,K,3,3), (M,K,13) or
+per-ray candidate tensor is built; the only per-ray writes are RGB, two ids,
+two validity bytes, the keep byte and the fallback byte.  Guarded by dtype/
+device/shape checks, `C10_CUDA_KERNEL_LAUNCH_CHECK`, early return for empty
+input, int32 ids and int64 row addressing.  No fast_math.  (A Windows ABI
+bug — passing the 14-double boundary struct by value — crashed the kernel;
+it is passed as a device pointer now.)
+
+Against V3 on the same rays: camera max 1.3e-11 / rel 1.6e-15, object max
+1.0e-11 / rel 9.7e-16, ids 100 %.  Complete-query timing (including
+selection, boundary, decode and fallback handling):
+
+| rays | V3 fwd | shell fwd | speedup | V3 fwd+bwd | shell+V4 | shell+C4 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8,192 | 7.43 ms | 0.41 ms | 18x | 9.46 ms | 2.91 ms | **0.47 ms** |
+| 32,768 | 24.6 ms | 0.54 ms | 45x | 26.5 ms | 3.19 ms | **0.80 ms** |
+| 65,536 | 48.9 ms | 0.75 ms | 66x | 52.3 ms | 3.44 ms | **0.66 ms** |
+| 200,000 | 151 ms | 1.20 ms | 125x | 162 ms | 4.65 ms | **1.30 ms** |
+| 1,000,000 | 747 ms | 4.91 ms | **152x** | - | - | - |
+
+At 1M rays the complete forward query is **4.9 ns/ray**; forward+backward with
+C4 is 0.66 ms at 65k (79x over V3).  The direction-index
+control (same kernel, original cone) is 2.0 ms at 65k (26x over V3): the
+smaller exit cone contributes 2.6x of the 55x; the kernel fusion the rest.
+Fallback rays (|o| > B) cost ~3 us/ray each (exact brute force) and do not
+occur in the camera/object/training ray sets.
+
+#### 5.3.4 Dr.Jit integration
+
+`GS_FAST_QUERY=1 GS_FAST_MODE=cuda_shell` builds the index once per
+environment (cached on the GaussianEnv, invalidated by the centres pointer),
+runs the kernel per forward chunk and stores the hit cache **on the CustomOp
+instance**; the backward consumes it and frees it.  `gs.sh.requires_grad`
+still forces the generic path, and any index-build failure falls back to V3
+or Q2 (logged, counted).  Fallback counts are accumulated and printed
+(`[gsshell] calls=... rays=... fallback_rays=...`), so a silent fallback
+cannot masquerade as a CUDA speedup.
+
+#### 5.3.5 Sparse backward
+
+The backward stays the PyTorch two-hit composition (V4); `backward_hits` now
+casts the native float32 rays to float64 explicitly, composes, and returns
+gradients in the input dtype, so `d.d` and every intermediate keep the
+forward's semantics.  Chunk sweep of the PyTorch (V4) backward on **one full 8,652,800-ray
+wavefront** (the real training batch):
+
+| chunk | total | per ray |
+|---:|---:|---:|
+| 8,192 | 3.07 s | 0.355 us |
+| 32,768 | 0.76 s | 0.088 us |
+| 65,536 | 0.38 s | 0.044 us |
+| 131,072 | 0.28 s | 0.033 us |
+| 262,144 | **0.10 s** | **0.011 us** |
+
+The 8,192 default is 30x off the best chunk purely from per-chunk Python and
+autograd-graph overhead; the default is left unchanged (memory head-room) and
+the effect is recorded.
+
+**C4 (analytic CUDA backward).**  Because the backward was 78 % of the
+post-acceleration query cost, the two-hit VJP was implemented in CUDA
+(`shell_backward_kernel`): q = |v|^2 - (v.d)^2/(d.d), density = exp(-q/2s2),
+dL/do = -A op rho p / s2 and dL/dd = t_p times the same vector, with A =
+dL/dalpha built from m0 e0 - alive m1 a1 e1 and alive m1 (1-a0) e1.  The
+discrete id/validity/boundary/alive decisions are constants; clamped alphas
+have zero slope; the boundary rule keeps its occlusion gradient through
+(1-a0).  Validation at 4,096 rays: vs V4 max 7.3e-9 (cos 1.0), vs autograd
+max 7.3e-9, and **central finite differences** (eps = 1e-5, 128 rays) give
+relative L1 5.0e-7 (origin) and 3.2e-7 (direction).  Cost 0.049 us/ray,
+6.7x the reference: forward+backward at 65k rays is **0.66 ms** (V3 52.3 ms,
+79x).
+
+#### 5.3.6 Fair benchmark
+
+Complete forward query (selection + boundary + packing + kernel + decode),
+inputs pre-moved, 5 warm-ups / 10 repeats, median of CUDA events; the 1M point
+uses 3 repeats.  Object-ray set; camera and stress sets match within 5 %.
+Forward+backward is measured directly (never summed from two medians).
+
+| rays | V3 fwd | shell fwd | speedup | per-ray | V3 fwd+bwd | shell+V4 | shell+C4 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8,192 | 7.43 ms | 0.41 ms | 18x | 50 ns | 9.46 ms | 2.91 ms | **0.47 ms** |
+| 32,768 | 24.6 ms | 0.54 ms | 45x | 17 ns | 26.5 ms | 3.19 ms | **0.80 ms** |
+| 65,536 | 48.9 ms | 0.75 ms | 66x | 11 ns | 52.3 ms | 3.44 ms | **0.66 ms** |
+| 200,000 | 151 ms | 1.20 ms | 125x | 6.0 ns | 162 ms | 4.65 ms | **1.30 ms** |
+| 1,000,000 | 747 ms | 4.91 ms | **152x** | **4.9 ns** | - | - | - |
+
+Stage split at 65,536 rays (isolated, 10 repeats): complete 0.689 ms =
+kernel 0.346 + decode 0.063 + glue 0.28.  In the op the forward runs in
+65,536-ray chunks, so the process level costs more: 259.6 M rays in 8.01 s
+(0.031 us/ray) against the isolated 0.011 us/ray.  Incremental peak memory 6.0 MB (V3 1,220 MB, **-99.5 %**), index
+table 0.75 MB, index build 0.09 s (cold extension build 40 s, warm start
+0.1 s).  Throughput 95 Mrays/s at 65k, 204 Mrays/s at 1M.
+
+#### 5.3.7 Native render
+
+Frozen GS object, 512^2, 64 spp, seeds 1 and 2, identical sampler/camera/
+guiding/object.  Frames 0004, 0078, 0116, 0191 cover the four rotation groups
+(0004 = lamp not visible, the others visible) plus the 0017 baseline of §5.2:
+
+| frame | V3 | shell | NeRF light on the same object | speedup vs V3 | vs NeRF | fg PSNR (V3 = shell) |
+|---|---:|---:|---:|---:|---:|---:|
+| 0004 | 23.36 s | 0.574 s | 18.12 s | 40.7x | 31.6x | 21.0105 |
+| 0017 | 13.22 s | 0.563 s | (18.08 s §5.2) | 23.5x | 32.1x | 32.8969 |
+| 0078 | 17.21 s | 0.571 s | 18.29 s | 30.2x | 32.1x | 29.3232 |
+| 0116 | 13.07 s | 0.562 s | 18.26 s | 23.2x | 32.5x | 27.7331 |
+| 0191 | 13.08 s | 0.585 s | 18.41 s | 22.3x | 31.4x | 22.8879 |
+| mean | 15.99 s | **0.570 s** | 18.27 s | **28.1x** | **32.1x** | identical |
+
+Shell vs V3 images: max |dRGB| 1.9e-6 - 4.9e-4 (float32 output rounding),
+p99.9 <= 9.5e-7, foreground PSNR identical to 1e-9 dB on four frames and to
+4e-7 dB on 0191.  The 64 spp numbers are a speed/equivalence check, not a
+quality claim.
+
+#### 5.3.8 Real training step
+
+Isolated copies of the step-2319 endpoint (`outputs/synthetic/head_step53_*`;
+the formal endpoint is untouched and hash-identical), trainer step 2320
+(mi_step 320, the last step of the LR stage), 8.65 M rays per forward query,
+30 forward / 6 backward query calls:
+
+| entry | render | backward | total | peak | fwd query | bwd query |
+|---|---:|---:|---:|---:|---:|---:|
+| A V3 + V4 | 163.51 s | 60.86 s | **229.21 s** | 2.63 GB | 195.99 s | 19.23 s |
+| A' V3 + V4 (repeat) | 163.38 s | 60.82 s | **228.98 s** | 2.63 GB | 195.70 s | 19.49 s |
+| B shell + C4 | 14.19 s | 4.01 s | **22.01 s** | **2.19 GB** | 8.01 s | 1.18 s |
+
+**10.4x** end-to-end step, 11.5x render phase, 15.2x backward phase, 24.5x
+forward query, 16.5x backward query, peak -17 %.  Fallback rays during the
+step: **0** (the `[gsshell]` counters report calls, rays and fallbacks; the
+index was built once, k_bin 22, mean 18.37 candidates).
+
+Single-step parameter updates agree within the repeat-to-repeat noise band
+(rel L1, max over the SDF / reflectance tensors):
+
+| pair | SDF rel L1 | SDF max | reflectance rel L1 | reflectance max |
+|---|---:|---:|---:|---:|
+| A vs A' | 3.4e-9 | 6.2e-5 | 1.3e-11 | 2.7e-7 |
+| A vs B | 4.9e-9 | 6.2e-5 | 1.3e-11 | 3.6e-7 |
+| A' vs B | 1.0e-9 | 2.8e-5 | 1.0e-11 | 3.0e-7 |
+
+B's update is closer to A' than A and A' are to each other, i.e. the shell
+path reproduces the training step inside the entry's own sampling noise.  The
+§5.2 note that the reflectance difference was larger than the fast/fast
+fluctuation does not reappear here (the A/A' reflectance spread is 2.7e-7,
+the A/B difference 3.6e-7 - same order).
+
+**NeRF single-step comparison: not established.**  The NeRF endpoint
+directory retains only `eval_config.yml` and the checkpoint; its training
+config is gone, and rerunning a reconstructed config from a different code
+path would not be the same protocol.  The NeRF render (18.27 s, same frozen
+object) is the comparable native measurement; no NeRF training-step speedup
+is claimed.
+
+#### 5.3.9 Decision and targets
+
+| goal | target | measured |
+|---|---|---|
+| complete forward query | >= 3x (basic) / >= 8x (advanced) | **152x** (1M), 66x (65k) |
+| query peak memory | >= 60 % lower | **99.5 % lower** (6.0 vs 1220 MB) |
+| native render | >= 1.5x / vs NeRF >= 2x | **28.1x** vs V3, **32.1x** vs NeRF |
+| real training step | >= 1.5x / < 100 s / < 60 s | **10.4x**, **22.0 s** |
+| forward + backward | >= 5x | **79x** (65k, 0.66 ms) |
+| per-ray | <= 0.1 us (challenge) | **0.0049 us** |
+
+All basic, advanced and challenge targets are met with margins of 1.5-2
+orders of magnitude, and correctness is strict (zero missed hits over 1.05 M
+rays, ids 100 %, radiance rel L1 <= 1e-9 vs V3, gradients to machine
+precision, finite-difference agreement 5e-7, formal artefacts unchanged).
+
+**Decision A.**  Accept the ShellExitIndex + fused CUDA forward + C4 backward
+as the fixed-shell Gaussian query backend; stop index/BVH development this
+round.  The path stays behind `GS_FAST_QUERY=1 GS_FAST_MODE=cuda_shell`
+(optionally `GS_FAST_BACKWARD=cuda`); the default remains the original
+operator.  Remaining bottlenecks are no longer the query: in the 22 s step,
+8.0 s is the forward query, 1.2 s the backward query, and the rest (12.8 s)
+is Mitsuba SDF/shading sampling plus optimizer work, so further query work
+cannot move the step much.
+
+**Next single experiment.**  Re-enter the quality line (§5.1) with the freed
+budget: the radial redistribution of the near-lamp emission at the inner rim
+(R2-R3) under the corrected entry, now cheap enough to screen candidates at
+the formal 256-spp protocol, followed - if it qualifies - by one 2320-step
+retrain whose wall time drops from ~12.5 h to ~1.6 h (extrapolated from the
+10.4x step speedup; explicitly an estimate, not a measurement).

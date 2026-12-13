@@ -1,0 +1,110 @@
+{
+ "structure": {
+  "n_shell": 4605,
+  "n_near": 13,
+  "shell_radius_min": 1.499999931148042,
+  "shell_radius_max": 1.500000075000934,
+  "shell_radius_mean": 1.5000000002201392,
+  "shell_radius_std": 2.968202579767181e-08,
+  "sigma_min": 0.008785154670476913,
+  "sigma_max": 0.04309246689081192,
+  "support_min": 0.02635546401143074,
+  "support_max": 0.12927740067243576
+ },
+ "rays": {
+  "cam_origin_norm": [
+   0.4932869827213131,
+   0.4933737460393607
+  ],
+  "obj_origin_norm_max": 0.4054891096572353
+ },
+ "index": {
+  "64x32": {
+   "build_s": 1.1656193733215332,
+   "k_bin": 34,
+   "count_mean": 28.1630859375,
+   "count_max": 34,
+   "count_min": 22,
+   "n_entries": 57678,
+   "bytes": 278528
+  },
+  "128x64": {
+   "build_s": 4.419778108596802,
+   "k_bin": 22,
+   "count_mean": 18.369873046875,
+   "count_max": 22,
+   "count_min": 14,
+   "n_entries": 150486,
+   "bytes": 720896
+  },
+  "256x128": {
+   "build_s": 19.28385639190674,
+   "k_bin": 18,
+   "count_mean": 14.26507568359375,
+   "count_max": 18,
+   "count_min": 9,
+   "n_entries": 467438,
+   "bytes": 2359296
+  }
+ },
+ "coverage": {
+  "cam": {
+   "64x32": {
+    "n_rays": 28179,
+    "fallback": 0,
+    "mean_cand": 27.973277972958588,
+    "max_cand": 32,
+    "hit_total": 243954,
+    "missed_hits": 0,
+    "rays_with_miss": 0.0
+   },
+   "128x64": {
+    "n_rays": 28179,
+    "fallback": 0,
+    "mean_cand": 18.15610915930303,
+    "max_cand": 21,
+    "hit_total": 243954,
+    "missed_hits": 0,
+    "rays_with_miss": 0.0
+   },
+   "256x128": {
+    "n_rays": 28179,
+    "fallback": 0,
+    "mean_cand": 14.104794350402782,
+    "max_cand": 17,
+    "hit_total": 243954,
+    "missed_hits": 0,
+    "rays_with_miss": 0.0
+   }
+  },
+  "obj": {
+   "64x32": {
+    "n_rays": 200000,
+    "fallback": 0,
+    "mean_cand": 26.405405000000002,
+    "max_cand": 31,
+    "hit_total": 1498761,
+    "missed_hits": 0,
+    "rays_with_miss": 0.0
+   },
+   "128x64": {
+    "n_rays": 200000,
+    "fallback": 0,
+    "mean_cand": 16.542815,
+    "max_cand": 21,
+    "hit_total": 1498761,
+    "missed_hits": 0,
+    "rays_with_miss": 0.0
+   },
+   "256x128": {
+    "n_rays": 200000,
+    "fallback": 0,
+    "mean_cand": 12.648355,
+    "max_cand": 17,
+    "hit_total": 1498761,
+    "missed_hits": 0,
+    "rays_with_miss": 0.0
+   }
+  }
+ }
+}

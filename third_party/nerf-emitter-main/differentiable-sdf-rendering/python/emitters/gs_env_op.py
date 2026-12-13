@@ -16,6 +16,7 @@ import torch
 from emitters.nerf_op import drjit_to_torch, torch_to_drjit, torch_ensure_shape
 
 GS_OP_STATS = {"calls": 0, "rays": 0, "saved": False}
+_GSHELL_STATS = {"calls": 0, "rays": 0, "fb": 0}
 # §4.78 in-situ timing: paired CUDA events per query call, recorded without
 # synchronising and read once at process exit.
 EVENTS = []
@@ -139,23 +140,57 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                     and not gs.sh.requires_grad and not _probe):
                 try:
                     from gs_env import fast_query as _fq
-                    _fast_env = _fq.get_fast(gs, index)
+                    if os.environ.get("GS_FAST_MODE", "v3").startswith("cuda_shell"):
+                        from gs_env.shell_cuda import get_shell as _get_shell
+                        _fast_env = _get_shell(gs, _fq.BOUNDARY)
+                    else:
+                        _fast_env = _fq.get_fast(gs, index)
                 except Exception as _fe:
                     print("[gsfast] unavailable:", repr(_fe)[:200], flush=True)
                     _fast_env = None
             if _fast_env is not None:
                 _fmode = os.environ.get("GS_FAST_MODE", "v3")
-                _outs = []
-                _auxs = []
-                for _st in range(0, o.shape[0], _FCH):
-                    _en = min(_st + _FCH, o.shape[0])
-                    _L, _aux = _fast_env.forward(o[_st:_en], d[_st:_en], cfg, mode=_fmode)
-                    _outs.append(_L.float())
-                    _auxs.append({k: _aux[k] for k in ("ids", "valid", "keep", "local")})
-                self.res_torch = torch.cat(_outs, 0) if len(_outs) > 1 else _outs[0]
-                self._fast_env = _fast_env
-                self._fast_aux = {k: torch.cat([a[k] for a in _auxs], 0)
-                                  for k in ("ids", "valid", "keep", "local")}
+                if _fmode.startswith("cuda_shell"):
+                    # §5.3: fused shell-indexed kernel + sparse PyTorch backward
+                    _se = _fast_env
+                    _outs = []
+                    _auxs = []
+                    for _st in range(0, o.shape[0], _FCH):
+                        _en = min(_st + _FCH, o.shape[0])
+                        _L, _aux = _se.forward(o[_st:_en], d[_st:_en], cfg)
+                        _outs.append(_L.float())
+                        _auxs.append({k: _aux[k] for k in
+                                      ("ids", "valid", "keep", "local",
+                                       "enc", "valid_raw")})
+                    self.res_torch = torch.cat(_outs, 0) if len(_outs) > 1 else _outs[0]
+                    self._fast_env = _se.bf            # backward compositor
+                    self._fast_aux = {k: torch.cat([a[k] for a in _auxs], 0)
+                                      for k in ("ids", "valid", "keep", "local")}
+                    self._shell_env = _se
+                    self._fast_aux_raw = {
+                        "enc": torch.cat([a["enc"] for a in _auxs], 0),
+                        "valid_raw": torch.cat([a["valid_raw"] for a in _auxs], 0),
+                        "keep": torch.cat([a["keep"] for a in _auxs], 0)}
+                    _GSHELL_STATS["calls"] += 1
+                    _GSHELL_STATS["rays"] += int(o.shape[0])
+                    _GSHELL_STATS["fb"] += _se.fallback_rays
+                    _se.fallback_rays = 0
+                    if _GSHELL_STATS["calls"] % 20 == 0:
+                        print("[gsshell] calls=%d rays=%d fallback_rays=%d"
+                              % (_GSHELL_STATS["calls"], _GSHELL_STATS["rays"],
+                                 _GSHELL_STATS["fb"]), flush=True)
+                else:
+                    _outs = []
+                    _auxs = []
+                    for _st in range(0, o.shape[0], _FCH):
+                        _en = min(_st + _FCH, o.shape[0])
+                        _L, _aux = _fast_env.forward(o[_st:_en], d[_st:_en], cfg, mode=_fmode)
+                        _outs.append(_L.float())
+                        _auxs.append({k: _aux[k] for k in ("ids", "valid", "keep", "local")})
+                    self.res_torch = torch.cat(_outs, 0) if len(_outs) > 1 else _outs[0]
+                    self._fast_env = _fast_env
+                    self._fast_aux = {k: torch.cat([a[k] for a in _auxs], 0)
+                                      for k in ("ids", "valid", "keep", "local")}
                 self._fast_o = o.detach()
                 self._fast_d = d.detach()
             elif o.shape[0] > _FCH:
@@ -220,6 +255,26 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                     and getattr(self, "_fast_aux", None) is not None):
                 _fe = self._fast_env
                 _CHf = int(os.environ.get("GS_OP_BACKWARD_CHUNK", "32768"))
+                if (getattr(self, "_shell_env", None) is not None
+                        and os.environ.get("GS_FAST_BACKWARD", "v4") == "cuda"):
+                    _se = self._shell_env
+                    go = torch.zeros_like(o)
+                    gd = torch.zeros_like(d)
+                    for _st in range(0, o.shape[0], _CHf):
+                        _en = min(_st + _CHf, o.shape[0])
+                        _aux = {k: self._fast_aux_raw[k][_st:_en]
+                                for k in ("enc", "valid_raw", "keep")}
+                        _go, _gd = _se.backward(o[_st:_en], d[_st:_en],
+                                                grad_out[_st:_en], _aux, cfg)
+                        go[_st:_en] = _go.to(go.dtype)
+                        gd[_st:_en] = _gd.to(gd.dtype)
+                    self.set_grad_in('args', (torch_to_drjit(go.t().contiguous()),
+                                              torch_to_drjit(gd.t().contiguous())))
+                    self._fast_aux = None
+                    self._fast_aux_raw = None
+                    self._shell_env = None
+                    _ev_finish(_ev)
+                    return
                 go = torch.zeros_like(o)
                 gd = torch.zeros_like(d)
                 for _st in range(0, o.shape[0], _CHf):
@@ -236,6 +291,8 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                 self.set_grad_in('args', (torch_to_drjit(go.t().contiguous()),
                                           torch_to_drjit(gd.t().contiguous())))
                 self._fast_aux = None
+                self._fast_aux_raw = None
+                self._shell_env = None
                 self._fast_env = None
                 _ev_finish(_ev)
                 return

@@ -1,0 +1,31 @@
+{
+ "cold_build_s": 0.0,
+ "index_build_s": 4.605898380279541,
+ "k_bin": 22,
+ "sets": {
+  "cam": {
+   "n": 28179,
+   "max_abs": 1.2732925824820995e-11,
+   "rel_l1": 1.553930317777588e-15,
+   "id0_agree": 1.0,
+   "id1_agree": 1.0,
+   "fallback_rays": 0
+  },
+  "obj": {
+   "n": 65536,
+   "max_abs": 1.000444171950221e-11,
+   "rel_l1": 9.720551781396464e-16,
+   "id0_agree": 1.0,
+   "id1_agree": 1.0,
+   "fallback_rays": 0
+  },
+  "stress": {
+   "n": 65536,
+   "max_abs": 2048.325949122392,
+   "rel_l1": 0.2573523140057509,
+   "id0_agree": 1.0,
+   "id1_agree": 1.0,
+   "fallback_rays": 0
+  }
+ }
+}
