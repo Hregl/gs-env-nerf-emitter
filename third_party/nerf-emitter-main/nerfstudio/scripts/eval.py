@@ -128,11 +128,57 @@ class ComputePSNR:
         metrics_dict = pipeline.get_average_eval_image_metrics(output_path=self.render_output_path, get_std=True)
         self.output_path.parent.mkdir(parents=True, exist_ok=True)
         # Get the output and define the names to save to
+        # Provenance: every metric file records the run, the exact checkpoint
+        # (path + sha256 + step), the dataloader's frame list, and the render
+        # settings, so a score can never again be attached to the wrong model.
+        import hashlib as _hashlib
+        import os as _os
+        try:
+            _ed = pipeline.datamanager.eval_dataset
+            _frames = [_os.path.basename(str(x)) for x in _ed._dataparser_outputs.image_filenames]
+        except Exception:
+            _frames = []
+        _ck = str(checkpoint_path)
+        _sha = None
+        try:
+            _h = _hashlib.sha256()
+            with open(_ck, "rb") as _f:
+                for _b in iter(lambda: _f.read(1 << 20), b""):
+                    _h.update(_b)
+            _sha = _h.hexdigest()
+        except Exception:
+            pass
+        _eff = None
+        try:
+            _b = getattr(config.pipeline, "spp", None)
+            _m = getattr(config.pipeline, "primal_spp_mult", None)
+            if _b and _m:
+                _eff = int(_b) * int(_m)
+        except Exception:
+            pass
         benchmark_info = {
             "experiment_name": config.experiment_name,
             "method_name": config.method_name,
-            "checkpoint": str(checkpoint_path),
+            "checkpoint": _ck,
             "results": metrics_dict,
+            "provenance": {
+                "run": config.experiment_name,
+                "checkpoint": _ck,
+                "checkpoint_sha256": _sha,
+                "checkpoint_step": (_ck.split("step-")[-1].split(".")[0]
+                                    if "step-" in _ck else None),
+                "frames": _frames,
+                "n_frames": len(_frames),
+                "requested_spp": getattr(self, "spp", None),
+                "effective_spp": _eff,
+                "config_spp": getattr(config.pipeline, "spp", None),
+                "primal_spp_mult": getattr(config.pipeline, "primal_spp_mult", None),
+                "eval_use_mask": getattr(config.pipeline.model, "eval_use_mask", None),
+                "load_mask": getattr(config.pipeline.datamanager.dataparser, "load_mask", None),
+                "mock_zero_rotation": getattr(config.pipeline.datamanager, "mock_zero_rotation", None),
+                "pair_eval_seed": _os.environ.get("PAIR_EVAL_SEED"),
+                "test_data": str(getattr(config.pipeline.datamanager.dataparser, "test_data", None)),
+            },
         }
         # Save output to output file
         self.output_path.write_text(json.dumps(benchmark_info, indent=2), "utf8")

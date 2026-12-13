@@ -54,6 +54,17 @@ def nerf_emitter_op(_o: mi.TensorXf, _v: mi.TensorXf, _near: mi.Float | float,
             rgb = pipeline.model.get_rgb_for_camera_ray_bundle(ray_bundle)
             if comms.get_world_size() > 1:
                 rgb = pad_gather(rgb, send_payload.shape[0], dim=0)
+            import os as _os
+            if _os.environ.get('HL_OP_DUMP'):
+                import numpy as _np
+                _n = getattr(NeRFEmitterOp, '_hl_n', 0)
+                NeRFEmitterOp._hl_n = _n + 1
+                _np.savez(_os.environ['HL_OP_DUMP'] + f'_{_n:04d}.npz',
+                          o=guide_o.detach().cpu().numpy(), v=guide_v.detach().cpu().numpy(),
+                          near=(near.detach().cpu().numpy() if torch.is_tensor(near) else _np.array(near)),
+                          rgb=rgb.detach().cpu().numpy(),
+                          gw=guiding_weight.detach().cpu().numpy(),
+                          ci=_np.array(camera_idx))
             path_guiding.train_primal(guide_o, guide_v, rgb, guiding_weight)
             return rgb
 

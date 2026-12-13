@@ -71,6 +71,31 @@ from util import set_sensor_res, atleast_4d
 from variables import VolumeVariable, SdfVariable
 
 
+def _dr_linear_to_srgb(x):
+    """Elementwise linear -> sRGB on a Dr.Jit array (clamped to [0, 1])."""
+    x = dr.clamp(x, 0.0, 1.0)
+    return dr.select(x <= 0.0031308, 12.92 * x,
+                     1.055 * dr.power(x, 1.0 / 2.4) - 0.055)
+
+
+def _read_train_mask(datamanager, img_index, shape):
+    """GT foreground mask for a training image (data/.../masks/<stem>.png)."""
+    try:
+        files = datamanager.mi_train_dataparser_outputs.image_filenames
+        p = pathlib.Path(str(files[int(img_index)]))
+        mp = p.parent.parent / 'masks' / (p.stem + '.png')
+        import cv2
+        m = cv2.imread(str(mp), cv2.IMREAD_GRAYSCALE)
+        if m is None:
+            return None
+        h, w = int(shape[0]), int(shape[1])
+        if m.shape[:2] != (h, w):
+            m = cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA)
+        return mi.TensorXf((m.astype(np.float32) / 255.0)[..., None])
+    except Exception:
+        return None
+
+
 @dataclass
 class MitsubaSdfPipelineConfig(VanillaPipelineConfig):
     """Dynamic Batch Pipeline Config"""
@@ -103,6 +128,12 @@ class MitsubaSdfPipelineConfig(VanillaPipelineConfig):
     gs_env_checkpoint: Optional[Path] = None
     """Gaussian-splat environment checkpoint; when set, the vMF emitter's
     eval() queries L_GS(x, w) via gs_env.bridge instead of the NeRF emitter."""
+    env_map_path: Optional[Path] = None
+    """When set, the environment light is this HDR map instead of the NeRF
+    field, read with the authors' equirect lookup
+    (u = atan2(v.x, -v.z)/2pi, v = acos(v.y)/pi, v = world2cam(-si.wi)).
+    Used for the native-GT-map arm of the paired light comparison; mutually
+    exclusive with gs_env_checkpoint."""
     render_internal_mask: bool = False
     """Export object mask rendered by NeRF to improve shape convergence"""
     use_internal_mask: bool = False
@@ -427,46 +458,206 @@ class MitsubaSdfPipeline(VanillaPipeline):
             )
             self.sdf_scene.environment().detach_op = self.config.detach_op
 
+        if self.config.env_map_path is not None and self.config.emitter_xml_path is None:
+            assert self.config.gs_env_checkpoint is None,                 'env_map_path and gs_env_checkpoint are mutually exclusive'
+            import types as _types
+            import cv2 as _cv2
+            import numpy as _np
+            import drjit as _dr
+            _map_img = _cv2.imread(str(self.config.env_map_path),
+                                   _cv2.IMREAD_UNCHANGED)[:, :, ::-1].astype(_np.float64)
+            # seam fix, as MyEnvironmentMapEmitter.parameters_changed does
+            _map_img[:, 0] = _map_img[:, -1] = 0.5 * (_map_img[:, 0] + _map_img[:, -1])
+            _ry, _rx = _map_img.shape[:2]
+
+            def _env_map_eval(em, si, active=True):
+                v = em.world_transform().inverse().transform_affine(-si.wi)
+                u = (_np.asarray(_dr.atan2(v.x, -v.z)) * (0.5 / _np.pi)
+                     - 0.5 / (_rx - 1)) % 1.0
+                vv = _np.asarray(_dr.safe_acos(v.y)) / _np.pi
+                uv = _np.stack([u, vv], 1) * _np.array([_rx - 1, _ry - 1])
+                pp = _np.minimum(uv.astype(_np.int64), _np.array([_rx - 2, _ry - 2]))
+                w1 = uv - pp
+                w0 = 1 - w1
+                out = (w0[:, 0:1] * w0[:, 1:2] * _map_img[pp[:, 1], pp[:, 0]]
+                       + w1[:, 0:1] * w0[:, 1:2] * _map_img[pp[:, 1], pp[:, 0] + 1]
+                       + w0[:, 0:1] * w1[:, 1:2] * _map_img[pp[:, 1] + 1, pp[:, 0]]
+                       + w1[:, 0:1] * w1[:, 1:2] * _map_img[pp[:, 1] + 1, pp[:, 0] + 1])
+                return mi.Color3f(out[:, 0].astype(_np.float32),
+                                  out[:, 1].astype(_np.float32),
+                                  out[:, 2].astype(_np.float32))
+
+            _env = self.sdf_scene.environment()
+            # Class-level patch: instance attribute assignment on the nanobind
+            # widget does not take effect for calls made from the integrator.
+            _cls = type(_env)
+            _cls.eval = _env_map_eval
+            CONSOLE.log(f'Environment light: native map {self.config.env_map_path} '
+                        f'({_rx}x{_ry}, mean {_map_img.mean(0).round(3).tolist()}, '
+                        f'max {_map_img.max(0).round(1).tolist()}) via the authors lookup')
+
         if (self.config.gs_env_checkpoint is not None
                 and hasattr(self.sdf_scene.environment(), 'set_gs')):
             import torch as _torch
             from gs_env.gaussians import GaussianEnv
             from gs_env.query import QueryConfig
             import os as _os
-            ck = _torch.load(str(self.config.gs_env_checkpoint), weights_only=False)
+            _ck_path = _os.environ.get('GS_ENV_CHECKPOINT') or str(self.config.gs_env_checkpoint)
+            ck = _torch.load(_ck_path, weights_only=False)
             dev = 'cuda' if 'cuda' in mi.variant() else 'cpu'
-            gs = GaussianEnv(*(ck[k].to(dev) for k in
-                               ('centers', 'scales', 'quats', 'opacities', 'sh')))
-            from gs_env.angular import AngularIndex
-            max_depth = int(_os.environ.get('GS_MAX_DEPTH', '8'))
-            cand_k = int(_os.environ.get('GS_CANDIDATE_K', '256'))
-            qcfg = QueryConfig(max_depth=max_depth, support='sigma3',
-                               chunk_size=128, fast_topk=True, candidate_k=cand_k)
-            meta = ck.get('meta', {}) or {}
-            n_far = meta.get('n_far', None)
-            n_near = int(meta.get('n_near', 0) or 0)
-            use_index = _os.environ.get('GS_NO_INDEX', '0') != '1'
-            if use_index and n_far is not None and n_near > 0:
-                # mixed environment: the index arrays cover the full env (so
-                # per-Gaussian radii/support are correct); the bin lists are
-                # the far-shell prefilter plus the near lamp appended to every
-                # bin (AngularIndex.select uses each Gaussian's own radius)
-                index = AngularIndex(gs, (0.0, 0.0, 0.0), 10.0, 0.6, support='sigma3')
-                near_idx = _torch.arange(n_far, n_far + n_near, device=index.bin_lists.device)
-                bl = _torch.cat([index.bin_lists,
-                                 near_idx[None].expand(index.bin_lists.shape[0], -1)], 1)
-                index.bin_lists = bl
-                index.bin_valid = bl >= 0
-                index.k_bin = bl.shape[1]
-                CONSOLE.log(f'GS mixed index: far k_bin {index.k_bin - n_near} '
-                            f'+ near {n_near}, theta_max={index.theta_max:.4f}')
-            elif use_index:
-                index = AngularIndex(gs, (0.0, 0.0, 0.0), 10.0, 0.6, support='sigma3')
+            if isinstance(ck, dict) and ck.get('kind') == 'probe':
+                # K-probe spatially varying light prototype (diagnostic): the
+                # emitter evaluates L(x, w) = sum_k w_k(x) L_k(w), no angular
+                # index (the per-probe tables are direction lookups).
+                from gs_env.probe_light import load_probe
+                probe = load_probe(_ck_path, device=dev)
+                qcfg = QueryConfig(max_depth=int(_os.environ.get('GS_MAX_DEPTH', '3')),
+                                   support='sigma3', chunk_size=int(os.environ.get('GS_QUERY_CHUNK', '8192')),
+                                   fast_topk=True, candidate_k=0)
+                self.sdf_scene.environment().set_gs(probe, qcfg, self.scene_scale, None)
+                CONSOLE.log(f'GS probe light: K={probe.p.shape[0]} probes, '
+                            f'ndir={probe.dir.shape[0]}, sigma={probe.sigma:.4f}, from {_ck_path}')
             else:
-                index = None
-            self.sdf_scene.environment().set_gs(gs, qcfg, self.scene_scale, index)
-            CONSOLE.log(f'GS environment: {len(gs)} Gaussians from {self.config.gs_env_checkpoint} '
-                        f'(index={index is not None}, max_depth={max_depth}, candidate_k={cand_k})')
+              gs = GaussianEnv(*(ck[k].to(dev) for k in
+                                   ('centers', 'scales', 'quats', 'opacities', 'sh')))
+              from gs_env.angular import AngularIndex
+              max_depth = int(_os.environ.get('GS_MAX_DEPTH', '8'))
+              cand_k = int(_os.environ.get('GS_CANDIDATE_K', '256'))
+              qcfg = QueryConfig(max_depth=max_depth, support='sigma3',
+                                 chunk_size=int(os.environ.get('GS_QUERY_CHUNK', '128')),
+                                 fast_topk=True, candidate_k=cand_k)
+              meta = ck.get('meta', {}) or {}
+              n_far = meta.get('n_far', None)
+              n_near = int(meta.get('n_near', 0) or 0)
+              use_index = _os.environ.get('GS_NO_INDEX', '0') != '1'
+              if use_index and n_far is not None and n_near > 0:
+                  # mixed environment: the index arrays cover the full env (so
+                  # per-Gaussian radii/support are correct); the bin lists are
+                  # the far-shell prefilter plus the near lamp appended to every
+                  # bin (AngularIndex.select uses each Gaussian's own radius)
+                  index = AngularIndex(gs, (0.0, 0.0, 0.0),
+                                       float(meta.get('radius', 10.0)), 0.6, support='sigma3')
+                  _k_eff = min(index.k_bin, max(cand_k, index.k_req))
+                  if _k_eff != cand_k:
+                      CONSOLE.log(f'near-field index: candidate_k {cand_k} -> {_k_eff} '
+                                  f'(k_req={index.k_req}, k_bin={index.k_bin}) for zero fallback')
+                      cand_k = _k_eff
+                      qcfg.candidate_k = cand_k
+                  near_idx = _torch.arange(n_far, n_far + n_near, device=index.bin_lists.device)
+                  bl = _torch.cat([index.bin_lists,
+                                   near_idx[None].expand(index.bin_lists.shape[0], -1)], 1)
+                  index.bin_lists = bl
+                  index.bin_valid = bl >= 0
+                  index.k_bin = bl.shape[1]
+                  CONSOLE.log(f'GS mixed index: far k_bin {index.k_bin - n_near} '
+                              f'+ near {n_near}, theta_max={index.theta_max:.4f}')
+              elif use_index:
+                  index = AngularIndex(gs, (0.0, 0.0, 0.0),
+                                       float(meta.get('radius', 10.0)), 0.6, support='sigma3')
+                  _k_eff = min(index.k_bin, max(cand_k, index.k_req))
+                  if _k_eff != cand_k:
+                      CONSOLE.log(f'near-field index: candidate_k {cand_k} -> {_k_eff} '
+                                  f'(k_req={index.k_req}, k_bin={index.k_bin}) for zero fallback')
+                      cand_k = _k_eff
+                      qcfg.candidate_k = cand_k
+              else:
+                  index = None
+              self.sdf_scene.environment().set_gs(gs, qcfg, self.scene_scale, index)
+              CONSOLE.log(f'GS environment: {len(gs)} Gaussians from {_ck_path} '
+                          f'(index={index is not None}, max_depth={max_depth}, candidate_k={cand_k}, '
+                          f'chunk={qcfg.chunk_size})')
+              # GS_TRAIN_LIGHT=1: let the near lamp's DC emission take part in
+              # the inverse rendering (positions, scales, opacities and the
+              # higher SH coefficients stay fixed).  The gradient arrives via
+              # gs_env_op.LIGHT_GRAD; a torch Adam steps it once per update.
+              self.light_opt = None
+              self._gs = None
+              self.light_mode = 'gain'
+              if _os.environ.get('GS_FIT_LIGHT', '0') == '1':
+                  # Image-based light fit: per-Gaussian DC emission optimised
+                  # from the training images while the object is frozen
+                  # (MI_FREEZE_OBJECT=1).  The gradient arrives via
+                  # gs_env_op.LIGHT_GRAD (dL/dsh).
+                  gs.sh.requires_grad_(True)
+                  _C0 = 0.28209479177387814
+                  self.light_rows = (0, len(gs))
+                  self.light_mode = 'dc'
+                  self.light_C0 = _C0
+                  # radiance r0 * exp(g), r0 = 0.5 + C0*sh0; a relative
+                  # parameterisation because the shell spans ~0.5..100.
+                  self.light_r0 = (0.5 + _C0 * gs.sh[:, 0, :].detach()).clone()
+                  self.light_dc = _torch.nn.Parameter(
+                      _torch.zeros_like(self.light_r0))
+                  self.light_opt = _torch.optim.Adam(
+                      [self.light_dc], lr=float(_os.environ.get('GS_LIGHT_LR', '0.02')))
+                  self._gs = gs
+                  from emitters import gs_env_op as _gsop
+                  self._gsop = _gsop
+                  _lout = _os.environ.get('GS_LIGHT_OUT',
+                                          'D:/projPaperNew/results/teapot_gs_light_fit.pt')
+                  _ck0 = ck
+                  def _save_light_dc(_gs=gs, _ck=_ck0, _out=_lout):
+                      try:
+                          _o = dict(_ck)
+                          _o['sh'] = _gs.sh.detach().cpu().clone()
+                          _torch.save(_o, _out)
+                          print(f'[light-fit] saved {_out}', flush=True)
+                      except Exception as _e:
+                          print(f'[light-fit] save failed: {_e}', flush=True)
+                  import atexit as _atexit
+                  _atexit.register(_save_light_dc)
+                  CONSOLE.log(f'GS light fit: {len(gs)} Gaussians, per-Gaussian DC, '
+                              f'lr {self.light_opt.param_groups[0]["lr"]}, save {_lout}')
+              elif _os.environ.get('GS_TRAIN_LIGHT', '0') == '1' and n_far is not None:
+                  _C0 = 0.28209479177387814
+                  gs.sh.requires_grad_(True)
+                  # global per-channel log-gain on the lamp radiance: rad =
+                  # rad0 * exp(gain).  A per-Gaussian DC step was tried first
+                  # and is ill-scaled (the 86 bins span 0.1..700, so one Adam
+                  # step moves the dim bins by ~50%); the gain keeps the
+                  # relative correction uniform and directly tests the light's
+                  # brightness/colour participating in the fit.
+                  _rows = (int(n_far), int(n_far + n_near))
+                  if _rows[1] <= _rows[0]:
+                      # shell-only environment (no near lamp): the whole GS
+                      # environment is the light, so the gain covers all rows
+                      _rows = (0, len(gs))
+                  _rad0 = (0.5 + _C0 * gs.sh[_rows[0]:_rows[1], 0, :].detach()).clone()
+                  self.light_rows = _rows
+                  self.light_C0 = _C0
+                  self.light_rad0 = _rad0
+                  self.light_gain = _torch.nn.Parameter(
+                      _torch.zeros(3, dtype=_rad0.dtype, device=_rad0.device))
+                  self.light_opt = _torch.optim.Adam(
+                      [self.light_gain],
+                      lr=float(_os.environ.get('GS_LIGHT_LR', '0.02')))
+                  self._gs = gs
+                  with _torch.no_grad():
+                      _rad = self.light_rad0 * _torch.exp(self.light_gain.detach())
+                      gs.sh[_rows[0]:_rows[1], 0, :] = (_rad - 0.5) / _C0
+                  from emitters import gs_env_op as _gsop
+                  self._gsop = _gsop
+                  _lout = _os.environ.get('GS_LIGHT_OUT',
+                                          'D:/projPaperNew/results/head_env_trained.pt')
+                  _ck0 = ck
+
+                  def _save_light(_gs=gs, _ck=_ck0, _out=_lout):
+                      try:
+                          _o = dict(_ck)
+                          _o['sh'] = _gs.sh.detach().cpu().clone()
+                          _torch.save(_o, _out)
+                          print(f'[light] saved {_out}', flush=True)
+                      except Exception as _e:
+                          print(f'[light] save failed: {_e}', flush=True)
+
+                  import atexit as _atexit
+                  _atexit.register(_save_light)
+                  CONSOLE.log(
+                      f'GS trainable light: rows {_rows[0]}:{_rows[1]} '
+                      f'({n_near} Gaussians, DC, global per-channel gain), '
+                      f'lr {self.light_opt.param_groups[0]["lr"]}, '
+                      f'gain {[round(float(x), 4) for x in self.light_gain.detach()]}, '
+                      f'save {_lout}')
 
         # Set initial rendering resolution
         for sensor in self.opt_config.sensors:
@@ -602,6 +793,9 @@ class MitsubaSdfPipeline(VanillaPipeline):
     @check_main_thread
     def build_emitter_proposal(self):
         self.path_guiding.build_emitter_proposal(self)
+        if os.environ.get('GS_NEAR_MIS') == '1':
+            # §4.75: near-lamp MIS arm, enabled once the guiding clusters exist.
+            self.sdf_scene.environment().enable_near_mis()
         if getattr(self, 'trainer', None) is not None:
             self.output_emitter_proposal(self.trainer.base_dir / 'emitter_proposal')
 
@@ -895,9 +1089,69 @@ class MitsubaSdfPipeline(VanillaPipeline):
         if self._lr_log_count < 3 and SDFK in self.opt:
             sdf_b = np.array(self.opt[SDFK])
         self.opt_config.validate_gradients(self.opt, i)
-        self.opt.step()
+        _pin = os.environ.get('SDF_PIN_LR')
+        if _pin:
+            # §4.80 correction: hold the step-319 endpoint learning rates
+            # constant for the ten-step extension, and assert them before
+            # every optimiser update (stop at the first mismatch).
+            _keymap = {'sdf': 'SamplingIntegrator.sdf.data',
+                       'base': 'principled-bsdf.base_color.volume.data',
+                       'rough': 'principled-bsdf.roughness.volume.data'}
+            _vals = {}
+            for _part in _pin.split(','):
+                _k, _v = _part.split(':')
+                _vals[_keymap[_k.strip()]] = float(_v)
+            self.opt.set_learning_rate(_vals)
+            for _k, _v in _vals.items():
+                _cur = float(self.opt.lr[_k])
+                if abs(_cur - _v) > 1e-12 * max(1.0, abs(_v)):
+                    raise RuntimeError(f"SDF_PIN_LR mismatch at mi step {i}: {_k} {_cur} != {_v}")
+            if os.environ.get('SDF_PIN_LOG', '1') == '1':
+                print("[pinlr] mi_step %d spp_per_batch=%s lrs=%s" % (
+                    i, getattr(self.config, 'spp_per_batch', None),
+                    [(k.split('.')[0], float(self.opt.lr[k])) for k in _vals]), flush=True)
+        if os.environ.get('PAIR_DUMP_INIT', '0') == '1' and i == 0:
+            # Diagnostic: dump the tensors and the lr actually used by the
+            # first opt.step() (i.e. the common init before any update).
+            dump_dir = os.environ.get('PAIR_DUMP_DIR', 'outputs/pair_init')
+            os.makedirs(dump_dir, exist_ok=True)
+            for _k in ('SamplingIntegrator.sdf.data',
+                       'diffuse-bsdf.reflectance.volume.data'):
+                if _k in self.opt:
+                    np.save(os.path.join(dump_dir, _k.replace('.', '_') + '.npy'),
+                            np.array(self.opt[_k]))
+            CONSOLE.log(
+                "PAIR_DUMP_INIT: pre-step tensors written to " + dump_dir + "; lr="
+                + str([(k, float(self.opt.lr[k])) for k in self.opt.lr.keys()
+                       if 'sdf' in k.lower() or 'reflectance' in k.lower()]))
+        if os.environ.get('MI_FREEZE_OBJECT', '0') != '1':
+            self.opt.step()
         sdf_s = np.array(self.opt[SDFK]) if sdf_b is not None else None
         upsampled = self.opt_config.validate_params(self.opt, i)
+        anneal_steps = int(os.environ.get('PAIR_ANNEAL_STEPS', '0') or 0)
+        if anneal_steps > 0:
+            # Paired-reconstruction protocol: cosine-anneal the Mitsuba SDF and
+            # albedo learning rates from the step-0 effective value down to
+            # PAIR_ANNEAL_FINAL (default 0) over `anneal_steps` iterations.
+            # Opt-in only; with the variable unset the training path is unchanged.
+            import math as _math
+            lr_keys = [k for k in self.opt.lr.keys()
+                       if 'sdf' in k.lower() or 'reflectance' in k.lower()
+                       or 'base_color' in k.lower()]
+            if not hasattr(self, '_anneal_lr0'):
+                self._anneal_lr0 = {k: float(self.opt.lr[k]) for k in lr_keys}
+                CONSOLE.log(f"lr anneal: base={self._anneal_lr0} "
+                            f"steps={anneal_steps} "
+                            f"final={os.environ.get('PAIR_ANNEAL_FINAL', '0')}")
+            final_lr = float(os.environ.get('PAIR_ANNEAL_FINAL', '0') or 0)
+            t = min((i + 1) / anneal_steps, 1.0)
+            frac = 0.5 * (1.0 + _math.cos(_math.pi * t))
+            lrs = {k: final_lr + (self._anneal_lr0[k] - final_lr) * frac
+                   for k in lr_keys}
+            self.opt.set_learning_rate(lrs)
+            if os.environ.get('PAIR_LOG_LR', '0') == '1':
+                CONSOLE.log(f"lr step {i}: "
+                            + str([(k, float(v)) for k, v in lrs.items()]))
         if self._lr_log_count < 2:
             CONSOLE.log(f"lr after validate step {i}: "
                         + str([(k, float(self.opt.lr[k])) for k in keys]))
@@ -973,6 +1227,10 @@ class MitsubaSdfPipeline(VanillaPipeline):
             self.params.update(self.opt_config.get_param_dict(self.opt))
 
             self.path_guiding.load_pipeline(loaded_state, step)
+            if os.environ.get('GS_NEAR_MIS') == '1':
+                # §4.75: the guiding params are loaded from the checkpoint at
+                # eval time (no proposal rebuild); enable near MIS here.
+                self.sdf_scene.environment().enable_near_mis()
 
         super().load_pipeline(loaded_state, step)
 
@@ -1017,7 +1275,64 @@ class MitsubaSdfPipeline(VanillaPipeline):
         if not self.takeover_backward(step):
             return super().get_train_loss_dict(step)
         loss_dict = {}
+        # ALB_SRGB=1: in the final resolution stage, drive the base-colour
+        # parameters with an sRGB squared error on the training foreground
+        # while every other parameter keeps the configured image loss.  The
+        # base-colour gradient is matched once to the original loss gradient
+        # norm at the first active update and then held fixed.
+        _alb_srgb = (os.environ.get('ALB_SRGB', '0') == '1'
+                     and self.mi_step(step) >= int(os.environ.get('ALB_SRGB_START', '255')))
+        _alb_keys = [k.strip() for k in os.environ.get(
+            'ALB_SRGB_KEYS', 'principled-bsdf.base_color.volume.data').split(',') if k.strip()]
+        if not hasattr(self, '_alb_srgb_scale'):
+            self._alb_srgb_scale = None
         model_outputs = []
+        import time as _time
+        _t_start = _time.time()
+        _t_render = 0.0
+        _t_bwd = 0.0
+        _qstat0 = None
+        try:
+            import emitters.vMF as _vmf_mod
+            _qstat0 = (int(_vmf_mod.GS_EVAL_STATS['calls']),
+                       int(_vmf_mod.GS_EVAL_STATS['N']),
+                       int(_vmf_mod.GS_EVAL_STATS['active']))
+        except Exception:
+            _qstat0 = None
+        # PAIR_PROFILE=1: torch profiler around the whole step (CPU + CUDA),
+        # so the query's wall and device time, the sort, the 16-step gather
+        # loop, allocation and synchronisation are measured in the same run.
+        _prof = None
+        if (os.environ.get('PAIR_PROFILE', '0') == '1'
+                and self.mi_step(step) >= int(os.environ.get('PAIR_PROFILE_SKIP', '0'))):
+            _acts = ([torch.profiler.ProfilerActivity.CUDA]
+                     if os.environ.get('PAIR_PROFILE_CUDA_ONLY', '0') == '1'
+                     else [torch.profiler.ProfilerActivity.CPU,
+                           torch.profiler.ProfilerActivity.CUDA])
+            _prof = torch.profiler.profile(activities=_acts, profile_memory=False,
+                                           record_shapes=False)
+            _prof.start()
+        if getattr(self, 'light_opt', None) is not None:
+            if getattr(self, 'light_mode', 'gain') == 'dc':
+                with torch.no_grad():
+                    _r = self.light_r0 * torch.exp(self.light_dc)
+                    self._gs.sh[self.light_rows[0]:self.light_rows[1], 0, :] = (
+                        _r - 0.5) / self.light_C0
+            else:
+                with torch.no_grad():
+                    _rad = self.light_rad0 * torch.exp(self.light_gain.detach())
+                    self._gs.sh[self.light_rows[0]:self.light_rows[1], 0, :] = (
+                        _rad - 0.5) / self.light_C0
+        _diag_steps = [int(x) for x in
+                       os.environ.get('PAIR_GRAD_DIAG_STEPS', '0').split(',')
+                       if x.strip()]
+        _diag_dir = None
+        if (os.environ.get('PAIR_GRAD_DIAG', '0') == '1'
+                and self.mi_step(step) in _diag_steps):
+            _diag_dir = os.path.join(
+                os.environ.get('PAIR_GRAD_DIAG_DIR', 'outputs/grad_diag'),
+                f'step{self.mi_step(step)}')
+            os.makedirs(_diag_dir, exist_ok=True)
         self.model.clear_other_losses()
         self.set_ddp_period()
         with disable_aabb(self.model):
@@ -1036,19 +1351,55 @@ class MitsubaSdfPipeline(VanillaPipeline):
                         'mask': 0,
                         'index': img_index,
                     }
-                    seed = self.seed + img_index * self.mi_config.primal_spp_mult
+                    seed = (self.seed + img_index * self.mi_config.primal_spp_mult
+                            + int(os.environ.get('PAIR_SEED_OFFSET', '0') or 0))
                     seed_grad = self.seed + (
                             img_index + len(self.datamanager.mi_train_dataset)) * self.mi_config.primal_spp_mult
-                    img = render_aggregate(
-                        self.sdf_scene,
-                        spp=self.mi_config.spp * self.mi_config.primal_spp_mult,
-                        spp_per_batch=self.mi_config.spp,
-                        seed=seed,
-                        seed_grad=seed_grad,
-                        params=self.params, sensor=sensor,
-                        power_of_two=self.config.power_of_two,
-                    )
-                    img, mask = img[..., :3], img[..., 3]
+                    _avg_spp = int(os.environ.get('PAIR_AVG_PRED_SPP', '0') or 0)
+                    _avg_k = int(os.environ.get('PAIR_AVG_PRED_K', '0') or 0)
+                    _rt = _time.time()
+                    if _avg_spp > 1:
+                        # one render with N spp: the film returns the mean over
+                        # N samples, the same estimator as the K-render average
+                        # but in a single, better-saturated wavefront
+                        img = render_aggregate(
+                            self.sdf_scene,
+                            spp=_avg_spp, spp_per_batch=_avg_spp,
+                            seed=seed, seed_grad=seed_grad,
+                            params=self.params, sensor=sensor,
+                            power_of_two=self.config.power_of_two,
+                        )
+                        img, mask = img[..., :3], img[..., 3]
+                    elif _avg_k > 1:
+                        # differentiable K-sample prediction average: the loss
+                        # is evaluated on mean_s p_s, not on each p_s; this is
+                        # grad_rho l(mean p_s) (§2.46)
+                        _imgs, _masks = [], []
+                        for _k in range(_avg_k):
+                            _ik = render_aggregate(
+                                self.sdf_scene,
+                                spp=self.mi_config.spp * self.mi_config.primal_spp_mult,
+                                spp_per_batch=self.mi_config.spp,
+                                seed=seed + _k,
+                                seed_grad=seed_grad + _k,
+                                params=self.params, sensor=sensor,
+                                power_of_two=self.config.power_of_two,
+                            )
+                            _imgs.append(_ik[..., :3])
+                            _masks.append(_ik[..., 3])
+                        img = sum(_imgs) / _avg_k
+                        mask = sum(_masks) / _avg_k
+                    else:
+                        img = render_aggregate(
+                            self.sdf_scene,
+                            spp=self.mi_config.spp * self.mi_config.primal_spp_mult,
+                            spp_per_batch=self.mi_config.spp,
+                            seed=seed,
+                            seed_grad=seed_grad,
+                            params=self.params, sensor=sensor,
+                            power_of_two=self.config.power_of_two,
+                        )
+                        img, mask = img[..., :3], img[..., 3]
                     if self.config.use_occlusion_image:
                         occlusion = mi.TensorXf(batch['occlusion'].float().to(self.device))
                         occlusion_mask = mi.TensorXf(batch['occlusion_mask'].float().to(self.device))
@@ -1059,8 +1410,34 @@ class MitsubaSdfPipeline(VanillaPipeline):
                     model_output['mask'] += mask
                     self.seed += len(self.datamanager.mi_train_dataset) * self.mi_config.primal_spp_mult * 2
                     ref_img = mi.TensorXf(batch['image'].reshape(img.shape).float().to(self.device))
-                    view_loss = (self.config.view_loss_mult *
-                                 self.opt_config.loss(img, ref_img) / self.opt_config.batch_size)
+                    _mask_mode = os.environ.get('PAIR_GRAD_MASK', '')
+                    _loss_fn = (losses.l1
+                                if os.environ.get('PAIR_IMAGE_LOSS', '') == 'l1'
+                                else self.opt_config.loss)
+                    if _mask_mode in ('tail', 'rest', 'file'):
+                        # split the relative-L1 loss into the severely
+                        # under-estimated samples (pred < obs/2) and the rest,
+                        # for the tail-contribution check; the two weights sum
+                        # to one, so their gradients must add to the full one.
+                        # 'file' loads a fixed pixel mask per image index.
+                        if _mask_mode == 'file':
+                            _mdir = os.environ.get('PAIR_GRAD_MASK_DIR', '')
+                            _mp = os.path.join(_mdir, f'{img_index}.npy')
+                            if _mdir and os.path.exists(_mp):
+                                _w = mi.TensorXf(np.load(_mp).astype(np.float32))
+                            else:
+                                _w = mi.TensorXf(np.zeros(
+                                    tuple(np.asarray(img).shape), np.float32))
+                        else:
+                            _tail = img < 0.5 * ref_img
+                            _w = dr.select(_tail, 1.0, 0.0) if _mask_mode == 'tail' \
+                                else dr.select(_tail, 0.0, 1.0)
+                        view_loss = (self.config.view_loss_mult *
+                                     _loss_fn(img, ref_img, weight=_w)
+                                     / self.opt_config.batch_size)
+                    else:
+                        view_loss = (self.config.view_loss_mult *
+                                     _loss_fn(img, ref_img) / self.opt_config.batch_size)
                     loss_dict['view_loss'] = loss_dict.get('view_loss', 0) + view_loss.torch()
                     render_loss = view_loss
                     if 'mask' in batch:
@@ -1069,7 +1446,64 @@ class MitsubaSdfPipeline(VanillaPipeline):
                                     self.opt_config.mask_loss(mask, ref_mask) / self.opt_config.batch_size
                         loss_dict['mask_loss'] = loss_dict.get('mask_loss', 0) + mask_loss.torch()
                         render_loss += mask_loss
-                    dr.backward(render_loss)
+                    _t_render += _time.time() - _rt
+                    _bt = _time.time()
+                    if (_alb_srgb
+                            and any(_k in self.opt for _k in _alb_keys)):
+                        _ref_mask = None
+                        if 'mask' in batch:
+                            _ref_mask = mi.TensorXf(
+                                batch['mask'].reshape(mask.shape).float().to(self.device))
+                        else:
+                            _ref_mask = _read_train_mask(
+                                self.datamanager, img_index, img.shape)
+                        if _ref_mask is None:
+                            _ref_mask = dr.detach(mask)
+                        _s = _dr_linear_to_srgb(img)
+                        _r = _dr_linear_to_srgb(ref_img)
+                        _mse = (dr.sum(_ref_mask * (_s - _r) * (_s - _r))
+                                / (3.0 * dr.sum(_ref_mask) + 1e-8))
+                        # 1) sRGB loss on the shared graph (keep the graph)
+                        dr.backward(_mse, flags=dr.ADFlag.ClearNone)
+                        _g_alb = {}
+                        for _k in _alb_keys:
+                            if _k in self.opt and dr.grad_enabled(self.opt[_k]):
+                                _g_alb[_k] = mi.TensorXf(dr.grad(self.opt[_k]))
+                        # 2) the configured loss for every other parameter
+                        for _k in self.opt.keys():
+                            if dr.grad_enabled(self.opt[_k]):
+                                dr.set_grad(self.opt[_k], 0.0)
+                        dr.backward(render_loss)
+                        if self._alb_srgb_scale is None and _g_alb:
+                            _num = 0.0
+                            for _k in _alb_keys:
+                                if _k in self.opt and dr.grad_enabled(self.opt[_k]):
+                                    _gk = dr.grad(self.opt[_k])
+                                    _num += float(np.array(dr.detach(
+                                        dr.sqrt(dr.sum(_gk * _gk)))).ravel()[0])
+                            _den = 0.0
+                            for _k, _gg in _g_alb.items():
+                                _den += float(np.array(dr.detach(
+                                    dr.sqrt(dr.sum(_gg * _gg)))).ravel()[0])
+                            self._alb_srgb_scale = (_num / _den) if _den > 0 else 1.0
+                            CONSOLE.log(f'[albedo-srgb] gradient scale '
+                                        f'{self._alb_srgb_scale:.4f} at update '
+                                        f'{self.mi_step(step)}')
+                        # 3) restore the base-colour gradient (scaled sRGB)
+                        for _k, _gg in _g_alb.items():
+                            dr.set_grad(self.opt[_k], self._alb_srgb_scale * _gg)
+                        loss_dict['albedo_srgb'] = _mse.torch()
+                    else:
+                        dr.backward(render_loss)
+                    _t_bwd += _time.time() - _bt
+
+                    if _diag_dir is not None:
+                        np.save(os.path.join(_diag_dir, f'cam{i}_{img_index}_pred.npy'),
+                                np.array(img))
+                        np.save(os.path.join(_diag_dir, f'cam{i}_{img_index}_obs.npy'),
+                                np.array(ref_img))
+                        np.save(os.path.join(_diag_dir, f'cam{i}_{img_index}_mask.npy'),
+                                np.array(mask))
 
                     if self.config.curvature_loss_mult > 0:
                         curvature_img = mi.render(
@@ -1108,9 +1542,17 @@ class MitsubaSdfPipeline(VanillaPipeline):
                                 mi.Bitmap(model_output['mask'])
                             )
                 reg_loss = self.opt_config.eval_regularizer(self.opt, self.sdf_object, step)
-                if dr.grad_enabled(reg_loss):
+                if (dr.grad_enabled(reg_loss)
+                        and os.environ.get('PAIR_SKIP_REG', '0') != '1'):
                     dr.backward(reg_loss)
                 loss_dict['reg_loss'] = reg_loss.torch()
+                if _diag_dir is not None:
+                    for _k in ('diffuse-bsdf.reflectance.volume.data',
+                               'SamplingIntegrator.sdf.data'):
+                        if _k in self.opt and dr.grad_enabled(self.opt[_k]):
+                            np.save(os.path.join(
+                                _diag_dir, _k.replace('.', '_') + '_grad.npy'),
+                                np.array(dr.grad(self.opt[_k])))
                 self.opt_config.update_loss_dict(self.opt, loss_dict)
             else:
                 for i in range(self.opt_config.batch_size):
@@ -1123,11 +1565,80 @@ class MitsubaSdfPipeline(VanillaPipeline):
                     self.handle_get_rgb(self.backward_target_size(spp=last_spp))
                     if not self.config.detach_op:
                         self.handle_backward(self.backward_target_size(half=False, spp=last_spp))
+        if getattr(self, 'light_opt', None) is not None:
+            _buf = self._gsop.LIGHT_GRAD["buf"]
+            if _buf is not None and getattr(self, 'light_mode', 'gain') == 'dc':
+                _gsh = _buf[self.light_rows[0]:self.light_rows[1], 0, :].clone()
+                with torch.no_grad():
+                    _r = self.light_r0 * torch.exp(self.light_dc)
+                # dL/dg = dL/dsh * dsh/dr * dr/dg = (dL/dsh / C0) * r
+                self.light_dc.grad = _gsh / self.light_C0 * _r
+                self.light_opt.step()
+                self.light_opt.zero_grad(set_to_none=True)
+                _buf.zero_()
+                with torch.no_grad():
+                    _r = self.light_r0 * torch.exp(self.light_dc)
+                    self._gs.sh[self.light_rows[0]:self.light_rows[1], 0, :] = (
+                        _r - 0.5) / self.light_C0
+                _buf = None
+            if _buf is not None:
+                _g = _buf[self.light_rows[0]:self.light_rows[1], 0, :].clone()
+                with torch.no_grad():
+                    _rad = self.light_rad0 * torch.exp(self.light_gain.detach())
+                # dL/dgain_c = sum_i dL/drad_ic * rad_ic
+                self.light_gain.grad = (_g * self.light_C0 * _rad).sum(0)
+                self.light_opt.step()
+                self.light_opt.zero_grad(set_to_none=True)
+                _buf.zero_()
+                with torch.no_grad():
+                    _rad = self.light_rad0 * torch.exp(self.light_gain.detach())
+                    self._gs.sh[self.light_rows[0]:self.light_rows[1], 0, :] = (
+                        _rad - 0.5) / self.light_C0
+                if os.environ.get('PAIR_TIMING', '0') == '1':
+                    CONSOLE.log(
+                        f'[light] step {self.mi_step(step)} gain '
+                        f'{[round(float(x), 4) for x in self.light_gain.detach()]} '
+                        f'(x{[round(float(x), 3) for x in torch.exp(self.light_gain.detach())]})')
         # other nerfacto losses
         loss_dict.update(self.model.other_losses)
         if self.config.no_update_nerf:
             loss_dict.update({'dummy_loss': 0.})
         self.model.clear_other_losses()
+        if _prof is not None:
+            _prof.stop()
+            import json as _json
+            try:
+                _pdir = os.environ.get('PAIR_PROFILE_DIR',
+                                       'outputs/query_profile')
+                os.makedirs(_pdir, exist_ok=True)
+                _rows = []
+                for _e in _prof.key_averages():
+                    _rows.append({"key": _e.key, "count": int(_e.count),
+                                  "cpu_us": float(getattr(_e, 'self_cpu_time_total', 0.0)),
+                                  "cuda_us": float(getattr(_e, 'self_device_time_total', 0.0))})
+                _sno = self.mi_step(step)
+                _json.dump({"step": int(_sno), "ops": _rows},
+                           open(os.path.join(_pdir, f'profile_step{_sno}.json'), 'w'),
+                           indent=1)
+                self._prof = None
+                CONSOLE.log(f"[profile] wrote {_pdir}/profile_step{_sno}.json "
+                            f"({len(_rows)} ops)")
+            except Exception as _exc:
+                CONSOLE.log(f"[profile] export failed: {_exc}")
+        if os.environ.get('PAIR_TIMING', '0') == '1':
+            _tn = _time.time() - _t_start
+            _qs = ""
+            if _qstat0 is not None:
+                try:
+                    _qs = (" q_calls=%d q_rays=%.2fM q_active=%.2fM" % (
+                        int(_vmf_mod.GS_EVAL_STATS['calls']) - _qstat0[0],
+                        (int(_vmf_mod.GS_EVAL_STATS['N']) - _qstat0[1]) / 1e6,
+                        (int(_vmf_mod.GS_EVAL_STATS['active']) - _qstat0[2]) / 1e6))
+                except Exception:
+                    _qs = ""
+            CONSOLE.log(f"[timing] render={_t_render:.2f}s backward={_t_bwd:.2f}s "
+                        f"total={_tn:.2f}s peak={torch.cuda.max_memory_allocated()/2**30:.2f}GB"
+                        + _qs)
 
         if model_output_dir is not None and self.config.save_envmap:
             envmap_output_dir = model_output_dir.parent / 'envmap_outputs'
@@ -1156,7 +1667,9 @@ class MitsubaSdfPipeline(VanillaPipeline):
                     img = render_aggregate(self.sdf_scene, sensor=sensor,
                                            spp=self.mi_config.spp * self.mi_config.primal_spp_mult,
                                            spp_per_batch=self.config.spp_per_batch,
-                                           power_of_two=self.config.power_of_two, **kwargs)
+                                           power_of_two=self.config.power_of_two,
+                                           seed=int(os.environ.get('PAIR_EVAL_SEED', '0')),
+                                           **kwargs)
                     img, mask = img[..., :3], img[..., 3]
                 img = img.torch()
                 mask = mask.torch().unsqueeze(-1)

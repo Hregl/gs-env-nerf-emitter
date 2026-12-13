@@ -22,6 +22,50 @@ class VonMisesFisherEmitter(NeRFEmitter):
         self.gs_cfg = None
         self.gs_index = None
         self.gs_scale = 1.0
+        # §4.75: optional near-lamp MIS.  When enabled, sample_direction draws
+        # the full Gaussian mixture or a near-row-only distribution with equal
+        # probability, and pdf_direction returns the mixture pdf (balance
+        # heuristic between the two).
+        self.near_mis = False
+        self.near_index = None
+        self.near_warp = None
+
+    def enable_near_mis(self):
+        import numpy as np
+        w_all = np.array(self.weight).reshape(-1)
+        if len(w_all) == 0:
+            print("[vMF] near MIS request ignored: empty guiding", flush=True)
+            return
+        med = float(np.median(w_all))
+        sel = np.nonzero(w_all > 10.0 * max(med, 1e-12))[0]
+        rule = ">10x median"
+        if len(sel) == 0:
+            sel = np.argsort(w_all)[-3:]
+            rule = "top3"
+        pos = np.array(self.position).reshape(-1, 3)[sel]
+        w = w_all[sel]
+        self.near_index = mi.Int(sel.astype(np.int32))
+        self.near_warp = mi.DiscreteDistribution(mi.Float(w.astype(np.float32)))
+        self.near_mis = True
+        print("[vMF] near-lamp MIS enabled over %d / %d clusters (%s, w %.1f-%.1f)"
+              % (len(sel), len(w_all), rule, float(w.min()), float(w.max())), flush=True)
+
+    def _pdf_rows(self, d, p, warp, index=None, active=True):
+        i = mi.Int(0)
+        pdf_sum = mi.Float(0.)
+        loop = mi.Loop("Mixture PDF", state=lambda: (i, pdf_sum))
+        size = warp.size()
+        while loop(i < size):
+            gi = i if index is None else dr.gather(mi.Int, index, i)
+            lobe = dr.gather(mi.Point3f, self.position, gi) - p
+            lobe_norm = dr.norm(lobe)
+            mu = lobe / lobe_norm
+            frame = mi.Frame3f(mu)
+            kappa = lobe_norm * dr.gather(mi.Float, self.inv_var, gi)
+            pdf_sum += mi.warp.square_to_von_mises_fisher_pdf(
+                frame.to_local(d), kappa) * warp.eval_pmf_normalized(i, active=active)
+            i += 1
+        return pdf_sum & active
 
     def set_gs(self, gs, cfg, scene_scale: float, index=None):
         self.gs_env = gs
@@ -75,6 +119,22 @@ class VonMisesFisherEmitter(NeRFEmitter):
         o_t = vector3f_2_tensor(p_act)
         d_t = vector3f_2_tensor(d_act)
         res = gs_env_op(o_t, d_t, self.gs_env, self.gs_cfg, self.gs_index)
+        # §4.77: capture one representative query input for the standalone
+        # timing benchmark (first call with >= 1e6 rays).
+        try:
+            import os as _os, numpy as _np
+            if (_os.environ.get('GS_CAPTURE_ONCE', '0') == '1'
+                    and not getattr(self, '_gs_captured', False)
+                    and int(o_t.tensor.shape[0]) >= 1000000):
+                _d = _os.environ.get('GS_CAPTURE_DIR', 'outputs/gs_capture')
+                _os.makedirs(_d, exist_ok=True)
+                _np.save(_os.path.join(_d, 'o.npy'), _np.array(o_t.tensor.cpu()))
+                _np.save(_os.path.join(_d, 'd.npy'), _np.array(d_t.tensor.cpu()))
+                self._gs_captured = True
+                print('[vMF] captured query input N=%d to %s' % (int(o_t.tensor.shape[0]), _d),
+                      flush=True)
+        except Exception as _exc:
+            print('[vMF] capture failed:', repr(_exc)[:160], flush=True)
         col_act = dr.unravel(mi.Color3f, res, order='F')
         if idx is None:
             return col_act
@@ -91,8 +151,19 @@ class VonMisesFisherEmitter(NeRFEmitter):
 
     def sample_direction(self, it: mi.SurfaceInteraction3f, sample: mi.Point2f, active: bool = True):
         p = self.world_transform().inverse().transform_affine(it.p)
-        index, sample_x_re = self.weight_warp.sample_reuse(sample.x, active=active)
-        sample.x = sample_x_re
+        if self.near_mis:
+            u = sample.x
+            sel = u < 0.5
+            xa = dr.clip(2.0 * u, 0.0, 0.999999)
+            xb = dr.clip(2.0 * u - 1.0, 0.0, 0.999999)
+            ia, xa_re = self.weight_warp.sample_reuse(xa, active=active)
+            ib_local, xb_re = self.near_warp.sample_reuse(xb, active=active)
+            ib = dr.gather(mi.Int, self.near_index, ib_local)
+            index = dr.select(sel, ia, ib)
+            sample.x = dr.select(sel, xa_re, xb_re)
+        else:
+            index, sample_x_re = self.weight_warp.sample_reuse(sample.x, active=active)
+            sample.x = sample_x_re
         sel_pos = dr.gather(mi.Point3f, self.position, index, active=active)
         sel_inv_var = dr.gather(mi.Float, self.inv_var, index, active=active)
         lobe = sel_pos - p
@@ -133,17 +204,8 @@ class VonMisesFisherEmitter(NeRFEmitter):
         d = self.world_transform().inverse().transform_affine(ds.d)
         d = dr.normalize(d)
         p = self.world_transform().inverse().transform_affine(it.p)
-        i = mi.Int(0)
-        pdf_sum = mi.Float(0.)
-        loop = mi.Loop("Mixture PDF", state=lambda: (i, pdf_sum))
-        while loop(i < self.weight_warp.size()):
-            lobe = dr.gather(mi.Point3f, self.position, i) - p
-            lobe_norm = dr.norm(lobe)
-            mu = lobe / lobe_norm
-            # TODO handle the case when lobe_norm equals 0
-            frame = mi.Frame3f(mu)
-            kappa = lobe_norm * dr.gather(mi.Float, self.inv_var, i)
-            pdf_sum += mi.warp.square_to_von_mises_fisher_pdf(
-                frame.to_local(d), kappa) * self.weight_warp.eval_pmf_normalized(i, active=active)
-            i += 1
-        return pdf_sum & active
+        full = self._pdf_rows(d, p, self.weight_warp, None, active)
+        if self.near_mis:
+            near = self._pdf_rows(d, p, self.near_warp, self.near_index, active)
+            return (0.5 * (full + near)) & active
+        return full

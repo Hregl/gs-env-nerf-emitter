@@ -17,6 +17,7 @@ Abstracts for the Pipeline class.
 """
 from __future__ import annotations
 
+import os
 import typing
 from abc import abstractmethod
 from dataclasses import dataclass, field
@@ -448,6 +449,7 @@ class VanillaPipeline(Pipeline):
         """
         self.eval()
         metrics_dict_list = []
+        per_image = []
         assert isinstance(self.datamanager, VanillaDataManager)
         num_images = len(self.datamanager.fixed_indices_eval_dataloader)
         with Progress(
@@ -459,13 +461,28 @@ class VanillaPipeline(Pipeline):
         ) as progress:
             task = progress.add_task("[green]Evaluating all eval images...", total=num_images)
             eval_cameras = self.datamanager.eval_dataset.cameras.to(self.device)
+            _only = [int(x) for x in os.environ.get('PAIR_EVAL_ONLY', '').split(',') if x.strip() != '']
+            _pos = -1
             for camera_ray_bundle, batch in self.datamanager.fixed_indices_eval_dataloader:
+                _pos += 1
+                if _only and _pos not in _only:
+                    continue
                 # time this the following line
                 inner_start = time()
                 height, width = camera_ray_bundle.shape
                 num_rays = height * width
                 outputs = self.render_camera_outputs(eval_cameras, batch['image_idx'])
                 metrics_dict, images_dict = self.model.get_image_metrics_and_images(outputs, batch)
+                _fdir = os.environ.get('PAIR_EVAL_FLOAT_DIR')
+                if _fdir:
+                    import numpy as _np
+                    os.makedirs(_fdir, exist_ok=True)
+                    _idx = int(batch['image_idx'])
+                    _np.save(os.path.join(_fdir, f"{_idx:06d}_rgb.npy"),
+                             outputs['rgb'].detach().cpu().numpy().astype(_np.float32))
+                    if 'mask' in batch:
+                        _np.save(os.path.join(_fdir, f"{_idx:06d}_mask.npy"),
+                                 batch['mask'].detach().cpu().numpy().astype(_np.float32))
 
                 def imwrite(image_path, x):
                     if x.dtype in [np.float32, np.float64]:
@@ -484,7 +501,16 @@ class VanillaPipeline(Pipeline):
                 assert fps_str not in metrics_dict
                 metrics_dict[fps_str] = metrics_dict["num_rays_per_sec"] / (height * width)
                 metrics_dict_list.append(metrics_dict)
+                if os.environ.get('PAIR_EVAL_DUMP'):
+                    per_image.append({"image_idx": int(batch['image_idx']),
+                                      **{k: float(v) for k, v in metrics_dict.items()
+                                         if not isinstance(v, str)}})
+                    import json as _json
+                    _json.dump(per_image, open(os.environ['PAIR_EVAL_DUMP'], 'w'), indent=2)
                 progress.advance(task)
+        if os.environ.get('PAIR_EVAL_DUMP') and per_image:
+            import json as _json
+            _json.dump(per_image, open(os.environ['PAIR_EVAL_DUMP'], 'w'), indent=2)
         # average the metrics list
         metrics_dict = {}
         for key in metrics_dict_list[0].keys():

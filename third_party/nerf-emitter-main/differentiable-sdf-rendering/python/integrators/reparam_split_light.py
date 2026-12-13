@@ -213,6 +213,7 @@ class ReparamSplitLightIntegrator(mi.SamplingIntegrator):
             'block': block,
             '_aovs': _aovs,
             'active': active,
+            'pos': position_sample,
         })
         return var_dict
 
@@ -221,6 +222,7 @@ class ReparamSplitLightIntegrator(mi.SamplingIntegrator):
         wi = var_dict['wi']
         guiding_weight = var_dict['guiding_weight']
         active_s = var_dict['active_s']
+        pos = var_dict.pop('pos', None)
         del var_dict['p']
         del var_dict['wi']
         del var_dict['guiding_weight']
@@ -231,6 +233,55 @@ class ReparamSplitLightIntegrator(mi.SamplingIntegrator):
         if hasattr(scene.environment(), 'set_guiding_weight'):
             scene.environment().set_guiding_weight(guiding_weight)
         emitter_val = scene.environment().eval(si, active_s)
+        import os as _os
+        if _os.environ.get('HL_DUMP'):
+            import numpy as _np
+            def _H(x):
+                return _np.array(dr.migrate(dr.detach(x), dr.AllocType.Host))
+            _act = _H(active_s).astype(bool)
+            _keep = _act
+            _px = _py = None
+            if pos is not None:
+                _px = _np.floor(_H(pos.x)).reshape(-1).astype(_np.int64)
+                _py = _np.floor(_H(pos.y)).reshape(-1).astype(_np.int64)
+                _pf = _os.environ.get('HL_DUMP_PIXELS')
+                if _pf:
+                    _t = _np.load(_pf).astype(_np.int64)
+                    _key = _py * 100000 + _px
+                    _tkey = _t[:, 1] * 100000 + _t[:, 0]
+                    _keep = _act & _np.isin(_key, _tkey)
+                else:
+                    _keep = _act
+            _n = getattr(self, '_hl_n', 0)
+            self._hl_n = _n + 1
+            if _n == 0:
+                # Delivery condition: every dump carries the light's pose and
+                # camera index, so offline queries can reproduce the render.
+                try:
+                    import json as _json
+                    _env = scene.environment()
+                    _meta = {'to_world': _np.array(_env.world_transform().matrix).tolist(),
+                             'camera_idx': int(getattr(_env, 'camera_idx', -1)),
+                             'm_scale': float(getattr(_env, 'm_scale', 1.0)),
+                             'gaussians': (int(_env.gs_env.centers.shape[0])
+                                           if getattr(_env, 'gs_env', None) is not None
+                                           and hasattr(getattr(_env, 'gs_env', None), 'centers') else -1)}
+                    with open(_os.environ['HL_DUMP'] + '_meta.json', 'w') as _fh:
+                        _json.dump(_meta, _fh, indent=1)
+                except Exception as _exc:
+                    print('[hl-dump] meta fail:', _exc, flush=True)
+            _out = {'p': _H(p)[_keep], 'wi': _H(wi)[_keep],
+                    'w': _H(var_dict['rgb'])[_keep], 'Le': _H(emitter_val)[_keep],
+                    'gw': _H(guiding_weight)[_keep]}
+            if _px is not None:
+                _out['px'] = _px[_keep]; _out['py'] = _py[_keep]
+            try:
+                _stv = getattr(self, '_strategy', None)
+                if _stv is not None:
+                    _out['strategy'] = _H(_stv)[_keep]
+            except Exception:
+                pass
+            _np.savez(_os.environ['HL_DUMP'] + f'_{_n:04d}.npz', **_out)
         var_dict['rgb'] *= dr.select(active_s, emitter_val, mi.Color3f(0.))
 
     def render_two(self, var_dict):
@@ -307,7 +358,89 @@ class ReparamSplitLightIntegrator(mi.SamplingIntegrator):
         else:
             si.p = dr.select(si.is_valid(), si.p, ray.o)
             si_d.p = dr.select(si_d.is_valid(), si_d.p, dr.detach(ray.o))
+            _nov = __import__('os').environ.get('HL_NORMAL_OVERRIDE')
+            if _nov:
+                si = self._apply_normal_override(si, _nov)
+            _cap = __import__('os').environ.get('HL_NORMAL_CAPTURE')
+            if _cap:
+                import numpy as _np
+                _p = _np.array(dr.migrate(dr.detach(si.p), dr.AllocType.Host), dtype=_np.float32)
+                _n = _np.array(dr.migrate(dr.detach(si.n), dr.AllocType.Host), dtype=_np.float32)
+                _ok = _np.isfinite(_p).all(1) & _np.isfinite(_n).all(1)
+                _n0 = getattr(self, '_cap_n', 0)
+                self._cap_n = _n0 + 1
+                _np.savez(_cap + f'_{_n0:04d}.npz', p=_p[_ok], n=_n[_ok])
             return si, si_d, div, extra_output
+
+    def _apply_normal_override(self, si, path):
+        """Diagnostic hook: replace shading normals at given surface points.
+
+        HL_NORMAL_OVERRIDE points to an npz with arrays p (N,3) and n (N,3) in
+        scene coordinates.  Points are binned into a regular grid
+        (HL_NORMAL_CELL, default 2e-3); hits whose si.p falls in a filled cell
+        get that cell's mean normal and a matching tangent frame.  Used only
+        for the §4.4 normal-replacement check.
+        """
+        import numpy as _np
+        import os as _os
+        if getattr(self, '_nov_path', None) != path:
+            z = _np.load(path)
+            p = z['p'].astype(_np.float64)
+            n = z['n'].astype(_np.float64)
+            cell = float(_os.environ.get('HL_NORMAL_CELL', '2e-3'))
+            origin = p.min(0) - 2 * cell
+            dims = _np.ceil((p.max(0) - origin) / cell).astype(_np.int64) + 3
+            size = int(dims[0] * dims[1] * dims[2])
+            table = _np.zeros((size, 3), _np.float32)
+            cnt = _np.zeros(size, _np.float32)
+            q = _np.floor((p - origin) / cell).astype(_np.int64)
+            key = (q[:, 0] * dims[1] + q[:, 1]) * dims[2] + q[:, 2]
+            _np.add.at(table, key, n.astype(_np.float32))
+            _np.add.at(cnt, key, 1.0)
+            nz = cnt > 0
+            table[nz] /= cnt[nz, None]
+            norm = _np.linalg.norm(table, axis=1)
+            nz &= norm > 0
+            table[nz] /= norm[nz, None]
+            self._nov = (origin, cell, dims, table, nz)
+            self._nov_path = path
+            print(f'[normal-override] {int(nz.sum())} cells from {len(p)} points', flush=True)
+        origin, cell, dims, table, nz = self._nov
+        p_np = _np.array(dr.migrate(dr.detach(si.p), dr.AllocType.Host), dtype=_np.float64)
+        q = _np.floor((p_np - origin) / cell).astype(_np.int64)
+        ok = ((q >= 0) & (q < dims)).all(1)
+        qc = _np.clip(q, 0, dims - 1)
+        key = (qc[:, 0] * dims[1] + qc[:, 1]) * dims[2] + qc[:, 2]
+        ok &= nz[key]
+        if not ok.any():
+            return si
+        nn = table[key].astype(_np.float64)
+        nn[~ok] = 0.0
+        fr = si.sh_frame
+        old_s = _np.array(dr.migrate(dr.detach(fr.s), dr.AllocType.Host), dtype=_np.float64)
+        # keep the original tangent orientation, projected onto the new normal
+        s = old_s - (old_s * nn).sum(1, keepdims=True) * nn
+        sn = _np.linalg.norm(s, axis=1, keepdims=True)
+        bad = (sn < 1e-6).ravel()
+        if bad.any():
+            up = _np.tile(_np.array([0.0, 0.0, 1.0]), (len(nn), 1))
+            up[_np.abs(nn[:, 2]) > 0.9] = _np.array([0.0, 1.0, 0.0])
+            alt = _np.cross(up, nn)
+            s[bad] = alt[bad]
+            sn = _np.linalg.norm(s, axis=1, keepdims=True)
+        s /= _np.maximum(sn, 1e-12)
+        t = _np.cross(nn, s)
+        sel = mi.Bool(ok)
+        nvec = mi.Vector3f(nn[:, 0].astype(_np.float32), nn[:, 1].astype(_np.float32), nn[:, 2].astype(_np.float32))
+        svec = mi.Vector3f(s[:, 0].astype(_np.float32), s[:, 1].astype(_np.float32), s[:, 2].astype(_np.float32))
+        tvec = mi.Vector3f(t[:, 0].astype(_np.float32), t[:, 1].astype(_np.float32), t[:, 2].astype(_np.float32))
+        si.n = dr.select(sel, nvec, si.n)
+        fr = si.sh_frame
+        fr.s = dr.select(sel, svec, fr.s)
+        fr.t = dr.select(sel, tvec, fr.t)
+        fr.n = dr.select(sel, nvec, fr.n)
+        si.sh_frame = fr
+        return si
 
     def ray_intersect_preliminary(self, scene, ray, active=True):
         """Computes a preliminary shape intersection relatively efficiently"""

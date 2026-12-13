@@ -16,6 +16,13 @@ import torch
 from emitters.nerf_op import drjit_to_torch, torch_to_drjit, torch_ensure_shape
 
 GS_OP_STATS = {"calls": 0, "rays": 0, "saved": False}
+# §4.78 in-situ timing: paired CUDA events per query call, recorded without
+# synchronising and read once at process exit.
+EVENTS = []
+# Accumulator for dL/dSH when the environment is trainable (GS_TRAIN_LIGHT=1).
+# The pipeline allocates it on the first backward and steps it per training
+# step; it is never touched when the light is frozen.
+LIGHT_GRAD = {"buf": None}
 
 
 def _log_call(o, d):
@@ -34,6 +41,75 @@ def _log_call(o, d):
         print(f"[gsop] saved real rays: {n}", flush=True)
 
 
+def _ev_enabled():
+    import os
+    return os.environ.get("GS_EVENTS") == "1"
+
+
+def _ev_begin(phase, n, extra=None):
+    if not _ev_enabled():
+        return None
+    try:
+        s = torch.cuda.current_stream()
+        e0 = torch.cuda.Event(enable_timing=True)
+        e1 = torch.cuda.Event(enable_timing=True)
+        e0.record(s)
+        return {"phase": phase, "n": int(n), "stream": int(s.cuda_stream),
+                "e0": e0, "e1": e1, "extra": dict(extra or {})}
+    except Exception:
+        return None
+
+
+def _ev_finish(ev):
+    if ev is None:
+        return
+    try:
+        ev["e1"].record(torch.cuda.current_stream())
+        EVENTS.append(ev)
+    except Exception:
+        pass
+
+
+def _dump_events():
+    if not _ev_enabled():
+        return
+    import json
+    import os
+    try:
+        torch.cuda.synchronize()
+    except Exception:
+        pass
+    rows = []
+    for ev in EVENTS:
+        try:
+            rows.append({"phase": ev["phase"], "n": ev["n"], "stream": ev["stream"],
+                         "ms": float(ev["e0"].elapsed_time(ev["e1"])),
+                         **ev["extra"]})
+        except Exception:
+            pass
+    out = {"rows": rows}
+    for ph in ("fwd", "bwd"):
+        rs = [r for r in rows if r["phase"] == ph]
+        if rs:
+            out[ph] = {"calls": len(rs), "rays": int(sum(r["n"] for r in rs)),
+                       "ms_sum": float(sum(r["ms"] for r in rs)),
+                       "s_sum": float(sum(r["ms"] for r in rs)) / 1e3,
+                       "streams": sorted(set(r["stream"] for r in rs))}
+    p = os.environ.get("GS_EVENTS_OUT",
+                       "D:/projPaperNew/results/teapot_prof77/events.json")
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        json.dump(out, open(p, "w"), indent=1)
+    except Exception:
+        pass
+    print("[gsev] fwd %s bwd %s" % (out.get("fwd"), out.get("bwd")), flush=True)
+
+
+if _ev_enabled():
+    import atexit as _atexit
+    _atexit.register(_dump_events)
+
+
 def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
     class GSOp(dr.CustomOp):
         def eval(self, *args):
@@ -42,6 +118,7 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
             o = self.args_torch[0].t().contiguous()
             d = self.args_torch[1].t().contiguous()
             _log_call(o, d)
+            _ev = _ev_begin("fwd", o.shape[0])
             import os, time, json, hashlib
             trace = os.environ.get("GS_TRACE") == "1"
             if trace:
@@ -49,16 +126,36 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                                   + d.detach().cpu().numpy().tobytes()).hexdigest()
                 t0 = time.perf_counter()
             from gs_env.query import query, query_indexed
-            if index is not None:
+            _probe = hasattr(gs, "probe_query")
+            # Chunked forward: the 512^2 / high-spp renders issue very large
+            # wavefronts (index.select alone allocates (m, candidate_k) int64),
+            # so the query is evaluated in bounded ray chunks and concatenated.
+            _FCH = int(os.environ.get("GS_OP_FORWARD_CHUNK", "65536"))
+            if o.shape[0] > _FCH:
+                _outs = []
+                for _st in range(0, o.shape[0], _FCH):
+                    _en = min(_st + _FCH, o.shape[0])
+                    if _probe:
+                        _outs.append(gs.probe_query(o[_st:_en], d[_st:_en]))
+                    elif index is not None:
+                        _outs.append(query_indexed(gs, o[_st:_en], d[_st:_en],
+                                                   index, cfg=cfg))
+                    else:
+                        _outs.append(query(gs, o[_st:_en], d[_st:_en], cfg=cfg))
+                self.res_torch = torch.cat(_outs, 0)
+            elif _probe:
+                self.res_torch = gs.probe_query(o, d)
+            elif index is not None:
                 self.res_torch = query_indexed(gs, o, d, index, cfg=cfg)
             else:
                 self.res_torch = query(gs, o, d, cfg=cfg)
+            _ev_finish(_ev)
             if trace:
                 torch.cuda.synchronize()
                 dt = time.perf_counter() - t0
                 with open("D:/projPaperNew/results/gs_trace.jsonl", "a") as fh:
                     fh.write(json.dumps({"call": GS_OP_STATS["calls"], "n": int(o.shape[0]),
-                                         "hash": key, "dt": dt}) + chr(10))
+                                         "kind": "forward", "hash": key, "dt": dt}) + chr(10))
             return torch_to_drjit(self.res_torch.flatten().contiguous())
 
         def forward(self):
@@ -79,16 +176,67 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
             self.set_grad_out(torch_to_drjit(dL.flatten().contiguous()))
 
         def backward(self):
+            import os, time, json
             grad_out = drjit_to_torch(self.grad_out())
             grad_out = torch_ensure_shape(grad_out, self.res_torch)
-            o = self.args_torch[0].t().contiguous().detach().requires_grad_(True)
-            d = self.args_torch[1].t().contiguous().detach().requires_grad_(True)
+            o = self.args_torch[0].t().contiguous().detach()
+            d = self.args_torch[1].t().contiguous().detach()
+            _CH_ev = int(os.environ.get("GS_OP_BACKWARD_CHUNK", "32768"))
+            _ev = _ev_begin("bwd", o.shape[0],
+                            {"chunk": _CH_ev,
+                             "chunks": (int(o.shape[0]) + _CH_ev - 1) // _CH_ev,
+                             "sh_req": bool(gs.sh.requires_grad)})
             from gs_env.query import query, query_indexed
-            if index is not None:
-                L = query_indexed(gs, o, d, index, cfg=cfg)
-            else:
-                L = query(gs, o, d, cfg=cfg)
-            go, gd = torch.autograd.grad(L, (o, d), grad_out, allow_unused=True)
+            _trace_b = os.environ.get("GS_TRACE") == "1"
+            if _trace_b:
+                _tb = time.perf_counter()
+            # Chunked backward: the 512^2 renders issue ~590k-ray calls; a
+            # single autograd graph over that many rays x candidate_k x depth
+            # exhausts 16 GB, so each chunk builds and frees its own graph.
+            _CH = int(os.environ.get("GS_OP_BACKWARD_CHUNK", "32768"))
+            _probe = hasattr(gs, "probe_query")
+            go = torch.zeros_like(o)
+            gd = torch.zeros_like(d)
+            for _st in range(0, o.shape[0], _CH):
+                _en = min(_st + _CH, o.shape[0])
+                # The op backward is invoked from Dr.Jit, often inside a
+                # torch.no_grad() context (eval/validation renders); force grad
+                # mode so the light's sh gradient can be built here.
+                with torch.enable_grad():
+                    _oo = o[_st:_en].detach().requires_grad_(True)
+                    _dd = d[_st:_en].detach().requires_grad_(True)
+                    if _probe:
+                        _L = gs.probe_query(_oo, _dd)
+                    elif index is not None:
+                        _L = query_indexed(gs, _oo, _dd, index, cfg=cfg)
+                    else:
+                        _L = query(gs, _oo, _dd, cfg=cfg)
+                    if gs.sh.requires_grad:
+                        if not _L.requires_grad:
+                            # all rays in this chunk are dead: zero gradient
+                            del _L, _oo, _dd
+                            continue
+                        _go, _gd, _gsh = torch.autograd.grad(
+                            _L, (_oo, _dd, gs.sh), grad_out[_st:_en], allow_unused=True)
+                        if _gsh is not None:
+                            if LIGHT_GRAD["buf"] is None:
+                                LIGHT_GRAD["buf"] = torch.zeros_like(gs.sh)
+                            LIGHT_GRAD["buf"].add_(_gsh)
+                    else:
+                        _go, _gd = torch.autograd.grad(
+                            _L, (_oo, _dd), grad_out[_st:_en], allow_unused=True)
+                if _go is not None:
+                    go[_st:_en] = _go
+                if _gd is not None:
+                    gd[_st:_en] = _gd
+                del _L, _oo, _dd, _go, _gd
+            _ev_finish(_ev)
+            if _trace_b:
+                torch.cuda.synchronize()
+                with open("D:/projPaperNew/results/gs_trace.jsonl", "a") as fh:
+                    fh.write(json.dumps({"call": GS_OP_STATS["calls"], "n": int(o.shape[0]),
+                                         "kind": "backward",
+                                         "dt": time.perf_counter() - _tb}) + chr(10))
             if go is None:
                 go = torch.zeros_like(o)
             if gd is None:

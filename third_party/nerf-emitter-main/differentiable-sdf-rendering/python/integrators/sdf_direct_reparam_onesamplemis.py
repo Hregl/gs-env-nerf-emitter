@@ -34,6 +34,11 @@ class SdfDirectReparamOneSampleMisIntegrator(ReparamSplitLightIntegrator):
 
     @staticmethod
     def split_to_aovs(si: mi.SurfaceInteraction3f):
+        import os as _os
+        if _os.environ.get('HL_AOV_NORMAL'):
+            # diagnostic: record the shading normal in the si_wi AOV slots
+            return [si.p.x, si.p.y, si.p.z,
+                    si.n.x, si.n.y, si.n.z, ]
         return [si.p.x, si.p.y, si.p.z,
                 si.wi.x, si.wi.y, si.wi.z, ]
 
@@ -88,6 +93,7 @@ class SdfDirectReparamOneSampleMisIntegrator(ReparamSplitLightIntegrator):
         pdf_a = mi.Float(1.)
         d_sample = mi.Vector3f(0., 1., 0.)  # avoid zero direction vector
         active_s = mi.Mask(False)
+        strategy_id = mi.Float(0.0)
         delta = mi.Bool(False)
         pdfs = []
         with dr.suspend_grad():
@@ -109,6 +115,7 @@ class SdfDirectReparamOneSampleMisIntegrator(ReparamSplitLightIntegrator):
                 d_sample[active_e] = ds.d  # dr.normalize(ds.p - si_d.p)
                 pdf_a[active_e] = ds.pdf
                 active_s[active_e] = active_e & dr.neq(ds.pdf, 0.0)
+                strategy_id[active_e] = 1.0
             if self.use_adjoint(mode):
                 for adjoint_emitter in adjoint_emitters:
                     choose = (0 <= strategy_sample) & (strategy_sample < inv_strategy)
@@ -118,6 +125,7 @@ class SdfDirectReparamOneSampleMisIntegrator(ReparamSplitLightIntegrator):
                     d_sample[active_a] = ds.d
                     pdf_a[active_a] = ds.pdf
                     active_s[active_a] = active_a & dr.neq(ds.pdf, 0.0)
+                    strategy_id[active_a] = 2.0
             if self.use_bsdf(mode):
                 choose = (0 <= strategy_sample) & (strategy_sample < inv_strategy)
                 strategy_sample -= inv_strategy
@@ -127,6 +135,7 @@ class SdfDirectReparamOneSampleMisIntegrator(ReparamSplitLightIntegrator):
                 d_sample[active_b] = si_d.to_world(bs.wo)
                 pdf_a[active_b] = bs.pdf
                 active_s[active_b] = active_b & dr.neq(bs.pdf, 0.0)
+                strategy_id[active_b] = 3.0
             # ---------------------- Get pdf of every direction ----------------------
             ds = mi.DirectionSample3f()
             ds.d = d_sample
@@ -183,6 +192,7 @@ class SdfDirectReparamOneSampleMisIntegrator(ReparamSplitLightIntegrator):
 
         prob_mis = inv_strategy
 
+        strategy_id = dr.select(active & ~si.is_valid(), 4.0, strategy_id)
         visible_mask = active & ~si.is_valid()
         si_e = dr.select(visible_mask, si, si_e)
         active_s |= visible_mask
@@ -198,6 +208,7 @@ class SdfDirectReparamOneSampleMisIntegrator(ReparamSplitLightIntegrator):
         aovs.append(active_s)
         aovs.extend([extra_output[k] if (extra_output is not None) and (k in extra_output)
                      else mi.Float(0.0) for k in self.aov_names()])
+        self._strategy = strategy_id
         return result, valid_foreground_ray, primary_det, aovs
 
 

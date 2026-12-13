@@ -501,6 +501,12 @@ CONFIG_DICTS = [
         'parent': 'diffuse-12-relativel1-hqq',
         'loss': losses.relative_max_l1,
     }, {
+        # §4.70: same as above but the SDF learning rate is 0 in every stage,
+        # so only the diffuse reflectance volume updates.
+        'name': 'diffuse-12-relativemaxl1-hqq-alb',
+        'parent': 'diffuse-12-relativemaxl1-hqq',
+        'step_lrs': [0.0],
+    }, {
         'name': 'no-tex-12-rawnerf-noup',
         'parent': 'no-tex-12-rawnerf',
         'upsample_iter': [],
