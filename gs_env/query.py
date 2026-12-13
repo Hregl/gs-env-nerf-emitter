@@ -27,10 +27,77 @@ Notes on fidelity (all verified against Mitsuba 3.7.0 + the PTIR integrator):
 """
 from __future__ import annotations
 
+import atexit
+import json
+import os
+import time
 from dataclasses import dataclass
 from typing import Optional
 
 import torch
+
+# ---------------------------------------------------------------------------
+# GS_QUERY_PROFILE=1: per-call, per-phase CUDA-event device time plus CPU
+# dispatch wall time, accumulated and written at exit.  Phases: select (the
+# angular index), prep (coordinate transforms + support hit + density),
+# sort (argsort/topk), loop (the max_depth gather/composite steps) and sync
+# (the end-of-call device synchronisation).  Only used for diagnostics.
+# ---------------------------------------------------------------------------
+_QPROF_ON = os.environ.get("GS_QUERY_PROFILE", "0") == "1"
+_QACC = {}
+_QROWS = []
+_QOUT = os.environ.get("GS_QUERY_PROFILE_OUT",
+                       "D:/projPaperNew/results/gs_query_profile.json")
+
+
+def _qdump():
+    if not _QPROF_ON or not _QROWS:
+        return
+    try:
+        torch.cuda.synchronize()   # once, at exit: all events are complete
+        for name, wall, e0, e1 in _QROWS:
+            a = _QACC.setdefault(name, {"wall": 0.0, "dev": 0.0, "n": 0})
+            a["wall"] += wall
+            a["n"] += 1
+            if e0 is not None:
+                a["dev"] += e0.elapsed_time(e1) / 1000.0
+        json.dump(_QACC, open(_QOUT, "w"), indent=1)
+    except Exception:
+        pass
+
+
+if _QPROF_ON:
+    atexit.register(_qdump)
+
+
+class _CallProf:
+    def __init__(self):
+        self.ev0 = torch.cuda.Event(enable_timing=True)
+        self.ev0.record()
+        self.t0 = time.perf_counter()
+        self.rows = []
+
+    def _mark(self, name, t0, ev0):
+        ev1 = torch.cuda.Event(enable_timing=True)
+        ev1.record()
+        t1 = time.perf_counter()
+        self.rows.append((name, t1 - t0, ev0, ev1))
+        return t1, ev1
+
+    def begin(self):
+        e = torch.cuda.Event(enable_timing=True)
+        e.record()
+        return time.perf_counter(), e
+
+    def end(self, name, t0, ev0):
+        return self._mark(name, t0, ev0)
+
+    def finish(self):
+        # No sync here: the event pairs are collected and resolved once at
+        # exit, so the profile does not serialise the training forward.
+        _QROWS.extend(self.rows)
+        self.rows = []
+
 
 from .gaussians import GaussianEnv, quat_to_matrix
 from .sh import sh_basis, sh_color_from_basis, srgb_to_linear
@@ -223,7 +290,8 @@ def _query_chunk(env: GaussianEnv, o: torch.Tensor, d: torch.Tensor,
 
 def _query_chunk_gathered(env: GaussianEnv, o: torch.Tensor, d: torch.Tensor,
                           idx: torch.Tensor, mask: torch.Tensor,
-                          t_near: Optional[torch.Tensor], cfg: QueryConfig):
+                          t_near: Optional[torch.Tensor], cfg: QueryConfig,
+                          rot=None):
     """Same model as ``_query_chunk`` on a per-ray candidate set (m, k)."""
     device, dtype = o.device, o.dtype
     m, k = idx.shape
@@ -232,21 +300,53 @@ def _query_chunk_gathered(env: GaussianEnv, o: torch.Tensor, d: torch.Tensor,
     quats = env.quats.to(device=device, dtype=dtype)
     opacities = env.opacities.to(device=device, dtype=dtype)
     sh = env.sh.to(device=device, dtype=dtype)
-    rot = quat_to_matrix(quats)                        # (N, 3, 3)
+    _pr = _CallProf() if _QPROF_ON else None
+    _st = _pr.begin() if _pr is not None else None
+    rot = quat_to_matrix(quats) if rot is None else rot   # (N, 3, 3)
     cg = centers[idx]                                  # (m, k, 3)
     sg = scales[idx]
     rg = rot[idx]                                      # (m, k, 3, 3)
     og = opacities[idx]                                # (m, k)
+    if _pr is not None:
+        _st = _pr.end("prep_gather", *_st)
     shg = sh[idx]                                      # (m, k, C, 3)
+    if _pr is not None:
+        _st = _pr.end("prep_shg", *_st)
 
-    o_l = torch.einsum("mkj,mkji->mki", o[:, None, :] - cg, rg) / sg
-    d_l = torch.einsum("mj,mkji->mki", d, rg) / sg
+    _QBMM = os.environ.get("GS_QUERY_BMM", "0") == "1"
+    _QROT = os.environ.get("GS_QUAT_ROT", "0") == "1"
+    if _QROT:
+        # Equivalent quaternion rotation (conjugate, since the matrix form
+        # contracts as v^T M = M^T v): v' = v + 2w(u x v) + 2u x (u x v).
+        qg = quats[idx]
+        u = -qg[..., :3]
+        wq = qg[..., 3]
+
+        def _rotv(v):
+            c1 = torch.cross(u, v, dim=-1)
+            return v + 2.0 * wq[..., None] * c1 + 2.0 * torch.cross(u, c1, dim=-1)
+
+        o_l = _rotv(o[:, None, :] - cg) / sg
+        d_l = _rotv(d[:, None, :].expand(-1, k, -1)) / sg
+    elif _QBMM:
+        # Equivalent batched-matmul form of the same contraction:
+        # o_l_i = sum_j (o-cg)_j R_ji, per candidate.
+        v = (o[:, None, :] - cg).reshape(-1, 1, 3)
+        R = rg.reshape(-1, 3, 3)
+        o_l = torch.bmm(v, R).reshape(m, k, 3) / sg
+        d_l = torch.bmm(d[:, None, :].expand(-1, k, -1).reshape(-1, 1, 3), R).reshape(m, k, 3) / sg
+    else:
+        o_l = torch.einsum("mkj,mkji->mki", o[:, None, :] - cg, rg) / sg
+        d_l = torch.einsum("mj,mkji->mki", d, rg) / sg
+    if _pr is not None:
+        _st = _pr.end("prep_einsum", *_st)
     support = SupportSurface(cfg.support, dtype=dtype)
     t_hit, valid = support.hit(o_l, d_l)
     valid = valid & mask
     if t_near is not None:
         valid = valid & (t_hit > t_near[:, None])
-        t_hit = torch.where(valid, t_hit, torch.full_like(t_hit, float("inf")))
+    # masked-out candidates must not win the nearest-hit sort
+    t_hit = torch.where(valid, t_hit, torch.full_like(t_hit, float("inf")))
 
     a = (d_l * d_l).sum(-1)
     b = (o_l * d_l).sum(-1)
@@ -256,11 +356,15 @@ def _query_chunk_gathered(env: GaussianEnv, o: torch.Tensor, d: torch.Tensor,
     alpha = torch.clamp(og * density, max=cfg.alpha_clamp)
     alpha = torch.where(valid, alpha, torch.zeros_like(alpha))
 
+    if _pr is not None:
+        _st = _pr.end("prep_hitdensity", *_st)
     steps = k if cfg.max_depth < 0 else max(1, min(cfg.max_depth, k))
     if cfg.fast_topk and steps < k:
         order = torch.topk(t_hit, steps, dim=1, largest=False, sorted=True).indices
     else:
         order = torch.argsort(t_hit, dim=1, stable=True)[:, :steps]
+    if _pr is not None:
+        _st = _pr.end("sort", *_st)
     n_valid = valid.sum(dim=1)
     basis = sh_basis(d, env.degree)                    # (m, C)
     C = shg.shape[2]
@@ -285,6 +389,9 @@ def _query_chunk_gathered(env: GaussianEnv, o: torch.Tensor, d: torch.Tensor,
         alive = step_alive & (beta > cfg.transmittance_cutoff)
     if cfg.srgb_primitives:
         L = srgb_to_linear(L)
+    if _pr is not None:
+        _st = _pr.end("loop", *_st)
+        _pr.finish()
     return L
 
 
@@ -300,7 +407,11 @@ def query_indexed(env: GaussianEnv, origins: torch.Tensor, dirs: torch.Tensor,
     k_max = int(cfg.candidate_k)
     if k_max <= 0:
         return query(env, o, d, cfg=cfg)
+    _pc = _CallProf() if _QPROF_ON else None
+    _ps = _pc.begin() if _pc is not None else None
     idx, mask, count, fallback = index.select(o, d, k_max)
+    if _pc is not None:
+        _ps = _pc.end("select", *_ps)
     IX_STATS["calls"] += 1
     IX_STATS["rays"] += int(o.shape[0])
     IX_STATS["fallback"] += int(fallback.sum())
@@ -311,13 +422,22 @@ def query_indexed(env: GaussianEnv, origins: torch.Tensor, dirs: torch.Tensor,
               f"total={IX_STATS['rays']} fallback_total={IX_STATS['fallback']}", flush=True)
     L = o.new_zeros(o.shape[0], 3)
     ok = ~fallback
+    _rot_c = None
+    if os.environ.get("GS_ROT_CACHE", "0") == "1":
+        _rot_c = quat_to_matrix(env.quats.to(device=o.device, dtype=o.dtype))
     if bool(ok.any()):
         pos = ok.nonzero(as_tuple=True)[0]
         oo, dd, ii, mm = o[ok], d[ok], idx[ok], mask[ok]
         for st in range(0, oo.shape[0], cfg.chunk_size):
             en = min(st + cfg.chunk_size, oo.shape[0])
             L[pos[st:en]] = _query_chunk_gathered(env, oo[st:en], dd[st:en],
-                                                  ii[st:en], mm[st:en], None, cfg)
+                                                  ii[st:en], mm[st:en], None, cfg,
+                                                  rot=_rot_c)
+    if _pc is not None:
+        _ps = _pc.end("gather", *_ps)
     if bool(fallback.any()):
         L[fallback] = query(env, o[fallback], d[fallback], cfg=cfg)
+    if _pc is not None:
+        _pc.end("fallback", *_ps)
+        _pc.finish()
     return L

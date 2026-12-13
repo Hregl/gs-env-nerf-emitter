@@ -21,16 +21,31 @@ from skimage import measure
 
 REPO = r"D:/projPaperNew/third_party/nerf-emitter-main"
 V3 = REPO + "/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt"
+# Run timestamp of the paired reconstruction (the §2.35 run used "pair"; the
+# annealed-lr rerun uses "pair_anneal").
+TS = os.environ.get("PAIR_TIMESTAMP", "pair")
+LAST_TAG = os.environ.get("PAIR_LAST_TAG", "240")   # key suffix for the last step
+LAST_STEP = int(os.environ.get("PAIR_LAST_STEP", "239"))
+
+
+def _pair_ckpt(arm: str, step: int) -> str:
+    return (f"{REPO}/outputs/synthetic/{arm}/sdf-nerfacto/{TS}"
+            f"/nerfstudio_models/step-{step:09d}.ckpt")
+
+
 PAIRS = {
-    "gs_s0": REPO + "/outputs/synthetic/pair_gs/sdf-nerfacto/pair/nerfstudio_models/step-000000000.ckpt",
-    "gs_s120": REPO + "/outputs/synthetic/pair_gs/sdf-nerfacto/pair/nerfstudio_models/step-000000120.ckpt",
-    "gs_s240": REPO + "/outputs/synthetic/pair_gs/sdf-nerfacto/pair/nerfstudio_models/step-000000239.ckpt",
-    "nerf_s0": REPO + "/outputs/synthetic/pair_nerf/sdf-nerfacto/pair/nerfstudio_models/step-000000000.ckpt",
-    "nerf_s120": REPO + "/outputs/synthetic/pair_nerf/sdf-nerfacto/pair/nerfstudio_models/step-000000120.ckpt",
-    "nerf_s240": REPO + "/outputs/synthetic/pair_nerf/sdf-nerfacto/pair/nerfstudio_models/step-000000239.ckpt",
+    f"{arm}_s0": _pair_ckpt(f"pair_{arm}", 0) for arm in ("gs", "nerf")
 }
+PAIRS.update({
+    f"{arm}_s120": _pair_ckpt(f"pair_{arm}", 120) for arm in ("gs", "nerf")
+})
+PAIRS.update({
+    f"{arm}_s{LAST_TAG}": _pair_ckpt(f"pair_{arm}", LAST_STEP)
+    for arm in ("gs", "nerf")
+})
 HULL = r"D:/projPaperNew/results/head_visual_hull.npz"
-OUT = r"D:/projPaperNew/results/geometry_pair.json"
+OUT = os.environ.get("PAIR_GEOM_JSON",
+                     r"D:/projPaperNew/results/geometry_pair.json")
 KEY = "SamplingIntegrator.sdf.data"
 
 

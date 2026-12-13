@@ -6,14 +6,24 @@ metric.json files; writes results/head_pair_table.json.
 import json
 import os
 
-ROOT = r"D:/projPaperNew/third_party/nerf-emitter-main/results/head_eval"
-GEO = r"D:/projPaperNew/results/geometry_pair.json"
-EVAL = r"D:/projPaperNew/results/eval_paired.json"
-OUT = r"D:/projPaperNew/results/head_pair_table.json"
+ROOT = os.environ.get(
+    "PAIR_EVAL_ROOT",
+    r"D:/projPaperNew/third_party/nerf-emitter-main/results/head_eval")
+GEO = os.environ.get("PAIR_GEOM_JSON",
+                     r"D:/projPaperNew/results/geometry_pair.json")
+EVAL = os.environ.get("PAIR_EVAL_JSON",
+                      r"D:/projPaperNew/results/eval_paired.json")
+OUT = os.environ.get("PAIR_TABLE_JSON",
+                     r"D:/projPaperNew/results/head_pair_table.json")
 ENVS = ("ballroom", "cathedral_prerotate", "lythwood")
-ROWS = {"common_init": ("pair_nerf_s0", "nerf_s0"),
-        "nerf_light": ("pair_nerf_s240", "nerf_s240"),
-        "gs_light": ("pair_gs_s240", "gs_s240")}
+# The §2.35 run used tags pair_{nerf,gs}_s{0,120,240}; the annealed rerun uses
+# pair_anneal_{nerf,gs}_s{0,120,239}.
+PREFIX = os.environ.get("PAIR_TAG_PREFIX", "pair")
+LAST = os.environ.get("PAIR_LAST_TAG", "240")
+ROWS = {"common_init": (f"{PREFIX}_nerf_s0", "nerf_s0"),
+        "nerf_light": (f"{PREFIX}_nerf_s{LAST}", f"nerf_s{LAST}"),
+        "gs_light": (f"{PREFIX}_gs_s{LAST}", f"gs_s{LAST}")}
+GS_INIT_TAG = f"{PREFIX}_gs_s0"
 
 
 def main():
@@ -26,7 +36,8 @@ def main():
                "chamfer_to_hull": geo[gtag]["to_hull"]["mean"],
                "heldout_fg_psnr": ev[tag]["psnr_fg"],
                "heldout_full_psnr": ev[tag]["psnr"]}
-        row["heldout_fg_other_light"] = ev["pair_gs_s0"]["psnr_fg"] if name == "common_init" else             ev["pair_gs_s0"]["psnr_fg"] if name == "gs_light" else None
+        row["heldout_fg_other_light"] = (ev[GS_INIT_TAG]["psnr_fg"]
+                                         if name in ("common_init", "gs_light") else None)
         row["relight"] = {}
         for e in ENVS:
             p = os.path.join(ROOT, f"{tag}_{e}", "metric.json")

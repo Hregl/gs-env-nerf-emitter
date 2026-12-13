@@ -11,20 +11,27 @@ import os
 import cv2
 import numpy as np
 
-DATA = r"D:/projPaperNew/data/head/data/instant-ngp/head_in_staircase_v2_rotated"
-ROOT = r"D:/projPaperNew/third_party/nerf-emitter-main/results/head_eval"
+DATA = os.environ.get(
+    "PAIR_EVAL_DATA",
+    r"D:/projPaperNew/third_party/nerf-emitter-main/data/instant-ngp/head_in_staircase_v2_rotated")
+ROOT = os.environ.get(
+    "PAIR_EVAL_ROOT",
+    r"D:/projPaperNew/third_party/nerf-emitter-main/results/head_eval")
+OUT_JSON = os.environ.get("PAIR_EVAL_JSON",
+                          r"D:/projPaperNew/results/eval_paired.json")
 TAGS = ["gs_v3", "gs_gs96", "nerf_v3", "nerf_nerf96",
         "nerf_lr01b_s10", "nerf_lr01b_s24", "nerf_sdf1e4", "gs_sdf1e4"]
 TAGS += [f"{g}_s{s}" for g in ("gs96c", "nerf96c") for s in (10, 32, 64, 96)]
 TAGS += [f"{g}_s{s}" for g in ("pair_nerf", "pair_gs") for s in (0, 120, 240)]
+TAGS += [f"pair_anneal_{g}_s{s}" for g in ("nerf", "gs") for s in (0, 120, 239)]
 TAGS = [t for t in os.environ.get("TAGS", ",".join(TAGS)).split(",") if t]
 RES = 64
 
 
 def main():
     out = {}
-    if os.path.exists("D:/projPaperNew/results/eval_paired.json"):
-        with open("D:/projPaperNew/results/eval_paired.json") as fh:
+    if os.path.exists(OUT_JSON):
+        with open(OUT_JSON) as fh:
             out = json.load(fh)
     for tag in TAGS:
         files = sorted(glob.glob(os.path.join(ROOT, tag, "*.exr")))
@@ -51,9 +58,9 @@ def main():
                     "psnr_fg": float(np.mean(ps_fg)),
                     "per_frame_fg": [float(x) for x in ps_fg]}
         print(tag, "n", len(ps), "full %.2f fg %.2f" % (np.mean(ps), np.mean(ps_fg)), flush=True)
-    with open("D:/projPaperNew/results/eval_paired.json", "w") as fh:
+    with open(OUT_JSON, "w") as fh:
         json.dump(out, fh, indent=2)
-    print("wrote eval_paired.json")
+    print("wrote", OUT_JSON)
 
 
 if __name__ == "__main__":

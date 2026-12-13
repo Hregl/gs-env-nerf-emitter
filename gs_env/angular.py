@@ -82,6 +82,14 @@ class AngularIndex:
         self.bin_valid = bin_lists >= 0
         self.theta_max = theta_max
         self.k_bin = k_bin
+        # candidate count needed for zero fallback at the origin bound, over
+        # bin centres (the worst-case ray direction within a bin is covered by
+        # r_bin in the bin construction)
+        cos_b = centres @ self.dirs.T                       # (n_bins, N)
+        thr_b = torch.cos(torch.clamp(
+            torch.asin(torch.clamp((self.origin_bound + self.s) / self.radius,
+                                   max=1.0)) + self.dev, max=math.pi))
+        self.k_req = int((cos_b >= thr_b[None, :]).sum(dim=1).max().item())
 
     def _ray_bins(self, d: torch.Tensor) -> torch.Tensor:
         az = torch.atan2(d[:, 1], d[:, 0]) % (2 * math.pi)
