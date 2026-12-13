@@ -14816,7 +14816,7 @@ in registers; a second pass evaluates density/alpha/emission for the two and
 composes.  Build issues resolved without touching the environment: ninja
 installed into the env; `vswhere` added to PATH; `DISTUTILS_USE_SDK=1`;
 `long` -> `int64_t` for the Windows `data_ptr` ABI.  Against V3 on 65,536
-object rays: max abs 1.0e-11, relative L1 9.7e-16, ids 100 %; kernel time
+object rays: max abs 0.0, relative L1 0.0 (bit-identical), ids 100 %; kernel time
 **0.835 ms (0.0127 us/ray, 58.5x V3)**; a naive wrapper including per-call
 input shuffling is 13.3 ms, so the candidate lists (index select) are now the
 bottleneck.  The extension is built on demand by
