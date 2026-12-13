@@ -13,8 +13,10 @@
   experiment; the upstream clones are not needed to run.
 * `configs/` — the 50 run configs (copied from the original
   `outputs/.../v3/` directory so they survive the repository upload).
-* `results/` — the small JSON/PNG artefacts and the environment `.pt`
-  checkpoints (a few MB).
+* `results/` — the evidence trail: all per-round JSON result files (a few MB)
+  and the application figures under `results/phd_figs/`.  The rendered
+  `.exr`/`.npz` arrays and the light `.pt` checkpoints stay local; `docs/
+  RESULTS.md` records their numbers.
 * `requirements.txt` — the CPU-side requirements of `gs_env`.
 
 Not in the repository (too large / machine-specific): `data/`, `outputs/`,
@@ -49,6 +51,38 @@ D:\anaconda\envs\nerfemitter\Scripts\conda-unpack.exe
 The environment contains mitsuba 3.4.1 (PTIR build) + drjit 0.4.4,
 torch 2.0.1+cu118, tinycudann 2.0, nerfacc 0.5.2 (CUDA GPU required).  If the
 environment is rebuilt instead, see the version table below.
+
+### If something is missing after the copy (checked 2026-11-10)
+
+* `nerfstudio/data/` was absent from the snapshot: the repository `.gitignore`
+  used a bare `data/` pattern, which also matched
+  `third_party/nerf-emitter-main/nerfstudio/data/`.  The pattern is now
+  anchored (`/data/` plus an explicit negation).  Restore the missing package
+  from the upstream NeRF Emitter (v1.0, commit `8b92707`):
+
+  ```bash
+  git clone --depth 1 https://github.com/gerwang/nerf-emitter /tmp/nerf-emitter
+  cp -r /tmp/nerf-emitter/nerfstudio/data \
+        D:/projPaperNew/third_party/nerf-emitter-main/nerfstudio/data
+  ```
+
+  Apart from that directory the working copy differs from that upstream in
+  only the 8 files carrying this project's patches.
+
+* `Scripts/conda-unpack.exe` can fail with
+  `PermissionError: ...\Scripts\vcruntime140.dll` because the launcher keeps
+  that DLL open.  Run the unpack script directly instead:
+
+  ```bash
+  D:\anaconda\envs\nerfemitter\python.exe ^
+      D:\anaconda\envs\nerfemitter\Scripts\conda-unpack-script.py
+  ```
+
+* A machine-level `PYTHONPATH` can shadow the environment's `mitsuba` /
+  `drjit` (e.g. `F:\Mitsuba3\python`, built for a different Python version).
+  Set `PYTHONPATH` explicitly when invoking the pipeline; the scripts in
+  `tools/` already do.
+
 
 ## Environment
 
@@ -141,6 +175,13 @@ PAIRED_RESET_INIT=1 GS_MAX_DEPTH=16 EXTRA_SAVE_STEPS=0,120,240 \
   /path/to/conda/envs/nerfemitter/python.exe nerfstudio/scripts/train.py sdf-nerfacto \
   --load-config ../../configs/config_pair_gs.yml      # or config_pair_nerf.yml
 
+# same, with the annealed-lr protocol (cosine from the step-0 effective rate
+# to 0 over 240 iterations): configs/config_pair_{gs,nerf}_anneal.yml
+PAIRED_RESET_INIT=1 GS_MAX_DEPTH=16 PAIR_ANNEAL_STEPS=240 \
+  EXTRA_SAVE_STEPS=0,120,240 \
+  /path/to/conda/envs/nerfemitter/python.exe nerfstudio/scripts/train.py sdf-nerfacto \
+  --load-config ../../configs/config_pair_gs_anneal.yml
+
 # held-out + relight evaluation of the paired checkpoints
 bash ../../tools/run_pair_eval.sh                     # edit the paths first
 
@@ -157,6 +198,37 @@ Important environment variables used by the pipeline patches:
   candidate count (use 16 for the evaluations).
 * `GS_NO_INDEX=1` — disable the angular index for a brute-force reference.
 * `EXTRA_SAVE_STEPS` — comma-separated extra checkpoint steps.
+* `PAIR_ANNEAL_STEPS` / `PAIR_ANNEAL_FINAL` — cosine-anneal the Mitsuba
+  SDF/albedo learning rates from their step-0 effective values down to
+  `PAIR_ANNEAL_FINAL` (default 0) over `PAIR_ANNEAL_STEPS` iterations.
+  Unset = the constant-lr protocol used in §2.35.
+* `PAIR_DUMP_INIT=1` (+ `PAIR_DUMP_DIR`) — write the SDF/albedo tensors and
+  the lr immediately before the first `opt.step()`; used to verify the common
+  init and to render it (`tools/make_init_ckpt.py`).
+* `PAIR_GRAD_DIAG=1` (+ `PAIR_GRAD_DIAG_DIR`, `PAIR_GRAD_DIAG_STEPS`) — save
+  the per-camera predicted/observed RGB, the mask and the accumulated
+  albedo/SDF gradient at the listed steps (`experiments/analyze_grad_diag.py`).
+  `PAIR_GRAD_MASK=tail|rest` restricts the view loss to the severely
+  under-estimated samples (pred < obs/2) or the rest, for the
+  tail-contribution check (`experiments/analyze_grad_diag_item2.py`);
+  `PAIR_GRAD_MASK=file` with `PAIR_GRAD_MASK_DIR` uses a fixed per-image pixel
+  mask (`{image_idx}.npy`).  `PAIR_SEED_OFFSET` shifts the Mitsuba render seed
+  without changing the camera batch (independent spp1 renders for the seed
+  sweep, §2.45).  `PAIR_AVG_PRED_K=K` makes the K renders differentiable,
+  averages them before the loss and back-propagates once, giving
+  grad_rho l(mean_s p_s) (§2.46).  `PAIR_SKIP_REG=1` skips the regulariser
+  backward (image-loss vs regulariser gradient split).
+  `PAIR_IMAGE_LOSS=l1` replaces the image term with linear-RGB L1 instead of
+  the relative-L1 (`losses.l1` vs `losses.relative_l1`).
+  `PAIR_TIMING=1` logs per-step render/forward and backward times in
+  `get_train_loss_dict`.  `PAIR_EVAL_DUMP=<path>` makes the relight eval write its per-image
+  metrics (image_idx, psnr, ...) to a JSON, for paired per-frame comparisons.
+  `PAIR_AVG_PRED_SPP=N` renders one N-spp image per camera instead of K
+  separate 4-spp renders; ~2.2-2.4x faster, but §2.52 shows it is **not
+  equivalent**: its seed-to-seed spread is at the single-sample level
+  (~1 effective sample at N=64) and its image-loss gradients differ from the
+  K-render mode by 3-7 seed-stds.  Do not use it for comparable experiments
+  until the spp handling is fixed.
 
 See `docs/RESULTS.md` for what each experiment measured and the current
 verdict.

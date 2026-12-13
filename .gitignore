@@ -10,8 +10,9 @@ __pycache__/
 .venv-cuda/
 
 # datasets and large run artefacts (see SETUP.md for how to obtain/regenerate)
-data/
+/data/
 third_party/nerf-emitter-main/data/
+!third_party/nerf-emitter-main/nerfstudio/data/
 third_party/nerf-emitter-main/outputs/
 third_party/nerf-emitter-main/results/
 third_party/nerf-emitter-main/docs/nerfology/
@@ -44,3 +45,19 @@ tools/*.exe
 tools/*.log
 tools/python-*
 third_party/nerf-emitter-main/.gitmodules
+
+# large local results (the curated JSON evidence trail and the figures are
+# force-added; binaries such as .npz/.exr/.ckpt stay local)
+/results/
+
+# dataset downloads
+/downloads/
+
+# non-project third-party trees (DiffReg prior experiments, weights, venv)
+/third_party/DiffReg-PBIR/
+/third_party/_dl_diffreg/
+/third_party/cache_diffreg/
+/third_party/env_drsvd/
+
+# stray empty file from a redirect
+/third_party/nerf-emitter-main/True
