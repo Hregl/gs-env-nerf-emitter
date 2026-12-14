@@ -1,0 +1,1079 @@
+{
+ "round": "5.8",
+ "baseline_commit": "f37a720",
+ "written_utc": "2026-12-14T08:45:13Z",
+ "device": {
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "vram_mib": 16376,
+  "driver": "610.88",
+  "power_limit_w": 320.0,
+  "torch": "2.0.1+cu118",
+  "cuda": "11.8",
+  "mitsuba": "3.4.1",
+  "drjit": "0.4.4",
+  "python": "3.8.20"
+ },
+ "partitions": {
+  "calibration_frames": 32,
+  "internal_frames": [
+   "0004",
+   "0016",
+   "0028",
+   "0041",
+   "0054",
+   "0066",
+   "0078",
+   "0091",
+   "0104",
+   "0116",
+   "0128",
+   "0141",
+   "0154",
+   "0166",
+   "0178",
+   "0191"
+  ],
+  "groups": [
+   0,
+   90,
+   180,
+   270
+  ],
+  "L20_nonempty": [
+   "0016",
+   "0041",
+   "0054",
+   "0078",
+   "0091",
+   "0116",
+   "0128",
+   "0178"
+  ],
+  "hosts": [
+   "gs",
+   "nerf"
+  ],
+  "modes": [
+   "A256",
+   "O256",
+   "A1024",
+   "O1024",
+   "A4096",
+   "N256"
+  ],
+  "sealed_test_views": "20, never read/rendered/scored"
+ },
+ "seeds": {
+  "bootstrap": 58,
+  "render": [
+   1,
+   1001
+  ],
+  "sub_batches": {
+   "1": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "1001": [
+    1001,
+    1002,
+    1003,
+    1004
+   ]
+  },
+  "spp_batches": {
+   "256": 4,
+   "1024": 16,
+   "4096": 64
+  }
+ },
+ "protocol": {
+  "resolution": [
+   512,
+   512
+  ],
+  "filter": "box",
+  "primal_spp_mult": 1,
+  "power_of_two": false,
+  "spp_per_batch": 64,
+  "denoise": "one plain OptiX pass, no G-buffer",
+  "eval_use_mask": true,
+  "batch": "cloned",
+  "metrics": "official get_image_metrics_and_images + raw/denoised fg sRGB, linear V/C/M"
+ },
+ "formulas": {
+  "M": "mean((e1^2+e2^2)/2)",
+  "C": "mean(e1*e2)",
+  "V": "mean((e1-e2)^2)/2",
+  "identity": "M=C+V",
+  "gap": "G_s=PSNR(O_s)-PSNR(A_s); D=G_256-G_1024=(A1024-A256)-(O1024-O256)",
+  "decision1": "both hosts D>=0.20 dB, CI lower>0, seeds same sign, A V-drop>O V-drop; both D/G_256>=50% = largely shrunk",
+  "residual": "G_1024>=0.20 both hosts, CI lower>0, seeds>0, >=3/4 groups>0, C improvement consistent",
+  "decision2": "A4096-N256: mean PSNR>=+0.20 both hosts, CI lower>0, seeds>0, 4 groups>=-0.10, fg MAE down, LPIPS not up, total speedup>=1.5x",
+  "time_ratio": "sum time(N256)/sum time(A4096)"
+ },
+ "timing": {
+  "scope": "sensor+render+accumulate+one denoise+output ready; excludes scoring and disk I/O",
+  "sync": "torch.cuda.synchronize + drjit sync before/after",
+  "warmup": "one independent render per host/mode",
+  "order": "forward and reverse order across seeds",
+  "reported": "per-frame, mean, median, p90, two-seed totals, ratio, peak VRAM"
+ },
+ "constraints": [
+  "no training/distillation/fitting/parameter search",
+  "no endpoint changes",
+  "no sealed views",
+  "no joint emission or higher-order SH",
+  "NeRF diagnostic/control only",
+  "pure A never calls NeRF or tables",
+  "no per-frame light or spp switching"
+ ],
+ "inputs": {
+  "light_A": {
+   "path": "results/head_capacity_55/lights/A.pt",
+   "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+   "bytes": 260785
+  },
+  "gs_checkpoint": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "e5a2b4bed6068bb9e9a3e5d36345ec0b5f5466f2259e7bc511c866dbefff1dea",
+   "bytes": 444390819
+  },
+  "nerf_checkpoint": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+   "bytes": 444391395
+  },
+  "gs_eval_config": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/eval_config.yml",
+   "sha256": "76af8693b0d3b7b13770a188be0d9e88dd71547da1173a65e18d2b9ba4130c21",
+   "bytes": 10996
+  },
+  "nerf_eval_config": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/eval_config.yml",
+   "sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+   "bytes": 10935
+  },
+  "table57": {
+   "path": "results/head_cross_57/table57.npz",
+   "sha256": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8",
+   "bytes": 47205454
+  },
+  "table57_s5702": {
+   "path": "results/head_cross_57/table57_s5702.npz",
+   "sha256": "8c38df2896adeb65ac8375141bed6112265f49207e7f0164def28e791c4a260c",
+   "bytes": 47197889
+  },
+  "table57_s96": {
+   "path": "results/head_cross_57/table57_s96.npz",
+   "sha256": "6a05f7ceb0322bfbd92c2021de3790542ba34991109c42513859b31372f8116f",
+   "bytes": 104955062
+  },
+  "table57_esc_a": {
+   "path": "results/head_cross_57/table57_esc_a.npz",
+   "sha256": "78e4de4b8805263d25daf819d5422c862a8b04f67cdda3ea99f8969383e7b1c2",
+   "bytes": 204269417
+  },
+  "table57_esc_b": {
+   "path": "results/head_cross_57/table57_esc_b.npz",
+   "sha256": "1b5221d4dce595563bff081c27d888c586b5c8dd64e4f43a2db1e9dce72c520c",
+   "bytes": 204175658
+  },
+  "build57": {
+   "path": "results/head_cross_57/build57.json",
+   "sha256": "8b701af7ed828ecc5ff15b8d9739a3c354116db0d648b9cb11bb6b57dce497f8",
+   "bytes": 3483
+  },
+  "analysis57": {
+   "path": "results/head_cross_57/analysis57.json",
+   "sha256": "c2f0f9543823cb45fd985358647c4951f3dfe6db557f2ea75634a66e87d8b54b",
+   "bytes": 199270
+  },
+  "variance57": {
+   "path": "results/head_cross_57/analysis57.json",
+   "sha256": "c2f0f9543823cb45fd985358647c4951f3dfe6db557f2ea75634a66e87d8b54b",
+   "bytes": 199270
+  },
+  "calib57_gs": {
+   "path": "results/head_cross_57/calib57_gs.json",
+   "sha256": "2504abcc4e2f6946ba40d8109357dafe320d25a69a218400d6cacb4e69e73ab9",
+   "bytes": 3703
+  },
+  "calib57_nerf": {
+   "path": "results/head_cross_57/calib57_nerf.json",
+   "sha256": "23e711ac21d0f4df643b5ad30c891d88fc610a2ac24944b94e169d7dc5901a42",
+   "bytes": 3726
+  },
+  "pkg_run": {
+   "path": "Head_5_8/Head_5_8/RUN_5_8.md",
+   "sha256": "7c6ac23bf0173d441748e1f0b4d7b4cccf7ab30f754184bcb6eb7f7b23954122",
+   "bytes": 19603
+  },
+  "pkg_audit": {
+   "path": "Head_5_8/Head_5_8/audit58.py",
+   "sha256": "d109a58d046a9c9e46de6178d324097e09ee09f71d0fdb380ced36975a27f288",
+   "bytes": 7068
+  },
+  "pkg_score": {
+   "path": "Head_5_8/Head_5_8/score58.py",
+   "sha256": "4f6cef80a16a0f7aa834eb3e98d95f432dee1f5bae20ed4a48c067be9cdf949c",
+   "bytes": 3892
+  },
+  "pkg_rays": {
+   "path": "Head_5_8/Head_5_8/rays58.py",
+   "sha256": "4b5d5a983ee1fa20f2efe28909a65ab80e5bf84ad2248b14274ec95a9cb21981",
+   "bytes": 2931
+  },
+  "pkg_test": {
+   "path": "Head_5_8/Head_5_8/test58.py",
+   "sha256": "c1853a6689e3a1df5eb0e9a576bffe0a3e658f11ed7afd6f762a53307092683f",
+   "bytes": 3500
+  }
+ },
+ "code": {
+  "experiments/head_render_58.py": {
+   "sha256": "f9b9c211873a424181cebac604d08f1a91372da6f257bec59784601e5683698f",
+   "bytes": 23559
+  },
+  "experiments/head_replay58.py": {
+   "sha256": "fdcef553ad04da957ba453c442549869b0a47afc9508a4511963ccfe04a37f2b",
+   "bytes": 31581
+  },
+  "experiments/head_pixels58.py": {
+   "sha256": "fe845e45490f2afcef5d263ac15c7585bc5a1ffa5223d2b78f2fb458b00f5bf7",
+   "bytes": 11420
+  },
+  "experiments/head_probes58.py": {
+   "sha256": "aee18482dfd14abfedfd3e7e2242204770179378e90af1f2f32f26a03a34708c",
+   "bytes": 9447
+  },
+  "experiments/head_prefix58.py": {
+   "sha256": "b525611a76117f84efceb30fadc83ec0106272203323c0d577dce8e1f55fafdb",
+   "bytes": 3692
+  },
+  "experiments/head_replay_check58.py": {
+   "sha256": "80c2f740cb117dfe48cab008d1f1ae86c9bc6fb069ecfa02a15d32633815fc5e",
+   "bytes": 3491
+  },
+  "experiments/head_variance58.py": {
+   "sha256": "a4a6e4098e2bc3d51df035c9144f88c5f4a0c62bc9379f47b4e1d7a7761795bb",
+   "bytes": 7763
+  },
+  "experiments/head_evidence58.py": {
+   "sha256": "852cc7191aff20fcfd1219461e664df227f443e55fd15cfcf2fa8977f27dd50f",
+   "bytes": 7269
+  },
+  "experiments/head_analysis58.py": {
+   "sha256": "3bdc0a3af82811dd9ba03b24206ae5b7b596dfde70e6f9529f4b81174eff5e30",
+   "bytes": 10538
+  },
+  "experiments/head_figures_58.py": {
+   "sha256": "7680d4b399cd5118b39dfeb6647786bf0da3749c1a39ecd536e16fcdc26c4cad",
+   "bytes": 6778
+  },
+  "experiments/debug58_env.py": {
+   "sha256": "7f4b6dd1c4ae57475e69128dbb96a58ac9982486bf2eb4a3fb052837a01651a8",
+   "bytes": 1443
+  },
+  "launch58/vs58a.bat": {
+   "sha256": "ee3c39e3892532d94ffa2eeadf5b5c52fcf5ffb4badb2d998c2392e004bbbb3c",
+   "bytes": 1029
+  },
+  "launch58/vs58bind.bat": {
+   "sha256": "dd62c8fb40e8ff74239cec4eed87cc19489356789846b1d8a95c63e4bafbbb85",
+   "bytes": 1064
+  },
+  "launch58/vs58campaign.bat": {
+   "sha256": "15082e845bae999d691e8479b10184e7d20e3006ec0ae0cfc60935b84255c812",
+   "bytes": 1716
+  },
+  "launch58/vs58campaign_all.bat": {
+   "sha256": "8ce085df197e9dfbc435188c48a452e741f7a3398af6427fcf1aa5ec8a5f8d17",
+   "bytes": 129
+  },
+  "launch58/vs58dbg6.bat": {
+   "sha256": "39227ec5bcfdf12972f8598a5c1adbdd03273e9d0a5252cf14a20d4c33998533",
+   "bytes": 926
+  },
+  "launch58/vs58fp.bat": {
+   "sha256": "cb1c0881d16233959b2e6f7b78d62a7212fd53b30dd78593b10a0a679f912bb7",
+   "bytes": 1514
+  },
+  "launch58/vs58n256.bat": {
+   "sha256": "10b9516ee5b2da688dc4da2cb54297484b314805f5adb5354743f5233c2b5da7",
+   "bytes": 1123
+  },
+  "launch58/vs58pixels.bat": {
+   "sha256": "edc4b82b909163c4b2988153bca4ebe011c1a18df1c54a058abd67114f3853c0",
+   "bytes": 1047
+  },
+  "launch58/vs58prefix.bat": {
+   "sha256": "374f5012f449915248425a2a1f5edbcab75005628a11d141d397435fcc003765",
+   "bytes": 787
+  },
+  "launch58/vs58probe.bat": {
+   "sha256": "17e93b19b1c280cddd62205564ce8b461a53702258b85c753f1d80fd13a92fea",
+   "bytes": 710
+  },
+  "launch58/vs58probes.bat": {
+   "sha256": "4700f994dd1cd525dc909e6a6c6640b9e455e414c1bf6c57cde1dd35b3176b56",
+   "bytes": 1047
+  },
+  "launch58/vs58replay.bat": {
+   "sha256": "8fb9757a2231629f6f8270e7c790e2ee8db2e13b919368ca0d3384b556a5fb69",
+   "bytes": 1364
+  },
+  "launch58/vs58replay2.bat": {
+   "sha256": "09399c8b4b74fbe069ea5d4ebe6ae7c8591f3eafdbef1374cb0ab3e0f1b11bdb",
+   "bytes": 1096
+  },
+  "launch58/vs58replay4.bat": {
+   "sha256": "13f23ee79d59d3573eb6f1ace3b11791c330298b517fdf8aee60d291042ee69e",
+   "bytes": 1134
+  },
+  "launch58/vs58scout.bat": {
+   "sha256": "ec0220ac0c05337ea98ee9b1363735f6ce5fd81034b4215e1e567cc56702bdf3",
+   "bytes": 1953
+  },
+  "launch58/vs58smoke.bat": {
+   "sha256": "d073d8d97011bb7c2093bf859c58082cbc8befacb010917eadffaab4739420bf",
+   "bytes": 1617
+  },
+  "Head_5_8/Head_5_8/test58.py": {
+   "sha256": "c1853a6689e3a1df5eb0e9a576bffe0a3e658f11ed7afd6f762a53307092683f",
+   "bytes": 3500
+  },
+  "Head_5_8/Head_5_8/audit58.py": {
+   "sha256": "d109a58d046a9c9e46de6178d324097e09ee09f71d0fdb380ced36975a27f288",
+   "bytes": 7068
+  },
+  "Head_5_8/Head_5_8/score58.py": {
+   "sha256": "4f6cef80a16a0f7aa834eb3e98d95f432dee1f5bae20ed4a48c067be9cdf949c",
+   "bytes": 3892
+  },
+  "Head_5_8/Head_5_8/rays58.py": {
+   "sha256": "4b5d5a983ee1fa20f2efe28909a65ab80e5bf84ad2248b14274ec95a9cb21981",
+   "bytes": 2931
+  },
+  "Head_5_8/Head_5_8/RUN_5_8.md": {
+   "sha256": "7c6ac23bf0173d441748e1f0b4d7b4cccf7ab30f754184bcb6eb7f7b23954122",
+   "bytes": 19603
+  }
+ },
+ "protocol_sha16": {
+  "gs_A256": {
+   "protocol_sha16": "8ee7349dc2a6e913",
+   "spp": 256,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "gs",
+    "--tag",
+    "A256",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "gs_O256": {
+   "protocol_sha16": "37e716cc15c8eda8",
+   "spp": 256,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "gs",
+    "--tag",
+    "O256",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume",
+    "--redo",
+    "0004,0066,0104,0166"
+   ]
+  },
+  "gs_A1024": {
+   "protocol_sha16": "af7e9e63bec6fcd9",
+   "spp": 1024,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "gs",
+    "--tag",
+    "A1024",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "gs_O1024": {
+   "protocol_sha16": "3383950a9d3808f2",
+   "spp": 1024,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "gs",
+    "--tag",
+    "O1024",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "gs_A4096": {
+   "protocol_sha16": "d0f7f72a193990d1",
+   "spp": 4096,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039,
+     1040,
+     1041,
+     1042,
+     1043,
+     1044,
+     1045,
+     1046,
+     1047,
+     1048,
+     1049,
+     1050,
+     1051,
+     1052,
+     1053,
+     1054,
+     1055,
+     1056,
+     1057,
+     1058,
+     1059,
+     1060,
+     1061,
+     1062,
+     1063,
+     1064
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "gs",
+    "--tag",
+    "A4096",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "gs_N256": {
+   "protocol_sha16": "005321b18bd1f564",
+   "spp": 256,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "gs",
+    "--tag",
+    "N256",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "nerf_A256": {
+   "protocol_sha16": "b596c2b089cba045",
+   "spp": 256,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "nerf",
+    "--tag",
+    "A256",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "nerf_O256": {
+   "protocol_sha16": "a697374235c81a5e",
+   "spp": 256,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "nerf",
+    "--tag",
+    "O256",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume",
+    "--redo",
+    "0004,0066,0104,0166"
+   ]
+  },
+  "nerf_A1024": {
+   "protocol_sha16": "4f897499fb432ec4",
+   "spp": 1024,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "nerf",
+    "--tag",
+    "A1024",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "nerf_O1024": {
+   "protocol_sha16": "2e4ba88f56f17d29",
+   "spp": 1024,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "nerf",
+    "--tag",
+    "O1024",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "nerf_A4096": {
+   "protocol_sha16": "b7b7cc063825a88e",
+   "spp": 4096,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039,
+     1040,
+     1041,
+     1042,
+     1043,
+     1044,
+     1045,
+     1046,
+     1047,
+     1048,
+     1049,
+     1050,
+     1051,
+     1052,
+     1053,
+     1054,
+     1055,
+     1056,
+     1057,
+     1058,
+     1059,
+     1060,
+     1061,
+     1062,
+     1063,
+     1064
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "nerf",
+    "--tag",
+    "A4096",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  },
+  "nerf_N256": {
+   "protocol_sha16": "7a65dc3334545d5b",
+   "spp": 256,
+   "seed_sequences": {
+    "1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "1001": [
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "argv": [
+    "D:\\projPaperNew\\experiments\\head_render_58.py",
+    "--host",
+    "nerf",
+    "--tag",
+    "N256",
+    "--lightpath",
+    "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+    "--frames",
+    "0004,0016,0028,0041,0054,0066,0078,0091,0104,0116,0128,0141,0154,0166,0178,0191",
+    "--resume"
+   ]
+  }
+ },
+ "commands": {
+  "campaign": "cmd /c experiments/launch58/vs58campaign_all.bat (cwd third_party/nerf-emitter-main)",
+  "replay": "cmd /c experiments/launch58/vs58replay4.bat",
+  "pixels": "cmd /c experiments/launch58/vs58pixels.bat",
+  "probes": "cmd /c experiments/launch58/vs58probes.bat",
+  "fingerprint": "cmd /c experiments/launch58/vs58fp.bat",
+  "prefix": "cmd /c experiments/launch58/vs58prefix.bat",
+  "score": "python Head_5_8/Head_5_8/score58.py --eval-dir results/head_sampling_58/eval --out results/head_sampling_58/scores58.json",
+  "analysis": "python experiments/head_analysis58.py",
+  "figures": "python experiments/head_figures_58.py"
+ },
+ "final_status": "384/384 scored; both decisions fail on both hosts; summary58.json written"
+}

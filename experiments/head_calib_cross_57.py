@@ -42,6 +42,8 @@ def main():
     ap.add_argument("--frames", default="", help="debug: restrict calibration frames")
     ap.add_argument("--check", action="store_true",
                     help="independent probe check (seed 5704); fixed gains, no recalibration")
+    ap.add_argument("--dump-groups", type=int, default=0,
+                    help="dump per-frame V/N integrals for this probe seed (no gain update)")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     import cv2
@@ -235,7 +237,8 @@ def main():
         return S
 
     # calibration
-    seed_probe = SEED_INDEP if args.check else SEED_PROBE
+    seed_probe = (args.dump_groups if args.dump_groups else
+                  (SEED_INDEP if args.check else SEED_PROBE))
     per_group = {k: {"V": [], "N": []} for k in MODES}
     frame_int = []
     cov = []
@@ -253,6 +256,16 @@ def main():
               f"K_N={S['K']['N'].mean():.3f} K_V={S['K']['V'].mean():.3f} "
               f"A={S['A_stats']} N={S['N_stats']}", flush=True)
     groups = sorted(set(float(g) for _, g in frames))
+    if args.dump_groups:
+        rep = {"host": args.host, "step": int(step), "seed": args.dump_groups,
+               "nband": args.nband, "n_origin": N_ORIGIN,
+               "frames": [{"file": s_, "group": g_, "modes": d_} for s_, g_, d_ in frame_int],
+               "groups": groups, "coverage_mean": float(np.mean(cov)),
+               "wall_s": time.time() - t0}
+        path = os.path.join(OUT, f"groups57_{args.host}_{args.dump_groups}.json")
+        json.dump(rep, open(path, "w"), indent=1)
+        print("WROTE", path, flush=True)
+        return
     if args.check:
         gz = np.load(os.path.join(OUT, "gains57.npz"))
         gains_chk = {k[len("gain_") + len(args.host) + 1:]: np.asarray(gz[k], np.float64)
