@@ -101,6 +101,9 @@ class ShellCuda:
         self.n_fallback_calls = 0
         self.fallback_rays = 0
         self._inv = None
+        self._dir = None
+        self.dir_key = None
+        self.dir_calls = 0
 
     # ------------------------------------------------------------------ util
     def _ensure(self):
@@ -133,20 +136,108 @@ class ShellCuda:
         is_near = gid >= self.near_min
         return gid, is_near
 
+    def set_direction(self, C, f1, f2, width, key=None):
+        """Attach a per-near-row 4-coefficient direction model (§5.9).
+
+        C: [n_near,4,3] nonnegative finite float64; f1/f2: orthogonal unit
+        axes in canonical GL; width: tanh width (0.15); key: coefficient hash
+        recorded as the cache key.
+        """
+        import hashlib
+        import numpy as np
+        C = np.asarray(C, np.float64)
+        n_near = int(self.cen_n.shape[0])
+        if C.shape != (n_near, 4, 3) or not np.isfinite(C).all() or np.min(C) < 0:
+            raise ValueError(("direction coefficients", C.shape))
+        f1 = np.asarray(f1, np.float64).reshape(3)
+        f2 = np.asarray(f2, np.float64).reshape(3)
+        width = float(width)
+        if not (np.isfinite(f1).all() and np.isfinite(f2).all() and width > 0):
+            raise ValueError("direction axes/width")
+        axes = np.concatenate([f1, f2]).astype(np.float64)
+        if key is None:
+            key = hashlib.sha256(np.ascontiguousarray(C).tobytes() +
+                                 np.ascontiguousarray(f1).tobytes() +
+                                 np.ascontiguousarray(f2).tobytes() +
+                                 str(width).encode()).hexdigest()
+        self._dir = {
+            "coef": torch.as_tensor(np.ascontiguousarray(C), dtype=torch.float64,
+                                    device=self.device).contiguous(),
+            "axes": torch.as_tensor(np.ascontiguousarray(axes), dtype=torch.float64,
+                                    device=self.device).contiguous(),
+            "width": width,
+            "key": str(key)}
+        self.dir_key = str(key)
+        self.dir_calls = 0
+        return self.dir_key
+
+    def clear_direction(self):
+        self._dir = None
+        self.dir_key = None
+        self.dir_calls = 0
+
+    def _compose_dir(self, o, d, ids, valid, keep, is_local, cfg):
+        """Torch direction-model two-hit composition (fallback path)."""
+        bf = self.bf
+        m = o.shape[0]
+        ids = ids.long()
+        valid = valid.bool()
+        keep = keep.bool()
+        is_local = is_local.bool()
+        alpha = bf._density_alpha(o, d, bf.centers[ids], bf.sigma2[ids],
+                                  bf.opac[ids], cfg.alpha_clamp)
+        dirinfo = self._dir
+        coef = dirinfo["coef"]
+        axes = dirinfo["axes"]
+        width = dirinfo["width"]
+        dn = torch.clamp(d.norm(dim=1, keepdim=True), min=1e-30)
+        u = d / dn
+        s = torch.tanh(-(u @ axes[0:3]) / width)
+        t = torch.tanh(-(u @ axes[3:6]) / width)
+        B = 0.25 * torch.stack([(1 - s) * (1 - t), (1 - s) * (1 + t),
+                                (1 + s) * (1 - t), (1 + s) * (1 + t)], 1)
+        loc_n = (ids - self.near_min).clamp(0, int(self.cen_n.shape[0]) - 1)
+        e_dir = torch.einsum("mk,mnkc->mnc", B, coef[loc_n])
+        e_shell = bf.e[ids]
+        e_hit = torch.where(is_local[:, :, None], e_dir, e_shell)
+        alpha0 = alpha[:, 0]
+        a1 = alpha[:, 1]
+        v0 = valid[:, 0]
+        v1 = valid[:, 1]
+        w0 = torch.where(v0, alpha0, torch.zeros_like(alpha0))
+        w0 = torch.where(is_local[:, 0] & ~keep, torch.zeros_like(w0), w0)
+        beta1 = 1.0 - torch.where(v0, alpha0, torch.zeros_like(alpha0))
+        alive = v0 & (beta1 > float(cfg.transmittance_cutoff))
+        w1 = torch.where(alive & v1, beta1 * a1, torch.zeros_like(beta1))
+        w1 = torch.where(is_local[:, 1] & ~keep, torch.zeros_like(w1), w1)
+        return w0[:, None] * e_hit[:, 0] + w1[:, None] * e_hit[:, 1]
+
     # --------------------------------------------------------------- forward
     def forward(self, o, d, cfg):
         mod = self._ensure()
         o = o.to(device=self.device, dtype=torch.float64).contiguous()
         d = d.to(device=self.device, dtype=torch.float64).contiguous()
         self.n_calls += 1
-        out, ids, valid, keep, fb = mod.shell_forward(
-            o, d, self.cen_s, self.sig2_s, self.opac_s, self.e_s,
-            self.lists, self.counts, self.n_az, self.n_el,
-            1 if self.mode == "exit" else 0, self.block,
-            self.cen_n, self.sig2_n, self.opac_n, self.e_n, self.gmap, self.bnd,
-            self.radius, self.origin_bound,
-            float(cfg.alpha_clamp), float(cfg.transmittance_cutoff),
-            int(os.environ.get("GS_SHELL_DEBUG", "0")))
+        if self._dir is not None:
+            out, ids, valid, keep, fb = mod.shell_forward_dir(
+                o, d, self.cen_s, self.sig2_s, self.opac_s, self.e_s,
+                self.lists, self.counts, self.n_az, self.n_el,
+                1 if self.mode == "exit" else 0, self.block,
+                self.cen_n, self.sig2_n, self.opac_n, self.e_n, self.gmap, self.bnd,
+                self.radius, self.origin_bound,
+                float(cfg.alpha_clamp), float(cfg.transmittance_cutoff),
+                int(os.environ.get("GS_SHELL_DEBUG", "0")),
+                self._dir["coef"], self._dir["axes"], self._dir["width"])
+            self.dir_calls += 1
+        else:
+            out, ids, valid, keep, fb = mod.shell_forward(
+                o, d, self.cen_s, self.sig2_s, self.opac_s, self.e_s,
+                self.lists, self.counts, self.n_az, self.n_el,
+                1 if self.mode == "exit" else 0, self.block,
+                self.cen_n, self.sig2_n, self.opac_n, self.e_n, self.gmap, self.bnd,
+                self.radius, self.origin_bound,
+                float(cfg.alpha_clamp), float(cfg.transmittance_cutoff),
+                int(os.environ.get("GS_SHELL_DEBUG", "0")))
         fbm = fb.bool()
         if bool(fbm.any()):
             self.n_fallback_calls += 1
@@ -194,7 +285,10 @@ class ShellCuda:
             val2[st:en] = v.gather(1, top)
         keep = self._keep(oo, dd)
         is_local = bf.local[ids2]
-        L = bf._compose(oo, dd, ids2, val2, keep, is_local, cfg)
+        if self._dir is None:
+            L = bf._compose(oo, dd, ids2, val2, keep, is_local, cfg)
+        else:
+            L = self._compose_dir(oo, dd, ids2, val2, keep, is_local, cfg)
         ids = ids.clone(); valid = valid.clone(); out = out.clone()
         ids[sel] = torch.where(val2, ids2, torch.zeros_like(ids2)).to(ids.dtype)
         valid[sel] = val2.to(valid.dtype)

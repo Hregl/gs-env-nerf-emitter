@@ -1,0 +1,393 @@
+{
+ "round": "5.9",
+ "title": "Head near-lamp zero-radiance paths and pure-GS directional emission",
+ "baseline_commit": "44b97bb1d3f7fc036e64683345df04da7d635ec6",
+ "written_utc": "2026-12-14T00:00:00Z",
+ "device": {
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "vram_mib": 16376,
+  "power_limit_w": 320.0,
+  "torch": "2.0.1+cu118",
+  "cuda": "11.8",
+  "mitsuba": "3.4.1",
+  "drjit": "0.4.4",
+  "python": "3.8.20"
+ },
+ "partitions": {
+  "calibration_frames": [
+   "0002",
+   "0008",
+   "0014",
+   "0021",
+   "0027",
+   "0034",
+   "0040",
+   "0046",
+   "0052",
+   "0058",
+   "0064",
+   "0071",
+   "0077",
+   "0084",
+   "0090",
+   "0096",
+   "0102",
+   "0108",
+   "0114",
+   "0121",
+   "0127",
+   "0134",
+   "0140",
+   "0146",
+   "0152",
+   "0158",
+   "0164",
+   "0171",
+   "0177",
+   "0184",
+   "0190",
+   "0196"
+  ],
+  "internal_frames": [
+   "0004",
+   "0016",
+   "0028",
+   "0041",
+   "0054",
+   "0066",
+   "0078",
+   "0091",
+   "0104",
+   "0116",
+   "0128",
+   "0141",
+   "0154",
+   "0166",
+   "0178",
+   "0191"
+  ],
+  "replay_frames": [
+   "0004",
+   "0066",
+   "0104",
+   "0166"
+  ],
+  "groups": [
+   0,
+   90,
+   180,
+   270
+  ],
+  "L20_nonempty": [
+   "0016",
+   "0041",
+   "0054",
+   "0078",
+   "0091",
+   "0116",
+   "0128",
+   "0178"
+  ],
+  "hosts": [
+   "gs",
+   "nerf"
+  ],
+  "modes": [
+   "A256",
+   "O256",
+   "N256",
+   "Z256",
+   "L256",
+   "D256",
+   "S256",
+   "J256"
+  ],
+  "sealed_test_views": "20, never read/rendered/scored"
+ },
+ "seeds": {
+  "render": [
+   1,
+   1001
+  ],
+  "spp_batches": {
+   "1": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "1001": [
+    1001,
+    1002,
+    1003,
+    1004
+   ]
+  },
+  "response_fit": [
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "response_check": [
+   3001,
+   3002,
+   3003,
+   3004
+  ],
+  "bootstrap": 59,
+  "probe_calib": 5901,
+  "probe_independent": 5902,
+  "random_direction_light": 5903,
+  "replay": 1
+ },
+ "protocol": {
+  "resolution": [
+   512,
+   512
+  ],
+  "filter": "box",
+  "primal_spp_mult": 1,
+  "power_of_two": false,
+  "spp": 256,
+  "spp_per_batch": 64,
+  "denoise": "one plain OptiX pass, no G-buffer",
+  "eval_use_mask": true,
+  "batch": "cloned",
+  "metrics": "official get_image_metrics_and_images + raw/denoised fg sRGB, timing",
+  "light": "A = results/head_capacity_55/lights/A.pt, K=2, sigma3, hard ellipse, float64 CUDA shell",
+  "frozen_object": "step-2319 endpoints, gs and nerf hosts, not retrained"
+ },
+ "direction_model": {
+  "axes": "A metadata f1,f2; unit canonical-GL d object->lamp; emission direction -d",
+  "width": 0.15,
+  "basis": "B=(1-s)(1-t)/4,(1-s)(1+t)/4,(1+s)(1-t)/4,(1+s)(1+t)/4 with s=tanh((-d.f1)/0.15), t=tanh((-d.f2)/0.15), order --,-+,+-,++",
+  "compose": "L=L_A+sum_j w_j(E_j-e_Aj), w_j=transmittance*alpha*emission_on, all rays incl background direct; no shell/transmittance/order/cutoff/boundary/occlusion change",
+  "models": {
+   "D": "13 free constants, four values equal per row",
+   "S": "C_jk=a_j*b_k, nonnegative, mean(b)=1, multi-start",
+   "J": "per-row 4 independent values, 52 RGB / 156 scalar coefficients"
+  },
+  "bounds": "each channel expanded value in [0, 2*max_j e_Aj]",
+  "energy_constraint": "sum_jk Q_jk C_jk = sum_jk Q_jk e_Aj per channel, Q = equal-weight mean over 32 fit frames of q[f,j,k]",
+  "probe_q": "per frame fixed 256 valid foreground SDF surface origins, equal-area radial bands [0,.7),[.7,.9),[.9,1], 64 samples/band, seed 5901; band-major; q[f,j,k]=mean_origins sum_samples dOmega*w_j*B_k; dOmega=pi*a*b*(r_hi^2-r_lo^2)*|D.u|/(n_band*distance_GL^2)",
+  "fit_loss": "frame-equal eroded-fg proxy + 0.05*mean nonempty core L20 proxy + 0.05*mean nonempty ring15 proxy; fit59.py normalization, sRGB derivative approx, 1e-3 ridge",
+  "response": "per-pixel sum over rays of T_c*w_j*B_k*film_weight, native A linear intercept, blocks59.npz schema per RUN_5_9.md",
+  "lock": "D/S/J coefficient SHA256 written to lights.lock.json before viewing any Z/L score"
+ },
+ "controls": [
+  "no N/O/Z/L outputs, params, tables, masks, camera ids or scores for pure-GS fitting/selection/init/deployment",
+  "no direction scale search, no extra Gaussians, no sampler change",
+  "no endpoint change, no retraining, no sealed views",
+  "NeRF diagnostic/control only; formal endpoint unchanged",
+  "A256/O256/N256 baselines reused only after protocol/path fingerprint/SHA/precision/seed/stored-image match",
+  "Z/L diagnostic modes cannot source any pure-GS parameter"
+ ],
+ "decision_rules": {
+  "1_zero_path": "both hosts zero-path marginal >= +0.20 dB, both seeds positive, paired bootstrap CI lower > 0, and both Z-A and O-L positive",
+  "2_joint_value": "both hosts J-D and J-S each >= +0.10 dB, both seeds positive, stratified paired CI lower > 0, >= 3/4 groups positive; if S ties J keep shared direction; if D same improvement prefer constant emission",
+  "3_pure_gs_candidate": "each light separately vs A: per host mean PSNR >= +0.20 dB, both seeds positive, CI lower > 0, every group >= -0.10 dB, mean fg MAE down, LPIPS not up, L20 core and ring15 MSE each <= 1.02x A, main and independent integral meet; hot-start time <= 1.25x A and >= 1.5x faster than N",
+  "4_full_replacement": "per light vs N both hosts: >= +0.20 dB, CI lower > 0, both seeds positive, groups >= -0.10 dB, MAE down, LPIPS not up, >= 1.5x speedup -> internal frozen views pass only",
+  "5_if_no_J_benefit": "use corrected forward transport and per-pixel response to quantify zero-path shares of w_j all zero / only dark rows valid / active rows valid; do not suggest higher-order SH or full retraining without evidence"
+ },
+ "timing": {
+  "old_caliber": "wall_s: sensor already built, render+sync+one plain OptiX denoise+sync; excludes scoring and disk I/O",
+  "new_caliber": "hot_total_s: sensor setup (box_gen(j), cached batch, rot apply) through sync of final denoised image",
+  "old_peak": "peak_mib sampled before denoise stopped (label caliber)",
+  "new_peak": "peak_full_mib sampled across complete render+denoise; A retested with path dump disabled, same hardware"
+ },
+ "inputs": {
+  "light_A": {
+   "path": "results/head_capacity_55/lights/A.pt",
+   "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+   "bytes": 260785
+  },
+  "gs_checkpoint": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "e5a2b4bed6068bb9e9a3e5d36345ec0b5f5466f2259e7bc511c866dbefff1dea"
+  },
+  "nerf_checkpoint": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf"
+  },
+  "gs_eval_config": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/eval_config.yml",
+   "sha256": "76af8693b0d3b7b13770a188be0d9e88dd71547da1173a65e18d2b9ba4130c21"
+  },
+  "nerf_eval_config": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/eval_config.yml",
+   "sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8"
+  },
+  "table57": {
+   "path": "results/head_cross_57/table57.npz",
+   "sha256": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8"
+  },
+  "pkg_run": {
+   "path": "Head_5_9/Head_5_9/RUN_5_9.md",
+   "sha256": "934801b6ee99123f0790242120368494630a99b0e0848507e7438174b5e97cb4"
+  },
+  "pkg_audit": {
+   "path": "Head_5_9/Head_5_9/audit59.py",
+   "sha256": "7c5b2ae720fdd7721f06fada2d985c054579899505d05524ef9a91455d63556a"
+  },
+  "pkg_fit": {
+   "path": "Head_5_9/Head_5_9/fit59.py",
+   "sha256": "43d8cb0592083aee00cadfc1384e17c81f083151624844823325f9cfacdf25dd"
+  },
+  "pkg_train": {
+   "path": "Head_5_9/Head_5_9/train59.py",
+   "sha256": "78159d7974063a61619c5e20114948a5d38df0d2d27eb93105b1367d3a604ba0"
+  },
+  "pkg_paths": {
+   "path": "Head_5_9/Head_5_9/paths59.py",
+   "sha256": "67dd5644f9f66786000bcf602336aab788ae3a98fab6bb04c99db3db3eed92b8"
+  },
+  "pkg_score": {
+   "path": "Head_5_9/Head_5_9/score59.py",
+   "sha256": "c0d450c918da11f6e1e08c4b0188bd8357338262b89014eed14709467ab6f7a8"
+  },
+  "pkg_test": {
+   "path": "Head_5_9/Head_5_9/test59.py",
+   "sha256": "77faa02c302e8b2c936d8968a092ce6997b51288c3af25a39cf5c54174c8f125"
+  },
+  "pkg_audit_json": {
+   "path": "Head_5_9/Head_5_9/audit59.json",
+   "sha256": "63e9951f3afab6c7830b8c584e1918579f05d6f17aec55912683e31364ca8fcd"
+  }
+ },
+ "tests": {
+  "test59": "8/8 OK",
+  "audit59": "reference check OK, records 384; N-O GS -2.2113 dB (3/16), NeRF +2.8319 dB (16/16); N/A time 40.55x/41.07x"
+ },
+ "deliverables": {
+  "summary": "results/head_direction_59/SUMMARY.md",
+  "eval_json": "results/head_direction_59/eval/{host}_{tag}.json",
+  "scores": "results/head_direction_59/scores59.json",
+  "transport": "results/head_direction_59/transport59_{host}.json",
+  "probes": "results/head_direction_59/probes59_{host}.json",
+  "fit": "results/head_direction_59/fit/fit59.json + coeff59.npz",
+  "calibration": "results/head_direction_59/calib59.json",
+  "blocks": "results/head_direction_59/blocks59.npz (local only, not committed)",
+  "locks": "results/head_direction_59/lights.lock.json",
+  "figures": "results/head_direction_59/fig_*.png",
+  "results_doc": "docs/RESULTS.md §5.9",
+  "rerun": "results/head_direction_59/rerun_commands.md"
+ },
+ "code_status": {
+  "frozen_utc": "2026-12-14T18:35:11Z",
+  "status": "complete",
+  "code_sha256": {
+   "gs_env/csrc/shell_query_kernel.cu": "7e82c954461a693d87ea100e0d468b5e96b775c9cf162425e33b19ffbe21967d",
+   "gs_env/shell_cuda.py": "88a2123b7c17e19df5084967c28ef25806e54794614ae0f53abbb4a2953bfc0d",
+   "experiments/head_light59.py": "570bbaa519cb9ecf9885ad4dcdf269425f32ffaf1ffaa2acddd741d1b7ee5d88",
+   "experiments/head_dir59.py": "d8bbc4a3ad42a8aba986904ff7618b907f2f325a02c490bfeebc66f9b6b8dcae",
+   "experiments/head_transport59.py": "01773764c23aa89e5b376dc434ceb530099aa77d46e6ce1f538871eab0f94bc7",
+   "experiments/head_probes59.py": "8d084b92e102a3601b1b184dc9f21afebaa50d3b163472f6f40e8caa51dd3767",
+   "experiments/head_calib59.py": "cfdfba911db939df4360f2468fa3248bf109ac7ed6bc446c593137f32ce4af35",
+   "experiments/head_build59.py": "55f832e4c27f7e7ce6a7d12fd01c98f119bab990bb128cb3df61059d8c739cef",
+   "experiments/head_dir_kernel_checks59.py": "ecf72e5bf6f21ad9f2a487ecb89b25655c492eda488072dad881d65791bd1ec8",
+   "experiments/head_mix59.py": "19a8fd588f6a7de6a9a98bf504d94a5d102788f7e54a8dda477797b957326f7b",
+   "experiments/head_zlcheck59.py": "5c62fe75b2703e7a1a041a2ea9c6b673e29ae94c2246ea5aa2d320b182574b0f",
+   "experiments/head_render59.py": "176d463997384e54c7c2284f8a2cfb9f70a13b9856d43c13a9017b79599881c1",
+   "experiments/head_reuse59.py": "d6056ea5997dc45010e686897a578ec65568c3c11fb0d5aaeb53d7e0dc8dcd7c",
+   "experiments/head_fit59_lock.py": "a0fa114c1f1876df047fed284d78a6ccbd7a96b192527fdec9aada36e73cb4f1",
+   "experiments/head_analyze59.py": "35d147fa127233d3382984aa201bb74534bb9939eaffc1528d95d49ac473f752",
+   "experiments/head_figures59.py": "0179483ea96fad9bf132fc98e6557cd7eebfec1f2f5ad8ba291187d4542be09a",
+   "experiments/head_report59.py": "e44e8dde95158a35f52748b90bc279d87d235776540f0c3932191aa2c791380f",
+   "experiments/head_warmup59.py": "b94c71bdb8f6f0a5853d8df6c651d69d89a9a40f7ff51dc2fd85ba563ebbe1f2",
+   "experiments/head_manifest59_finalize.py": "1a796b3672fc71518ddec23a849431d73e51a30120bc05c3375a6a21510015b3"
+  },
+  "outputs": {
+   "scores59.json": {
+    "sha256": "5ae18aa423a56dec9596bc6f217a1215a2c607ebec9870d2abaf2f609503a0da",
+    "bytes": 66323
+   },
+   "summary59.json": {
+    "sha256": "6f044075365f61612397db15df9117a2dc2131184688d8bb15c5f099066d8b4e",
+    "bytes": 163097
+   },
+   "scores59_split.json": {
+    "sha256": "4a53b32077a7da51fc90adae885c06a8731b45135ab265dde4d49f33af0c11e4",
+    "bytes": 29840
+   },
+   "calib59.json": {
+    "sha256": "949a546648720d88692d60b17ebc72a1d89c8679ee0b7702a3d0055b35934af2",
+    "bytes": 63856
+   },
+   "lights.lock.json": {
+    "sha256": "fb0b13f74f306d63946917911113c3f041a0d9be82ff8ca940125d803231f5f6",
+    "bytes": 17531
+   },
+   "reuse59.json": {
+    "sha256": "644e0cab669df4d86d7d4e5bac8043fe05f84bf4c2560d9b18a7014ced70a4bd",
+    "bytes": 30775
+   },
+   "zlcheck59_gs.json": {
+    "sha256": "0ce9b95cefdb9ee4bf0c12c49afc97d2a7b38153b323843c99c198fea6e4214d",
+    "bytes": 12684
+   },
+   "zlcheck59_nerf.json": {
+    "sha256": "00b8f1c79c87918f773aaf5f831718b5e52816e7b446ecf5415c130588a18297",
+    "bytes": 12681
+   },
+   "warmup59.json": {
+    "sha256": "a73fb3346c76cbd309f95878ccaaa7b85fb49303688bd587892b0a27e040a573",
+    "bytes": 3810
+   },
+   "transport59_gs.json": {
+    "sha256": "9d33a4757b2b6cb6843928a80b36c96b87bf4ec2a9d3029b30f830b38aa6de05",
+    "bytes": 107883
+   },
+   "transport59_nerf.json": {
+    "sha256": "e5a5099ec0dcc208290e03b753532f099816425f1c90823829891d0d781fe3ab",
+    "bytes": 107839
+   },
+   "probes59_gs.json": {
+    "sha256": "aed6ea3d245d7262811d8e754a313d338aa43bff8c1a7df8a770553c75758a41",
+    "bytes": 38116
+   },
+   "probes59_nerf.json": {
+    "sha256": "3d45ab6b4ecaad73dc9cab2f1832f814910027ffccbf7ad6625071d7e93cb724",
+    "bytes": 38122
+   },
+   "checks/kernel_checks59_gs.json": {
+    "sha256": "a78460ee71de5b170db53901a2c8092aff1202cd63b65f4545a7e7afbd681bd7",
+    "bytes": 2967
+   },
+   "checks/kernel_checks59_nerf.json": {
+    "sha256": "d6c07126af152a5d527516a49bff13f6d5c1f8df4903c1b369e2c907f39a8883",
+    "bytes": 2969
+   },
+   "fit/fit59.json": {
+    "sha256": "e8310fdda7e8cace6d2a74b7d3d1484d5336b9a62ac1a55be4bdaa5e4ab960be",
+    "bytes": 18652
+   }
+  }
+ },
+ "outcome": {
+  "decision1_pass_all_hosts": false,
+  "decision2_pass_both_hosts": true,
+  "decision3_by_light_both_hosts": {
+   "D": false,
+   "S": false,
+   "J": false
+  },
+  "decision4_by_light_both_hosts": {
+   "D": false,
+   "S": false,
+   "J": false
+  }
+ },
+ "reuse_verified": {
+  "repro_gs_A256": true,
+  "repro_gs_O256": true,
+  "repro_nerf_A256": true,
+  "repro_nerf_O256": true,
+  "binding_gs_eq_direct_zero": true,
+  "binding_gs_matches_old": true,
+  "binding_nerf_eq_direct_zero": true,
+  "binding_nerf_matches_old": true,
+  "assets_all_ok": true
+ },
+ "sealed_views": "No test-split frame used in any metric/training/selection/output; frozen endpoint entry unchanged; no sealed-view outputs written."
+}

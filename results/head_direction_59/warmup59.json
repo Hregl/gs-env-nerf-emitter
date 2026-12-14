@@ -1,0 +1,156 @@
+{
+ "gs_D256": {
+  "tag": "D256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 2.07,
+  "hot_total_s": 2.09,
+  "peak_mib": 4799,
+  "peak_full_mib": 4799,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_gs_D256.log"
+ },
+ "gs_S256": {
+  "tag": "S256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 2.07,
+  "hot_total_s": 2.09,
+  "peak_mib": 4799,
+  "peak_full_mib": 4799,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_gs_S256.log"
+ },
+ "gs_J256": {
+  "tag": "J256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 2.07,
+  "hot_total_s": 2.09,
+  "peak_mib": 4799,
+  "peak_full_mib": 4799,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_gs_J256.log"
+ },
+ "gs_Z256": {
+  "tag": "Z256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 18.37,
+  "hot_total_s": 18.4,
+  "peak_mib": 7549,
+  "peak_full_mib": 7549,
+  "nerf_queries": 4,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_gs_Z256.log"
+ },
+ "gs_L256": {
+  "tag": "L256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 19.21,
+  "hot_total_s": 19.25,
+  "peak_mib": 7709,
+  "peak_full_mib": 7709,
+  "nerf_queries": 4,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_gs_L256.log"
+ },
+ "gs_A256": {
+  "tag": "A256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 5.85,
+  "hot_total_s": 5.88,
+  "peak_mib": 4735,
+  "peak_full_mib": 4735,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\reuse_gs_A256.log"
+ },
+ "gs_O256": {
+  "tag": "O256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 21.06,
+  "hot_total_s": 21.1,
+  "peak_mib": 7743,
+  "peak_full_mib": 7743,
+  "nerf_queries": 4,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\reuse_gs_O256.log"
+ },
+ "nerf_D256": {
+  "tag": "D256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 2.02,
+  "hot_total_s": 2.04,
+  "peak_mib": 4799,
+  "peak_full_mib": 4799,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_nerf_D256.log"
+ },
+ "nerf_S256": {
+  "tag": "S256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 2.12,
+  "hot_total_s": 2.14,
+  "peak_mib": 4799,
+  "peak_full_mib": 4799,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_nerf_S256.log"
+ },
+ "nerf_J256": {
+  "tag": "J256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 2.07,
+  "hot_total_s": 2.09,
+  "peak_mib": 4799,
+  "peak_full_mib": 4799,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_nerf_J256.log"
+ },
+ "nerf_Z256": {
+  "tag": "Z256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 17.03,
+  "hot_total_s": 17.06,
+  "peak_mib": 6449,
+  "peak_full_mib": 6449,
+  "nerf_queries": 4,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_nerf_Z256.log"
+ },
+ "nerf_L256": {
+  "tag": "L256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 19.3,
+  "hot_total_s": 19.33,
+  "peak_mib": 6641,
+  "peak_full_mib": 6641,
+  "nerf_queries": 4,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\camp_nerf_L256.log"
+ },
+ "nerf_A256": {
+  "tag": "A256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 6.05,
+  "hot_total_s": 6.09,
+  "peak_mib": 4735,
+  "peak_full_mib": 4735,
+  "nerf_queries": 0,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\reuse_nerf_A256.log"
+ },
+ "nerf_O256": {
+  "tag": "O256",
+  "frame": "0004",
+  "seed": 1,
+  "wall_s": 21.03,
+  "hot_total_s": 21.06,
+  "peak_mib": 6481,
+  "peak_full_mib": 6481,
+  "nerf_queries": 4,
+  "source_log": "D:/projPaperNew/results/head_direction_59\\logs\\reuse_nerf_O256.log"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "host": "nerf",
+ "frame": "0004",
+ "seed": 1,
+ "spp": 64,
+ "lights": {
+  "1.0": {
+   "pre_sum": 44783020.0,
+   "pre_hash": -4807630667829870328,
+   "post_over_pre": 0.0,
+   "old_vs_pre": 0.0,
+   "old_vs_post": 0.0,
+   "old_is_dict_rgb": true,
+   "finite": true
+  },
+  "2.0": {
+   "pre_sum": 44783020.0,
+   "pre_hash": -4807630667829870328,
+   "post_over_pre": 0.0,
+   "old_vs_pre": 1.0,
+   "old_vs_post": 0.0,
+   "old_is_dict_rgb": true,
+   "finite": true
+  }
+ },
+ "pre_equal_bitwise": true,
+ "post_doubles_rel_l1": 0.0,
+ "pre_max_abs_diff": 0.0,
+ "post_max_abs_diff_vs_2x": 0.0
+}
