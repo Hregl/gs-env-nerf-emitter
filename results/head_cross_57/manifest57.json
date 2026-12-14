@@ -1,0 +1,366 @@
+{
+ "round": "5.7",
+ "baseline_commit": "767dadc",
+ "written_utc": "2026-12-14T02:35:22Z",
+ "scope": "training-side 32 calibration frames and 16 internal frames; the 20 sealed test views are never read or scored",
+ "partitions": {
+  "calibration_frames": [
+   "0002.exr",
+   "0008.exr",
+   "0014.exr",
+   "0021.exr",
+   "0027.exr",
+   "0034.exr",
+   "0040.exr",
+   "0046.exr",
+   "0052.exr",
+   "0058.exr",
+   "0064.exr",
+   "0071.exr",
+   "0077.exr",
+   "0084.exr",
+   "0090.exr",
+   "0096.exr",
+   "0102.exr",
+   "0108.exr",
+   "0114.exr",
+   "0121.exr",
+   "0127.exr",
+   "0134.exr",
+   "0140.exr",
+   "0146.exr",
+   "0152.exr",
+   "0158.exr",
+   "0164.exr",
+   "0171.exr",
+   "0177.exr",
+   "0184.exr",
+   "0190.exr",
+   "0196.exr"
+  ],
+  "calibration_groups": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   90.0,
+   90.0,
+   90.0,
+   90.0,
+   90.0,
+   90.0,
+   90.0,
+   90.0,
+   180.0,
+   180.0,
+   180.0,
+   180.0,
+   180.0,
+   180.0,
+   180.0,
+   180.0,
+   270.0,
+   270.0,
+   270.0,
+   270.0,
+   270.0,
+   270.0,
+   270.0,
+   270.0
+  ],
+  "internal_frames": [
+   "0004",
+   "0016",
+   "0028",
+   "0041",
+   "0054",
+   "0066",
+   "0078",
+   "0091",
+   "0104",
+   "0116",
+   "0128",
+   "0141",
+   "0154",
+   "0166",
+   "0178",
+   "0191"
+  ],
+  "groups": [
+   0,
+   90,
+   180,
+   270
+  ],
+  "modes": [
+   "A",
+   "M",
+   "O",
+   "W",
+   "K",
+   "AA",
+   "NA",
+   "AN",
+   "NN"
+  ],
+  "hosts": [
+   "gs",
+   "nerf"
+  ]
+ },
+ "seeds": {
+  "direction_nodes": 5701,
+  "independent_directions": 5702,
+  "calibration_probes": 5703,
+  "independent_probes": 5704,
+  "validation_queries": 5705,
+  "table_cells": 5706,
+  "bootstrap": 57,
+  "render": [
+   1,
+   1001
+  ],
+  "render_sub_batches": {
+   "1": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "1001": [
+    1001,
+    1002,
+    1003,
+    1004
+   ]
+  }
+ },
+ "protocol": {
+  "resolution": [
+   512,
+   512
+  ],
+  "spp": 256,
+  "spp_per_batch": 64,
+  "power_of_two": false,
+  "primal_spp_mult": 1,
+  "filter": "box",
+  "denoise": "plain OptiX, no G-buffer, once",
+  "eval_use_mask": true,
+  "batch": "cloned",
+  "metrics": "official get_image_metrics_and_images"
+ },
+ "formulas": {
+  "inside": "du>1e-6, t>0, (U/a)^2+(V/b)^2<=1 with u the lamp normal and (U,V) in the lamp plane",
+  "marginals": "mu_L=E_{x,omega}L; P_L(x)=E_omega L/mu_L; D_L(omega)=E_x L/mu_L; 4-NN inverse-square interpolation; direction coverage >3 deg -> uncovered",
+  "gain": "gain_V = mean_groups(mean_frames sum(w*N)) / same sum(w*V), w=pi*a*b*(r_hi^2-r_lo^2)*|d.u|/(n_band*t^2)",
+  "contrasts": {
+   "camera": "M-O",
+   "uncovered": "O-W",
+   "level": "K-A",
+   "discard_A": "AA-K",
+   "position": "0.5*((NA-AA)+(NN-AN))",
+   "direction": "0.5*((AN-AA)+(NN-NA))",
+   "remaining_N": "W-NN",
+   "net": "M-A",
+   "interaction": "NN-NA-AN+AA",
+   "position_minus_direction": "NA-AN"
+  },
+  "two_seed": "cross residual = mean(r1*r2); variance = mean((r1-r2)^2)/4; mean single-seed MSE = cross + variance"
+ },
+ "thresholds": {
+  "coverage_object_brightness": ">=95% per host per group",
+  "calibration_same_integral_max_channel": "<=1e-5",
+  "independent_probe": "total >1% or any group >3% listed separately, no recalibration on the check set",
+  "position_rule": "both hosts X>=+0.20 dB, both seeds positive, >=3/4 groups same sign, simple effects positive under both direction backgrounds, both hosts X-D paired interval lower bound >0",
+  "direction_rule": "symmetric to position",
+  "joint_rule": "W-NN >= +0.20 dB both hosts and 3/4 groups positive before representing joint position-direction structure",
+  "conditioning_rule": "same-line or index/rotation change >1% overall relative L1 must be listed as t/clipping/camera confound; no direction-only attribution until resolved"
+ },
+ "constraints": [
+  "no offline composites as formal scores",
+  "no per-view light tuning",
+  "no sealed-view access",
+  "no formal endpoint changes",
+  "no retraining",
+  "no direct higher-order SH",
+  "NeRF light and tables diagnostic only"
+ ],
+ "inputs": {
+  "light_A": {
+   "path": "results/head_capacity_55/lights/A.pt",
+   "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+   "bytes": 260785
+  },
+  "gs_checkpoint": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "e5a2b4bed6068bb9e9a3e5d36345ec0b5f5466f2259e7bc511c866dbefff1dea",
+   "bytes": 444390819
+  },
+  "nerf_checkpoint": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt",
+   "sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+   "bytes": 444391395
+  },
+  "gs_eval_config": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/eval_config.yml",
+   "sha256": "76af8693b0d3b7b13770a188be0d9e88dd71547da1173a65e18d2b9ba4130c21",
+   "bytes": 10996
+  },
+  "nerf_eval_config": {
+   "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/eval_config.yml",
+   "sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+   "bytes": 10935
+  },
+  "table57": {
+   "path": "results/head_cross_57/table57.npz",
+   "sha256": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8",
+   "bytes": 47205454
+  },
+  "gains57": {
+   "path": "results/head_cross_57/gains57.npz",
+   "sha256": "362acfb440af058e6546b43c01e2f395c2280d62cc8a0af376573c6aac13cb3f",
+   "bytes": 2798
+  },
+  "build57": {
+   "path": "results/head_cross_57/build57.json",
+   "sha256": "8b701af7ed828ecc5ff15b8d9739a3c354116db0d648b9cb11bb6b57dce497f8",
+   "bytes": 3483
+  },
+  "calib57_gs": {
+   "path": "results/head_cross_57/calib57_gs.json",
+   "sha256": "2504abcc4e2f6946ba40d8109357dafe320d25a69a218400d6cacb4e69e73ab9",
+   "bytes": 3703
+  },
+  "calib57_nerf": {
+   "path": "results/head_cross_57/calib57_nerf.json",
+   "sha256": "23e711ac21d0f4df643b5ad30c891d88fc610a2ac24944b94e169d7dc5901a42",
+   "bytes": 3726
+  },
+  "code_mixed57": {
+   "path": "experiments/head_mixed_light_57.py",
+   "sha256": "a11050b078996c995a88f2e8feca04a2fcf0da5e5363bf88eeefe7ad6032d7ed",
+   "bytes": 9897
+  },
+  "code_build57": {
+   "path": "experiments/head_cross_build_57.py",
+   "sha256": "48c08baf2f315852efc3023c68f518ef68d9d4ca429615b3e3d5f374330ed86b",
+   "bytes": 19862
+  },
+  "code_calib57": {
+   "path": "experiments/head_calib_cross_57.py",
+   "sha256": "be7e9e9082b5807a7da140bb7d5763568b770e9d9d18ca9058391bdbe774106e",
+   "bytes": 17620
+  },
+  "code_render57": {
+   "path": "experiments/head_render_57.py",
+   "sha256": "7f80e4230b5bfa77eb796cbfdaabe750e1a860250299c226d0b18beb0a365c51",
+   "bytes": 12245
+  },
+  "code_analyze57": {
+   "path": "experiments/head_analyze_57.py",
+   "sha256": "5ea5bc13c44499bc9b6b4d5435317d76fad8ae510aeec1e4bea3853bc4f9badc",
+   "bytes": 5977
+  },
+  "pkg_cross57": {
+   "path": "Head_5_7/cross57.py",
+   "sha256": "946b2e0a9976c8139ed4eb11b768161ebb286ee4bb24dea55b1d7de5616d0042",
+   "bytes": 6287
+  },
+  "pkg_score57": {
+   "path": "Head_5_7/score57.py",
+   "sha256": "be89024381423f4bcc52ded9cd91a1a49a8d6968785aa7bbd8125fbb4ee20241",
+   "bytes": 1859
+  },
+  "pkg_audit57": {
+   "path": "Head_5_7/audit57.py",
+   "sha256": "dba1bd8b5f7fa924cfcfc1e9fa88614a18a87e0461475222c4c8942da525a319",
+   "bytes": 4991
+  },
+  "table57_s5702": {
+   "path": "results/head_cross_57/table57_s5702.npz",
+   "sha256": "8c38df2896adeb65ac8375141bed6112265f49207e7f0164def28e791c4a260c",
+   "bytes": 47197889
+  },
+  "table57_s96": {
+   "path": "results/head_cross_57/table57_s96.npz",
+   "sha256": "6a05f7ceb0322bfbd92c2021de3790542ba34991109c42513859b31372f8116f",
+   "bytes": 104955062
+  },
+  "table57_esc_a": {
+   "path": "results/head_cross_57/table57_esc_a.npz",
+   "sha256": "78e4de4b8805263d25daf819d5422c862a8b04f67cdda3ea99f8969383e7b1c2",
+   "bytes": 204269417
+  },
+  "table57_esc_b": {
+   "path": "results/head_cross_57/table57_esc_b.npz",
+   "sha256": "1b5221d4dce595563bff081c27d888c586b5c8dd64e4f43a2db1e9dce72c520c",
+   "bytes": 204175658
+  },
+  "validate57": {
+   "path": "results/head_cross_57/validate57.json",
+   "sha256": "2944969d566a5ae1c8ea1fc2d2d99fa6ea5552ba16911a49d731b4b697281d38",
+   "bytes": 30320
+  },
+  "validate57_esc": {
+   "path": "results/head_cross_57/validate57_esc.json",
+   "sha256": "bbcce1247b24a44fc82443dffb94b7d5a60d27075bbe1fa87f89265d08660327",
+   "bytes": 30175
+  },
+  "calib57_gs_check": {
+   "path": "results/head_cross_57/calib57_gs_check.json",
+   "sha256": "3b057fb4725636bbb2fb56372aa2c79be3cddaf18ad91a9e993ae56f65024e56",
+   "bytes": 65468
+  },
+  "calib57_nerf_check": {
+   "path": "results/head_cross_57/calib57_nerf_check.json",
+   "sha256": "9d54704a78d786b4d2e85383c5593493cf92b6b86af78477bea0921064237251",
+   "bytes": 65596
+  },
+  "errata57": {
+   "path": "results/head_cross_57/errata57.json",
+   "sha256": "463d6755c03b8333a4ce6c3ca0e1771c661a289e39733aeabec5b557349def01",
+   "bytes": 65179
+  },
+  "additivity57": {
+   "path": "results/head_cross_57/additivity57.json",
+   "sha256": "8d9aa21879c0ff663dfdfe09f2717c941ff38fbd9c24cfc4f6ba8289545797cd",
+   "bytes": 9882
+  },
+  "code_validate57": {
+   "path": "experiments/head_cross_validate_57.py",
+   "sha256": "bbd8f5aadab3ae9b07e6114cc89624052d396bbd05c5b904853791bde6ce7246",
+   "bytes": 15101
+  },
+  "code_ratio57": {
+   "path": "experiments/head_ratio57.py",
+   "sha256": "c2f52c2a0e6c75208c89e968ed1a3d70edee2408ecff8dbeb33307e62207228e",
+   "bytes": 5034
+  },
+  "code_errata57": {
+   "path": "experiments/head_errata_57.py",
+   "sha256": "3264fd0c577b6bf61568991da0909a0babe03ce469b1bc99888a20a5944c7f9b",
+   "bytes": 3438
+  },
+  "code_additivity57": {
+   "path": "experiments/head_additivity_57.py",
+   "sha256": "92739c265d696c6f79f81d2ca287085a036eb22dfa68e7de86f8a5c996a02dc1",
+   "bytes": 4997
+  },
+  "code_attr57": {
+   "path": "experiments/head_attr57.py",
+   "sha256": "eb7ef021a7d02cb93e05dc22b4e9974500caada3e5f56ce658464f70c6aa9509",
+   "bytes": 13278
+  },
+  "code_calib54_patch": {
+   "path": "experiments/head_calib_54.py",
+   "sha256": "0ee139cec031eedf164dafd79167a8b3a0d1928d6c4834fa57646ee08178fa7b",
+   "bytes": 13456
+  }
+ },
+ "pre_scoring_note": "written/refreshed before the 576-image formal campaign; code hashes are the executed versions"
+}

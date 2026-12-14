@@ -61,6 +61,9 @@ def main():
     ap.add_argument("--stage", choices=["calib", "check"], required=True)
     ap.add_argument("--host", choices=["gs", "nerf"], default="gs")
     ap.add_argument("--nband", type=int, default=64)
+    ap.add_argument("--save-qframes", action="store_true",
+                    help="§5.7: also write per-frame q to q_check57_{host}.npz "
+                         "(historical q_check_{host}.npz left untouched)")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     import mitsuba as mi
@@ -255,8 +258,16 @@ def main():
     order = [int(k) for k in sorted(per_frame, key=lambda x: int(x))]
     q_frames = np.stack([np.mean(q_by_group[per_frame[str(j)]["group"]], axis=0) * 0 + 0
                          for j in order]) if False else None
-    np.savez(os.path.join(OUT, f"q_{args.stage}_{args.host}.npz"),
-             q=q, q_band=band, q_frames=np.stack(q_per_frame_list))
+    if not args.save_qframes:
+        np.savez(os.path.join(OUT, f"q_{args.stage}_{args.host}.npz"),
+                 q=q, q_band=band, q_frames=np.stack(q_per_frame_list))
+    if args.save_qframes:
+        order = sorted(per_frame, key=lambda x: int(x))
+        qf = np.stack([q_per_frame_list[[int(k) for k in order].index(int(k))] for k in order])
+        np.savez(os.path.join(OUT, f"q_{args.stage}57_{args.host}.npz"),
+                 q=q, q_band=band, q_frames=qf,
+                 frames=np.array([per_frame[k]["file"] for k in order]),
+                 groups=np.array([per_frame[k]["group"] for k in order]))
     json.dump(rep, open(os.path.join(OUT, f"q_{args.stage}_{args.host}.json"), "w"),
               indent=1)
     print("q near:", np.round(q[n_s:], 1).tolist(), flush=True)

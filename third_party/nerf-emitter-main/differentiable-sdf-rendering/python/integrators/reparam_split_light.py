@@ -272,7 +272,8 @@ class ReparamSplitLightIntegrator(mi.SamplingIntegrator):
                     print('[hl-dump] meta fail:', _exc, flush=True)
             _out = {'p': _H(p)[_keep], 'wi': _H(wi)[_keep],
                     'w': _H(var_dict['rgb'])[_keep], 'Le': _H(emitter_val)[_keep],
-                    'gw': _H(guiding_weight)[_keep]}
+                    'gw': _H(guiding_weight)[_keep],
+                    'valid': _H(var_dict['valid_ray'])[_keep]}
             if _px is not None:
                 _out['px'] = _px[_keep]; _out['py'] = _py[_keep]
             try:

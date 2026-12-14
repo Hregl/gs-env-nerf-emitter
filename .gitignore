@@ -64,3 +64,9 @@ third_party/nerf-emitter-main/.gitmodules
 
 # §5.3 CUDA extension build cache
 gs_env/csrc/_build/
+
+# §5.7 large render artefacts (regenerable; see results/head_cross_57/manifest57.json)
+results/head_cross_57/eval/
+results/head_cross_57/smoke*/
+results/head_cross_57/*.npz
+results/head_cross_57/attr57/*.npz
