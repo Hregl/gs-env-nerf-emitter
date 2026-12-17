@@ -1,0 +1,16 @@
+{
+ "shuffled_indices": {
+  "raised": true,
+  "error": "RuntimeError('mix510 compressed active index desync')"
+ },
+ "wrong_direction_key": {
+  "raised": true,
+  "error": "RuntimeError('direction key mismatch for JE: got 6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887 expected 0000000000000000000000000000000000000000000000000000000000000000')"
+ },
+ "wrong_camera_index": {
+  "raised": true,
+  "error": "RuntimeError(\"mix510 N cache fingerprint mismatch (('gs', '0004', 1), 0)\")",
+  "note": "cached N fingerprint camera_idx corrupted"
+ },
+ "all_raised": true
+}

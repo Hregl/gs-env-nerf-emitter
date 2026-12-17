@@ -1,0 +1,5026 @@
+{
+ "host": "gs",
+ "light": "JE256",
+ "mix": "JE",
+ "mode": "eval",
+ "spp": 256,
+ "spp_per_batch": 64,
+ "seeds": [
+  1,
+  1001
+ ],
+ "seed_sequences": {
+  "1": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "1001": [
+   1001,
+   1002,
+   1003,
+   1004
+  ]
+ },
+ "frames_list": [
+  "0004",
+  "0016",
+  "0028",
+  "0041",
+  "0054",
+  "0066",
+  "0078",
+  "0091",
+  "0104",
+  "0116",
+  "0128",
+  "0141",
+  "0154",
+  "0166",
+  "0178",
+  "0191"
+ ],
+ "frames": {
+  "0004": {
+   "group": 0.0,
+   "file": "0004",
+   "seeds": {
+    "1": {
+     "psnr": 27.29035758972168,
+     "ssim": 0.9764885902404785,
+     "lpips": 0.025593668222427368,
+     "mape": 0.07647974044084549,
+     "fg_srgb_psnr": 27.255425074653093,
+     "fg_srgb_mae": 0.02900092490017414,
+     "fg_srgb_psnr_raw": 25.76839428949946,
+     "image_mean_raw": 0.08332406729459763,
+     "image_mean_den": 0.08326760679483414,
+     "wall_s": 21.452169000000026,
+     "render_s": 21.405546600000008,
+     "denoise_s": 0.04662240000001816,
+     "sensor_s": 0.015753699999976334,
+     "image_ready_s": 21.40780670000001,
+     "hot_total_s": 21.467923599999978,
+     "peak_mib": 8069,
+     "peak_full_mib": 8069,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 55220522,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5241888,
+       "in_cam": 0,
+       "out_obj_E": 6646454,
+       "out_cam_C": 55220522
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60462410,
+       "N": 6646454,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 6646454,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 6646454,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 924,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 924,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1311710,
+        "in_cam": 0,
+        "out_obj_E": 1660404,
+        "out_cam_C": 13805102,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1310947,
+        "in_cam": 0,
+        "out_obj_E": 1661054,
+        "out_cam_C": 13805215,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1309841,
+        "in_cam": 0,
+        "out_obj_E": 1662292,
+        "out_cam_C": 13805083,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1309390,
+        "in_cam": 0,
+        "out_obj_E": 1662704,
+        "out_cam_C": 13805122,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "ea44bba3329929d5",
+        "wi_sha16": "2079a5352efc0fe8",
+        "valid_sha16": "f3b66ae2a8bb59af",
+        "map_sha16": "e3e1a18eda981573",
+        "strategy_sha16": "a9d1b689d64a8b56",
+        "pre_T_sha16": "67e7c6e83d6aa601",
+        "gw_sha16": "4a6853d29b5e0657",
+        "camera_idx": 4,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 2972114,
+        "n_inside": 1311710,
+        "n_E": 1660404,
+        "n_C": 13805102,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "5b92f9e2faac4770",
+        "wi_sha16": "c31ad7899f04043a",
+        "valid_sha16": "30567d8779fca304",
+        "map_sha16": "196b5a89ba6b4eff",
+        "strategy_sha16": "220b30581f36b484",
+        "pre_T_sha16": "88d7896dfa5f7ec8",
+        "gw_sha16": "d38a724f42ce47a1",
+        "camera_idx": 4,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 2972001,
+        "n_inside": 1310947,
+        "n_E": 1661054,
+        "n_C": 13805215,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "f7a7a1b28be349f2",
+        "wi_sha16": "d25b1b07b4d87756",
+        "valid_sha16": "dfb01b064e8e6e57",
+        "map_sha16": "80d840b7d128ec82",
+        "strategy_sha16": "d0103dd897e0af42",
+        "pre_T_sha16": "da6a2b91a10b8865",
+        "gw_sha16": "63c92726e66ef776",
+        "camera_idx": 4,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 2972133,
+        "n_inside": 1309841,
+        "n_E": 1662292,
+        "n_C": 13805083,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "76c6e9883faebe13",
+        "wi_sha16": "a21bab556c015e69",
+        "valid_sha16": "cfda653e6934f478",
+        "map_sha16": "3215e11e645d8b57",
+        "strategy_sha16": "baf4d29350fbbb73",
+        "pre_T_sha16": "7153b6f0803de2c5",
+        "gw_sha16": "4422e028f0e90121",
+        "camera_idx": 4,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 2972094,
+        "n_inside": 1309390,
+        "n_E": 1662704,
+        "n_C": 13805122,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "72a8ef30a037fd7e",
+        "count_min": 63,
+        "count_max": 65,
+        "count_ne_64": 1953,
+        "count_zero": 0,
+        "inrange": 16777207,
+        "out_of_range": 9,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         0.0,
+         4.3948370148427784e-05
+        ],
+        "uv_max": [
+         512.0000610351562,
+         512.0000610351562
+        ],
+        "uv_mismatch": 700,
+        "mixed_pixels": 1126,
+        "pure_obj_pixels": 45861,
+        "mixed_mask_sha16": "be3083ebf3d55521",
+        "cnt_obj_sum": 2972114,
+        "cnt_cam_sum": 13805093
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "1e114d7d7f0a0e67",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1797,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         -4.709170025307685e-05,
+         9.361678530694917e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 652,
+        "mixed_pixels": 1130,
+        "pure_obj_pixels": 45862,
+        "mixed_mask_sha16": "38efd122e523f1cd",
+        "cnt_obj_sum": 2972001,
+        "cnt_cam_sum": 13805211
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "d116ca90d2ea75ee",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1869,
+        "count_zero": 0,
+        "inrange": 16777211,
+        "out_of_range": 5,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         4.836075095226988e-05,
+         8.585569594288245e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0000610351562
+        ],
+        "uv_mismatch": 678,
+        "mixed_pixels": 1130,
+        "pure_obj_pixels": 45861,
+        "mixed_mask_sha16": "e33a81c56dd5657e",
+        "cnt_obj_sum": 2972133,
+        "cnt_cam_sum": 13805078
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "cb36e00b48712e53",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1966,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         0.0,
+         4.303945024730638e-05
+        ],
+        "uv_max": [
+         512.0000610351562,
+         512.0000610351562
+        ],
+        "uv_mismatch": 698,
+        "mixed_pixels": 1121,
+        "pure_obj_pixels": 45866,
+        "mixed_mask_sha16": "9a1008ce085f2c5b",
+        "cnt_obj_sum": 2972094,
+        "cnt_cam_sum": 13805118
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.10006830000000377,
+     "wall_total_s": 21.569098200000013,
+     "mixed_mask": {
+      "mixed_mask_sha16": "289f8b58c2db76ee",
+      "mixed_pixels": 1201,
+      "pure_obj_pixels": 45824
+     }
+    },
+    "1001": {
+     "psnr": 27.305091857910156,
+     "ssim": 0.9768614172935486,
+     "lpips": 0.02593730017542839,
+     "mape": 0.07656262069940567,
+     "fg_srgb_psnr": 27.27146906158851,
+     "fg_srgb_mae": 0.028991613537073135,
+     "fg_srgb_psnr_raw": 25.747063360639352,
+     "image_mean_raw": 0.08334843069314957,
+     "image_mean_den": 0.08330578356981277,
+     "wall_s": 7.943407699999625,
+     "render_s": 7.9235578999996505,
+     "denoise_s": 0.019849799999974493,
+     "sensor_s": 0.01397620000079769,
+     "image_ready_s": 7.924207899999601,
+     "hot_total_s": 7.957385100000465,
+     "peak_mib": 8349,
+     "peak_full_mib": 8349,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 55220854,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5240603,
+       "in_cam": 0,
+       "out_obj_E": 6647407,
+       "out_cam_C": 55220854
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60461457,
+       "N": 6647407,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 6647407,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 6647407,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 924,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 924,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1310475,
+        "in_cam": 0,
+        "out_obj_E": 1661537,
+        "out_cam_C": 13805204,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1309712,
+        "in_cam": 0,
+        "out_obj_E": 1662224,
+        "out_cam_C": 13805280,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1310296,
+        "in_cam": 0,
+        "out_obj_E": 1661733,
+        "out_cam_C": 13805187,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1310120,
+        "in_cam": 0,
+        "out_obj_E": 1661913,
+        "out_cam_C": 13805183,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.0932953000001362,
+     "wall_total_s": 8.051818099999764
+    }
+   },
+   "sensor_s": 0.01397620000079769
+  },
+  "0016": {
+   "group": 0.0,
+   "file": "0016",
+   "seeds": {
+    "1": {
+     "psnr": 33.860023498535156,
+     "ssim": 0.9890550374984741,
+     "lpips": 0.023328572511672974,
+     "mape": 0.27993181347846985,
+     "fg_srgb_psnr": 33.24794552369522,
+     "fg_srgb_mae": 0.014502706937491894,
+     "fg_srgb_psnr_raw": 32.29318713450642,
+     "image_mean_raw": 0.3985559642314911,
+     "image_mean_den": 0.39363765716552734,
+     "wall_s": 7.790090599999985,
+     "render_s": 7.769122299999992,
+     "denoise_s": 0.020968299999992723,
+     "sensor_s": 0.0138964999999871,
+     "image_ready_s": 7.769830500000012,
+     "hot_total_s": 7.803988199999992,
+     "peak_mib": 7953,
+     "peak_full_mib": 7953,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 56138866,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4755899,
+       "in_cam": 34039,
+       "out_obj_E": 6214099,
+       "out_cam_C": 56104827
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60894765,
+       "N": 6214099,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 6214099,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 6214099,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 932,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 932,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1190182,
+        "in_cam": 8522,
+        "out_obj_E": 1552158,
+        "out_cam_C": 14026354,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1187909,
+        "in_cam": 8508,
+        "out_obj_E": 1554704,
+        "out_cam_C": 14026095,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1188783,
+        "in_cam": 8488,
+        "out_obj_E": 1553652,
+        "out_cam_C": 14026293,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1189025,
+        "in_cam": 8521,
+        "out_obj_E": 1553585,
+        "out_cam_C": 14026085,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09204209999995783,
+     "wall_total_s": 7.897117900000012
+    },
+    "1001": {
+     "psnr": 33.9041748046875,
+     "ssim": 0.9891538619995117,
+     "lpips": 0.023344218730926514,
+     "mape": 0.27957427501678467,
+     "fg_srgb_psnr": 33.2970133797513,
+     "fg_srgb_mae": 0.014408266171813011,
+     "fg_srgb_psnr_raw": 32.33322390161276,
+     "image_mean_raw": 0.3983200490474701,
+     "image_mean_den": 0.39309749007225037,
+     "wall_s": 8.042832299999645,
+     "render_s": 8.022081199999775,
+     "denoise_s": 0.020751099999870348,
+     "sensor_s": 0.020641600000089966,
+     "image_ready_s": 8.02275439999994,
+     "hot_total_s": 8.063475500000095,
+     "peak_mib": 8365,
+     "peak_full_mib": 8365,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 56139215,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4754468,
+       "in_cam": 34023,
+       "out_obj_E": 6215181,
+       "out_cam_C": 56105192
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60893683,
+       "N": 6215181,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 6215181,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 6215181,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 932,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 932,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1189887,
+        "in_cam": 8504,
+        "out_obj_E": 1552439,
+        "out_cam_C": 14026386,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1188274,
+        "in_cam": 8517,
+        "out_obj_E": 1554218,
+        "out_cam_C": 14026207,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1188066,
+        "in_cam": 8530,
+        "out_obj_E": 1554407,
+        "out_cam_C": 14026213,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1188241,
+        "in_cam": 8472,
+        "out_obj_E": 1554117,
+        "out_cam_C": 14026386,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.0920587999999043,
+     "wall_total_s": 8.156890299999759
+    }
+   },
+   "sensor_s": 0.020641600000089966
+  },
+  "0028": {
+   "group": 0.0,
+   "file": "0028",
+   "seeds": {
+    "1": {
+     "psnr": 33.167484283447266,
+     "ssim": 0.973838210105896,
+     "lpips": 0.0566917285323143,
+     "mape": 0.08049293607473373,
+     "fg_srgb_psnr": 33.0922349881848,
+     "fg_srgb_mae": 0.016109591349959373,
+     "fg_srgb_psnr_raw": 30.58071274376072,
+     "image_mean_raw": 0.09737104177474976,
+     "image_mean_den": 0.09731531143188477,
+     "wall_s": 7.9509389999999485,
+     "render_s": 7.905663499999946,
+     "denoise_s": 0.04527550000000247,
+     "sensor_s": 0.01422530000002098,
+     "image_ready_s": 7.906507499999975,
+     "hot_total_s": 7.965165299999967,
+     "peak_mib": 8029,
+     "peak_full_mib": 8029,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 52677536,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 6137690,
+       "in_cam": 0,
+       "out_obj_E": 8293638,
+       "out_cam_C": 52677536
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 58815226,
+       "N": 8293638,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8293638,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8293638,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 900,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 900,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1534283,
+        "in_cam": 0,
+        "out_obj_E": 2073461,
+        "out_cam_C": 13169472,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1535624,
+        "in_cam": 0,
+        "out_obj_E": 2072163,
+        "out_cam_C": 13169429,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1534116,
+        "in_cam": 0,
+        "out_obj_E": 2073761,
+        "out_cam_C": 13169339,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1533667,
+        "in_cam": 0,
+        "out_obj_E": 2074253,
+        "out_cam_C": 13169296,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09146859999998469,
+     "wall_total_s": 8.057868699999972
+    },
+    "1001": {
+     "psnr": 33.2299690246582,
+     "ssim": 0.9754464030265808,
+     "lpips": 0.0567026287317276,
+     "mape": 0.08035733550786972,
+     "fg_srgb_psnr": 33.15911308328555,
+     "fg_srgb_mae": 0.016020596027374268,
+     "fg_srgb_psnr_raw": 30.587528556274634,
+     "image_mean_raw": 0.0973573848605156,
+     "image_mean_den": 0.09729781001806259,
+     "wall_s": 7.697200499999781,
+     "render_s": 7.677410899999813,
+     "denoise_s": 0.019789599999967322,
+     "sensor_s": 0.017584399999577727,
+     "image_ready_s": 7.677974799999902,
+     "hot_total_s": 7.714785899999697,
+     "peak_mib": 8335,
+     "peak_full_mib": 8335,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 52677921,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 6138477,
+       "in_cam": 0,
+       "out_obj_E": 8292466,
+       "out_cam_C": 52677921
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 58816398,
+       "N": 8292466,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8292466,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8292466,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 900,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 900,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1535930,
+        "in_cam": 0,
+        "out_obj_E": 2071781,
+        "out_cam_C": 13169505,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1533657,
+        "in_cam": 0,
+        "out_obj_E": 2074012,
+        "out_cam_C": 13169547,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1534682,
+        "in_cam": 0,
+        "out_obj_E": 2072991,
+        "out_cam_C": 13169543,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1534208,
+        "in_cam": 0,
+        "out_obj_E": 2073682,
+        "out_cam_C": 13169326,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.087837899999613,
+     "wall_total_s": 7.803813399999854
+    }
+   },
+   "sensor_s": 0.017584399999577727
+  },
+  "0041": {
+   "group": 0.0,
+   "file": "0041",
+   "seeds": {
+    "1": {
+     "psnr": 32.54167938232422,
+     "ssim": 0.994647204875946,
+     "lpips": 0.013322646729648113,
+     "mape": 0.1582869291305542,
+     "fg_srgb_psnr": 31.309907331503165,
+     "fg_srgb_mae": 0.013652942143380642,
+     "fg_srgb_psnr_raw": 30.38073098733364,
+     "image_mean_raw": 0.24064671993255615,
+     "image_mean_den": 0.23880638182163239,
+     "wall_s": 21.024131399999987,
+     "render_s": 20.99446910000006,
+     "denoise_s": 0.0296622999999272,
+     "sensor_s": 0.012186999999926229,
+     "image_ready_s": 20.996755800000074,
+     "hot_total_s": 21.036319299999946,
+     "peak_mib": 8109,
+     "peak_full_mib": 8109,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 59838883,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 3118717,
+       "in_cam": 21793,
+       "out_obj_E": 4151264,
+       "out_cam_C": 59817090
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 62957600,
+       "N": 4151264,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 4151264,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 4151264,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 964,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 964,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 780460,
+        "in_cam": 5442,
+        "out_obj_E": 1037087,
+        "out_cam_C": 14954227,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 779500,
+        "in_cam": 5451,
+        "out_obj_E": 1037926,
+        "out_cam_C": 14954339,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 780514,
+        "in_cam": 5450,
+        "out_obj_E": 1037036,
+        "out_cam_C": 14954216,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 778243,
+        "in_cam": 5450,
+        "out_obj_E": 1039215,
+        "out_cam_C": 14954308,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "8c88de94a258080d",
+        "wi_sha16": "e19519e962fd09e1",
+        "valid_sha16": "40a83bafc9fe7fb4",
+        "map_sha16": "733362c0b45be98b",
+        "strategy_sha16": "ccb8be8d505625db",
+        "pre_T_sha16": "71523ffbf2e36f6f",
+        "gw_sha16": "84dd49899fae406b",
+        "camera_idx": 37,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 1817547,
+        "n_inside": 785902,
+        "n_E": 1037087,
+        "n_C": 14954227,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "f39d982ad6e49921",
+        "wi_sha16": "437cc2de11881a1d",
+        "valid_sha16": "d4f455824e9a292e",
+        "map_sha16": "85fb0281b80bfba1",
+        "strategy_sha16": "de08841247abc3a7",
+        "pre_T_sha16": "ebd7ab30bca11e74",
+        "gw_sha16": "9fe0e30010aa35ba",
+        "camera_idx": 37,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 1817426,
+        "n_inside": 784951,
+        "n_E": 1037926,
+        "n_C": 14954339,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "9065513e0605ae44",
+        "wi_sha16": "592dbef02af02d81",
+        "valid_sha16": "c004620dcf981de6",
+        "map_sha16": "ab7ff307f37e0b55",
+        "strategy_sha16": "2c4672ada09d0af1",
+        "pre_T_sha16": "e30d13f1c064d381",
+        "gw_sha16": "c8d1a31a06ef939e",
+        "camera_idx": 37,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 1817550,
+        "n_inside": 785964,
+        "n_E": 1037036,
+        "n_C": 14954216,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "f1b8209af8c06ffa",
+        "wi_sha16": "def255b54c2acc3f",
+        "valid_sha16": "ad24f9f6268eb448",
+        "map_sha16": "0c357b9e39a88f3c",
+        "strategy_sha16": "a3b7ff03f16e7bf2",
+        "pre_T_sha16": "7d4458321a5ef029",
+        "gw_sha16": "2929bdfa4cf4ac5e",
+        "camera_idx": 37,
+        "W_sha16": "ccc7977ae7987f37",
+        "scale": 0.3333,
+        "n_obj": 1817458,
+        "n_inside": 783693,
+        "n_E": 1039215,
+        "n_C": 14954308,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "9dbc2a3d9019dee8",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1816,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.504616895748768e-05,
+         4.394836651044898e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0000610351562
+        ],
+        "uv_mismatch": 746,
+        "mixed_pixels": 931,
+        "pure_obj_pixels": 27929,
+        "mixed_mask_sha16": "813ef73ac84c8b28",
+        "cnt_obj_sum": 1817547,
+        "cnt_cam_sum": 14959665
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "e66c2869aaeab6d1",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1860,
+        "count_zero": 0,
+        "inrange": 16777213,
+        "out_of_range": 3,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.172421955037862e-05,
+         0.00010639781976351514
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 769,
+        "mixed_pixels": 924,
+        "pure_obj_pixels": 27930,
+        "mixed_mask_sha16": "25f1f54f3649305b",
+        "cnt_obj_sum": 1817426,
+        "cnt_cam_sum": 14959787
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "bffe11ffe245730b",
+        "count_min": 63,
+        "count_max": 66,
+        "count_ne_64": 1736,
+        "count_zero": 0,
+        "inrange": 16777213,
+        "out_of_range": 3,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.4180371838156134e-05,
+         4.292784433346242e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 718,
+        "mixed_pixels": 931,
+        "pure_obj_pixels": 27928,
+        "mixed_mask_sha16": "889fe0d82c1a949d",
+        "cnt_obj_sum": 1817550,
+        "cnt_cam_sum": 14959663
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "4927ae5d4f8d58e0",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1878,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         9.632599540054798e-05,
+         4.303945024730638e-05
+        ],
+        "uv_max": [
+         511.99993896484375,
+         512.0000610351562
+        ],
+        "uv_mismatch": 789,
+        "mixed_pixels": 929,
+        "pure_obj_pixels": 27928,
+        "mixed_mask_sha16": "8294a0b12854917b",
+        "cnt_obj_sum": 1817458,
+        "cnt_cam_sum": 14959757
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.09620669999992515,
+     "wall_total_s": 21.133756099999914,
+     "mixed_mask": {
+      "mixed_mask_sha16": "f4778cb1774b65a6",
+      "mixed_pixels": 982,
+      "pure_obj_pixels": 27898
+     }
+    },
+    "1001": {
+     "psnr": 32.499507904052734,
+     "ssim": 0.9947799444198608,
+     "lpips": 0.012814012356102467,
+     "mape": 0.15828439593315125,
+     "fg_srgb_psnr": 31.264124838126364,
+     "fg_srgb_mae": 0.013606513850390911,
+     "fg_srgb_psnr_raw": 30.41097136741733,
+     "image_mean_raw": 0.23937536776065826,
+     "image_mean_den": 0.23783642053604126,
+     "wall_s": 7.527498200000082,
+     "render_s": 7.49908940000023,
+     "denoise_s": 0.028408799999851908,
+     "sensor_s": 0.019134999999550928,
+     "image_ready_s": 7.500005800000508,
+     "hot_total_s": 7.5466347999999925,
+     "peak_mib": 8493,
+     "peak_full_mib": 8493,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 59839440,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 3117023,
+       "in_cam": 21790,
+       "out_obj_E": 4152401,
+       "out_cam_C": 59817650
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 62956463,
+       "N": 4152401,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 4152401,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 4152401,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 964,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 964,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 779376,
+        "in_cam": 5475,
+        "out_obj_E": 1037945,
+        "out_cam_C": 14954420,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 779279,
+        "in_cam": 5427,
+        "out_obj_E": 1038111,
+        "out_cam_C": 14954399,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 778548,
+        "in_cam": 5431,
+        "out_obj_E": 1038883,
+        "out_cam_C": 14954354,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 779820,
+        "in_cam": 5457,
+        "out_obj_E": 1037462,
+        "out_cam_C": 14954477,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09104919999936101,
+     "wall_total_s": 7.639257599999837
+    }
+   },
+   "sensor_s": 0.019134999999550928
+  },
+  "0054": {
+   "group": 90.0,
+   "file": "0054",
+   "seeds": {
+    "1": {
+     "psnr": 31.037822723388672,
+     "ssim": 0.9878349304199219,
+     "lpips": 0.03503347933292389,
+     "mape": 0.14030899107456207,
+     "fg_srgb_psnr": 30.454261290248006,
+     "fg_srgb_mae": 0.02046716772019863,
+     "fg_srgb_psnr_raw": 29.77577972702285,
+     "image_mean_raw": 0.34265077114105225,
+     "image_mean_den": 0.33938613533973694,
+     "wall_s": 21.515701199999967,
+     "render_s": 21.47576509999999,
+     "denoise_s": 0.03993609999997716,
+     "sensor_s": 0.012876099999971302,
+     "image_ready_s": 21.479420300000015,
+     "hot_total_s": 21.52857849999998,
+     "peak_mib": 8133,
+     "peak_full_mib": 8133,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 53735568,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5325650,
+       "in_cam": 30262,
+       "out_obj_E": 8047646,
+       "out_cam_C": 53705306
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 59061218,
+       "N": 8047646,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8047646,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8047646,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 904,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 904,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1332804,
+        "in_cam": 7562,
+        "out_obj_E": 2010551,
+        "out_cam_C": 13426299,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1330744,
+        "in_cam": 7555,
+        "out_obj_E": 2012548,
+        "out_cam_C": 13426369,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1331858,
+        "in_cam": 7575,
+        "out_obj_E": 2011420,
+        "out_cam_C": 13426363,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1330244,
+        "in_cam": 7570,
+        "out_obj_E": 2013127,
+        "out_cam_C": 13426275,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "393bc7d04fd2dbd1",
+        "wi_sha16": "2b75eb79918bcf40",
+        "valid_sha16": "7265d8fed4dfb65c",
+        "map_sha16": "78fc9cb789f4fc9a",
+        "strategy_sha16": "6033ee6c870ed680",
+        "pre_T_sha16": "e458b139bded9dfd",
+        "gw_sha16": "f26f4fd9a6fa5ca4",
+        "camera_idx": 49,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 3343355,
+        "n_inside": 1340366,
+        "n_E": 2010551,
+        "n_C": 13426299,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "864cd46ad847d118",
+        "wi_sha16": "5b591903c82cfa24",
+        "valid_sha16": "71e09d1304af0695",
+        "map_sha16": "6b4d93bd9ce650fa",
+        "strategy_sha16": "2adc472513314748",
+        "pre_T_sha16": "37aea154a20819b0",
+        "gw_sha16": "be19c48606c038a9",
+        "camera_idx": 49,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 3343292,
+        "n_inside": 1338299,
+        "n_E": 2012548,
+        "n_C": 13426369,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "ee785e9e97b40fb6",
+        "wi_sha16": "483cb13a412d14bc",
+        "valid_sha16": "13830fe8053bf6b3",
+        "map_sha16": "a537e002fbc9c407",
+        "strategy_sha16": "1cf709bdf098b7fb",
+        "pre_T_sha16": "4c8735b38cccf8f3",
+        "gw_sha16": "09e23f9d1a53d822",
+        "camera_idx": 49,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 3343278,
+        "n_inside": 1339433,
+        "n_E": 2011420,
+        "n_C": 13426363,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "ba39bf68eb8bfab1",
+        "wi_sha16": "fd910d0802373798",
+        "valid_sha16": "4a68c11a97446424",
+        "map_sha16": "13792df900122e82",
+        "strategy_sha16": "a222fbf57fffe85b",
+        "pre_T_sha16": "7d4a83aeff55d0fc",
+        "gw_sha16": "b90ffc2adcb9dc0a",
+        "camera_idx": 49,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 3343371,
+        "n_inside": 1337814,
+        "n_E": 2013127,
+        "n_C": 13426275,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "d40e2082f79fca7d",
+        "count_min": 63,
+        "count_max": 65,
+        "count_ne_64": 1503,
+        "count_zero": 0,
+        "inrange": 16777213,
+        "out_of_range": 3,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         0.0,
+         4.3948370148427784e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0
+        ],
+        "uv_mismatch": 528,
+        "mixed_pixels": 989,
+        "pure_obj_pixels": 51746,
+        "mixed_mask_sha16": "cf476a366642f115",
+        "cnt_obj_sum": 3343353,
+        "cnt_cam_sum": 13433860
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "bd949320b0a3bd5e",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1446,
+        "count_zero": 0,
+        "inrange": 16777213,
+        "out_of_range": 3,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         4.344843910075724e-05,
+         4.6808392653474584e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 523,
+        "mixed_pixels": 994,
+        "pure_obj_pixels": 51748,
+        "mixed_mask_sha16": "9250681a3f7d5ed2",
+        "cnt_obj_sum": 3343291,
+        "cnt_cam_sum": 13433922
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "c6ee4805538119bb",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1410,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.1659026970155537e-05,
+         2.1463923985720612e-05
+        ],
+        "uv_max": [
+         512.0,
+         511.9999694824219
+        ],
+        "uv_mismatch": 505,
+        "mixed_pixels": 978,
+        "pure_obj_pixels": 51748,
+        "mixed_mask_sha16": "10c4c59b50a68fe5",
+        "cnt_obj_sum": 3343278,
+        "cnt_cam_sum": 13433937
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "8e50b5172e686335",
+        "count_min": 63,
+        "count_max": 65,
+        "count_ne_64": 1541,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         5.017390867578797e-05,
+         4.3624175305012614e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0000610351562
+        ],
+        "uv_mismatch": 546,
+        "mixed_pixels": 981,
+        "pure_obj_pixels": 51757,
+        "mixed_mask_sha16": "9b85fc1e67694246",
+        "cnt_obj_sum": 3343371,
+        "cnt_cam_sum": 13433844
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.09670040000003155,
+     "wall_total_s": 21.62685739999995,
+     "mixed_mask": {
+      "mixed_mask_sha16": "5ff84794ba08da50",
+      "mixed_pixels": 1049,
+      "pure_obj_pixels": 51718
+     }
+    },
+    "1001": {
+     "psnr": 31.04886817932129,
+     "ssim": 0.9878109693527222,
+     "lpips": 0.034909360110759735,
+     "mape": 0.14031298458576202,
+     "fg_srgb_psnr": 30.461735130535132,
+     "fg_srgb_mae": 0.020422616973519325,
+     "fg_srgb_psnr_raw": 29.78569883827872,
+     "image_mean_raw": 0.34193336963653564,
+     "image_mean_den": 0.33808374404907227,
+     "wall_s": 7.485531600000286,
+     "render_s": 7.466099299999769,
+     "denoise_s": 0.01943230000051699,
+     "sensor_s": 0.016586499999903026,
+     "image_ready_s": 7.4667922999997245,
+     "hot_total_s": 7.502118800000062,
+     "peak_mib": 8443,
+     "peak_full_mib": 8443,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 53735914,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5323431,
+       "in_cam": 30225,
+       "out_obj_E": 8049519,
+       "out_cam_C": 53705689
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 59059345,
+       "N": 8049519,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8049519,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8049519,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 904,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 904,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1331301,
+        "in_cam": 7567,
+        "out_obj_E": 2012004,
+        "out_cam_C": 13426344,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1330358,
+        "in_cam": 7562,
+        "out_obj_E": 2012911,
+        "out_cam_C": 13426385,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1330731,
+        "in_cam": 7530,
+        "out_obj_E": 2012451,
+        "out_cam_C": 13426504,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1331041,
+        "in_cam": 7566,
+        "out_obj_E": 2012153,
+        "out_cam_C": 13426456,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08994460000030813,
+     "wall_total_s": 7.593223799999578
+    }
+   },
+   "sensor_s": 0.016586499999903026
+  },
+  "0066": {
+   "group": 90.0,
+   "file": "0066",
+   "seeds": {
+    "1": {
+     "psnr": 26.290023803710938,
+     "ssim": 0.9836724996566772,
+     "lpips": 0.02020147815346718,
+     "mape": 0.08056183904409409,
+     "fg_srgb_psnr": 26.25745851026762,
+     "fg_srgb_mae": 0.03432773798704147,
+     "fg_srgb_psnr_raw": 25.363749263758855,
+     "image_mean_raw": 0.08654561638832092,
+     "image_mean_den": 0.08651737123727798,
+     "wall_s": 7.65417669999988,
+     "render_s": 7.634168999999929,
+     "denoise_s": 0.020007699999951,
+     "sensor_s": 0.01359960000013416,
+     "image_ready_s": 7.634729899999911,
+     "hot_total_s": 7.6677775000000565,
+     "peak_mib": 8097,
+     "peak_full_mib": 8097,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 58283176,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 3849824,
+       "in_cam": 0,
+       "out_obj_E": 4975864,
+       "out_cam_C": 58283176
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 62133000,
+       "N": 4975864,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 4975864,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 4975864,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 952,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 952,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 962324,
+        "in_cam": 0,
+        "out_obj_E": 1244078,
+        "out_cam_C": 14570814,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 963563,
+        "in_cam": 0,
+        "out_obj_E": 1242973,
+        "out_cam_C": 14570680,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 961839,
+        "in_cam": 0,
+        "out_obj_E": 1244505,
+        "out_cam_C": 14570872,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 962098,
+        "in_cam": 0,
+        "out_obj_E": 1244308,
+        "out_cam_C": 14570810,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08795820000000276,
+     "wall_total_s": 7.756752799999958
+    },
+    "1001": {
+     "psnr": 26.267654418945312,
+     "ssim": 0.983018159866333,
+     "lpips": 0.020081019029021263,
+     "mape": 0.08068593591451645,
+     "fg_srgb_psnr": 26.23414297870443,
+     "fg_srgb_mae": 0.03445941582322121,
+     "fg_srgb_psnr_raw": 25.35895371111223,
+     "image_mean_raw": 0.0865468978881836,
+     "image_mean_den": 0.08651376515626907,
+     "wall_s": 7.615633499999603,
+     "render_s": 7.591811499999494,
+     "denoise_s": 0.023822000000109256,
+     "sensor_s": 0.015911700000287965,
+     "image_ready_s": 7.592675299999428,
+     "hot_total_s": 7.63154620000023,
+     "peak_mib": 8403,
+     "peak_full_mib": 8403,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 58283514,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 3850714,
+       "in_cam": 0,
+       "out_obj_E": 4974636,
+       "out_cam_C": 58283514
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 62134228,
+       "N": 4974636,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 4974636,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 4974636,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 952,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 952,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 963380,
+        "in_cam": 0,
+        "out_obj_E": 1242924,
+        "out_cam_C": 14570912,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 961696,
+        "in_cam": 0,
+        "out_obj_E": 1244655,
+        "out_cam_C": 14570865,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 963171,
+        "in_cam": 0,
+        "out_obj_E": 1243165,
+        "out_cam_C": 14570880,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 962467,
+        "in_cam": 0,
+        "out_obj_E": 1243892,
+        "out_cam_C": 14570857,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08769600000050559,
+     "wall_total_s": 7.720683399999871
+    }
+   },
+   "sensor_s": 0.015911700000287965
+  },
+  "0078": {
+   "group": 90.0,
+   "file": "0078",
+   "seeds": {
+    "1": {
+     "psnr": 30.993131637573242,
+     "ssim": 0.9836333990097046,
+     "lpips": 0.029370032250881195,
+     "mape": 0.24123959243297577,
+     "fg_srgb_psnr": 30.75916465145425,
+     "fg_srgb_mae": 0.013860450126230717,
+     "fg_srgb_psnr_raw": 30.232680934726552,
+     "image_mean_raw": 0.31049469113349915,
+     "image_mean_den": 0.3087643086910248,
+     "wall_s": 21.42591820000007,
+     "render_s": 21.389491700000008,
+     "denoise_s": 0.036426500000061424,
+     "sensor_s": 0.013840999999956694,
+     "image_ready_s": 21.39293960000009,
+     "hot_total_s": 21.43975999999998,
+     "peak_mib": 8015,
+     "peak_full_mib": 8015,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 56979879,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4377215,
+       "in_cam": 26363,
+       "out_obj_E": 5751770,
+       "out_cam_C": 56953516
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 61357094,
+       "N": 5751770,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 5751770,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 5751770,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 940,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 940,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1095609,
+        "in_cam": 6585,
+        "out_obj_E": 1436491,
+        "out_cam_C": 14238531,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1093782,
+        "in_cam": 6571,
+        "out_obj_E": 1438388,
+        "out_cam_C": 14238475,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1094548,
+        "in_cam": 6620,
+        "out_obj_E": 1437872,
+        "out_cam_C": 14238176,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1093276,
+        "in_cam": 6587,
+        "out_obj_E": 1439019,
+        "out_cam_C": 14238334,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "74c29c34bbb68f6d",
+        "wi_sha16": "0eeeb3cf16fd5c76",
+        "valid_sha16": "21644ae6aa5a19fd",
+        "map_sha16": "d73923328611cf36",
+        "strategy_sha16": "fc0e9990de1428b6",
+        "pre_T_sha16": "1886ba6db775ffbc",
+        "gw_sha16": "5d524c944ebdd8e1",
+        "camera_idx": 71,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 2532100,
+        "n_inside": 1102194,
+        "n_E": 1436491,
+        "n_C": 14238531,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "032fb4f25798a79c",
+        "wi_sha16": "4a15247dc1303820",
+        "valid_sha16": "2dab61de5bf83c33",
+        "map_sha16": "da7b87731424eefe",
+        "strategy_sha16": "2147e5072e5f3acc",
+        "pre_T_sha16": "30a36d4917277f53",
+        "gw_sha16": "655622e849c0d2d8",
+        "camera_idx": 71,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 2532170,
+        "n_inside": 1100353,
+        "n_E": 1438388,
+        "n_C": 14238475,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "a8cfdd9ee34de0f9",
+        "wi_sha16": "a014bfd90383203b",
+        "valid_sha16": "38a268e4277aecf6",
+        "map_sha16": "28ee7b9d7ef65b7c",
+        "strategy_sha16": "bacb9ea889c69370",
+        "pre_T_sha16": "1c5c1b057ec9cd1c",
+        "gw_sha16": "4174935b4befa4c3",
+        "camera_idx": 71,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 2532420,
+        "n_inside": 1101168,
+        "n_E": 1437872,
+        "n_C": 14238176,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "1dc64c6518b8709e",
+        "wi_sha16": "376d8c98678a26c0",
+        "valid_sha16": "2b3767a2919aee07",
+        "map_sha16": "5a20bf9e16009f81",
+        "strategy_sha16": "90f12e59e921cb39",
+        "pre_T_sha16": "e06744f8ab4eff83",
+        "gw_sha16": "60e05cf1a6f6d790",
+        "camera_idx": 71,
+        "W_sha16": "a1ff297961dde555",
+        "scale": 0.3333,
+        "n_obj": 2532295,
+        "n_inside": 1099863,
+        "n_E": 1439019,
+        "n_C": 14238334,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "428c2a9ab9d02dac",
+        "count_min": 62,
+        "count_max": 65,
+        "count_ne_64": 1531,
+        "count_zero": 0,
+        "inrange": 16777214,
+        "out_of_range": 2,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.4432662030449137e-05,
+         -4.394837378640659e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0
+        ],
+        "uv_mismatch": 624,
+        "mixed_pixels": 1145,
+        "pure_obj_pixels": 38995,
+        "mixed_mask_sha16": "f23017140f3c8e5d",
+        "cnt_obj_sum": 2532100,
+        "cnt_cam_sum": 14245114
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "470d156d043f829b",
+        "count_min": 62,
+        "count_max": 65,
+        "count_ne_64": 1554,
+        "count_zero": 0,
+        "inrange": 16777214,
+        "out_of_range": 2,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         4.3448435462778434e-05,
+         0.0
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 653,
+        "mixed_pixels": 1145,
+        "pure_obj_pixels": 38992,
+        "mixed_mask_sha16": "948122825613a0f6",
+        "cnt_obj_sum": 2532170,
+        "cnt_cam_sum": 14245044
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "5bbf1ccb8d8a30b5",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1445,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         -2.4180377295124345e-05,
+         2.1463923985720612e-05
+        ],
+        "uv_max": [
+         511.99993896484375,
+         511.9999694824219
+        ],
+        "uv_mismatch": 606,
+        "mixed_pixels": 1144,
+        "pure_obj_pixels": 38994,
+        "mixed_mask_sha16": "47602d1325375181",
+        "cnt_obj_sum": 2532420,
+        "cnt_cam_sum": 14244795
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "0455d06e6cb6ba54",
+        "count_min": 63,
+        "count_max": 66,
+        "count_ne_64": 1553,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         0.0,
+         2.369928733969573e-05
+        ],
+        "uv_max": [
+         512.0000610351562,
+         512.0
+        ],
+        "uv_mismatch": 636,
+        "mixed_pixels": 1139,
+        "pure_obj_pixels": 38997,
+        "mixed_mask_sha16": "4eb3fdc334a0a7a3",
+        "cnt_obj_sum": 2532295,
+        "cnt_cam_sum": 14244917
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.09401840000009543,
+     "wall_total_s": 21.535466799999995,
+     "mixed_mask": {
+      "mixed_mask_sha16": "642ee31a3d08e70d",
+      "mixed_pixels": 1222,
+      "pure_obj_pixels": 38957
+     }
+    },
+    "1001": {
+     "psnr": 30.98237419128418,
+     "ssim": 0.9834394454956055,
+     "lpips": 0.02942609414458275,
+     "mape": 0.24160899221897125,
+     "fg_srgb_psnr": 30.74628462848729,
+     "fg_srgb_mae": 0.013844585977494717,
+     "fg_srgb_psnr_raw": 30.22713033381487,
+     "image_mean_raw": 0.3102591931819916,
+     "image_mean_den": 0.30865225195884705,
+     "wall_s": 8.119346700000278,
+     "render_s": 8.098683400000482,
+     "denoise_s": 0.020663299999796436,
+     "sensor_s": 0.0169674999997369,
+     "image_ready_s": 8.099331500000517,
+     "hot_total_s": 8.136315599999762,
+     "peak_mib": 8357,
+     "peak_full_mib": 8357,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 56980288,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4375779,
+       "in_cam": 26393,
+       "out_obj_E": 5752797,
+       "out_cam_C": 56953895
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 61356067,
+       "N": 5752797,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 5752797,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 5752797,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 940,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 940,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1095085,
+        "in_cam": 6625,
+        "out_obj_E": 1436996,
+        "out_cam_C": 14238510,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1093354,
+        "in_cam": 6585,
+        "out_obj_E": 1438760,
+        "out_cam_C": 14238517,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1093205,
+        "in_cam": 6620,
+        "out_obj_E": 1438959,
+        "out_cam_C": 14238432,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1094135,
+        "in_cam": 6563,
+        "out_obj_E": 1438082,
+        "out_cam_C": 14238436,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09034309999969992,
+     "wall_total_s": 8.22796610000023
+    }
+   },
+   "sensor_s": 0.0169674999997369
+  },
+  "0091": {
+   "group": 90.0,
+   "file": "0091",
+   "seeds": {
+    "1": {
+     "psnr": 31.500913619995117,
+     "ssim": 0.9691146612167358,
+     "lpips": 0.03411857783794403,
+     "mape": 0.25081756711006165,
+     "fg_srgb_psnr": 31.457005862453357,
+     "fg_srgb_mae": 0.020464938133955002,
+     "fg_srgb_psnr_raw": 30.857756070091224,
+     "image_mean_raw": 0.48909470438957214,
+     "image_mean_den": 0.4838431775569916,
+     "wall_s": 8.014530299999933,
+     "render_s": 7.994598199999928,
+     "denoise_s": 0.019932100000005448,
+     "sensor_s": 0.013003399999888643,
+     "image_ready_s": 7.99533550000001,
+     "hot_total_s": 8.027535599999965,
+     "peak_mib": 8045,
+     "peak_full_mib": 8045,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 53860032,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5231126,
+       "in_cam": 48157,
+       "out_obj_E": 8017706,
+       "out_cam_C": 53811875
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 59091158,
+       "N": 8017706,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8017706,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8017706,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 904,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 904,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1309732,
+        "in_cam": 12065,
+        "out_obj_E": 2002482,
+        "out_cam_C": 13452937,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1307199,
+        "in_cam": 12029,
+        "out_obj_E": 2004897,
+        "out_cam_C": 13453091,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1307814,
+        "in_cam": 12044,
+        "out_obj_E": 2004563,
+        "out_cam_C": 13452795,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1306381,
+        "in_cam": 12019,
+        "out_obj_E": 2005764,
+        "out_cam_C": 13453052,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08942010000009759,
+     "wall_total_s": 8.118173699999943
+    },
+    "1001": {
+     "psnr": 31.501832962036133,
+     "ssim": 0.9687511324882507,
+     "lpips": 0.033670321106910706,
+     "mape": 0.2506159543991089,
+     "fg_srgb_psnr": 31.45860566958745,
+     "fg_srgb_mae": 0.020496275275945663,
+     "fg_srgb_psnr_raw": 30.868339564049833,
+     "image_mean_raw": 0.48955392837524414,
+     "image_mean_den": 0.4824788570404053,
+     "wall_s": 7.691643799999838,
+     "render_s": 7.673261400000229,
+     "denoise_s": 0.018382399999609333,
+     "sensor_s": 0.017531700000290584,
+     "image_ready_s": 7.673838699999578,
+     "hot_total_s": 7.709176400000615,
+     "peak_mib": 8285,
+     "peak_full_mib": 8285,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 53860220,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5228328,
+       "in_cam": 48128,
+       "out_obj_E": 8020316,
+       "out_cam_C": 53812092
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 59088548,
+       "N": 8020316,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8020316,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8020316,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 904,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 904,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1307839,
+        "in_cam": 12037,
+        "out_obj_E": 2004167,
+        "out_cam_C": 13453173,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1306954,
+        "in_cam": 12033,
+        "out_obj_E": 2005169,
+        "out_cam_C": 13453060,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1306621,
+        "in_cam": 12031,
+        "out_obj_E": 2005616,
+        "out_cam_C": 13452948,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1306914,
+        "in_cam": 12027,
+        "out_obj_E": 2005364,
+        "out_cam_C": 13452911,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08814369999981864,
+     "wall_total_s": 7.798712200000409
+    }
+   },
+   "sensor_s": 0.017531700000290584
+  },
+  "0104": {
+   "group": 180.0,
+   "file": "0104",
+   "seeds": {
+    "1": {
+     "psnr": 30.487571716308594,
+     "ssim": 0.9896680116653442,
+     "lpips": 0.015867335721850395,
+     "mape": 0.09698528051376343,
+     "fg_srgb_psnr": 30.42886548273591,
+     "fg_srgb_mae": 0.023442085832357407,
+     "fg_srgb_psnr_raw": 29.15758391555524,
+     "image_mean_raw": 0.09801412373781204,
+     "image_mean_den": 0.09797804802656174,
+     "wall_s": 21.082392200000186,
+     "render_s": 21.047972500000014,
+     "denoise_s": 0.03441970000017136,
+     "sensor_s": 0.02947309999990466,
+     "image_ready_s": 21.05165890000012,
+     "hot_total_s": 21.111866700000064,
+     "peak_mib": 8233,
+     "peak_full_mib": 8233,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 59147053,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 3310605,
+       "in_cam": 0,
+       "out_obj_E": 4651206,
+       "out_cam_C": 59147053
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 62457658,
+       "N": 4651206,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 4651206,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 4651206,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 956,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 956,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 828929,
+        "in_cam": 0,
+        "out_obj_E": 1161497,
+        "out_cam_C": 14786790,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 827060,
+        "in_cam": 0,
+        "out_obj_E": 1163215,
+        "out_cam_C": 14786941,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 827732,
+        "in_cam": 0,
+        "out_obj_E": 1162726,
+        "out_cam_C": 14786758,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 826884,
+        "in_cam": 0,
+        "out_obj_E": 1163768,
+        "out_cam_C": 14786564,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "dc6db38fcee6ae32",
+        "wi_sha16": "d769b9f9837fc79d",
+        "valid_sha16": "49541befe85e34f2",
+        "map_sha16": "909b2742a62d1d44",
+        "strategy_sha16": "4d5dd2a8e830f2e6",
+        "pre_T_sha16": "70f7c6084c6d0b08",
+        "gw_sha16": "501b311a806c31ba",
+        "camera_idx": 94,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 1990426,
+        "n_inside": 828929,
+        "n_E": 1161497,
+        "n_C": 14786790,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "60cf512c59753bba",
+        "wi_sha16": "b41709ac38f8e8e5",
+        "valid_sha16": "c62a17161fe1758f",
+        "map_sha16": "f4b4a189c49693fe",
+        "strategy_sha16": "33c01e8e02398650",
+        "pre_T_sha16": "070c9e54b6635a07",
+        "gw_sha16": "dcdf9cca010fa10e",
+        "camera_idx": 94,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 1990275,
+        "n_inside": 827060,
+        "n_E": 1163215,
+        "n_C": 14786941,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "ce02e10be95aded7",
+        "wi_sha16": "802f4ffe9b8a5c78",
+        "valid_sha16": "0f2885344edcae27",
+        "map_sha16": "375b6d23c06a9add",
+        "strategy_sha16": "65d69e39f71597b9",
+        "pre_T_sha16": "7fbc6d8d47e2bd19",
+        "gw_sha16": "de40ef3a0c65b66e",
+        "camera_idx": 94,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 1990458,
+        "n_inside": 827732,
+        "n_E": 1162726,
+        "n_C": 14786758,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "df271639e377ad34",
+        "wi_sha16": "20ba083056eaac71",
+        "valid_sha16": "59c7e452201f4465",
+        "map_sha16": "8c6b120c5f08a057",
+        "strategy_sha16": "bb5c0a540236834b",
+        "pre_T_sha16": "0e192b4dc75e8230",
+        "gw_sha16": "789c19bbc44daaac",
+        "camera_idx": 94,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 1990652,
+        "n_inside": 826884,
+        "n_E": 1163768,
+        "n_C": 14786564,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "4925b0c85e61b184",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 2095,
+        "count_zero": 0,
+        "inrange": 16777211,
+        "out_of_range": 5,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         0.0,
+         -2.1974186893203296e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0000610351562
+        ],
+        "uv_mismatch": 797,
+        "mixed_pixels": 968,
+        "pure_obj_pixels": 30617,
+        "mixed_mask_sha16": "d8f1eb50807ca79e",
+        "cnt_obj_sum": 1990426,
+        "cnt_cam_sum": 14786785
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "2a4ab2bebda52714",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 2015,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.354585194552783e-05,
+         4.255913518136367e-05
+        ],
+        "uv_max": [
+         512.0000610351562,
+         512.0
+        ],
+        "uv_mismatch": 793,
+        "mixed_pixels": 970,
+        "pure_obj_pixels": 30614,
+        "mixed_mask_sha16": "e7d1bd77f35a8c93",
+        "cnt_obj_sum": 1990275,
+        "cnt_cam_sum": 14786937
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "7260438c47b11f6b",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 2019,
+        "count_zero": 0,
+        "inrange": 16777213,
+        "out_of_range": 3,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.4180377295124345e-05,
+         2.1463925804710016e-05
+        ],
+        "uv_max": [
+         512.0001220703125,
+         512.0
+        ],
+        "uv_mismatch": 797,
+        "mixed_pixels": 955,
+        "pure_obj_pixels": 30624,
+        "mixed_mask_sha16": "89e295d4136f041c",
+        "cnt_obj_sum": 1990458,
+        "cnt_cam_sum": 14786755
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "70e9fc090fd2d7b3",
+        "count_min": 61,
+        "count_max": 66,
+        "count_ne_64": 2079,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.508695615688339e-05,
+         0.0
+        ],
+        "uv_max": [
+         512.0000610351562,
+         512.0
+        ],
+        "uv_mismatch": 808,
+        "mixed_pixels": 946,
+        "pure_obj_pixels": 30631,
+        "mixed_mask_sha16": "3d4d9f94b0fb4e5c",
+        "cnt_obj_sum": 1990652,
+        "cnt_cam_sum": 14786560
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.0947686000001795,
+     "wall_total_s": 21.208438299999898,
+     "mixed_mask": {
+      "mixed_mask_sha16": "06625565d9c37b8f",
+      "mixed_pixels": 1032,
+      "pure_obj_pixels": 30580
+     }
+    },
+    "1001": {
+     "psnr": 30.542203903198242,
+     "ssim": 0.990038275718689,
+     "lpips": 0.015618047676980495,
+     "mape": 0.0969531238079071,
+     "fg_srgb_psnr": 30.48740533016645,
+     "fg_srgb_mae": 0.023340677842497826,
+     "fg_srgb_psnr_raw": 29.19194296078578,
+     "image_mean_raw": 0.09801743179559708,
+     "image_mean_den": 0.0979805514216423,
+     "wall_s": 7.500204500000109,
+     "render_s": 7.480254000000059,
+     "denoise_s": 0.019950500000049942,
+     "sensor_s": 0.015770299999530835,
+     "image_ready_s": 7.480930900000203,
+     "hot_total_s": 7.515975699999217,
+     "peak_mib": 8415,
+     "peak_full_mib": 8415,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 59147272,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 3309987,
+       "in_cam": 0,
+       "out_obj_E": 4651605,
+       "out_cam_C": 59147272
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 62457259,
+       "N": 4651605,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 4651605,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 4651605,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 956,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 956,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 827919,
+        "in_cam": 0,
+        "out_obj_E": 1162592,
+        "out_cam_C": 14786705,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 827065,
+        "in_cam": 0,
+        "out_obj_E": 1163276,
+        "out_cam_C": 14786875,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 827561,
+        "in_cam": 0,
+        "out_obj_E": 1162859,
+        "out_cam_C": 14786796,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 827442,
+        "in_cam": 0,
+        "out_obj_E": 1162878,
+        "out_cam_C": 14786896,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.0950129000002562,
+     "wall_total_s": 7.612128499999926
+    }
+   },
+   "sensor_s": 0.015770299999530835
+  },
+  "0116": {
+   "group": 180.0,
+   "file": "0116",
+   "seeds": {
+    "1": {
+     "psnr": 29.39196014404297,
+     "ssim": 0.9722275733947754,
+     "lpips": 0.04724759981036186,
+     "mape": 0.4191873073577881,
+     "fg_srgb_psnr": 29.354304096019327,
+     "fg_srgb_mae": 0.025192473083734512,
+     "fg_srgb_psnr_raw": 28.86052096266852,
+     "image_mean_raw": 0.49718132615089417,
+     "image_mean_den": 0.4965243339538574,
+     "wall_s": 21.433140399999957,
+     "render_s": 21.39761879999992,
+     "denoise_s": 0.035521600000038234,
+     "sensor_s": 0.013778400000092006,
+     "image_ready_s": 21.399783999999954,
+     "hot_total_s": 21.44692000000009,
+     "peak_mib": 8039,
+     "peak_full_mib": 8039,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 54349410,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4970479,
+       "in_cam": 75317,
+       "out_obj_E": 7788975,
+       "out_cam_C": 54274093
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 59319889,
+       "N": 7788975,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 7788975,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 7788975,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 908,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 908,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1244457,
+        "in_cam": 18818,
+        "out_obj_E": 1945473,
+        "out_cam_C": 13568468,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1242368,
+        "in_cam": 18818,
+        "out_obj_E": 1947582,
+        "out_cam_C": 13568448,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1242609,
+        "in_cam": 18819,
+        "out_obj_E": 1947208,
+        "out_cam_C": 13568580,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1241045,
+        "in_cam": 18862,
+        "out_obj_E": 1948712,
+        "out_cam_C": 13568597,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "870005560adadc18",
+        "wi_sha16": "0694322a03b7feb4",
+        "valid_sha16": "1f997f8e6020b7df",
+        "map_sha16": "307979c96ea8b7fb",
+        "strategy_sha16": "aba69d71014231b9",
+        "pre_T_sha16": "5df81b5a00ba9e0d",
+        "gw_sha16": "a9561acd49d089d5",
+        "camera_idx": 105,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 3189930,
+        "n_inside": 1263275,
+        "n_E": 1945473,
+        "n_C": 13568468,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "269a4c3deccb267d",
+        "wi_sha16": "f8a9d585a58a5ad4",
+        "valid_sha16": "06133c3433552b91",
+        "map_sha16": "e68a0bbc2a5c5c98",
+        "strategy_sha16": "06ce8d712c936a1c",
+        "pre_T_sha16": "4550f45e8c0812ad",
+        "gw_sha16": "79390d8505279d14",
+        "camera_idx": 105,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 3189950,
+        "n_inside": 1261186,
+        "n_E": 1947582,
+        "n_C": 13568448,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "5f61ea01ebe24f79",
+        "wi_sha16": "5e8d901d478a2e11",
+        "valid_sha16": "92b4c980134de4d3",
+        "map_sha16": "7baabc0c501b93b4",
+        "strategy_sha16": "9643d5837e324911",
+        "pre_T_sha16": "3533a808f964bcf5",
+        "gw_sha16": "e7b55efe1ebc1795",
+        "camera_idx": 105,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 3189817,
+        "n_inside": 1261428,
+        "n_E": 1947208,
+        "n_C": 13568580,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "e6fef95f26caeaa3",
+        "wi_sha16": "6eaf9686e6b013f6",
+        "valid_sha16": "2ba90e57f34b7042",
+        "map_sha16": "112dae6e09e26100",
+        "strategy_sha16": "85972d2ba64bcf4b",
+        "pre_T_sha16": "9c37883dfbbc8c93",
+        "gw_sha16": "7f081a61cc19cf78",
+        "camera_idx": 105,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 3189757,
+        "n_inside": 1259907,
+        "n_E": 1948712,
+        "n_C": 13568597,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "7f119c5a4d94121f",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1415,
+        "count_zero": 0,
+        "inrange": 16777214,
+        "out_of_range": 2,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.3204527678899467e-05,
+         6.592255522264168e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0
+        ],
+        "uv_mismatch": 609,
+        "mixed_pixels": 971,
+        "pure_obj_pixels": 49337,
+        "mixed_mask_sha16": "6bfa5f167371d01d",
+        "cnt_obj_sum": 3189930,
+        "cnt_cam_sum": 13587284
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "d64d532718a12db6",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1317,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         4.709168933914043e-05,
+         4.6808392653474584e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0
+        ],
+        "uv_mismatch": 617,
+        "mixed_pixels": 980,
+        "pure_obj_pixels": 49339,
+        "mixed_mask_sha16": "2602aeae50706814",
+        "cnt_obj_sum": 3189950,
+        "cnt_cam_sum": 13587265
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "c9ac527c07494e4c",
+        "count_min": 63,
+        "count_max": 66,
+        "count_ne_64": 1368,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         4.331805030233227e-05,
+         8.585568866692483e-05
+        ],
+        "uv_max": [
+         512.0,
+         511.99993896484375
+        ],
+        "uv_mismatch": 617,
+        "mixed_pixels": 991,
+        "pure_obj_pixels": 49332,
+        "mixed_mask_sha16": "2327338b05d375cd",
+        "cnt_obj_sum": 3189817,
+        "cnt_cam_sum": 13587398
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "a57dd87468a7e0a1",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1424,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.5086954337893985e-05,
+         8.607888594269753e-05
+        ],
+        "uv_max": [
+         511.99993896484375,
+         512.0
+        ],
+        "uv_mismatch": 675,
+        "mixed_pixels": 976,
+        "pure_obj_pixels": 49340,
+        "mixed_mask_sha16": "c908b3a2e42302b9",
+        "cnt_obj_sum": 3189757,
+        "cnt_cam_sum": 13587458
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.09787409999989904,
+     "wall_total_s": 21.54636090000008,
+     "mixed_mask": {
+      "mixed_mask_sha16": "626806681b43a993",
+      "mixed_pixels": 1059,
+      "pure_obj_pixels": 49300
+     }
+    },
+    "1001": {
+     "psnr": 29.378725051879883,
+     "ssim": 0.9728975296020508,
+     "lpips": 0.04716765135526657,
+     "mape": 0.41845664381980896,
+     "fg_srgb_psnr": 29.341229885735522,
+     "fg_srgb_mae": 0.025233594700694084,
+     "fg_srgb_psnr_raw": 28.866170408764205,
+     "image_mean_raw": 0.49729064106941223,
+     "image_mean_den": 0.4966546297073364,
+     "wall_s": 7.702123099999881,
+     "render_s": 7.682560499999454,
+     "denoise_s": 0.019562600000426755,
+     "sensor_s": 0.019247600000198872,
+     "image_ready_s": 7.683344699999907,
+     "hot_total_s": 7.721371700000418,
+     "peak_mib": 8271,
+     "peak_full_mib": 8271,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 54349611,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4968415,
+       "in_cam": 75246,
+       "out_obj_E": 7790838,
+       "out_cam_C": 54274365
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 59318026,
+       "N": 7790838,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 7790838,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 7790838,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 908,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 908,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1242822,
+        "in_cam": 18816,
+        "out_obj_E": 1946852,
+        "out_cam_C": 13568726,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1241862,
+        "in_cam": 18822,
+        "out_obj_E": 1948033,
+        "out_cam_C": 13568499,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1241763,
+        "in_cam": 18784,
+        "out_obj_E": 1948159,
+        "out_cam_C": 13568510,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1241968,
+        "in_cam": 18824,
+        "out_obj_E": 1947794,
+        "out_cam_C": 13568630,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08855559999938123,
+     "wall_total_s": 7.810993100000815
+    }
+   },
+   "sensor_s": 0.019247600000198872
+  },
+  "0128": {
+   "group": 180.0,
+   "file": "0128",
+   "seeds": {
+    "1": {
+     "psnr": 27.919340133666992,
+     "ssim": 0.9332196712493896,
+     "lpips": 0.11948953568935394,
+     "mape": 0.7367307543754578,
+     "fg_srgb_psnr": 27.877767388704836,
+     "fg_srgb_mae": 0.01995842717587948,
+     "fg_srgb_psnr_raw": 27.73782130843096,
+     "image_mean_raw": 0.23726321756839752,
+     "image_mean_den": 0.2361501008272171,
+     "wall_s": 21.66037580000011,
+     "render_s": 21.622880899999927,
+     "denoise_s": 0.037494900000183407,
+     "sensor_s": 0.013223299999935989,
+     "image_ready_s": 21.626984099999845,
+     "hot_total_s": 21.67359979999992,
+     "peak_mib": 8163,
+     "peak_full_mib": 8163,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 42686931,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 10415141,
+       "in_cam": 29739,
+       "out_obj_E": 14006792,
+       "out_cam_C": 42657192
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 53102072,
+       "N": 14006792,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 14006792,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 14006792,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 812,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 812,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 2602872,
+        "in_cam": 7428,
+        "out_obj_E": 3502632,
+        "out_cam_C": 10664284,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2604582,
+        "in_cam": 7432,
+        "out_obj_E": 3500798,
+        "out_cam_C": 10664404,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2605462,
+        "in_cam": 7452,
+        "out_obj_E": 3500034,
+        "out_cam_C": 10664268,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2602225,
+        "in_cam": 7427,
+        "out_obj_E": 3503328,
+        "out_cam_C": 10664236,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "231f02925c08ec11",
+        "wi_sha16": "9878f714d08842c2",
+        "valid_sha16": "d7c0ea08bfbe805c",
+        "map_sha16": "7cef3c30459447b5",
+        "strategy_sha16": "974973c0a0b95e75",
+        "pre_T_sha16": "9a9fd3f7eaf9d6fb",
+        "gw_sha16": "4f066894874efb92",
+        "camera_idx": 116,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 6105504,
+        "n_inside": 2610300,
+        "n_E": 3502632,
+        "n_C": 10664284,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "736fa253ff55929d",
+        "wi_sha16": "1afcf30cd6157b61",
+        "valid_sha16": "84f8c90949e255fa",
+        "map_sha16": "494ad0ea81cb77fd",
+        "strategy_sha16": "c09edcf575ad0b46",
+        "pre_T_sha16": "a6e96583ea2271f8",
+        "gw_sha16": "d2bfc8f4b767828b",
+        "camera_idx": 116,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 6105380,
+        "n_inside": 2612014,
+        "n_E": 3500798,
+        "n_C": 10664404,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "a4b5a949e42cf4d1",
+        "wi_sha16": "1be5263dd8d61130",
+        "valid_sha16": "edb2f13e0f2bca00",
+        "map_sha16": "b7fa8ef4a68c64a6",
+        "strategy_sha16": "dc4ec213c7fcf469",
+        "pre_T_sha16": "2aecdf007636aa36",
+        "gw_sha16": "093afc17288f05c2",
+        "camera_idx": 116,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 6105496,
+        "n_inside": 2612914,
+        "n_E": 3500034,
+        "n_C": 10664268,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "70d691cfee7e7399",
+        "wi_sha16": "5360cce2a4bb3154",
+        "valid_sha16": "90278041a04a0b55",
+        "map_sha16": "b6b585b18f0ba4e4",
+        "strategy_sha16": "fe726720383ccf05",
+        "pre_T_sha16": "d057b10e957cd3f2",
+        "gw_sha16": "3a49d26a5e5f1daf",
+        "camera_idx": 116,
+        "W_sha16": "8871717449e73a52",
+        "scale": 0.3333,
+        "n_obj": 6105553,
+        "n_inside": 2609652,
+        "n_E": 3503328,
+        "n_C": 10664236,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "1aff4878f10681b1",
+        "count_min": 62,
+        "count_max": 65,
+        "count_ne_64": 1281,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         0.0,
+         0.0
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0
+        ],
+        "uv_mismatch": 600,
+        "mixed_pixels": 1024,
+        "pure_obj_pixels": 94883,
+        "mixed_mask_sha16": "1278f4c2272f2e63",
+        "cnt_obj_sum": 6105503,
+        "cnt_cam_sum": 10671709
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "7a28bf8401756e95",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1382,
+        "count_zero": 0,
+        "inrange": 16777216,
+        "out_of_range": 0,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.1724215912399814e-05,
+         4.680838901549578e-05
+        ],
+        "uv_max": [
+         511.9999084472656,
+         511.9999694824219
+        ],
+        "uv_mismatch": 666,
+        "mixed_pixels": 1024,
+        "pure_obj_pixels": 94882,
+        "mixed_mask_sha16": "938fdc1e2b046eb3",
+        "cnt_obj_sum": 6105380,
+        "cnt_cam_sum": 10671836
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "951b435225dc56b8",
+        "count_min": 63,
+        "count_max": 66,
+        "count_ne_64": 1345,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         -4.836075095226988e-05,
+         4.292784069548361e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 648,
+        "mixed_pixels": 1028,
+        "pure_obj_pixels": 94877,
+        "mixed_mask_sha16": "416ffc2cdf583df3",
+        "cnt_obj_sum": 6105496,
+        "cnt_cam_sum": 10671716
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "6cd50c638ba0ed92",
+        "count_min": 62,
+        "count_max": 65,
+        "count_ne_64": 1413,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         2.5086950699915178e-05,
+         4.303944297134876e-05
+        ],
+        "uv_max": [
+         511.99993896484375,
+         512.0
+        ],
+        "uv_mismatch": 686,
+        "mixed_pixels": 1026,
+        "pure_obj_pixels": 94878,
+        "mixed_mask_sha16": "aad2a5db4e0f6f3a",
+        "cnt_obj_sum": 6105553,
+        "cnt_cam_sum": 10671662
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.10172370000009323,
+     "wall_total_s": 21.777016000000003,
+     "mixed_mask": {
+      "mixed_mask_sha16": "6f5d7f3546b5a498",
+      "mixed_pixels": 1105,
+      "pure_obj_pixels": 94842
+     }
+    },
+    "1001": {
+     "psnr": 27.907384872436523,
+     "ssim": 0.932843804359436,
+     "lpips": 0.11905363947153091,
+     "mape": 0.7417768836021423,
+     "fg_srgb_psnr": 27.866476815535105,
+     "fg_srgb_mae": 0.01999339461326599,
+     "fg_srgb_psnr_raw": 27.725556971976843,
+     "image_mean_raw": 0.2371443510055542,
+     "image_mean_den": 0.23606596887111664,
+     "wall_s": 7.934374700000262,
+     "render_s": 7.8517431000000215,
+     "denoise_s": 0.08263160000024072,
+     "sensor_s": 0.015053600000101142,
+     "image_ready_s": 7.8533840000000055,
+     "hot_total_s": 7.94942970000011,
+     "peak_mib": 8203,
+     "peak_full_mib": 8203,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 42686744,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 10413622,
+       "in_cam": 29755,
+       "out_obj_E": 14008498,
+       "out_cam_C": 42656989
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 53100366,
+       "N": 14008498,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 14008498,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 14008498,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 812,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 812,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 2604895,
+        "in_cam": 7465,
+        "out_obj_E": 3500628,
+        "out_cam_C": 10664228,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2604512,
+        "in_cam": 7422,
+        "out_obj_E": 3501057,
+        "out_cam_C": 10664225,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2601553,
+        "in_cam": 7426,
+        "out_obj_E": 3503791,
+        "out_cam_C": 10664446,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2602662,
+        "in_cam": 7442,
+        "out_obj_E": 3503022,
+        "out_cam_C": 10664090,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08910530000048311,
+     "wall_total_s": 8.040406099999927
+    }
+   },
+   "sensor_s": 0.015053600000101142
+  },
+  "0141": {
+   "group": 180.0,
+   "file": "0141",
+   "seeds": {
+    "1": {
+     "psnr": 30.18482780456543,
+     "ssim": 0.9691588878631592,
+     "lpips": 0.088932104408741,
+     "mape": 0.2527826726436615,
+     "fg_srgb_psnr": 29.92878616679851,
+     "fg_srgb_mae": 0.024327505379915237,
+     "fg_srgb_psnr_raw": 29.548630069820696,
+     "image_mean_raw": 0.07981952279806137,
+     "image_mean_den": 0.07976076006889343,
+     "wall_s": 8.486062899999979,
+     "render_s": 8.464868900000056,
+     "denoise_s": 0.021193999999923108,
+     "sensor_s": 0.015907099999822094,
+     "image_ready_s": 8.465600800000175,
+     "hot_total_s": 8.501971400000002,
+     "peak_mib": 8285,
+     "peak_full_mib": 8285,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 44712226,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 8944653,
+       "in_cam": 0,
+       "out_obj_E": 13451985,
+       "out_cam_C": 44712226
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 53656879,
+       "N": 13451985,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 13451985,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 13451985,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 820,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 820,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 2237553,
+        "in_cam": 0,
+        "out_obj_E": 3361430,
+        "out_cam_C": 11178233,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2236859,
+        "in_cam": 0,
+        "out_obj_E": 3362371,
+        "out_cam_C": 11177986,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2236769,
+        "in_cam": 0,
+        "out_obj_E": 3362415,
+        "out_cam_C": 11178032,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2233472,
+        "in_cam": 0,
+        "out_obj_E": 3365769,
+        "out_cam_C": 11177975,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09825469999987035,
+     "wall_total_s": 8.601574699999674
+    },
+    "1001": {
+     "psnr": 30.17563819885254,
+     "ssim": 0.9695920944213867,
+     "lpips": 0.0891917273402214,
+     "mape": 0.25277116894721985,
+     "fg_srgb_psnr": 29.918798683253975,
+     "fg_srgb_mae": 0.02435404248535633,
+     "fg_srgb_psnr_raw": 29.542665250014913,
+     "image_mean_raw": 0.07981143146753311,
+     "image_mean_den": 0.07974974066019058,
+     "wall_s": 7.755327600000328,
+     "render_s": 7.70058250000011,
+     "denoise_s": 0.05474510000021837,
+     "sensor_s": 0.015940799999953015,
+     "image_ready_s": 7.701327100000071,
+     "hot_total_s": 7.771269200000006,
+     "peak_mib": 8139,
+     "peak_full_mib": 8139,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 44711900,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 8943974,
+       "in_cam": 0,
+       "out_obj_E": 13452990,
+       "out_cam_C": 44711900
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 53655874,
+       "N": 13452990,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 13452990,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 13452990,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 820,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 820,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 2237118,
+        "in_cam": 0,
+        "out_obj_E": 3362020,
+        "out_cam_C": 11178078,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2235317,
+        "in_cam": 0,
+        "out_obj_E": 3363772,
+        "out_cam_C": 11178127,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2235927,
+        "in_cam": 0,
+        "out_obj_E": 3363381,
+        "out_cam_C": 11177908,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 2235612,
+        "in_cam": 0,
+        "out_obj_E": 3363817,
+        "out_cam_C": 11177787,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09984450000001743,
+     "wall_total_s": 7.872404299999744
+    }
+   },
+   "sensor_s": 0.015940799999953015
+  },
+  "0154": {
+   "group": 270.0,
+   "file": "0154",
+   "seeds": {
+    "1": {
+     "psnr": 34.152252197265625,
+     "ssim": 0.9791827201843262,
+     "lpips": 0.041823260486125946,
+     "mape": 0.1395702213048935,
+     "fg_srgb_psnr": 33.56770438218997,
+     "fg_srgb_mae": 0.011266044341027737,
+     "fg_srgb_psnr_raw": 32.80416449647364,
+     "image_mean_raw": 0.10668367892503738,
+     "image_mean_den": 0.10661881417036057,
+     "wall_s": 7.974827200000163,
+     "render_s": 7.956015600000228,
+     "denoise_s": 0.018811599999935424,
+     "sensor_s": 0.01971400000002177,
+     "image_ready_s": 7.9567722000001595,
+     "hot_total_s": 7.994542100000217,
+     "peak_mib": 8441,
+     "peak_full_mib": 8441,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 52597221,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 6072810,
+       "in_cam": 0,
+       "out_obj_E": 8438833,
+       "out_cam_C": 52597221
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 58670031,
+       "N": 8438833,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8438833,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8438833,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 896,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 896,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1517487,
+        "in_cam": 0,
+        "out_obj_E": 2110547,
+        "out_cam_C": 13149182,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1519628,
+        "in_cam": 0,
+        "out_obj_E": 2108137,
+        "out_cam_C": 13149451,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1518113,
+        "in_cam": 0,
+        "out_obj_E": 2109668,
+        "out_cam_C": 13149435,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1517582,
+        "in_cam": 0,
+        "out_obj_E": 2110481,
+        "out_cam_C": 13149153,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09314719999974841,
+     "wall_total_s": 8.08870539999998
+    },
+    "1001": {
+     "psnr": 34.134403228759766,
+     "ssim": 0.9789046049118042,
+     "lpips": 0.04230967164039612,
+     "mape": 0.13971532881259918,
+     "fg_srgb_psnr": 33.54098385800816,
+     "fg_srgb_mae": 0.011322371661663055,
+     "fg_srgb_psnr_raw": 32.796263486581346,
+     "image_mean_raw": 0.10666864365339279,
+     "image_mean_den": 0.10660671442747116,
+     "wall_s": 8.13564469999983,
+     "render_s": 8.115030899999965,
+     "denoise_s": 0.020613799999864568,
+     "sensor_s": 0.0162267000000611,
+     "image_ready_s": 8.115725199999815,
+     "hot_total_s": 8.151872299999923,
+     "peak_mib": 8323,
+     "peak_full_mib": 8323,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 52596662,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 6073871,
+       "in_cam": 0,
+       "out_obj_E": 8438331,
+       "out_cam_C": 52596662
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 58670533,
+       "N": 8438331,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 8438331,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 8438331,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 896,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 896,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1518938,
+        "in_cam": 0,
+        "out_obj_E": 2109117,
+        "out_cam_C": 13149161,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1518377,
+        "in_cam": 0,
+        "out_obj_E": 2109563,
+        "out_cam_C": 13149276,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1518006,
+        "in_cam": 0,
+        "out_obj_E": 2110005,
+        "out_cam_C": 13149205,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1518550,
+        "in_cam": 0,
+        "out_obj_E": 2109646,
+        "out_cam_C": 13149020,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08485399999972287,
+     "wall_total_s": 8.237906700000167
+    }
+   },
+   "sensor_s": 0.0162267000000611
+  },
+  "0166": {
+   "group": 270.0,
+   "file": "0166",
+   "seeds": {
+    "1": {
+     "psnr": 33.60560989379883,
+     "ssim": 0.9855100512504578,
+     "lpips": 0.029021549969911575,
+     "mape": 0.5487574934959412,
+     "fg_srgb_psnr": 33.48119560923057,
+     "fg_srgb_mae": 0.013852802105247974,
+     "fg_srgb_psnr_raw": 31.785782671073306,
+     "image_mean_raw": 0.09056708961725235,
+     "image_mean_den": 0.09053027629852295,
+     "wall_s": 20.923585600000024,
+     "render_s": 20.894058600000335,
+     "denoise_s": 0.029526999999688996,
+     "sensor_s": 0.018620199999986653,
+     "image_ready_s": 20.896621800000048,
+     "hot_total_s": 20.942207000000053,
+     "peak_mib": 8343,
+     "peak_full_mib": 8343,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 54357717,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5688505,
+       "in_cam": 0,
+       "out_obj_E": 7062642,
+       "out_cam_C": 54357717
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60046222,
+       "N": 7062642,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 7062642,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 7062642,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 920,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 920,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1423307,
+        "in_cam": 0,
+        "out_obj_E": 1764525,
+        "out_cam_C": 13589384,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1421519,
+        "in_cam": 0,
+        "out_obj_E": 1766211,
+        "out_cam_C": 13589486,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1421953,
+        "in_cam": 0,
+        "out_obj_E": 1765668,
+        "out_cam_C": 13589595,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1421726,
+        "in_cam": 0,
+        "out_obj_E": 1766238,
+        "out_cam_C": 13589252,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [
+       {
+        "batch": 0,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "3cdeb8a90580a948",
+        "wi_sha16": "d68964d059b93045",
+        "valid_sha16": "dde5beaa5695f60e",
+        "map_sha16": "d98d0f0db77cd8e1",
+        "strategy_sha16": "e56637522a7792e1",
+        "pre_T_sha16": "dc9c516c62c2ecb4",
+        "gw_sha16": "923985e1c933e87e",
+        "camera_idx": 150,
+        "W_sha16": "258edf6f7544b51d",
+        "scale": 0.3333,
+        "n_obj": 3187832,
+        "n_inside": 1423307,
+        "n_E": 1764525,
+        "n_C": 13589384,
+        "pos_sha16": "3d20584f084f188d"
+       },
+       {
+        "batch": 1,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "d94e139153a74c65",
+        "wi_sha16": "3792388c15ee4c11",
+        "valid_sha16": "2f906ae820523c3e",
+        "map_sha16": "960edc973087f29a",
+        "strategy_sha16": "95caef08f616854d",
+        "pre_T_sha16": "001e86ff2d018587",
+        "gw_sha16": "de29c17455fdc82e",
+        "camera_idx": 150,
+        "W_sha16": "258edf6f7544b51d",
+        "scale": 0.3333,
+        "n_obj": 3187730,
+        "n_inside": 1421519,
+        "n_E": 1766211,
+        "n_C": 13589486,
+        "pos_sha16": "c634ba3fca30db48"
+       },
+       {
+        "batch": 2,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "7c07dbaadfc37f05",
+        "wi_sha16": "f0e53d89bdbdb951",
+        "valid_sha16": "f07a9db3f40aa5ed",
+        "map_sha16": "132809c394960809",
+        "strategy_sha16": "e231ca90d05e417d",
+        "pre_T_sha16": "283c6093a06b7ca2",
+        "gw_sha16": "80f10322ce7766d2",
+        "camera_idx": 150,
+        "W_sha16": "258edf6f7544b51d",
+        "scale": 0.3333,
+        "n_obj": 3187621,
+        "n_inside": 1421953,
+        "n_E": 1765668,
+        "n_C": 13589595,
+        "pos_sha16": "ebaca1cae207ea66"
+       },
+       {
+        "batch": 3,
+        "n_all": 16777216,
+        "n_active": 16777216,
+        "idx_is_all": true,
+        "active_sha16": "a083dc749ad3f1f7",
+        "p_sha16": "7142f516b14633ff",
+        "wi_sha16": "e1122b728abcf94f",
+        "valid_sha16": "ca871919bd32db77",
+        "map_sha16": "151ff0f68e8621b1",
+        "strategy_sha16": "4cca0947442e64c4",
+        "pre_T_sha16": "0682e8b91ced6c89",
+        "gw_sha16": "9e34d774721102bd",
+        "camera_idx": 150,
+        "W_sha16": "258edf6f7544b51d",
+        "scale": 0.3333,
+        "n_obj": 3187964,
+        "n_inside": 1421726,
+        "n_E": 1766238,
+        "n_C": 13589252,
+        "pos_sha16": "73d2d91992c8960a"
+       }
+      ],
+      "film_batches": [
+       {
+        "batch": 0,
+        "counts_sha16": "2f735c7f192324f0",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1814,
+        "count_zero": 0,
+        "inrange": 16777212,
+        "out_of_range": 4,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         5.0092345190932974e-05,
+         6.592254794668406e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 668,
+        "mixed_pixels": 1015,
+        "pure_obj_pixels": 49308,
+        "mixed_mask_sha16": "3f30efced09131ba",
+        "cnt_obj_sum": 3187831,
+        "cnt_cam_sum": 13589381
+       },
+       {
+        "batch": 1,
+        "counts_sha16": "f66666864c2160eb",
+        "count_min": 63,
+        "count_max": 65,
+        "count_ne_64": 1703,
+        "count_zero": 0,
+        "inrange": 16777215,
+        "out_of_range": 1,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         4.344844273873605e-05,
+         7.021259079920128e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         512.0
+        ],
+        "uv_mismatch": 624,
+        "mixed_pixels": 1020,
+        "pure_obj_pixels": 49297,
+        "mixed_mask_sha16": "f507f6973cad5b3e",
+        "cnt_obj_sum": 3187730,
+        "cnt_cam_sum": 13589485
+       },
+       {
+        "batch": 2,
+        "counts_sha16": "608e5bdaeeb3444b",
+        "count_min": 62,
+        "count_max": 66,
+        "count_ne_64": 1659,
+        "count_zero": 0,
+        "inrange": 16777213,
+        "out_of_range": 3,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         4.836074367631227e-05,
+         8.585568866692483e-05
+        ],
+        "uv_max": [
+         512.0,
+         512.0
+        ],
+        "uv_mismatch": 611,
+        "mixed_pixels": 1001,
+        "pure_obj_pixels": 49309,
+        "mixed_mask_sha16": "a6256310fc70726e",
+        "cnt_obj_sum": 3187621,
+        "cnt_cam_sum": 13589592
+       },
+       {
+        "batch": 3,
+        "counts_sha16": "4adaeb025c9d72e7",
+        "count_min": 62,
+        "count_max": 65,
+        "count_ne_64": 1743,
+        "count_zero": 0,
+        "inrange": 16777216,
+        "out_of_range": 0,
+        "box_weight_not_one": 0,
+        "rw_not_one": 0,
+        "rw_chan_maxdiff": 0.0,
+        "uv_min": [
+         5.017390867578797e-05,
+         4.303945024730638e-05
+        ],
+        "uv_max": [
+         511.9999694824219,
+         511.9999694824219
+        ],
+        "uv_mismatch": 653,
+        "mixed_pixels": 1015,
+        "pure_obj_pixels": 49306,
+        "mixed_mask_sha16": "3e81949dc8ab1b21",
+        "cnt_obj_sum": 3187964,
+        "cnt_cam_sum": 13589252
+       }
+      ],
+      "ledger": null
+     },
+     "score_s": 0.09567530000003899,
+     "wall_total_s": 21.03926339999998,
+     "mixed_mask": {
+      "mixed_mask_sha16": "c5594efd79a668c2",
+      "mixed_pixels": 1081,
+      "pure_obj_pixels": 49270
+     }
+    },
+    "1001": {
+     "psnr": 33.57080078125,
+     "ssim": 0.9856163263320923,
+     "lpips": 0.02980407141149044,
+     "mape": 0.5488588213920593,
+     "fg_srgb_psnr": 33.44585615102391,
+     "fg_srgb_mae": 0.01390467956662178,
+     "fg_srgb_psnr_raw": 31.77055549321218,
+     "image_mean_raw": 0.0905727967619896,
+     "image_mean_den": 0.09053628891706467,
+     "wall_s": 7.890667600000143,
+     "render_s": 7.870302100000117,
+     "denoise_s": 0.02036550000002535,
+     "sensor_s": 0.016072699999767792,
+     "image_ready_s": 7.8711591000001135,
+     "hot_total_s": 7.906741400000101,
+     "peak_mib": 8343,
+     "peak_full_mib": 8343,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 54358127,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5687251,
+       "in_cam": 0,
+       "out_obj_E": 7063486,
+       "out_cam_C": 54358127
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60045378,
+       "N": 7063486,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 7063486,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 7063486,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 920,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 920,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1423407,
+        "in_cam": 0,
+        "out_obj_E": 1764284,
+        "out_cam_C": 13589525,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1421347,
+        "in_cam": 0,
+        "out_obj_E": 1766370,
+        "out_cam_C": 13589499,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1421346,
+        "in_cam": 0,
+        "out_obj_E": 1766254,
+        "out_cam_C": 13589616,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1421151,
+        "in_cam": 0,
+        "out_obj_E": 1766578,
+        "out_cam_C": 13589487,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09106900000006135,
+     "wall_total_s": 7.999001800000315
+    }
+   },
+   "sensor_s": 0.016072699999767792
+  },
+  "0178": {
+   "group": 270.0,
+   "file": "0178",
+   "seeds": {
+    "1": {
+     "psnr": 32.33489990234375,
+     "ssim": 0.9870021343231201,
+     "lpips": 0.030658263713121414,
+     "mape": 0.7889612317085266,
+     "fg_srgb_psnr": 32.18541637352476,
+     "fg_srgb_mae": 0.014396235346794128,
+     "fg_srgb_psnr_raw": 31.027198741713864,
+     "image_mean_raw": 0.4706210196018219,
+     "image_mean_den": 0.46930503845214844,
+     "wall_s": 7.892595099999653,
+     "render_s": 7.872135599999638,
+     "denoise_s": 0.020459500000015396,
+     "sensor_s": 0.01878000000033353,
+     "image_ready_s": 7.872802699999738,
+     "hot_total_s": 7.911376000000018,
+     "peak_mib": 8357,
+     "peak_full_mib": 8357,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 56659851,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4616731,
+       "in_cam": 80197,
+       "out_obj_E": 5832282,
+       "out_cam_C": 56579654
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 61276582,
+       "N": 5832282,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 5832282,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 5832282,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 936,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 936,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1155404,
+        "in_cam": 20040,
+        "out_obj_E": 1456764,
+        "out_cam_C": 14145008,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1154130,
+        "in_cam": 20033,
+        "out_obj_E": 1458158,
+        "out_cam_C": 14144895,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1154231,
+        "in_cam": 20052,
+        "out_obj_E": 1458075,
+        "out_cam_C": 14144858,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1152966,
+        "in_cam": 20072,
+        "out_obj_E": 1459285,
+        "out_cam_C": 14144893,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09088959999962753,
+     "wall_total_s": 8.003476200000023
+    },
+    "1001": {
+     "psnr": 32.36708068847656,
+     "ssim": 0.9871106147766113,
+     "lpips": 0.029866160824894905,
+     "mape": 0.7875269055366516,
+     "fg_srgb_psnr": 32.21909993394333,
+     "fg_srgb_mae": 0.014309166930615902,
+     "fg_srgb_psnr_raw": 31.05921493247606,
+     "image_mean_raw": 0.4705018699169159,
+     "image_mean_den": 0.4694225490093231,
+     "wall_s": 7.475162999999611,
+     "render_s": 7.455323099999987,
+     "denoise_s": 0.019839899999624322,
+     "sensor_s": 0.015191500000128144,
+     "image_ready_s": 7.4559933999998975,
+     "hot_total_s": 7.49035559999993,
+     "peak_mib": 8353,
+     "peak_full_mib": 8353,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 56659937,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 4615843,
+       "in_cam": 80210,
+       "out_obj_E": 5833084,
+       "out_cam_C": 56579727
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 61275780,
+       "N": 5833084,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 5833084,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 5833084,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 936,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 936,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1155070,
+        "in_cam": 20049,
+        "out_obj_E": 1457053,
+        "out_cam_C": 14145044,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1153658,
+        "in_cam": 20066,
+        "out_obj_E": 1458744,
+        "out_cam_C": 14144748,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1153535,
+        "in_cam": 20039,
+        "out_obj_E": 1458678,
+        "out_cam_C": 14144964,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1153580,
+        "in_cam": 20056,
+        "out_obj_E": 1458609,
+        "out_cam_C": 14144971,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.09215470000026471,
+     "wall_total_s": 7.583683099999689
+    }
+   },
+   "sensor_s": 0.015191500000128144
+  },
+  "0191": {
+   "group": 270.0,
+   "file": "0191",
+   "seeds": {
+    "1": {
+     "psnr": 30.62965965270996,
+     "ssim": 0.978428065776825,
+     "lpips": 0.03760906681418419,
+     "mape": 0.056680675595998764,
+     "fg_srgb_psnr": 30.587007644980567,
+     "fg_srgb_mae": 0.021972138434648514,
+     "fg_srgb_psnr_raw": 28.518253251896102,
+     "image_mean_raw": 0.08850225806236267,
+     "image_mean_den": 0.08847563713788986,
+     "wall_s": 7.486738400000377,
+     "render_s": 7.465500000000247,
+     "denoise_s": 0.02123840000012933,
+     "sensor_s": 0.0120652999999038,
+     "image_ready_s": 7.46615010000005,
+     "hot_total_s": 7.498804899999868,
+     "peak_mib": 8373,
+     "peak_full_mib": 8373,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 54902757,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5118779,
+       "in_cam": 0,
+       "out_obj_E": 7087328,
+       "out_cam_C": 54902757
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60021536,
+       "N": 7087328,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 7087328,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 7087328,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 916,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 916,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1280856,
+        "in_cam": 0,
+        "out_obj_E": 1770722,
+        "out_cam_C": 13725638,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1279836,
+        "in_cam": 0,
+        "out_obj_E": 1771623,
+        "out_cam_C": 13725757,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1280270,
+        "in_cam": 0,
+        "out_obj_E": 1771274,
+        "out_cam_C": 13725672,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1277817,
+        "in_cam": 0,
+        "out_obj_E": 1773709,
+        "out_cam_C": 13725690,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08816039999965142,
+     "wall_total_s": 7.588174600000002
+    },
+    "1001": {
+     "psnr": 30.605823516845703,
+     "ssim": 0.9782198667526245,
+     "lpips": 0.037809740751981735,
+     "mape": 0.05687248334288597,
+     "fg_srgb_psnr": 30.563211441896343,
+     "fg_srgb_mae": 0.022124135866761208,
+     "fg_srgb_psnr_raw": 28.51082901161163,
+     "image_mean_raw": 0.08850926160812378,
+     "image_mean_den": 0.08848579972982407,
+     "wall_s": 7.465315199999623,
+     "render_s": 7.446249499999794,
+     "denoise_s": 0.01906569999982821,
+     "sensor_s": 0.018462600000020757,
+     "image_ready_s": 7.446887099999913,
+     "hot_total_s": 7.483778899999834,
+     "peak_mib": 8343,
+     "peak_full_mib": 8343,
+     "nerf_queries": 0,
+     "nerf_rays": 0,
+     "stats": {
+      "tag": "JE",
+      "calls": 4,
+      "n_all": 67108864,
+      "n_active": 67108864,
+      "active_is_all_all": true,
+      "idx_unique_all": true,
+      "strategy4": 54902861,
+      "strategy_mismatch": 0,
+      "regions": {
+       "in_obj": 5116078,
+       "in_cam": 0,
+       "out_obj_E": 7089925,
+       "out_cam_C": 54902861
+      },
+      "source_rows": {
+       "A": 0,
+       "J": 60018939,
+       "N": 7089925,
+       "Q": 0
+      },
+      "source_calls": {
+       "A": 0,
+       "J": 4,
+       "N": 4,
+       "Q": 0
+      },
+      "cache": {
+       "enabled": true,
+       "hits": 7089925,
+       "misses": 0,
+       "native_query_rows": 0,
+       "cached_rows": 7089925,
+       "fingerprint_mismatch": 0,
+       "part_cache_hits": 4,
+       "part_cache_miss": 0
+      },
+      "dir_calls": 916,
+      "dir_key_expected": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "dir_kind": "J",
+      "shell_calls": 916,
+      "shell_fallback_calls": 0,
+      "per_batch": [
+       {
+        "in_obj": 1279927,
+        "in_cam": 0,
+        "out_obj_E": 1771633,
+        "out_cam_C": 13725656,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1279095,
+        "in_cam": 0,
+        "out_obj_E": 1772378,
+        "out_cam_C": 13725743,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1278372,
+        "in_cam": 0,
+        "out_obj_E": 1773249,
+        "out_cam_C": 13725595,
+        "n_active": 16777216
+       },
+       {
+        "in_obj": 1278684,
+        "in_cam": 0,
+        "out_obj_E": 1772665,
+        "out_cam_C": 13725867,
+        "n_active": 16777216
+       }
+      ],
+      "fingerprints": [],
+      "film_batches": [],
+      "ledger": null
+     },
+     "score_s": 0.08865920000016558,
+     "wall_total_s": 7.573701700000129
+    }
+   },
+   "sensor_s": 0.018462600000020757
+  }
+ },
+ "filter": "box",
+ "primal_spp_mult": 1,
+ "power_of_two": false,
+ "denoise": "optix_plain_no_gbuffer",
+ "eval_use_mask": true,
+ "light_sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+ "backend": {
+  "GS_FAST_QUERY": "1",
+  "GS_FAST_MODE": "cuda_shell",
+  "GS_FAST_BACKWARD": "cuda",
+  "GS_MAX_DEPTH": "2",
+  "GS_CANDIDATE_K": "64",
+  "GS_QUERY_CHUNK": "8192"
+ },
+ "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "torch": "2.0.1+cu118",
+ "mitsuba": "3.4.1",
+ "drjit": "0.4.4",
+ "argv": [
+  "D:/projPaperNew/experiments/head_render510.py",
+  "--host",
+  "gs",
+  "--tags",
+  "M256,ME256,MC256,JE256,JC256,JEC256",
+  "--outdir",
+  "D:/projPaperNew/results/head_coverage_510/eval",
+  "--masks-dir",
+  "D:/projPaperNew/results/head_coverage_510/masks",
+  "--resume"
+ ],
+ "cwd": "D:\\projPaperNew\\third_party\\nerf-emitter-main",
+ "direction_model": {
+  "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+  "file_sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+  "kind": "J",
+  "path": "D:/projPaperNew/results/head_direction_59/lights\\J.npz"
+ },
+ "row_cache_enabled": true,
+ "row_cache_note": "in-process per-row NeRF cache for identical host/frame/seed/batch/weights/row-input fingerprint; experimental throughput only",
+ "capture_fp_frames_seed1": [
+  "0004",
+  "0041",
+  "0054",
+  "0078",
+  "0104",
+  "0116",
+  "0128",
+  "0166"
+ ],
+ "timing_caliber": {
+  "wall_s": "sensor already built; render+sync+one plain OptiX denoise+sync",
+  "hot_total_s": "sensor setup + rotation + render + sync + denoise + sync",
+  "sensor_s": "sensor creation + cached batch + rotation",
+  "render_s": "render_aggregate including sync",
+  "denoise_s": "plain OptiX denoise + sync",
+  "image_ready_s": "render phase end before denoise"
+ },
+ "peak_caliber": {
+  "peak_mib": "poller stopped right after render (before denoise); same as \u00a75.8/\u00a75.9",
+  "peak_full_mib": "poller started at render start stopped after denoise sync"
+ },
+ "protocol_note": "formal protocol \u00a75.8/\u00a75.9/\u00a75.10; reused baselines verified separately",
+ "protocol_sha16": "0df2e0218a22de92",
+ "mean": {
+  "1": {
+   "psnr": 30.961722373962402,
+   "n_frames": 16
+  },
+  "1001": {
+   "psnr": 30.96384584903717,
+   "n_frames": 16
+  }
+ },
+ "nerf_queries_total": null,
+ "completed": true,
+ "written_utc": "2026-12-15T05:40:45Z"
+}

@@ -1,0 +1,373 @@
+{
+ "round": "5.10",
+ "purpose": "\u00a75.7 vs \u00a75.9/\u00a75.10 protocol consistency audit",
+ "old57_dir": "D:/projPaperNew/results/head_cross_57/eval",
+ "new_dir": "D:/projPaperNew/results/head_coverage_510/eval",
+ "hosts": {
+  "gs": {
+   "A_vs_59": {
+    "frames_equal": true,
+    "n_frames": 16,
+    "metric_maxabs": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "metric_mean_diff": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "all_equal_lt_1e-6": true
+   },
+   "O_vs_59": {
+    "frames_equal": true,
+    "n_frames": 16,
+    "metric_maxabs": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "metric_mean_diff": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "all_equal_lt_1e-6": true
+   },
+   "M_old_vs_new": {
+    "frames_equal": true,
+    "n_frames": 16,
+    "metric_maxabs": {
+     "psnr": 0.0001621246337890625,
+     "fg_srgb_psnr": 0.00015764637539916748,
+     "fg_srgb_psnr_raw": 9.979520015690468e-06,
+     "fg_srgb_mae": 7.431954145431519e-07,
+     "ssim": 1.7285346984863281e-06,
+     "lpips": 6.899237632751465e-06
+    },
+    "metric_mean_diff": {
+     "psnr": -3.6954879760742188e-06,
+     "fg_srgb_psnr": -5.600436748132154e-06,
+     "fg_srgb_psnr_raw": -1.6404382130463802e-07,
+     "fg_srgb_mae": 3.3178366720676422e-09,
+     "ssim": 1.0058283805847168e-07,
+     "lpips": 6.391201168298721e-08
+    },
+    "all_equal_lt_1e-6": false
+   },
+   "protocol_fields_missing_old": {
+    "A": [
+     "filter",
+     "power_of_two",
+     "primal_spp_mult",
+     "denoise",
+     "eval_use_mask"
+    ],
+    "O": [
+     "filter",
+     "power_of_two",
+     "primal_spp_mult",
+     "denoise",
+     "eval_use_mask"
+    ],
+    "M": [
+     "filter",
+     "power_of_two",
+     "primal_spp_mult",
+     "denoise",
+     "eval_use_mask"
+    ]
+   },
+   "protocol_new": {
+    "A": {
+     "host": "gs",
+     "light": "A256",
+     "mode": "eval",
+     "spp": 256,
+     "spp_per_batch": 64,
+     "filter": "box",
+     "power_of_two": false,
+     "primal_spp_mult": 1,
+     "denoise": "optix_plain_no_gbuffer",
+     "eval_use_mask": true,
+     "seeds": [
+      1,
+      1001
+     ],
+     "seed_sequences": {
+      "1": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "1001": [
+       1001,
+       1002,
+       1003,
+       1004
+      ]
+     }
+    },
+    "O": {
+     "host": "gs",
+     "light": "O256",
+     "mode": "eval",
+     "spp": 256,
+     "spp_per_batch": 64,
+     "filter": "box",
+     "power_of_two": false,
+     "primal_spp_mult": 1,
+     "denoise": "optix_plain_no_gbuffer",
+     "eval_use_mask": true,
+     "seeds": [
+      1,
+      1001
+     ],
+     "seed_sequences": {
+      "1": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "1001": [
+       1001,
+       1002,
+       1003,
+       1004
+      ]
+     }
+    },
+    "M": {
+     "host": "gs",
+     "light": "M256",
+     "mode": "eval",
+     "spp": 256,
+     "spp_per_batch": 64,
+     "filter": "box",
+     "power_of_two": false,
+     "primal_spp_mult": 1,
+     "denoise": "optix_plain_no_gbuffer",
+     "eval_use_mask": true,
+     "seeds": [
+      1,
+      1001
+     ],
+     "seed_sequences": {
+      "1": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "1001": [
+       1001,
+       1002,
+       1003,
+       1004
+      ]
+     }
+    }
+   }
+  },
+  "nerf": {
+   "A_vs_59": {
+    "frames_equal": true,
+    "n_frames": 16,
+    "metric_maxabs": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "metric_mean_diff": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "all_equal_lt_1e-6": true
+   },
+   "O_vs_59": {
+    "frames_equal": true,
+    "n_frames": 16,
+    "metric_maxabs": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "metric_mean_diff": {
+     "psnr": 0.0,
+     "fg_srgb_psnr": 0.0,
+     "fg_srgb_psnr_raw": 0.0,
+     "fg_srgb_mae": 0.0,
+     "ssim": 0.0,
+     "lpips": 0.0
+    },
+    "all_equal_lt_1e-6": true
+   },
+   "M_old_vs_new": {
+    "frames_equal": true,
+    "n_frames": 16,
+    "metric_maxabs": {
+     "psnr": 0.000339508056640625,
+     "fg_srgb_psnr": 0.00032064771189510566,
+     "fg_srgb_psnr_raw": 2.3178350609498466e-05,
+     "fg_srgb_mae": 1.0505318641662598e-06,
+     "ssim": 2.205371856689453e-06,
+     "lpips": 4.5709311962127686e-06
+    },
+    "metric_mean_diff": {
+     "psnr": -9.715557098388672e-06,
+     "fg_srgb_psnr": -8.47868077347158e-06,
+     "fg_srgb_psnr_raw": -1.8512393739067434e-06,
+     "fg_srgb_mae": 4.5227352529764175e-08,
+     "ssim": -1.043081283569336e-07,
+     "lpips": 1.5605473890900612e-07
+    },
+    "all_equal_lt_1e-6": false
+   },
+   "protocol_fields_missing_old": {
+    "A": [
+     "filter",
+     "power_of_two",
+     "primal_spp_mult",
+     "denoise",
+     "eval_use_mask"
+    ],
+    "O": [
+     "filter",
+     "power_of_two",
+     "primal_spp_mult",
+     "denoise",
+     "eval_use_mask"
+    ],
+    "M": [
+     "filter",
+     "power_of_two",
+     "primal_spp_mult",
+     "denoise",
+     "eval_use_mask"
+    ]
+   },
+   "protocol_new": {
+    "A": {
+     "host": "nerf",
+     "light": "A256",
+     "mode": "eval",
+     "spp": 256,
+     "spp_per_batch": 64,
+     "filter": "box",
+     "power_of_two": false,
+     "primal_spp_mult": 1,
+     "denoise": "optix_plain_no_gbuffer",
+     "eval_use_mask": true,
+     "seeds": [
+      1,
+      1001
+     ],
+     "seed_sequences": {
+      "1": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "1001": [
+       1001,
+       1002,
+       1003,
+       1004
+      ]
+     }
+    },
+    "O": {
+     "host": "nerf",
+     "light": "O256",
+     "mode": "eval",
+     "spp": 256,
+     "spp_per_batch": 64,
+     "filter": "box",
+     "power_of_two": false,
+     "primal_spp_mult": 1,
+     "denoise": "optix_plain_no_gbuffer",
+     "eval_use_mask": true,
+     "seeds": [
+      1,
+      1001
+     ],
+     "seed_sequences": {
+      "1": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "1001": [
+       1001,
+       1002,
+       1003,
+       1004
+      ]
+     }
+    },
+    "M": {
+     "host": "nerf",
+     "light": "M256",
+     "mode": "eval",
+     "spp": 256,
+     "spp_per_batch": 64,
+     "filter": "box",
+     "power_of_two": false,
+     "primal_spp_mult": 1,
+     "denoise": "optix_plain_no_gbuffer",
+     "eval_use_mask": true,
+     "seeds": [
+      1,
+      1001
+     ],
+     "seed_sequences": {
+      "1": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "1001": [
+       1001,
+       1002,
+       1003,
+       1004
+      ]
+     }
+    }
+   }
+  }
+ },
+ "gates": {
+  "A_six_metrics_cross_round_equal": true,
+  "O_six_metrics_cross_round_equal": true,
+  "M_reference_only": true
+ }
+}
