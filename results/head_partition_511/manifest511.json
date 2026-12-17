@@ -1,0 +1,861 @@
+{
+ "round": "5.11",
+ "baseline_commit": "1fe115f232d3c9d8420ac484a17fcdcc5c9a5a2b",
+ "written_utc": "2026-12-17T17:43:07Z",
+ "python": "3.8.20",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "note_local_large_files": "large raw .npz, jclear_build, logs and validation/repro renders stay local (gitignored under /results/); curated JSON, scripts, manifest and report are committed",
+ "git_head": "1fe115f232d3c9d8420ac484a17fcdcc5c9a5a2b",
+ "git_dirty_before_commit": [
+  "M docs/RESULTS.md",
+  "?? \"Head 5.10 \u672c\u5730\u5b9e\u9a8c\u6307\u4ee4\u4e0e\u590d\u7b97\u811a\u672c.md\"",
+  "?? Head_5_11/",
+  "?? experiments/head_analyze511.py",
+  "?? experiments/head_analyze511_fix.py",
+  "?? experiments/head_jclear511.py",
+  "?? experiments/head_jclear_categories511.py",
+  "?? experiments/head_jclear_split511.py",
+  "?? experiments/head_jclear_validate511.py",
+  "?? experiments/head_manifest511_finalize.py",
+  "?? experiments/head_mix511.py",
+  "?? experiments/head_plan511.py",
+  "?? experiments/head_plot511.py",
+  "?? experiments/head_r_other_compare511.py",
+  "?? experiments/head_r_other_iso511.py",
+  "?? experiments/head_reject511.py",
+  "?? experiments/head_render511.py",
+  "?? experiments/head_report511.py",
+  "?? experiments/head_reuse511.py",
+  "?? experiments/head_validate511.py",
+  "?? experiments/head_verify511.py"
+ ],
+ "assets": {
+  "n_inputs": 48,
+  "changed": [],
+  "missing": [],
+  "all_registered_inputs_unchanged": true,
+  "checks": {
+   "run511": {
+    "path": "Head_5_11/RUN_5_11.md",
+    "sha256_pre": "02e576b7a00fce5f78733d251b1a571941273eba9d7274f576bf1e35d8224299",
+    "sha256_post": "02e576b7a00fce5f78733d251b1a571941273eba9d7274f576bf1e35d8224299",
+    "unchanged": true
+   },
+   "split511": {
+    "path": "Head_5_11/split511.py",
+    "sha256_pre": "65c8f7279c1cb56a7b4dad0f7a5b9aff1e56fe756140683a66c033819ad674c4",
+    "sha256_post": "65c8f7279c1cb56a7b4dad0f7a5b9aff1e56fe756140683a66c033819ad674c4",
+    "unchanged": true
+   },
+   "audit511": {
+    "path": "Head_5_11/audit511.py",
+    "sha256_pre": "753be9a414e2ec9934cb03b10d87e34cac7d6e649c7d23805c3091c1792b9f7d",
+    "sha256_post": "753be9a414e2ec9934cb03b10d87e34cac7d6e649c7d23805c3091c1792b9f7d",
+    "unchanged": true
+   },
+   "score511": {
+    "path": "Head_5_11/score511.py",
+    "sha256_pre": "49b970a21a13848a96cdcad329765910dbb2a5b00040a03e681c62d96214cf8c",
+    "sha256_post": "49b970a21a13848a96cdcad329765910dbb2a5b00040a03e681c62d96214cf8c",
+    "unchanged": true
+   },
+   "reference511": {
+    "path": "Head_5_11/reference511.json",
+    "sha256_pre": "8450c40dc21633c42e41f8f17ed3a4766d5afe56ef9ff6d22de6f9e7d2457ad6",
+    "sha256_post": "8450c40dc21633c42e41f8f17ed3a4766d5afe56ef9ff6d22de6f9e7d2457ad6",
+    "unchanged": true
+   },
+   "clear511": {
+    "path": "Head_5_11/clear511.py",
+    "sha256_pre": "b9d20ecf699cc42b94682e3838bf64df720eb4b5698ef2a728bd7fcd6851c57c",
+    "sha256_post": "b9d20ecf699cc42b94682e3838bf64df720eb4b5698ef2a728bd7fcd6851c57c",
+    "unchanged": true
+   },
+   "test511": {
+    "path": "Head_5_11/test511.py",
+    "sha256_pre": "06f4c06ed082d860034875c3c7d57ce08fb820c77bb1b131839dae32ba695b5a",
+    "sha256_post": "06f4c06ed082d860034875c3c7d57ce08fb820c77bb1b131839dae32ba695b5a",
+    "unchanged": true
+   },
+   "test_archive511": {
+    "path": "Head_5_11/test_archive511.py",
+    "sha256_pre": "a8711bb23452108d088f9749185fc68d313fd6176c6ea2099ed8833acdc64742",
+    "sha256_post": "a8711bb23452108d088f9749185fc68d313fd6176c6ea2099ed8833acdc64742",
+    "unchanged": true
+   },
+   "mix511": {
+    "path": "experiments/head_mix511.py",
+    "sha256_pre": "fae3de4959bd6a95781a000b22e9d799d7f40b5be0b6ca3d812afd07ccb6b816",
+    "sha256_post": "fae3de4959bd6a95781a000b22e9d799d7f40b5be0b6ca3d812afd07ccb6b816",
+    "unchanged": true
+   },
+   "render511": {
+    "path": "experiments/head_render511.py",
+    "sha256_pre": "a8912b2b9ce20b5546abc6fd754319b31950a07e61a62b9a2ce3d691290653e1",
+    "sha256_post": "a8912b2b9ce20b5546abc6fd754319b31950a07e61a62b9a2ce3d691290653e1",
+    "unchanged": true
+   },
+   "jclear511": {
+    "path": "experiments/head_jclear511.py",
+    "sha256_pre": "3f0cd10b8ca031303939837d84a9795107888ed8a97aa4a208e1244da5d6b52a",
+    "sha256_post": "3f0cd10b8ca031303939837d84a9795107888ed8a97aa4a208e1244da5d6b52a",
+    "unchanged": true
+   },
+   "jclear_validate511": {
+    "path": "experiments/head_jclear_validate511.py",
+    "sha256_pre": "474bf78450cd9e1756179b6bd3c2d746f67400ae3647e6c0c08ccc3c04197924",
+    "sha256_post": "474bf78450cd9e1756179b6bd3c2d746f67400ae3647e6c0c08ccc3c04197924",
+    "unchanged": true
+   },
+   "jclear_split511": {
+    "path": "experiments/head_jclear_split511.py",
+    "sha256_pre": "09f11cf86739b6018b2e7f762402ba9fd58a3392978a7ef56f00cceb395149e7",
+    "sha256_post": "09f11cf86739b6018b2e7f762402ba9fd58a3392978a7ef56f00cceb395149e7",
+    "unchanged": true
+   },
+   "verify511": {
+    "path": "experiments/head_verify511.py",
+    "sha256_pre": "9d2bf1e6ade8836ec0346c4f55c21784452e69a1cd4d0076379f769abb4e2800",
+    "sha256_post": "9d2bf1e6ade8836ec0346c4f55c21784452e69a1cd4d0076379f769abb4e2800",
+    "unchanged": true
+   },
+   "reuse511": {
+    "path": "experiments/head_reuse511.py",
+    "sha256_pre": "80fd6eec38056bf8cf1ac956f6faadace1d55a129981ce10d6056e4c2d9d07dd",
+    "sha256_post": "80fd6eec38056bf8cf1ac956f6faadace1d55a129981ce10d6056e4c2d9d07dd",
+    "unchanged": true
+   },
+   "validate511": {
+    "path": "experiments/head_validate511.py",
+    "sha256_pre": "e01ee44bc0e26c54426a977f660df050b06ec9e0baaaa73462d00e0c5cadaf9d",
+    "sha256_post": "e01ee44bc0e26c54426a977f660df050b06ec9e0baaaa73462d00e0c5cadaf9d",
+    "unchanged": true
+   },
+   "plan511_script": {
+    "path": "experiments/head_plan511.py",
+    "sha256_pre": "58534fbc0a224908430043385bb2de03e4a1de5ef7cb1d0571e3230eabaa8149",
+    "sha256_post": "58534fbc0a224908430043385bb2de03e4a1de5ef7cb1d0571e3230eabaa8149",
+    "unchanged": true
+   },
+   "analyze511": {
+    "path": "experiments/head_analyze511.py",
+    "sha256_pre": "3aa3eef3acd31f4e085a5240561bac8f86554206bc5dc4e30df984baf185da05",
+    "sha256_post": "3aa3eef3acd31f4e085a5240561bac8f86554206bc5dc4e30df984baf185da05",
+    "unchanged": true
+   },
+   "report511": {
+    "path": "experiments/head_report511.py",
+    "sha256_pre": "0b8e32599aaa278c95b9675761db629a0dcae9dbf059b9def24f843c554c1cd2",
+    "sha256_post": "0b8e32599aaa278c95b9675761db629a0dcae9dbf059b9def24f843c554c1cd2",
+    "unchanged": true
+   },
+   "manifest511": {
+    "path": "experiments/head_manifest511_finalize.py",
+    "sha256_pre": "4b40ddc5ecdba132bad0c0b391bd93f84baf69fd6bc35bc7301daa6bc0c6f46a",
+    "sha256_post": "4b40ddc5ecdba132bad0c0b391bd93f84baf69fd6bc35bc7301daa6bc0c6f46a",
+    "unchanged": true
+   },
+   "finalize511": {
+    "path": "Head_5_11/audit511.py",
+    "sha256_pre": "753be9a414e2ec9934cb03b10d87e34cac7d6e649c7d23805c3091c1792b9f7d",
+    "sha256_post": "753be9a414e2ec9934cb03b10d87e34cac7d6e649c7d23805c3091c1792b9f7d",
+    "unchanged": true
+   },
+   "light_A": {
+    "path": "results/head_capacity_55/lights/A.pt",
+    "sha256_pre": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+    "sha256_post": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+    "unchanged": true
+   },
+   "light_J": {
+    "path": "results/head_direction_59/lights/J.npz",
+    "sha256_pre": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+    "sha256_post": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+    "unchanged": true
+   },
+   "light_S": {
+    "path": "results/head_direction_59/lights/S.npz",
+    "sha256_pre": "7f93751b6f28405c7ee5dc622aff792f0b51a28d372a35a7a1ee29ddecbf28e0",
+    "sha256_post": "7f93751b6f28405c7ee5dc622aff792f0b51a28d372a35a7a1ee29ddecbf28e0",
+    "unchanged": true
+   },
+   "light_D": {
+    "path": "results/head_direction_59/lights/D.npz",
+    "sha256_pre": "245b1c491c4d6d313448e4ea76f51a30a99c5b1a87929e01cefefa41740066ce",
+    "sha256_post": "245b1c491c4d6d313448e4ea76f51a30a99c5b1a87929e01cefefa41740066ce",
+    "unchanged": true
+   },
+   "table57": {
+    "path": "results/head_cross_57/table57.npz",
+    "sha256_pre": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8",
+    "sha256_post": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8",
+    "unchanged": true
+   },
+   "coeff59": {
+    "path": "results/head_direction_59/fit/coeff59.npz",
+    "sha256_pre": "68497cfaf4f27f560c5996402560ac80277d95298c82ad3f71602baf89850f26",
+    "sha256_post": "68497cfaf4f27f560c5996402560ac80277d95298c82ad3f71602baf89850f26",
+    "unchanged": true
+   },
+   "calib59": {
+    "path": "results/head_direction_59/calib59.json",
+    "sha256_pre": "949a546648720d88692d60b17ebc72a1d89c8679ee0b7702a3d0055b35934af2",
+    "sha256_post": "949a546648720d88692d60b17ebc72a1d89c8679ee0b7702a3d0055b35934af2",
+    "unchanged": true
+   },
+   "calib_5901_npz": {
+    "path": "results/head_direction_59/calib/calib59_calib_gs_5901.npz",
+    "sha256_pre": "b8f885213135195a6ed7ddbd5ed64f08572505dab181393430fb8d2719bc1162",
+    "sha256_post": "b8f885213135195a6ed7ddbd5ed64f08572505dab181393430fb8d2719bc1162",
+    "unchanged": true
+   },
+   "calib_5902_npz": {
+    "path": "results/head_direction_59/calib/calib59_calib_gs_5902.npz",
+    "sha256_pre": "cd3248cb13ef5fc46e454ca5b853cea2721508f6f62f66d56463d5e849ddb625",
+    "sha256_post": "cd3248cb13ef5fc46e454ca5b853cea2721508f6f62f66d56463d5e849ddb625",
+    "unchanged": true
+   },
+   "gs_checkpoint": {
+    "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt",
+    "sha256_pre": "e5a2b4bed6068bb9e9a3e5d36345ec0b5f5466f2259e7bc511c866dbefff1dea",
+    "sha256_post": "e5a2b4bed6068bb9e9a3e5d36345ec0b5f5466f2259e7bc511c866dbefff1dea",
+    "unchanged": true
+   },
+   "nerf_checkpoint": {
+    "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt",
+    "sha256_pre": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+    "sha256_post": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+    "unchanged": true
+   },
+   "gs_eval_config": {
+    "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/eval_config.yml",
+    "sha256_pre": "76af8693b0d3b7b13770a188be0d9e88dd71547da1173a65e18d2b9ba4130c21",
+    "sha256_post": "76af8693b0d3b7b13770a188be0d9e88dd71547da1173a65e18d2b9ba4130c21",
+    "unchanged": true
+   },
+   "nerf_eval_config": {
+    "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/eval_config.yml",
+    "sha256_pre": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+    "sha256_post": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+    "unchanged": true
+   },
+   "old_coverage_gs_J": {
+    "path": "results/head_coverage_510/eval/gs_J256.json",
+    "sha256_pre": "2f6457b0e0fcb47f355b0a088a75eb178d696fa5253c842cbf3c28b2df3a1efd",
+    "sha256_post": "2f6457b0e0fcb47f355b0a088a75eb178d696fa5253c842cbf3c28b2df3a1efd",
+    "unchanged": true
+   },
+   "old_coverage_gs_JE": {
+    "path": "results/head_coverage_510/eval/gs_JE256.json",
+    "sha256_pre": "f160846542e4af5ff935a28d288490bc716c41627bf8ecd9c2f6d51b46ef1043",
+    "sha256_post": "f160846542e4af5ff935a28d288490bc716c41627bf8ecd9c2f6d51b46ef1043",
+    "unchanged": true
+   },
+   "old_coverage_gs_JC": {
+    "path": "results/head_coverage_510/eval/gs_JC256.json",
+    "sha256_pre": "acf5500299ef954a0cf5a210d97108294a3a95eaf596dcd4b7a5859edf7d4fd9",
+    "sha256_post": "acf5500299ef954a0cf5a210d97108294a3a95eaf596dcd4b7a5859edf7d4fd9",
+    "unchanged": true
+   },
+   "old_coverage_gs_JEC": {
+    "path": "results/head_coverage_510/eval/gs_JEC256.json",
+    "sha256_pre": "061c10dd84ff569c58250095edcadcec68ede3b11ddccd6b5d2aed5b6c851b2e",
+    "sha256_post": "061c10dd84ff569c58250095edcadcec68ede3b11ddccd6b5d2aed5b6c851b2e",
+    "unchanged": true
+   },
+   "old_coverage_nerf_J": {
+    "path": "results/head_coverage_510/eval/nerf_J256.json",
+    "sha256_pre": "4d07da14bec23b41a86c80bdab1ee37b855212592330d42d65a04f94217e3c42",
+    "sha256_post": "4d07da14bec23b41a86c80bdab1ee37b855212592330d42d65a04f94217e3c42",
+    "unchanged": true
+   },
+   "old_coverage_nerf_JE": {
+    "path": "results/head_coverage_510/eval/nerf_JE256.json",
+    "sha256_pre": "b6016a6758d0659d0dc77f2a42b59aebad8c0acffdbd0efa72aca66b1ea3849a",
+    "sha256_post": "b6016a6758d0659d0dc77f2a42b59aebad8c0acffdbd0efa72aca66b1ea3849a",
+    "unchanged": true
+   },
+   "old_coverage_nerf_JC": {
+    "path": "results/head_coverage_510/eval/nerf_JC256.json",
+    "sha256_pre": "3c22318bec27ebe859024d56d0d0f4920c23133e7f87b7d39f553e6d58f6db55",
+    "sha256_post": "3c22318bec27ebe859024d56d0d0f4920c23133e7f87b7d39f553e6d58f6db55",
+    "unchanged": true
+   },
+   "old_coverage_nerf_JEC": {
+    "path": "results/head_coverage_510/eval/nerf_JEC256.json",
+    "sha256_pre": "bd999bc7cab2727864f5e44beaf15d99da392eef3b3c3001b6d1a492ee84d47b",
+    "sha256_post": "bd999bc7cab2727864f5e44beaf15d99da392eef3b3c3001b6d1a492ee84d47b",
+    "unchanged": true
+   },
+   "old_direction_gs_A": {
+    "path": "results/head_direction_59/eval/gs_A256.json",
+    "sha256_pre": "f81265abeebdb882b0beae1a544d0f64887d9dd434020f921e409fb2c837a3b6",
+    "sha256_post": "f81265abeebdb882b0beae1a544d0f64887d9dd434020f921e409fb2c837a3b6",
+    "unchanged": true
+   },
+   "old_direction_gs_S": {
+    "path": "results/head_direction_59/eval/gs_S256.json",
+    "sha256_pre": "85c77c2555779e8d50f48f47b955254eb8190ca6083e2d2ce6f33d1323eaa42d",
+    "sha256_post": "85c77c2555779e8d50f48f47b955254eb8190ca6083e2d2ce6f33d1323eaa42d",
+    "unchanged": true
+   },
+   "old_direction_gs_N": {
+    "path": "results/head_direction_59/eval/gs_N256.json",
+    "sha256_pre": "0522980c32c745155751aa04169b1044880849894b9777ebd792f5c77781eb0e",
+    "sha256_post": "0522980c32c745155751aa04169b1044880849894b9777ebd792f5c77781eb0e",
+    "unchanged": true
+   },
+   "old_direction_nerf_A": {
+    "path": "results/head_direction_59/eval/nerf_A256.json",
+    "sha256_pre": "2553eb76825170a8ebd65235f64553cc0a3ef2df65bbe9dfc0c79e3ae2242f31",
+    "sha256_post": "2553eb76825170a8ebd65235f64553cc0a3ef2df65bbe9dfc0c79e3ae2242f31",
+    "unchanged": true
+   },
+   "old_direction_nerf_S": {
+    "path": "results/head_direction_59/eval/nerf_S256.json",
+    "sha256_pre": "c9a3139a748283e3fb9b4c194b25e73bfedba068aedc17f12a212a4717bb540d",
+    "sha256_post": "c9a3139a748283e3fb9b4c194b25e73bfedba068aedc17f12a212a4717bb540d",
+    "unchanged": true
+   },
+   "old_direction_nerf_N": {
+    "path": "results/head_direction_59/eval/nerf_N256.json",
+    "sha256_pre": "0254e92aa04dd90dbb5880106c5c0b312961747def006c4474c5f39d20710248",
+    "sha256_post": "0254e92aa04dd90dbb5880106c5c0b312961747def006c4474c5f39d20710248",
+    "unchanged": true
+   }
+  }
+ },
+ "eval": {
+  "n_files": 24,
+  "problems": [],
+  "records": {
+   "gs_A256.json": {
+    "path": "results/head_partition_511/eval/gs_A256.json",
+    "sha256": "f81265abeebdb882b0beae1a544d0f64887d9dd434020f921e409fb2c837a3b6",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "gs"
+   },
+   "gs_S256.json": {
+    "path": "results/head_partition_511/eval/gs_S256.json",
+    "sha256": "85c77c2555779e8d50f48f47b955254eb8190ca6083e2d2ce6f33d1323eaa42d",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "dirS"
+   },
+   "gs_N256.json": {
+    "path": "results/head_partition_511/eval/gs_N256.json",
+    "sha256": "0522980c32c745155751aa04169b1044880849894b9777ebd792f5c77781eb0e",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "full"
+   },
+   "gs_J256.json": {
+    "path": "results/head_partition_511/eval/gs_J256.json",
+    "sha256": "2f6457b0e0fcb47f355b0a088a75eb178d696fa5253c842cbf3c28b2df3a1efd",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "dirJ"
+   },
+   "gs_JB256.json": {
+    "path": "results/head_partition_511/eval/gs_JB256.json",
+    "sha256": "6b0178359c0c62aa62cb34bb8f4006ae8da3c5bc9b90d9c5e01937fc71c6d0b8",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 128,
+    "mix": "JB"
+   },
+   "gs_JR256.json": {
+    "path": "results/head_partition_511/eval/gs_JR256.json",
+    "sha256": "e4aee533208e509d1eb08fda83e6e054737267852e35007db3544c9876b5f40d",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 128,
+    "mix": "JR"
+   },
+   "gs_JE256.json": {
+    "path": "results/head_partition_511/eval/gs_JE256.json",
+    "sha256": "f160846542e4af5ff935a28d288490bc716c41627bf8ecd9c2f6d51b46ef1043",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "JE"
+   },
+   "gs_JC256.json": {
+    "path": "results/head_partition_511/eval/gs_JC256.json",
+    "sha256": "acf5500299ef954a0cf5a210d97108294a3a95eaf596dcd4b7a5859edf7d4fd9",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "JC"
+   },
+   "gs_JBC256.json": {
+    "path": "results/head_partition_511/eval/gs_JBC256.json",
+    "sha256": "0f67c5c349030645181203a1e209a1cdba8951662ff1aab31f50713e8ef15de5",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 128,
+    "mix": "JBC"
+   },
+   "gs_JRC256.json": {
+    "path": "results/head_partition_511/eval/gs_JRC256.json",
+    "sha256": "0065362f6554ad9f04e4a53224da7f0b164e2be821bd34cf2edc385187b1767b",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 0,
+    "mix": "JRC"
+   },
+   "gs_JEC256.json": {
+    "path": "results/head_partition_511/eval/gs_JEC256.json",
+    "sha256": "061c10dd84ff569c58250095edcadcec68ede3b11ddccd6b5d2aed5b6c851b2e",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "JEC"
+   },
+   "gs_JClear256.json": {
+    "path": "results/head_partition_511/eval/gs_JClear256.json",
+    "sha256": "6166a627bc5f3c3327ac37c00e1ae1000aaf18f774a572ce1def5a70da5a538d",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 0,
+    "mix": "JClear"
+   },
+   "nerf_A256.json": {
+    "path": "results/head_partition_511/eval/nerf_A256.json",
+    "sha256": "2553eb76825170a8ebd65235f64553cc0a3ef2df65bbe9dfc0c79e3ae2242f31",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "gs"
+   },
+   "nerf_S256.json": {
+    "path": "results/head_partition_511/eval/nerf_S256.json",
+    "sha256": "c9a3139a748283e3fb9b4c194b25e73bfedba068aedc17f12a212a4717bb540d",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "dirS"
+   },
+   "nerf_N256.json": {
+    "path": "results/head_partition_511/eval/nerf_N256.json",
+    "sha256": "0254e92aa04dd90dbb5880106c5c0b312961747def006c4474c5f39d20710248",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "full"
+   },
+   "nerf_J256.json": {
+    "path": "results/head_partition_511/eval/nerf_J256.json",
+    "sha256": "4d07da14bec23b41a86c80bdab1ee37b855212592330d42d65a04f94217e3c42",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "dirJ"
+   },
+   "nerf_JB256.json": {
+    "path": "results/head_partition_511/eval/nerf_JB256.json",
+    "sha256": "fcb5c7a91759502688c54368ab561d76e2dac7cfe8a9001ce9b6df4ef831c6c3",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 128,
+    "mix": "JB"
+   },
+   "nerf_JR256.json": {
+    "path": "results/head_partition_511/eval/nerf_JR256.json",
+    "sha256": "cb76f4a4eb8f5292394f5423dbb9acfad046e29951ec7cb97a1227d41e269739",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 128,
+    "mix": "JR"
+   },
+   "nerf_JE256.json": {
+    "path": "results/head_partition_511/eval/nerf_JE256.json",
+    "sha256": "b6016a6758d0659d0dc77f2a42b59aebad8c0acffdbd0efa72aca66b1ea3849a",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "JE"
+   },
+   "nerf_JC256.json": {
+    "path": "results/head_partition_511/eval/nerf_JC256.json",
+    "sha256": "3c22318bec27ebe859024d56d0d0f4920c23133e7f87b7d39f553e6d58f6db55",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "JC"
+   },
+   "nerf_JBC256.json": {
+    "path": "results/head_partition_511/eval/nerf_JBC256.json",
+    "sha256": "7fb81284f93066ebf55215fa4ec6cc748ff42b3daa7628dbdd85ecccdcded6f5",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 128,
+    "mix": "JBC"
+   },
+   "nerf_JRC256.json": {
+    "path": "results/head_partition_511/eval/nerf_JRC256.json",
+    "sha256": "819e88d425adcd4f9ac0822ef8e65d79b758da7cf9e15de64ef8e8a21ce21278",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 0,
+    "mix": "JRC"
+   },
+   "nerf_JEC256.json": {
+    "path": "results/head_partition_511/eval/nerf_JEC256.json",
+    "sha256": "bd999bc7cab2727864f5e44beaf15d99da392eef3b3c3001b6d1a492ee84d47b",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": true,
+    "nerf_queries_total": 0,
+    "mix": "JEC"
+   },
+   "nerf_JClear256.json": {
+    "path": "results/head_partition_511/eval/nerf_JClear256.json",
+    "sha256": "3045c490d36184116437b22a95598aec597dade47044dff6cb7fcb3f52a147d7",
+    "n_frames": 16,
+    "frames_internal_only": true,
+    "protocol_ok": true,
+    "seeds_ok": true,
+    "reused_old": false,
+    "nerf_queries_total": 0,
+    "mix": "JClear"
+   }
+  }
+ },
+ "checks": {
+  "audit511.json": {
+   "exists": true,
+   "sha256": "b269cffabd69a4cab15ca9c8a8ec01d02934ad97998ae4d76c29ac785442f00b"
+  },
+  "plan511.json": {
+   "exists": true,
+   "sha256": "b2c9490980c1b03d0c2761a723537ec7d0b6afc746e74fcf7ebb0ea6841f9b40"
+  },
+  "scores511.json": {
+   "exists": true,
+   "sha256": "0b6ef7fbb038f476b4597768cf6ad43c613945e92f723afa4c924fb0803c0970"
+  },
+  "reuse511.json": {
+   "exists": true,
+   "sha256": "091cf9a08c70b6bc9d24c1ca9a1366ab902754a35624dea98efcea7c8a42ee99"
+  },
+  "closure511_gs.json": {
+   "exists": true,
+   "sha256": "5af16b94ddf1b3d30970f515a49a08d0b26532e2cda38b6e64636174fff3e235"
+  },
+  "closure511_nerf.json": {
+   "exists": true,
+   "sha256": "dbcb3a9280c0fe72be1f3b94c0ba186dbeff1ebd0da25e6beeb9545a851b2202"
+  },
+  "reject511.json": {
+   "exists": true,
+   "sha256": "028be19b4a7ee1ae3bd7f1a2cdb7db665c3fa07fbb9890725786234f21ef54cb"
+  },
+  "validation511.json": {
+   "exists": true,
+   "sha256": "32d34f4c8589f01f8070c6e8dc15684c07d7701d021f8606b2114f7377aabe99"
+  },
+  "jclear_validation.json": {
+   "exists": true,
+   "sha256": "03f65e5f369039578bdf677cf433ab47862e6a1186538cc0232fef7f6bcab526"
+  },
+  "jclear_calib.json": {
+   "exists": true,
+   "sha256": "d9eeabc7006f929a09890225fc8cea6ab9a35c4cf518e717159ddb77c51fbbd8"
+  },
+  "analysis511.json": {
+   "exists": true,
+   "sha256": "4f2a2169fac28a71a8cb4b27acb86d0c82a3fe46bab18dd30f1964563437cd13"
+  },
+  "decisions511.json": {
+   "exists": true,
+   "sha256": "95aa62ef97f42d02af2eb60e06805b6257cb590e6e6a9febc097c10d0d19e767"
+  },
+  "report511.txt": {
+   "exists": true,
+   "sha256": "69a069fc61275a4399d68445fbe33ee2a6fdf0652440b638ab3d6c708d8e75a0"
+  }
+ },
+ "code": {
+  "experiments/head_analyze511.py": {
+   "sha256": "3aa3eef3acd31f4e085a5240561bac8f86554206bc5dc4e30df984baf185da05",
+   "bytes": 32989
+  },
+  "experiments/head_jclear511.py": {
+   "sha256": "3f0cd10b8ca031303939837d84a9795107888ed8a97aa4a208e1244da5d6b52a",
+   "bytes": 5615
+  },
+  "experiments/head_jclear_categories511.py": {
+   "sha256": "a3f6765d3b9489f6a3cb162fef07902c02d5f95de7666f915a97fb2f0f3796dd",
+   "bytes": 6886
+  },
+  "experiments/head_jclear_split511.py": {
+   "sha256": "09f11cf86739b6018b2e7f762402ba9fd58a3392978a7ef56f00cceb395149e7",
+   "bytes": 10175
+  },
+  "experiments/head_jclear_validate511.py": {
+   "sha256": "474bf78450cd9e1756179b6bd3c2d746f67400ae3647e6c0c08ccc3c04197924",
+   "bytes": 19439
+  },
+  "experiments/head_mix511.py": {
+   "sha256": "fae3de4959bd6a95781a000b22e9d799d7f40b5be0b6ca3d812afd07ccb6b816",
+   "bytes": 93552
+  },
+  "experiments/head_plan511.py": {
+   "sha256": "58534fbc0a224908430043385bb2de03e4a1de5ef7cb1d0571e3230eabaa8149",
+   "bytes": 11952
+  },
+  "experiments/head_plot511.py": {
+   "sha256": "93a54d2183e45cebaea589b18f9d66a76cf2f31de2ecfab26cc4678fbb436a52",
+   "bytes": 2667
+  },
+  "experiments/head_r_other_compare511.py": {
+   "sha256": "d8a06c4dba57048aa115d38b9ae6ca31a92cf50d7efbb6211ad55739641d114b",
+   "bytes": 4797
+  },
+  "experiments/head_r_other_iso511.py": {
+   "sha256": "add05af9bbb75212dd78456a854685ca9c584ab775e430362da73b258fc5d3a6",
+   "bytes": 1778
+  },
+  "experiments/head_reject511.py": {
+   "sha256": "9b84f660940861e88df05bfd52120867e8275f489c544799c2aafdb68612a8ce",
+   "bytes": 1496
+  },
+  "experiments/head_render511.py": {
+   "sha256": "a8912b2b9ce20b5546abc6fd754319b31950a07e61a62b9a2ce3d691290653e1",
+   "bytes": 33797
+  },
+  "experiments/head_report511.py": {
+   "sha256": "0b8e32599aaa278c95b9675761db629a0dcae9dbf059b9def24f843c554c1cd2",
+   "bytes": 6060
+  },
+  "experiments/head_reuse511.py": {
+   "sha256": "80fd6eec38056bf8cf1ac956f6faadace1d55a129981ce10d6056e4c2d9d07dd",
+   "bytes": 10525
+  },
+  "experiments/head_validate511.py": {
+   "sha256": "e01ee44bc0e26c54426a977f660df050b06ec9e0baaaa73462d00e0c5cadaf9d",
+   "bytes": 8217
+  },
+  "experiments/head_verify511.py": {
+   "sha256": "9d2bf1e6ade8836ec0346c4f55c21784452e69a1cd4d0076379f769abb4e2800",
+   "bytes": 27738
+  },
+  "Head_5_11/RUN_5_11.md": {
+   "sha256": "02e576b7a00fce5f78733d251b1a571941273eba9d7274f576bf1e35d8224299",
+   "bytes": 16640
+  },
+  "Head_5_11/audit511.py": {
+   "sha256": "753be9a414e2ec9934cb03b10d87e34cac7d6e649c7d23805c3091c1792b9f7d",
+   "bytes": 8987
+  },
+  "Head_5_11/clear511.py": {
+   "sha256": "b9d20ecf699cc42b94682e3838bf64df720eb4b5698ef2a728bd7fcd6851c57c",
+   "bytes": 3924
+  },
+  "Head_5_11/reference511.json": {
+   "sha256": "8450c40dc21633c42e41f8f17ed3a4766d5afe56ef9ff6d22de6f9e7d2457ad6",
+   "bytes": 815486
+  },
+  "Head_5_11/score511.py": {
+   "sha256": "49b970a21a13848a96cdcad329765910dbb2a5b00040a03e681c62d96214cf8c",
+   "bytes": 4359
+  },
+  "Head_5_11/split511.py": {
+   "sha256": "65c8f7279c1cb56a7b4dad0f7a5b9aff1e56fe756140683a66c033819ad674c4",
+   "bytes": 4371
+  },
+  "Head_5_11/test511.py": {
+   "sha256": "06f4c06ed082d860034875c3c7d57ce08fb820c77bb1b131839dae32ba695b5a",
+   "bytes": 3658
+  },
+  "Head_5_11/test_archive511.py": {
+   "sha256": "a8711bb23452108d088f9749185fc68d313fd6176c6ea2099ed8833acdc64742",
+   "bytes": 3099
+  }
+ },
+ "test_commands": [
+  {
+   "cmd": "python Head_5_11/test511.py",
+   "result": "10 tests OK"
+  },
+  {
+   "cmd": "python Head_5_11/test_archive511.py .",
+   "result": "3 tests OK"
+  },
+  {
+   "cmd": "python Head_5_11/audit511.py --repo . --reference Head_5_11/reference511.json --out results/head_partition_511/audit511.json",
+   "result": "OK 832 records, 25 host contrasts"
+  },
+  {
+   "cmd": "python experiments/head_jclear_validate511.py --mode validate",
+   "result": "pass True"
+  },
+  {
+   "cmd": "python experiments/head_jclear_validate511.py --mode calib",
+   "result": "all_ok True"
+  },
+  {
+   "cmd": "python Head_5_11/score511.py --eval-dir results/head_partition_511/eval --out results/head_partition_511/scores511.json",
+   "result": "written"
+  },
+  {
+   "cmd": "python experiments/head_analyze511.py",
+   "result": "written"
+  },
+  {
+   "cmd": "python experiments/head_report511.py",
+   "result": "written"
+  }
+ ],
+ "sealed_views": {
+  "sealed_views": 20,
+  "accessed": false,
+  "eval_frames": [
+   "0004",
+   "0016",
+   "0028",
+   "0041",
+   "0054",
+   "0066",
+   "0078",
+   "0091",
+   "0104",
+   "0116",
+   "0128",
+   "0141",
+   "0154",
+   "0166",
+   "0178",
+   "0191"
+  ],
+  "probe_frames": [
+   "0004",
+   "0104",
+   "0128",
+   "0166",
+   "0041",
+   "0054",
+   "0116",
+   "0078"
+  ],
+  "calib_frames_used_for_integral_only": [
+   "0002",
+   "0008",
+   "0014",
+   "0021",
+   "0027",
+   "0034",
+   "0040",
+   "0046",
+   "0052",
+   "0058",
+   "0064",
+   "0071",
+   "0077",
+   "0084",
+   "0090",
+   "0096",
+   "0102",
+   "0108",
+   "0114",
+   "0121",
+   "0127",
+   "0134",
+   "0140",
+   "0146",
+   "0152",
+   "0158",
+   "0164",
+   "0171",
+   "0177",
+   "0184",
+   "0190",
+   "0196"
+  ],
+  "assert_no_other_frames": true
+ },
+ "decisions_summary": {
+  "rule1_leader": "R",
+  "rule1_warnings": [],
+  "JClear_vs_J_pass_both": false,
+  "JClear_candidate_pass_both": false,
+  "camera_robust_both": true,
+  "object_common_gain": false,
+  "next_route": "shared_GS_representation_background_and_object_illumination"
+ },
+ "final_all_ok": true
+}

@@ -16734,3 +16734,163 @@ Q/A 热启动 1.007×（GS）/1.029×（NeRF）≤1.25，N/Q 热启动 38.96×/3
 * 归档 `results/head_coverage_510/`：`plan510.json`、`audit510.json`、`q_fit510.json`、`fit/q510_coeff_lock_candidate.json`、`lights510.lock.json`、`checks/kernel_checks510_{gs,nerf}.json`、`closure510_{gs,nerf}.json`、`reject510.json`、`reuse510.json`、`crossround510.json`、`validation510.json`、`core_verify510.json`、`score_verify510.json`、`analysis510.json`、`decisions510.json`、`report510.txt`、`manifest510.json`、`fig_psnr510.png`、`fig_decomposition510.png`、`fig_Q510.png`、`eval/{gs,nerf}_{tag}256.json`（26 个正式记录；A/O/N/D/S/J 为字节复制并重放核对的旧记录），以及 `rerun_commands.md`、`SUMMARY.md`。原始大 npz/日志不提交，存本地并由 JSON 中 SHA 记录。
 * 复跑命令全表见 `rerun_commands.md`（含锁定、拟合、基线、探针、正式评分、无缓存验证、分析、图、报告、manifest 与 `check510.cjs`）。`node Head_5_10/check510.cjs core ...` 与 `score ...` 均 exit 0；`head_manifest510_finalize.py` 检查 26 个正式评分 JSON 的协议/帧/种子、14 个锁定哈希与 75 项输入哈希均通过（`manifest510.json` 中 `final_all_ok=true`、正式 eval 问题列表为空）。
 * **边界与限制：** ① 两宿主 E_J 符号相反是条件效果，不能解释为同一物理机制；② 20 个封存测试视角未使用，结论限于 16 内部帧与 32 校准帧；③ 少量 float32/float64 坐标边界差已在 §4 明示；④ 内部迁移 0°/270° 组 Q/S >3%，积分匹配只在已见校准集严格成立；⑤ 无缓存验证覆盖 4 帧×6 混合模式×2 宿主，其他帧由指纹/闭合探针覆盖；⑥ Q 的 LPIPS 均值与 180° 组均未改善，规则 3 未全过，故不推荐 Q 或方向 VJP。
+
+## §5.10 独立勘误（§5.11 外部审计，2026-12-17；仅追加，不修改历史结果）
+
+`Head_5_11/audit511.py`（只读历史归档的 26 份 eval、832 条正式评分、25 个 H 对比的逐帧/双种子/四组/bootstrap 复算）与 `reference511.json` 逐项比对通过（`results/head_partition_511/audit511.json`，exit 0）。以下为 §5.10 报告与归档的独立勘误：
+
+1. **57.47% 的统计总体混杂。** 该数来自 `head_verify510.py` 探针 8 帧×seed 1×64 spp 单批全部椭圆外活跃样本的 `Σ|Y(T⊙(N−J))|`，`head_analyze510.py` 将全部 `out_*` 的 near-hit 与 shell-only 子类合并，**分母同时包含椭圆外物体 E 与相机 C（及两宿主全部外区查询）**。它不是 E 专属归因、不是光源功率占比、也不是前景误差占比，不能单独作为“物体侧”或“差异总量”份额。按宿主分别合并总量后 near-hit 份额为 GS **57.518%**、NeRF **57.428%**（两宿主均值 57.473%）；逐帧等权则 GS **25.689%**、NeRF **25.372%**（逐帧份额受少数帧极值影响很大）。旧探针共 8 帧、64 spp、seed 1；正式 16 帧×256 spp 路径统计以 §5.11 新原生分类为准，旧数仅作审计参考。
+2. **0116 单帧贡献与留一敏感性。** 0116 在 8 帧近灯差异分子中占 GS **81.449%**、NeRF **81.327%**（不是全部外区差异，也不是全部宿主差）。留出 0116 后 pooled near 份额降为 GS **24.315%**、NeRF **24.364%**；该帧对份额统计主导，但未删除任何帧，正式结果保留全帧并报告留一敏感性。
+3. **椭圆外有效近灯命中 keep=false 比例与同时命中壳层行数。** 旧探针外区有效近灯行 GS **1,960,393**、NeRF **1,928,597**；`keep_false_near_rows` 分别等于这些数（即 100% 有效近灯行 keep=false）。其中同时命中 shell 的行 GS **80,061**、NeRF **85,175**（与 57.47% 中的近灯行有重叠，不能当作互斥子类相加）。冻结 `shell_query_kernel.cu` 的 top-2 选择在 keep=false 时仍让近灯候选参与选择并占据槽位，只把局部且 `!keep` 的发光权重置零，同时仍沿 `beta *= (1−alpha)` 衰减；因此 keep=false 不等于“近灯未占用槽位/未衰减后壳层”，§5.11 必须直接检验同时取消占位与衰减。
+4. **顺序翻转检查公式勘误。** `head_analyze510.py` 约第 764 行原式为 `(H(E0)*H(C1)<0) or (H(E1)*H(C0)<0)`，比较的是不同因子；正确检查应是同一因子两种顺序：`H(E0)*H(E1)<0` 或 `H(C0)*H(C1)<0`。按正确公式复核，M 系与 J 系两宿主均为 **无翻转**（E0/E1、C0/C1 的 H 均值全部正）；历史规则 1 的 `outside_object_dominant` 判定不变。新分析脚本使用同因子比较并单独记录。
+5. **锁定时间原字段。** 历史报告曾把两个不同 UTC 时间写法当作等价；`results/head_coverage_510/lights510.lock.json` 中实际字段为 `written_utc = 2026-12-15T03:23:13Z`（对应 +08:00 为 `2026-12-15T11:23:13+08:00`）。历史锁 JSON 与旧记录不改；§5.11 新锁同时写 UTC 与 +08:00。
+6. **复核确认的 §5.10 关键量（实测/统计诊断，保持原结论）。** 官方 E_J：GS **−1.533244 dB**、NeRF **+1.611975 dB**，H(E_J)=**+3.145219 dB**，16/16 帧为正；0128 的 E_J 分别约 **−8.4713 / −0.6217 dB**（敏感帧，未删除）。仅对外区相机替换的 JC−J 为 GS **+0.722041 dB** / NeRF **+1.281690 dB**，平均 LPIPS **−0.002430 / −0.002406**（质量改善线索，但需在 §5.11 按路径单独复核）；相机项是两宿主共享诊断，不得与物体侧 B/R 归因混同。
+
+## §5.11 原生路径分区、纯 GS JClear 与远场 shell 判定（2026-12-18；基线 1fe115f）
+
+本轮按 `Head_5_11/RUN_5_11.md` 完成执行包验证、§5.10 独立复算与勘误、独立原生渲染入口、四个新混合模式与纯 GS JClear、两宿主 16 内部帧 × 双种子 × 256 spp 正式评分（新增 320 张正式图：JB/JR/JBC/JRC 各 64 张 + JClear 64 张），并完成路径统计、线性 SSE、L20/区域、无缓存验证、闭合/拒绝探针、JClear 校验与预注册规则判定。`plan511.json` 在正式评分前锁定（`2026-12-17T11:17:42Z` / `2026-12-17T19:17:42+08:00`），本轮未改动历史正式结果、未改光源/checkpoint/系数，未重训物体，未做方向 VJP，未增加 SH，未读取 20 个封存视角，未用 NeRF 输出监督纯 GS，未按内部评分调参。历史 `docs/RESULTS.md` 仅追加，不覆盖。
+
+### 0 执行包验证、旧记录复用与问题修复
+
+- 执行包 CPU 测试：`Head_5_11/test511.py` 10 tests OK；`Head_5_11/test_archive511.py .` 3 tests OK；`Head_5_11/audit511.py --repo . --reference Head_5_11/reference511.json --out results/head_partition_511/audit511.json` OK（832 records / 25 host contrasts），独立复算 §5.10 见上一节“§5.10 独立勘误”，重点确认：旧 57.47% 混合了相机与物体查询（GS 57.518% / NeRF 57.428% pooled all outside）、0116 占其中约 81%（GS 81.449% / NeRF 81.327%）、旧探针椭圆外有效近灯 keep=false 为 100%（GS 1,960,393/1,960,393、NeRF 1,928,597/1,928,597）、顺序翻转检查应按同一因子比较（修正公式下 M/J 两宿主均无翻转）。历史结论不变仅追加勘误。
+- `reuse511.json` all_ok=true：旧 A/S/N/J/JE/JC/JEC 的协议与哈希通过；J/JE/JC/JEC 用新入口 `head_render511.py` 对 0004/0104/0116/0128 seed 1 两宿主新鲜重放，raw/den full/fg 相对 L1 最大约 8.2e−11，PSNR 差 ≤1.14e−5 dB、LPIPS 差 ≤1.65e−6；通过后按字节复制旧正式 JSON/npz 到 `results/head_partition_511/eval/`（28 个文件），未改写历史目录。
+- 锁定后验证/分析辅助修复（正式数据仍由锁定入口产生，锁定 plan 输入脚本文件均未改动）：`head_validate511.py` 连续两次 `setup_host` 触发 `InputDataset.exclude_batch_keys_from_device` 共享列表被第一次移除的问题，用包装脚本在每次之前恢复 `["image","mask"]` 后重跑（`validation511.json` all_ok=true）；`head_verify511.py` 的 rejection `run_case` 在 `set_tag` 默认参数处把注入的 `reject` 覆盖为 None，原 `reject511.json` 注入未触发，新增 `head_reject511.py` 保留 pending reject 后在 gs 0004 重跑（`reject511.json` all_raised=true），未覆盖完整 8 帧 `closure511_gs.json`；`head_jclear_categories511.py` 初版随机搜索未命中 shell_near/empty，改为校验函数同类的 in-bound aimed + out-of-bound fallback aimed/random 目标采样后 pass=true；`head_analyze511.py` 的 rule 4 L20 查表写成 `regl20["hosts"][h]` 而非 `["l20"]`，且 rule 1 `shell_attribution_allowed` 未纳入 R_other 原生隔离结果，新增 `head_analyze511_fix.py` 在内存中替换后重跑，得到 `analysis511.json` / `decisions511.json` / `report511.txt`。所有差异在 `manifest511.json` 代码哈希中记录。
+- JClear 隔离 CUDA 扩展：由 `clear511.py` 从基线 `shell_query_kernel.cu`（源 SHA `f805f477…`）生成，唯一 kernel 改动为 `for (int j = 0; keep && j < n_near; ++j)`（near 候选在 top-2 选择前退出），并修复 `_fix_fallback` dtype 与 fallback 只重选 shell；生成的源 SHA `6ed9739b…`、pyd SHA `7219b9c7…`，只在单个纯 GS 进程中以 `clear511.jclear` 上下文安装/恢复，未覆盖默认扩展。`jclear_validation.json` pass=true：40,000 随机/边界射线；keep=true 16,024 行 bitwise 相同（ids/valid/maxabs=0）；keep=false 23,976 行对独立 shell-only brute top-2 参考 ids/valid 完全一致、输出相对 L1 4.16e−16、maxabs 1.95e−14；无有效近灯 3,008 行 bitwise；914 行 fallback keep=false 校验通过；roundtrip J→JClear→J bitwise、重复调用 bitwise、嵌套/错误 key 被拒绝、模块恢复 true。`jclear_calib.json` all_ok=true：32 个校准帧 ×256 origins 固定近灯积分主检查 seed 5901 相对误差 1.82e−16 ≤1e−5，独立 seed 5902 相对误差 2.99e−3 ≤1%，keep=false 0 行，校准中 keep=true 全保持。`jclear_categories.json` pass=true：并列 120 行 shell_near / empty / two_near / near_shell / shell_only / near_only，fallback keepfalse 240，keep=true 200（非空）；ids/valid 与 brute ref 相同，输出相对 L1 3.58e−16，keep=true bitwise。
+
+### 1 原生入口、路径分区与严格验证
+
+- 新增 `experiments/head_mix511.py` + `head_render511.py`：在压缩后的 active 行上保留 §5.10 的 `inside=XL.inside(P_old,D_old,el)` 与 `obj=valid_ray>0.5`；E=~inside & obj，C=~inside & ~obj；`B=E & near_hit & ~keep`，R=E\B（R_shell 纯 shell 有有效命中的标签按 `split511.classify`，R_other 含无有效命中/近灯 keep=true 等剩余），C 分为 C_blocked/C_shell/C_other。行级 top-2/keep/fb 来自冻结 J 的真实核调用，实际 J 输入 o/d 做 SHA16 与 P/D 对齐核验（inside_mismatch、keep_geom_mismatch 均记录，异常即抛错）。
+- 形式标签：A256/S256/N256/J256/JE256/JC256/JEC256（复验复用）、JB256/JR256/JBC256/JRC256（新增，各 16×2×2=64 张）与 JClear256（新增纯 GS 独立进程，64 张）；合计每个宿主 12 个正式标签，共 24 份正式 JSON/npz。JClear 进程不挂 NeRF，`nerf_queries=0`；每次 `render_aggregate` 显式用 `clear511.jclear` 并核对 `dir_calls_delta>0`、`module_restored=true`，否则抛错。
+- 严格验证：`closure511_{gs,nerf}.json` 全部 8 探针帧×10 模式通过：raw 恒等式 J+JE=JB+JR、JC+JEC=JBC+JRC 相对 L1 最大 2.52e−8（fg），同路径残差 JBC−JB==JC−J 等最大 4.30e−9，film 重建 raw（box 权重+每像素沉积数）最大相对 L1 1.27e−7（fg）/1.07e−7（full），route maxabs=0，labels/T 相等，strategy_mismatch=0；actual J 之外区 near keepfalse 行 GS 1,960,393、NeRF 1,928,596（旧参考 1,928,597 差 1 行：旧 verify510 `inside2` 重迁移 P 与 `inside` 相差 1.99e−8 导致 frame 0104 边界 1 行；GS 完全一致）；B_overlap_shell（B 中 near→shell）GS 27,650、NeRF 32,523（8 帧 64spp 探针；正式 16x2 见下）。
+- 无缓存验证 `validation511.json` all_ok=true：对 JB/JR/JBC/JRC 4 帧×seed1×两宿主做 `--nocache` 重放，正式缓存结果与无缓存 raw full/fg 相对 L1 2.36e−11–4.56e−11、den 全部 0，PSNR/LPIPS 差 0，source_rows/partition511/指纹逐项相等，无缓存 native_query_rows 恰等于选中 N 行总数，cache hits=0。
+- 拒绝注入 `reject511.json` all_raised=true：shuffled_idx（compressed active index desync）、wrong_direction_key、B_R_overlap（ledger sum/overlap）、lost_rows（selection consistency）、tampered_keep（kernel geometry）、wrong_camera（N cache fingerprint mismatch）均抛错；正常 setup 与 uncached recompute 不抛错（uncached_recompute_ok=true）。
+
+### 2 物体侧 B/R 的真实传输差异（问题 1）
+
+正式 16 帧×2 种子×256 spp 的逐批 `Δ=T_pre⊙(N−J)` 路径统计（所有 256 spp 批次按实际 box 权重/每像素沉积数累计；`Y=[0.2126,0.7152,0.0722]`；|Y(Δ)| 与 Y(|Δ|) 分开）：
+
+| 宿主 | 路径 | 行数 n | Σ\|Y(Δ)\| 等帧均值/总量 | 沉积后像素 Σ\|Y\| 等帧均值 | 路径占 E 份额（等帧） | 路径占 E 份额（pooled） | 沉积后像素份额（等帧 / pooled） |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GS | B | 30,692,470 | 52079.7 (Σ 833,275) | 202.97 | **12.27%** | **22.70%** | **20.35% / 38.77%** |
+| GS | R (R_shell 210,159,487 + R_other 7) | 210,159,494 | 177326.2 (Σ 2,837,219) | 320.55 | **87.73%** | **77.30%** | **79.65% / 61.23%** |
+| GS | C (C_blocked 2,511,377 + C_shell 1,729,095,094 + C_other 0) | 1,731,606,471 | Σ 124,913,807 | — | C/EU abs 87.63% | — | C_blocked/C 23.00% |
+| NeRF | B | 30,194,211 | 46427.2 (Σ 742,835) | 180.91 | **10.64%** | **18.89%** | **18.29% / 34.38%** |
+| NeRF | R (R_shell 209,535,461 + R_other 7) | 209,535,468 | 199345.4 (Σ 3,189,526) | 345.26 | **89.36%** | **81.11%** | **81.71% / 65.62%** |
+| NeRF | C (C_blocked 2,516,327 + C_shell 1,731,063,162 + C_other 0) | 1,733,579,489 | Σ 125,117,989 | — | C/EU abs 87.13% | — | C_blocked/C 23.06% |
+
+注：上表 C 行数按 `partition` 标注；以 E=B+R 为分母的等帧绝对份额为 GS B **12.27%**/R **87.73%**（NeRF B **10.64%**/R **89.36%**）；pooled 为按帧总量加权 GS B **22.70%**/R **77.30%**（NeRF B **18.89%**/R **81.11%**）；Y(|Δ|) 份额等帧 GS 12.20%/87.80%、NeRF 10.58%/89.42%，几乎相同。带符号净输运（pooled，Σ T_pre (N−J) 的 Y，单位为图像线性光量）：GS B **+1,662,133**、R **−2,113,863**（净 E −451,730）；NeRF B **+1,481,244**、R **−2,618,157**（净 E −1,136,913），正负项大量抵消，故绝对传输量是路径差异的可靠主量。逐帧等权中位/逐帧留一等完整分位数见 `analysis511.json` 的 `paths` / `shares`（共享 bootstrap seed 511，10,000 重采样；区间仅对这些内部帧成立）。
+
+物体侧路径分组显示：B 与 R 的 B/E 等帧份额在 16 帧变化很大（GS B/E 0.02%–44.07%，R/E 55.93%–99.98%；NeRF 类似），逐帧留一不改变 pooled B/E 主导比例；B 及 R 的明细子类见 §6。
+
+### 3 3.145 dB 宿主差的路径分解与规则 1（问题 2、7）
+
+正式 16 帧×双种子×两宿主（H = NeRF−GS）的官方 PSNR 效应（单位 dB；CI 为共享 seed-511 bootstrap 95% 区间）：
+
+| 路径/对比 | 均值 | 95% CI | 双种子 | 四组 (G0..G3) |
+|---|---:|---|---:|---|
+| H(E) = H(B+R) | **+3.1452** | [+2.4709,+3.8668] | +3.1556,+3.1349 | 2.9924,3.0283,4.5349,2.0253 |
+| H(B) | **+0.4287** | [−0.0559,+1.0222] | +0.4340,+0.4234 | 0.6884,0.7785,−0.1829,0.4309 |
+| H(R) | **+2.7165** | [+2.0991,+3.3351] | +2.7215,+2.7115 | 2.3040,2.2498,4.7178,1.5944 |
+| H(C)（相机外区，独立） | +0.7321 | [−0.1902,+1.6618] | +0.7392,+0.7250 | 0.8676,0.0541,1.5765,0.4301 |
+| H(IntBR)=H(B1−B0) | +0.1598 | [−0.0922,+0.4221] | +0.1594,+0.1602 | 0.0576,0.3288,0.6097,−0.3569 |
+| H(B−R) | −2.2878 | [−3.1832,−1.3058] | −2.2875,−2.2880 | −1.6156,−1.4713,−4.9007,−1.1635 |
+
+恒等 B+R=E（0.4287+2.7165=3.1452），故 B 解释 3.145 dB 的 **13.63%**、R 解释 **86.37%**。条件检查：C0/C1 下 H(B)=+0.4334/+0.4240、H(R)=+2.5393/+2.8936，无符号翻转；|H(IntBR_C)|=0.1651/0.1545 <0.50；切换 C 的变化 B −0.0094、R +0.3543（<0.50）；H(B0_C0/B1_C0/B0_C1/B1_C1)=0.3509/0.5160/0.3468/0.5013，H(R0_C0/R1_C0/R0_C1/R1_C1)=2.4568/2.6219/2.8164/2.9709；无顺序翻转或条件警戒项。**规则 1**：B 不通过（均值 0.4287<0.50、CI 低<0、组合 −0.18 及种子/组条件不满足），R 通过（均值 2.7165≥0.50、CI 低 2.099>0、两种子正、4/4 组正、H(R−B) CI 低 1.306>0），统计 leader=**R**；无 conditional warnings。
+
+`R_other` 在两宿主各 7 行（非零）。按规则 1 做单独原生隔离：用 `head_r_other_iso511.py` 只对 R_other 行选中 N（运行时 selector 仅返回 `p["R_other"]`，其余保持 J），对受影响帧/种子两宿主原生渲染并计算协议影响（`rother_iso.json`）：GS 5 个 affected pair、协议均值 PSNR 差 **−1.91e−6 dB**（最大单图 6.48e−5），NeRF 5 个 pair、**+4.35e−6 dB**（最大单图 1.13e−4）；协议平均前景 MAE 差 +8.6e−9/−1.7e−8，LPIPS 差 −1.9e−7/−1.5e−8；未受影响 pair 的 raw/den 与 J 完全一致；两宿主绝对影响均 **<0.05 dB**，宿主对比变动界 6.3e−6 dB，不改变 R 主导判据。因此 `shell_attribution_allowed=true`，规则 1 允许将 R 结论具体归到 shell。结论：**R/shell 是 3.145 dB 物体宿主差的主导来源（2.716 dB，86.4%）；B 的宿主差仅 0.429 dB 且 CI 含 0**。
+
+### 4 0116 单帧是否仍主导（问题 3）
+
+按正式路径统计（每帧双种子平均）：0116 的原始行绝对 |Y| 占全 16 帧总量份额为 GS **B 4.66% / R 5.30% / E 5.16% / C 32.44%**，NeRF **B 5.52% / R 5.53% / E 5.53% / C 32.39%**；在物体侧 E 中占比仅约 2–5%，不是主导帧；在相机 C 中仍占约 32%，是相机路径的重要单帧（因旧统计把 C 与 E 混池，0116 在旧 §5.10 57.47% 中约 81% 的占比应勘误理解）。留一 0116 后等帧 B/E 从 GS 12.27%→11.72%、NeRF 10.64%→10.09%；R/E 从 87.73%→88.28%、89.36%→89.90%；pooled B/E 变化仅 GS 22.70%→22.82%、NeRF 18.89%→18.89%。0116 自身 B/E=20.52% GS/18.86% NeRF、R/E=79.48%/81.14%，其帧内 B 占比高于平均但绝对能量小；汇总所有帧后不再主导物体侧结论。0128 的 B/E=0.11%/0.19%，R/E=99.89%/99.81%，其绝对 R 贡献 GS 5.15%（NeRF 2.37%）。
+
+### 5 0128 严重退化来自哪类路径（问题 4）
+
+0128 官方均值 PSNR（两宿主，单位 dB，双种子平均）：
+
+| 宿主 | A | S | N | J | JB | JR | JE | JC | JBC | JRC | JEC | JClear |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GS | 36.316 | 36.316 | 27.922 | 36.322 | 36.326 | **27.912** | **27.913** | 36.459 | 36.462 | **27.922** | **27.924** | 36.322 |
+| NeRF | 37.091 | 37.346 | 39.537 | 37.370 | 37.359 | 36.963 | 36.963 | 40.376 | 40.357 | 39.538 | 39.540 | 37.370 |
+
+GS 上所有切换 R 位的标签（JR/JE/JRC/JEC）相对 J 下降 **−8.41 dB**，而切换 B 位的 JB（36.326）与切换 C 位的 JC（36.459）不退化反而持平/改善；0128 的路径绝对量 B=153.6 GS/143.0 NeRF、R=146,084.8/75,510.4、C=5,226,832/5,234,197（R_other 0；R_shell 主导）。因此 0128 的严重退化具体来自 **R（物体侧 shell-only）路径**，不是被屏蔽近灯 B，也不是相机 C；NeRF 宿主在 0128 的 R 替换仅 −0.407 dB 且 N 本身更高（39.537）。未删除或特殊处理 0128。
+
+### 6 被屏蔽近灯的非预期遮挡与 JClear 实际光传输（问题 5）
+
+正式 B 行子类（全 16×2×256 spp 行累计，`detail_total_JR`）：GS B_total 30,692,470，其中 B_two_near **30,226,696 (98.48%)**、B_near_to_shell **465,774 (1.52%)**、B_with_shell 465,774、B_shell_to_near 0、B_single_near 0；NeRF B_total 30,194,211，B_two_near 29,637,090 (98.15%)、B_near_to_shell 557,121 (1.85%)、B_with_shell 557,121、B_shell_to_near 0、single_near 0。R_other_near_kept 各 7 行，C_blocked_total GS 2,511,377 / NeRF 2,516,327。可知被屏蔽近灯存在两类影响：① 98%+ 的 B 行本身 top-2 是两个近灯，J 的 `keep=false` 将局部近灯发射权重置零但保留槽位并更新 beta；② 约 1.5%–1.85% 的 B 行是 near→shell，被屏蔽近灯虽不发光却仍占据 top-2 第二槽并衰减 beta，遮挡了真实 shell 命中，即**存在非预期遮挡/衰减**，但只占 B 行的小部分。
+
+`jclear_light_split.json`（4 探针帧 0004/0104/0128/0166、seed 1、64 spp、J 与 JClear 分进程渲染，按 `obj_comp` 分物体/相机行；JClear 相对 J 的实际改变光量，线性 raw 沉积后）：
+
+| 宿主 | 物体 side Σ signed Y / Σ abs Y | 相机 side Σ signed Y / Σ abs Y | 物体占比(ΣabsY) | 物体 ΣΔrgb² / 最大|Δ| | 相机 ΣΔrgb² / 最大|Δ| | obj+cam 闭合 |
+|---|---:|---:|---:|---:|---:|---:|
+| GS | 10.290 / 10.290 | 38.628 / 38.636 | 21.0% | 0.0632 / 0.0592 | 10.938 / 0.1733 | rel L1 0 |
+| NeRF | 10.334 / 10.334 | 38.629 / 38.636 | 21.1% | 0.0584 / 0.0457 | 10.938 / 0.1733 | rel L1 0 |
+
+（四帧合计总量 48.926/48.970；`dir_calls_delta` 均有 256 次且 `module_restored=true`）。非预期遮挡及占位取消真实存在，但 JClear 实际改变中约 79% 位于相机路径、约 21% 位于物体路径，物体侧量级也远小于 R_shell 宿主差；不能把 JClear 的收益/损失全部归因于 B。
+
+### 7 JClear 的正式画质、核心环带与速度（问题 6）
+
+正式协议下（16 帧×双种子×256 spp，两宿主）平均指标：
+
+| 宿主 | 模式 | PSNR(dB) | SSIM | LPIPS | fg sRGB MAE | fg PSNR | raw fg PSNR |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GS | A | 30.8115 | 0.98300 | 0.033111 | 0.020728 | 30.483 | 28.331 |
+| GS | J | 32.4038 | 0.98264 | 0.032889 | 0.016456 | 32.061 | 30.324 |
+| GS | **JClear** | **32.3860** | 0.98264 | 0.032907 | 0.016470 | 32.049 | 30.326 |
+| NeRF | A | 29.4595 | 0.98361 | 0.027198 | 0.029968 | 29.060 | 27.369 |
+| NeRF | J | 31.3379 | 0.98321 | 0.027258 | 0.022027 | 30.886 | 29.442 |
+| NeRF | **JClear** | **31.3335** | 0.98322 | 0.027263 | 0.022049 | 30.885 | 29.446 |
+
+效应（official PSNR，H=host contrast，差值单位 dB；CI 为共享 bootstrap）：
+
+| 对比 | GS 均值 [CI]，种子，组 | NeRF 均值 [CI]，种子，组 |
+|---|---|---|
+| JClear−J | **−0.01775** [−0.0440,−0.0022]，[−0.0250,−0.0105]，[−0.0642,−0.0040,+0.0064,−0.0092] | **−0.00441** [−0.0064,−0.0024]，[−0.0059,−0.0029]，[−0.0071,−0.0018,−0.0001,−0.0086] |
+| JClear−A | **+1.5745** [+0.8859,+2.2899]，[+1.5657,+1.5833]，[+1.8063,+1.2867,+0.7417,+2.4632] | **+1.8740** [+1.2087,+2.5893]，[+1.8958,+1.8522]，[+2.3988,+2.0140,+0.9396,+2.1436] |
+| JClear−J MAE | +1.40e−5 | +2.19e−5 |
+| JClear−J LPIPS | +1.79e−5 [8.29e−6,2.80e−5] | +5.00e−6 [−2.62e−6,1.28e−5] |
+| JClear−A MAE | −0.004258 | −0.007919 |
+| JClear−A LPIPS | −0.000204 [−0.000895,+0.000478] | **+0.0000653** [−0.000823,+0.000992] |
+
+L20（背景亮度 Y>20 核心；先平均两种子 raw 再 per-frame MSE 的 8 非空帧均值；A core=583,222.21/583,222.19，ring15=11,234.02，ring5=53,046.77）：JClear GS core **350,140.0** (0.6004×A)、ring15 **2,584.21** (0.2300×A)、ring5 **11,243.51** (0.21195×A)；NeRF core **350,840.4** (0.6016×A)、ring15 **2,584.21** (0.2300×A)、ring5 11,243.51 (0.21195×A)。J 本身 GS core 350,508.3/ring15 2,583.71/ring5 11,241.5；JClear 相对 J 核心略降 368.3、ring15/ring5 微升 0.5/2.0，属极小变化。L20 全部 ≤1.02×A 通过（ring15 的门槛实际为 0.23×A）。
+
+干净计时（4 帧 seed1，无缓存/无 pathstats/无 mask、独立进程；`--clean --skip-npz --no-fp --resume`，热启动为 hot_total_s 均值；A 为同段 fresh 重测）：
+
+| 宿主 | A hot (s) | J hot (s) | JClear hot (s) | N hot (s) | JClear/A | N/JClear | wall A/J/JClear/N (s) | 峰值 full MiB A/JClear |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| GS | 1.862 | 38.216* | **2.246** | 71.540 | **1.206** | **31.85** | 1.848/38.297/2.233/71.527 | 7,482 / 7,468 |
+| NeRF | 1.859 | 38.391* | **2.172** | 71.571 | **1.169** | **32.95** | 1.844/38.378/2.160/71.558 | 6,244 / 6,246 |
+
+*J hot 38 s 包含本轮原生混合标签 J 的通用捕获入口（非纯 GS 最优部署路径）及方向核开销；JClear 在独立纯 GS 模式走 clear 扩展并在本次计时中无 ledger/pathstats/capture，故 2.25 s 接近 A；按规则 4 的门槛是相对 A≤1.25、相对 N≥1.5，实际 **1.206/1.169 ≤1.25**、**31.85/32.95 ≥1.5** 通过。峰值 MiB 对 A/JClear 分别 7,468/6,246，未超过显存限制。
+
+**规则 2**：R 主导而非 B 主导；JClear−J 在两宿主均为负（GS −0.0178、NeRF −0.0044），CI 上界<0、不满足 ≥+0.20/CI 低>0/各条件，MAE 上升、LPIPS 上升 → **FAIL**，不采用 JClear 的边界外遮挡规则为正式候选。**规则 4**：GS 的 JClear 全部通过（PSNR +1.5745≥0.2、CI 低>0、组≥−0.10；MAE 降；L20 core/ring15=0.600/0.230≤1.02；积分主检查≤1e−5、独立≤1%；时间 1.206≤1.25 且 N/JClear≥1.5），但 NeRF 的 LPIPS 均值 +6.53e−5>0（CI 含 0，按预注册“LPIPS 不升”严格门用均值≤0）→ NeRF 失败，**pass_both_hosts=false**，JClear 不进入候选；且 JClear 相对 A 的 +1.57/+1.87 dB 主要继承自 J 本身（J 相对 A 已 +1.31/+1.88），自身相对 J 无正增益。相机 JC−J 单列：GS **+0.7220** [+0.1794,+1.3990]、MAE −0.0001、LPIPS −0.0024；NeRF **+1.2817** [+0.5095,+2.1535]、MAE −0.0004、LPIPS −0.0024；`camera_robust_both=true`，物体 B/R 无共同增益（GS B −0.5015、R −1.0317；NeRF B −0.0728、R +1.6848）→ `object_common_gain=false`，规则 3 的下一轮优先方向为共用 GS 表达同时拟合背景与物体照明。区域诊断（`analysis511.json` `region_errors`，raw/den MSE 与 PSNR，含 mixed_fg/mixed_bg/pure_obj_fg/fg）显示 JC 对纯物体 raw 区域不变、对某些 raw 混合/相机区域略升，而官方降噪后 PSNR/MAE/LPIPS 稳健改善；官方指标与 raw 线性区域误差不能互相替代，详见 JSON。
+
+### 8 线性 SSE、L20 与区域统计摘要
+
+`analysis511.json` 保存完整 16 帧×双种子、host、region、C0(C0=J,JB,JR,JE)/C1(JC,JBC,JRC,JEC) 的线性 SSE 分解与闭合。关键质检：Σ = linear_B + square_B + linear_R + square_R + cross + correction 与 Δnative 的最大代数闭合误差 **5.8e−9**（GS）/ **5.7e−9**（NeRF）量级，`relative_to_effect` 最大值 ≤2.5e−6（GS）/≤2.4e−6（NeRF），`residual_L1` 与各区域误差已写入 JSON。代表值（mean per pixel，fg）：GS C0_J linear_B=+0.0008812、square_B=+0.0010620、linear_R=−0.0008723、square_R=+0.0005481、cross=−0.0005715、correction≈−1.8e−7；GS C1_JC linear_B=+0.0008858、square_B=+0.0010620、linear_R=−0.0008727、square_R=+0.0005481、cross=−0.0005715。NeRF fg 对应 C0_J linear_B=−0.0003499、square_B=+0.0007392、linear_R=−0.0013811、square_R=+0.0006131、cross=−0.0003866。混合前景/纯物体/内缩区域完整值见 `sse`；纯物体前景与 mixed 前景的差异说明路径差异在混合像素与壳层边界附近最强（数值仅作线性诊断，不替代官方指标）。
+
+L20 全表（core/ring15/ring5 的均方误差，单位与 raw 亮度平方一致）：GS A 583,222.21/11,234.02/53,046.77；J 350,508.3/2,583.71/11,241.5；JClear 350,140.0/2,584.21/11,243.5；JC 218,518.50/2,628.98/11,436.81；JBC/JRC/JEC 均 218,518.50/2,628.98/11,436.81；NeRF A 583,222.19/11,234.02/53,046.77；J 351,209/2,583.71/11,241.5；JClear 350,840/2,584.21/11,243.5；JC/JBC/JRC/JEC 219,353/2,628.98/11,436.8。0128 环带高误差尖峰与 §5.10 L20 表可作为对照，本轮 JClear 与 J 都在 core/ring15 上显著低于 A（core 0.60×A、ring15 0.23×A）；但 JClear 相对 J 的核心改善仅 0.1%，未构成独立增益。
+
+### 9 规则判定汇总与下一阶段决策
+
+* **规则 1（路径主导）：PASS，leader=R。** H(E)=3.145 dB；H(B)=0.429 dB CI 含 0、均值<0.50 且组 3 为负 → B 不主导；H(R)=2.716 dB CI 低 2.099>0、两种子正、4/4 组正、H(R−B) CI 低 1.306>0 → R 主导。无顺序翻转/条件效应警戒。R_other 各 7 行，原生隔离两宿主绝对协议 PSNR 影响 1.9e−6/4.35e−6 dB <0.05，主导不变 → `shell_attribution_allowed=true`，R 结论可归到 shell。
+* **规则 2（JClear vs J）：FAIL（两宿主）。** 两宿主 PSNR 均负、MAE 升、LPIPS 升，未达 +0.20/CI 低>0/组≥−0.10/MAE 降/LPIPS 不升，故不将边界外遮挡规则作为下一阶段 JClear 候选；停止盲调近灯 DC。
+* **规则 3（相机路径与下一轮优先）：** JC−J PSNR +0.722/+1.282 dB（CI 低 >0 两宿主），MAE 与 LPIPS 均下降 → `camera_robust_both=true`；物体 B/R 无共同正增益 → `object_common_gain=false`；按规则 3，下一轮优先研究**共用 GS 表达如何同时拟合训练背景与物体照明**。禁止用 N 作共享目标、按类别切换部署、改 GT mask。
+* **规则 4（JClear 进入候选 vs A）：GS 逐项通过，NeRF LPIPS 均值 +6.53e−5 未满足“不升” → pass_both_hosts=false，不进入候选。** 积分主/独立门已过（1.82e−16/2.99e−3）；L20 core/ring15 0.600/0.230≤1.02；速度 1.206/1.169≤1.25、N/JClear 31.85/32.95≥1.5；否则 JClear 对 A 的 PSNR/MAE/LPIPS 改善主要继承自 J，且相对 J 反而略降。
+* **规则 5（禁止项/归档）：全部遵守。** 未改 J 发光系数，未改正式光源/checkpoint，未用 NeRF 输出监督纯 GS，未按内部评分调参，未增 SH，未重训物体，未实现方向 VJP，未读取 20 封存视角，未修改历史正式结果；按项目流程归档、提交并推送。
+
+### 10 最终回答（对应交付问题）
+
+1. **B/R 真实传输份额**：原始行 Σ|Y(T_pre⊙(N−J))| 等帧份额 GS B 12.27%/R 87.73%、NeRF B 10.64%/R 89.36%；pooled GS B 22.70%/R 77.30%、NeRF B 18.89%/R 81.11%；沉积像素等帧 GS B 20.35%/R 79.65%、NeRF B 18.29%/R 81.71%；pooled B 38.77%/34.38%、R 61.23%/65.62%。带符号 pooled 净输运见 §2，正负抵消明显。
+2. **B/R 对 3.145 dB 的分配**：H(E)=+3.1452 dB = H(B)+0.4287 + H(R)+2.7165 dB；B 13.63%、R 86.37%。B 不主导（CI 含 0、均值<0.50），R 主导（CI 低 +2.099、4/4 组正、H(R−B) CI 低 +1.306）。相机 C 独立 H(C)=+0.7321 dB CI 含 0。
+3. **0116 是否主导**：不再主导物体侧：贡献 E 的 5.16% GS/5.53% NeRF（B 4.66%/5.52%、R 5.30%/5.53%）；留一 B/E 只从 12.27→11.72 GS、10.64→10.09 NeRF，pooled 基本不变。它仍是相机 C 的 32.4% 大贡献；旧 57.47% 混池和 ~81% 0116 贡献已在 §5.10 独立勘误。
+4. **0128 严重退化路径**：GS 上 R（shell-only 物体外区）路径，JR/JE/JRC/JEC 相对 J −8.41 dB（36.322→27.912/27.913/27.922/27.924）；B 与 C 不退化（JB 36.326、JC 36.459）；0128 R |Y| 146,085 GS / 75,510 NeRF，B 仅 154/143；NeRF 上 R 替换仅 −0.407 dB。
+5. **被屏蔽近灯非预期遮挡**：存在，限 near→shell 子类：GS 465,774/30,692,470=1.52%（NeRF 557,121/30,194,211=1.85%）B 行被零发射近灯占槽并衰减第二 shell；98.5%/98.2% 的 B 是 two_near，single/ shell→near 为 0。JClear 实际改变光量物体 10.29/10.33 Σ|Y|（约 21%），相机 38.64/38.64（约 79%），物体 ΣΔrgb² 0.063/0.058、最大 0.059/0.046。
+6. **JClear 影响**：相对 J PSNR −0.0178 GS/−0.0044 NeRF（CI 上界<0），MAE 升 +1.4e−5/+2.2e−5，LPIPS 升 +1.79e−5/+5.0e−6；相对 A PSNR +1.5745/+1.8740（CI 低>0），MAE −0.00426/−0.00792，LPIPS −0.000204 GS / +0.000065 NeRF；L20 core/ring15 0.600/0.230×A（ring5 0.212×A），相对 J 几乎不变；速度 JClear/A hot 1.206/1.169、N/JClear 31.85/32.95、峰值 full 7,468/6,246 MiB。
+7. **是否足够进入远场 shell 优化**：规则 1 下 R_other 原生隔离两宿主绝对影响 1.9e−6/4.35e−6 dB≪0.05 且不改变 R 主导 → shell 归因允许，**R_shell 已是已确认的主导宿主差异来源**；但按规则 3 的优先级，下一轮首选不是直接盲调 shell，而是共用 GS 表达（见 8）；若走 shell 校准，只能用训练图像监督，不得用 N 作共享目标（规则 2）。
+8. **当前最值得继续的纯 GS 改进方向**：**训练图像监督的共用 GS 表达，同时拟合背景与物体照明**（规则 3；JC−J 两宿主 +0.722/+1.282 dB、MAE/LPIPS 均降，物体 B/R 无共同增益；JClear 规则 2/4 失败，不作为候选）。近灯边界外遮挡规则停止盲调 DC；N 输出不作为训练/共享目标；不读封存视角、不改材质/几何/相机/GT mask。
+
+### 11 交付物、归档与限制
+
+* 归档目录 `results/head_partition_511/`：`plan511.json`、`audit511.json`、`scores511.json`、`analysis511.json`、`decisions511.json`、`report511.txt`、`closure511_{gs,nerf}.json`、`reject511.json`、`validation511.json`、`reuse511.json`、`jclear_validation.json`、`jclear_calib.json`、`jclear_categories.json`、`jclear_light_split.json`、`rother_iso.json`、`manifest511.json`、`SUMMARY.md`、`rerun_commands.md`、`fig511.png`、`eval/{gs,nerf}_{A,S,N,J,JB,JR,JE,JC,JBC,JRC,JEC,JClear}256.json`（24 份正式轻量记录）及脚本；大体积 raw `.npz`、`jclear_build`、`masks`、`logs`、`repro_baseline`、`validation_uncached`、`jclear_split`、`rother_iso` 原始文件留在本地（`/results/` 本地缓存，不提交）。`Head_5_11/` 与 `experiments/head_*511.py` 一并归档；`manifest511.json` 记录资产哈希、24 份正式记录协议/帧/种子、封存视角未读取与 `final_all_ok=true`。
+* 关键可复跑命令见 `results/head_partition_511/rerun_commands.md`（含隔离扩展编译/验证、旧记录重放、正式 320 张渲染、无缓存验证、闭合/拒绝探针、JClear split/categories、R_other isolation、分析与 manifest）；本地 Python 必须用 `D:/anaconda/envs/nerfemitter/python.exe`，渲染进程工作目录为 `third_party/nerf-emitter-main`。
+* 限制：① 结论仅针对 16 个内部正式帧与 32 个校准帧、固定 256 spp/box/单次 OptiX 协议，未读取 20 个封存视角；② `head_render511.py` 的行缓存只用于实验吞吐，不是部署缓存，正式评分与无缓存重放差异已核验（≤4.6e−11）；③ B/R 路径绝对 Y 份额随 pooled/等帧口径不同（已同时报告），不是光源功率占比；④ 0128 的 R 退化是单帧敏感效应，未删除，保留报告；⑤ JClear 的 `keep=false` 跳过 near 对所有射线统一，不读取 obj/相机/分组/N；⑥ JClear 扩展只在本机编译，产物不提交；⑦ JC−J 的官方降噪指标改善与 raw 线性区域诊断不同，后续共用表达需避免把降噪非线性当成路径机制；⑧ JClear vs A 的 GS 规则 4 虽单宿主通过，但 NeRF LPIPS 严格门槛失败且 JClear vs J 为负，故不提升为正式候选。

@@ -1,0 +1,34 @@
+{
+ "shuffled_idx": {
+  "raised": true,
+  "error": "RuntimeError('mix511 compressed active index desync')"
+ },
+ "wrong_direction_key": {
+  "raised": true,
+  "error": "RuntimeError('direction key mismatch for JB: got 6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887 expected 0000000000000000000000000000000000000000000000000000000000000000')"
+ },
+ "B_R_overlap": {
+  "raised": true,
+  "error": "RuntimeError('split511 ledger sum 18275318 != 16777216')"
+ },
+ "lost_rows": {
+  "raised": true,
+  "error": "RuntimeError('injected lost row rejected by selection consistency')"
+ },
+ "tampered_keep": {
+  "raised": true,
+  "error": "RuntimeError('injected tampered keep rejected against kernel geometry')"
+ },
+ "wrong_camera_setup": {
+  "raised": false
+ },
+ "wrong_camera": {
+  "raised": true,
+  "error": "RuntimeError(\"mix511 N cache fingerprint mismatch (('gs', '0004', 1), 0)\")"
+ },
+ "wrong_camera_uncached_recompute": {
+  "raised": false
+ },
+ "all_raised": true,
+ "uncached_recompute_ok": true
+}

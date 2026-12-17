@@ -1,0 +1,31 @@
+{
+ "n_extra": 1120,
+ "categories": {
+  "shell_near": 120,
+  "empty": 120,
+  "two_near": 120,
+  "near_shell": 120,
+  "shell_only": 120,
+  "near_only": 120
+ },
+ "pool_counts": {
+  "shell_near": 353,
+  "empty": 11702,
+  "two_near": 33343,
+  "near_shell": 5943,
+  "shell_only": 66969,
+  "near_only": 39639
+ },
+ "tie_candidates_tested": 600,
+ "ties_in_injected": 200,
+ "ties_count_from_shell_minmax": 0,
+ "keep_false_rows": 920,
+ "keep_true_rows": 200,
+ "fallback_keepfalse_rows": 240,
+ "ids_eq_ref": true,
+ "valid_eq_ref": true,
+ "output_rel_l1": 3.57973757197451e-16,
+ "output_maxabs": 7.549516567451064e-15,
+ "keep_true_bitwise": true,
+ "pass": true
+}
