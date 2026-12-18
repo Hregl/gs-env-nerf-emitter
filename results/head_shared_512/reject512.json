@@ -1,0 +1,67 @@
+{
+ "none": {
+  "raised": false,
+  "returncode": 0,
+  "expect": null,
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 55.0661780834198
+ },
+ "misaligned_shuffled_idx": {
+  "raised": true,
+  "returncode": 1,
+  "expect": "desync",
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 26.59749674797058
+ },
+ "lost_rows": {
+  "raised": true,
+  "returncode": 1,
+  "expect": "lost row",
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 36.984824657440186
+ },
+ "wrong_host_camera": {
+  "raised": true,
+  "returncode": 1,
+  "expect": "host/camera binding",
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 26.112542390823364
+ },
+ "stale_J_key": {
+  "raised": true,
+  "returncode": 1,
+  "expect": "direction key mismatch",
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 25.730095386505127
+ },
+ "overlap_mask_CT": {
+  "raised": true,
+  "returncode": 1,
+  "expect": "selection mismatch",
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 36.676873207092285
+ },
+ "overlap_mask_UC": {
+  "raised": true,
+  "returncode": 1,
+  "expect": "overlapping route mask",
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 36.43159103393555
+ },
+ "wrong_T_reference": {
+  "raised": true,
+  "returncode": 1,
+  "expect": "pre-light T reference mismatch",
+  "matched": true,
+  "error_tail": " - variable a16 (2 references)",
+  "wall_s": 29.492498874664307
+ },
+ "all_ok": true
+}

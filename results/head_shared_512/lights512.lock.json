@@ -1,0 +1,638 @@
+{
+  "round": 5.12,
+  "written_utc": "2026-12-18T02:45:11Z",
+  "base_light": {
+    "path": "D:/projPaperNew/results/head_capacity_55/lights/A.pt",
+    "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163"
+  },
+  "direction_table": {
+    "path": "D:/projPaperNew/results/head_direction_59/lights/J.npz",
+    "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+    "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+    "near_global": [
+      4605,
+      4617
+    ],
+    "shell_global": [
+      0,
+      4604
+    ]
+  },
+  "hosts": [
+    "gs",
+    "nerf"
+  ],
+  "step": 2319,
+  "train_frames": [
+    "0002",
+    "0008",
+    "0014",
+    "0021",
+    "0027",
+    "0034",
+    "0040",
+    "0046",
+    "0052",
+    "0058",
+    "0064",
+    "0071",
+    "0077",
+    "0084",
+    "0090",
+    "0096",
+    "0102",
+    "0108",
+    "0114",
+    "0121",
+    "0127",
+    "0134",
+    "0140",
+    "0146",
+    "0152",
+    "0158",
+    "0164",
+    "0171",
+    "0177",
+    "0184",
+    "0190",
+    "0196"
+  ],
+  "response_seeds": [
+    2001,
+    3001
+  ],
+  "cols": 4605,
+  "fit512_json_sha256": "dbfd92670d7cc920f21cabd029fc57fff7f7654c0a59db1ac9a5d20dcd644af3",
+  "blocks_meta_sha256": "c81eed8adec785f0fef68b11f2bdfc7decaa8271da6db6cc67cfbef269f9279e",
+  "blocks_files": {
+    "0002_2001": "26f5aaa2744d3ead4569a043bc566bf4e36ac933f20764f4688b57092cefcb6e",
+    "0002_3001": "2a5474b836e6d5c996edcde9e14307b6dfcdece4328b152a86aada9613e14bd9",
+    "0008_2001": "e8466940b3f7ad1a9098580eb704138c51fd563fb669fc1485fbc095accd4003",
+    "0008_3001": "25c4001b5fa1134d80e681373aff75c9760d7a2515629a6e3d741d43c44cfe85",
+    "0014_2001": "c35a167e6b91211a9a331ceb4cef9c44f84016b648b2cce4606241f683034516",
+    "0014_3001": "de53d943f6235d651620163868974a4959f4d051f50a3a96a19c740bba4fcdd6",
+    "0021_2001": "9d699f62abf87366135971f814b37fa33065128ce36206ffaf9d98128237a991",
+    "0021_3001": "9b6f538c9e3fce3cf65afe2c3bea0ecb427b1ef45a519b415d44639a13ab6c43",
+    "0027_2001": "2c967064478de8464fff5d5ae16bdd6f7c092c1f8790f6e7a62972e66438a8ac",
+    "0027_3001": "a47211018e667fcac42420947fb9e6d3a255bee6c2c4f91a2884df01f92be66b",
+    "0034_2001": "c0c53848ffe55c1dc43261963ae1d9662981516dff675af94a0fea2af2cfaae5",
+    "0034_3001": "b6c4d840e51f7744fe01964ecbd22c8772ec60169b460cbcbf0e15d65e3b239c",
+    "0040_2001": "04ce2a8518183fc246425be4454f79885d01c27c068ec17136d90e4407e6f39f",
+    "0040_3001": "61531594ff5c5d16a8f780d0181e19dc730049b111451c5339b17759ee883a96",
+    "0046_2001": "64eabd9c29e600be09cb588434d4d90c5cc608b5355fa135c033a182ad40820f",
+    "0046_3001": "812836ee1f336244ecf8fbeffb6cb07ee1098b27efd4b6019bb924fd5f00ae7c",
+    "0052_2001": "574e7ad3ad872293d7cccdb8beb2a6ecbfcd9b8931f8e8841587429088d90ecb",
+    "0052_3001": "403deccdf3188257091d0612fc2e81c2a2958f9e0d6ca2eecd5e297ec97600ef",
+    "0058_2001": "3692414fd9aa6a9fa58b4cb9bf8f0dbcdb6e115c773c278d3f8a306d19737893",
+    "0058_3001": "588f8ae44c3b34c084c9a2c57920d3a626344edaaff922f98681bfec17e0304e",
+    "0064_2001": "ec91da64cbf6090b32a8cd0c4cc8d54880728e3894f5aff4cf1a7de11ffa93d8",
+    "0064_3001": "d043e920e235bbe2bd25c1a41f4383fffbb30139c1d0d70de265855477abc6b5",
+    "0071_2001": "3662e5853796749e0ca59a01d2cedf58254afefb420833d1c4d5a3708a74066f",
+    "0071_3001": "7fa2364555706e862d7e38b3f9fadaf83edfe1538f53061a57f36c66938d3e56",
+    "0077_2001": "c22114dd41554c3f40aee02ff72e4bf74d8ce45575210887dd8da99c92d88dc2",
+    "0077_3001": "eaaf75497a6ae06e17e62c8fe02c2cad314ad0d320cc532e0004c48cab99dc02",
+    "0084_2001": "36ffb1a0bfd346f528daed694c026387e7b86451c57ca37b9140995bd076c557",
+    "0084_3001": "704a1e592925f52a09c4a44a5c536afa78e97abc911d401b3c448798c050daad",
+    "0090_2001": "635de1e8039c927ecfed74773a4a91efcd9cec034ab6fe2687c7afdd8bf4e782",
+    "0090_3001": "2477d6afca4e28603f0f945ad9a1240e0988050c397fdbb70bb900ca953e7404",
+    "0096_2001": "cf6ea6ab5f0e32636db1e5285451ff90b3cde8b222ad6ee23b7bb0b2165fe2bc",
+    "0096_3001": "a1cd98adde8a498f78a0d7c66a70c12804ec6cc813246f714a2eebd98786785b",
+    "0102_2001": "edffff5aef42ef05598d50ee8d4da377c32472748a5ca134cfa76c0784185781",
+    "0102_3001": "a07edde345745556084a21518e178fdb63ad9753d6b66df4b2f8622fb120c9ca",
+    "0108_2001": "dd20f9af84c39b144899ce119084e410e9a13bfd5b0c0e22b5a1a6799210ace1",
+    "0108_3001": "8a25b7f9637a83bba1168bcfa040e9e08119b85d1d3bd03e2082af4a2d4154bf",
+    "0114_2001": "fb28616524c82793453b52154a3e3832ebc7ef9dcd81a9f1c987cc2b682471e9",
+    "0114_3001": "0345f829927857e97479a1750c4097a25caca97c97c4dcc6ba103b32db2c7cfe",
+    "0121_2001": "c30504429ef1e2a9b01d2cdb069e9dee64ed367fdeb921d7ec21e1ffff660ce5",
+    "0121_3001": "8aa432df0235cc5bbdee434f2e8a7648e3338fcac0b9d447a74f45191f9d3cb9",
+    "0127_2001": "4bb2caf642a6b4f93325ec57cf04d50344e7a4ed838a52bb4152f7f392d6e9c2",
+    "0127_3001": "c18b8f6c0f29c2081fc1d483eccefd5a68062397ad5e8448a1f16da490ff8762",
+    "0134_2001": "c69e71075f58ae79411867598b96d32abb6cfe2d8ba04f07fd9afdf2a12fce51",
+    "0134_3001": "088b1e4068cbd044c8e076d8ce1132c2e73f0088a7a87990a2ba3469e4d81741",
+    "0140_2001": "ab4ddd923b3a8e767249c8d81beb00df9ecf02823dd0d8a38417da125e37fd3f",
+    "0140_3001": "3ecdf4e70a4755d28af94d23835733e7b206ff241c13edb41dee4fcff114def5",
+    "0146_2001": "e778b0cceb18556f9afc0e054fc9df16cfc1ebf90e0c6e89befd1b958879a6ba",
+    "0146_3001": "8505fb15e8e4ecd5c77495ca803275b6a236be6a13e9600cddecf82a6368d041",
+    "0152_2001": "dbfd0d4a406cb62db298b7509263362b5e2eb1462329be375af68d3fb6593922",
+    "0152_3001": "9ca7b37404e9601d619661ac243c62b6e3fdf7bea69c53442cbb8a8064be02e8",
+    "0158_2001": "33f306b3faafb6617c6679701ab5c8a62be7f61eb1efde6548a3440fb80e921b",
+    "0158_3001": "4b56378a92b72890bf97b2821f1aea753fc7a7d5813907df3eadb2aaafe15abc",
+    "0164_2001": "2deaacec32f737bed9b42777cf1d6602a0c9a7f356c5b089b41bc19997878c3f",
+    "0164_3001": "d75c09790f49130706384e820cf9bc4239f53eee3b92b2fdf147ebf1350b9227",
+    "0171_2001": "423de629c571fc99ed2452382d59a0ca1540c089937c4f8e7aff97951d7410c0",
+    "0171_3001": "c6b30aafc8b2877feaf3cac5041df799528f5080170bd6b736a054aac4ac0d20",
+    "0177_2001": "0a1e03bc2fe280bcb12a8a1811f30be3368b5cc3091c6bb738dbf478b1478139",
+    "0177_3001": "80a1e31b96396eccbf446fe72bb2ab142d548fdd64895352651be9b81224f69d",
+    "0184_2001": "56108dc231e67e26af566ebd8ae51011f9524bad4f51dac36d6ffbd7454a67ba",
+    "0184_3001": "59b1de0623568dacb1d1e3aa1a70adfe7a2f1d8b460fb7d853014b1e5db9e1dd",
+    "0190_2001": "0c67e99edceefb3eb62dcd774322616e7b28b27614133d57ae1ea4447c528a10",
+    "0190_3001": "325afc20a6753e49195b42e83fcc36065671f1d04e348ee5265825bfa375a488",
+    "0196_2001": "f84b80e2068e6e3cac5eb8204b39f675ff46857b4c22bdc6f6d7d42eaa8937e8",
+    "0196_3001": "feab849d4bc367c7d85f379a84f7347d4974ac7fd50bc76d3b633c26c8103b15"
+  },
+  "active_columns": {
+    "per_channel_nonzero": [
+      4605,
+      4605,
+      4605
+    ],
+    "any_nonzero": 4605,
+    "never_touched": 0,
+    "never_touched_ids": [],
+    "sha256": "a35f5a0b22254a60db86ec778a7bc1cdbde780a7636990e0161bfab1edcc361f"
+  },
+  "lights": {
+    "J": {
+      "path": "D:/projPaperNew/results/head_capacity_55/lights/A.pt",
+      "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+      "e_path": "D:\\projPaperNew\\results\\head_shared_512\\blocks\\e0.npy",
+      "e_sha256": "3907414ae1a6b87467d19d8ec95e2ec6cc04f2de0bbac9a855d2f726458de936",
+      "direction": "D:/projPaperNew/results/head_direction_59/lights/J.npz",
+      "direction_sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+    },
+    "SL": {
+      "path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SL.pt",
+      "sha256": "822ab7c19a70fa2a1781b24928b3858e8718538b32f679ee9217f9503020bb9c",
+      "e_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SL_e.npy",
+      "e_sha256": "a985931539cc5e644f01296737af36ad5ed17c06842a0854a7208045b09f3e17",
+      "fixed_identical": {
+        "centers": true,
+        "scales": true,
+        "quats": true,
+        "opacities": true,
+        "meta": true
+      },
+      "sh_near_higher_identical": true,
+      "e_reload_maxabs": 3.828413053241775e-07,
+      "encode_decode_roundtrip_diff_count": 0,
+      "sh_dtype": "float32",
+      "sh_shape": [
+        4618,
+        1,
+        3
+      ],
+      "e_min": 0.0,
+      "e_max": 13.552871768294892,
+      "e_mean": [
+        0.13330634178629056,
+        0.10370977446172006,
+        0.03731535027052303
+      ],
+      "e_zero_rows": 14,
+      "fit_npy_sha256": "18c693a4addda19357f6a1ab492f6d4da6e8677b0cb690f8f6dfc34d6f1d96d8"
+    },
+    "SB": {
+      "path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SB.pt",
+      "sha256": "891e8ed753295be3050486e3ab67d23547eb578b53229f059086a0b3b97c9826",
+      "e_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SB_e.npy",
+      "e_sha256": "a0e1012a9baf7bf5f9f5190052f1b52174d8e65c9c9875a5419a3f0eed76bba1",
+      "fixed_identical": {
+        "centers": true,
+        "scales": true,
+        "quats": true,
+        "opacities": true,
+        "meta": true
+      },
+      "sh_near_higher_identical": true,
+      "e_reload_maxabs": 1.6814159842226672e-08,
+      "encode_decode_roundtrip_diff_count": 0,
+      "sh_dtype": "float32",
+      "sh_shape": [
+        4618,
+        1,
+        3
+      ],
+      "e_min": 0.0,
+      "e_max": 0.715616668815235,
+      "e_mean": [
+        0.1240937397766539,
+        0.09619375377873558,
+        0.03527423246932935
+      ],
+      "e_zero_rows": 0,
+      "fit_npy_sha256": "f6e79b93cb58f92ce162c652500c3d2bfbb35de08d2cd5157e48f415ca66e42d"
+    },
+    "SF": {
+      "path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SF.pt",
+      "sha256": "51d35717bc905384d9e661c48c8cc97dd4c3709092a38a9737b1d60a15995199",
+      "e_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SF_e.npy",
+      "e_sha256": "3033aedda2c2167951614967386fc6619d20495dcf0226baa5a87d756fda5954",
+      "fixed_identical": {
+        "centers": true,
+        "scales": true,
+        "quats": true,
+        "opacities": true,
+        "meta": true
+      },
+      "sh_near_higher_identical": true,
+      "e_reload_maxabs": 1.6814159842226672e-08,
+      "encode_decode_roundtrip_diff_count": 0,
+      "sh_dtype": "float32",
+      "sh_shape": [
+        4618,
+        1,
+        3
+      ],
+      "e_min": 0.0,
+      "e_max": 0.9153736612992946,
+      "e_mean": [
+        0.14190682148977335,
+        0.11106413844198426,
+        0.04337191524272284
+      ],
+      "e_zero_rows": 59,
+      "fit_npy_sha256": "a56c6f84bdac5a7811e898696848a235645c697fc9a420dbe1ecb63969d4d657"
+    },
+    "SU": {
+      "path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+      "sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+      "e_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU_e.npy",
+      "e_sha256": "d59802182e3687214521e9a89b6c255143162f2c6e8e08adcc51de8e377d0f45",
+      "fixed_identical": {
+        "centers": true,
+        "scales": true,
+        "quats": true,
+        "opacities": true,
+        "meta": true
+      },
+      "sh_near_higher_identical": true,
+      "e_reload_maxabs": 1.6814159842226672e-08,
+      "encode_decode_roundtrip_diff_count": 0,
+      "sh_dtype": "float32",
+      "sh_shape": [
+        4618,
+        1,
+        3
+      ],
+      "e_min": 0.0,
+      "e_max": 1.6450273396856625,
+      "e_mean": [
+        0.13021063776929287,
+        0.09985915859191745,
+        0.03656704944170124
+      ],
+      "e_zero_rows": 0,
+      "fit_npy_sha256": "42f94f2bc6cf560a9a6052c10aaa4490701970f2ece47a16fe23d5ed1315833a"
+    }
+  },
+  "roundtrip": {
+    "A_e0_encode_diff_count": 0,
+    "A_to_SU_sh_equal": true,
+    "SU_decode_encode_diff_count": 0,
+    "J_shell_equals_A_shell_diff_count": 0,
+    "ok": true
+  },
+  "host_verification": {
+    "gs_SL": {
+      "host": "gs",
+      "arm": "SL",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 3.828413053241775e-07,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 3.828413053241775e-07,
+      "e_s_sha256": "4e704ed98f161ad64fa130d421ef65831b77bd081983f5cad082706aec7f34fa",
+      "bf_e_sha256": "c9881106df0d414456bbbfa4ae979889c16f20c4f11e8eb323648fea0f3f51ad",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 6.938893903907228e-17,
+      "ok": true
+    },
+    "gs_SB": {
+      "host": "gs",
+      "arm": "SB",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 1.6814159842226672e-08,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 1.6814159842226672e-08,
+      "e_s_sha256": "36abef7b1db361d58df1ef574f5e13866939b11ef60dea11719fc27e5baf7acb",
+      "bf_e_sha256": "3f054452d4945a0fefe8a463509d595dce99dd7efca68a41f56a11a335d63b4f",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 6.938893903907228e-17,
+      "ok": true
+    },
+    "gs_SF": {
+      "host": "gs",
+      "arm": "SF",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 1.6814159842226672e-08,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 1.6814159842226672e-08,
+      "e_s_sha256": "962d9d1018ca9e64d0bf84a85a69048f9dc2ef686b55dc0b08d88fe8da6a7553",
+      "bf_e_sha256": "0fd1fc561d70bf64a7cdfeeac1a572275ac68fc5d75e0b143220a8d884d90f82",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 8.326672684688674e-17,
+      "ok": true
+    },
+    "gs_SU": {
+      "host": "gs",
+      "arm": "SU",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 1.6814159842226672e-08,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 1.6814159842226672e-08,
+      "e_s_sha256": "d82b93e1f8bf383bede6203de5d9e583d5d2e06b806ca2a543fcccb60de61183",
+      "bf_e_sha256": "b663011bf0d307e5d84a1aa709ae9673675dcb583c2f3a42926474b7927bf188",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 5.551115123125783e-17,
+      "ok": true
+    },
+    "nerf_SL": {
+      "host": "nerf",
+      "arm": "SL",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 3.828413053241775e-07,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 3.828413053241775e-07,
+      "e_s_sha256": "4e704ed98f161ad64fa130d421ef65831b77bd081983f5cad082706aec7f34fa",
+      "bf_e_sha256": "c9881106df0d414456bbbfa4ae979889c16f20c4f11e8eb323648fea0f3f51ad",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 6.938893903907228e-17,
+      "ok": true
+    },
+    "nerf_SB": {
+      "host": "nerf",
+      "arm": "SB",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 1.6814159842226672e-08,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 1.6814159842226672e-08,
+      "e_s_sha256": "36abef7b1db361d58df1ef574f5e13866939b11ef60dea11719fc27e5baf7acb",
+      "bf_e_sha256": "3f054452d4945a0fefe8a463509d595dce99dd7efca68a41f56a11a335d63b4f",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 6.938893903907228e-17,
+      "ok": true
+    },
+    "nerf_SF": {
+      "host": "nerf",
+      "arm": "SF",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 1.6814159842226672e-08,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 1.6814159842226672e-08,
+      "e_s_sha256": "962d9d1018ca9e64d0bf84a85a69048f9dc2ef686b55dc0b08d88fe8da6a7553",
+      "bf_e_sha256": "0fd1fc561d70bf64a7cdfeeac1a572275ac68fc5d75e0b143220a8d884d90f82",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 8.326672684688674e-17,
+      "ok": true
+    },
+    "nerf_SU": {
+      "host": "nerf",
+      "arm": "SU",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 1.6814159842226672e-08,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 1.6814159842226672e-08,
+      "e_s_sha256": "d82b93e1f8bf383bede6203de5d9e583d5d2e06b806ca2a543fcccb60de61183",
+      "bf_e_sha256": "b663011bf0d307e5d84a1aa709ae9673675dcb583c2f3a42926474b7927bf188",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 5.551115123125783e-17,
+      "ok": true
+    },
+    "gs_J": {
+      "host": "gs",
+      "arm": "J",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 0.0,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 0.0,
+      "e_s_sha256": "3907414ae1a6b87467d19d8ec95e2ec6cc04f2de0bbac9a855d2f726458de936",
+      "bf_e_sha256": "8ee5d0cc61da0d43da713c98e2be1ccd2ee57737fdb5f07be48bacfa7e5e42cb",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 1.1102230246251565e-16,
+      "ok": true
+    },
+    "nerf_J": {
+      "host": "nerf",
+      "arm": "J",
+      "step": 2319,
+      "direct": {
+        "fixed_identical": {
+          "centers": true,
+          "scales": true,
+          "quats": true,
+          "opacities": true,
+          "meta": true
+        },
+        "near_identical": true,
+        "e_maxabs_vs_expected": 0.0,
+        "ok": true
+      },
+      "direction_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "direction_coef_ok": true,
+      "axes_ok": true,
+      "width_ok": true,
+      "layout_shell_identity": true,
+      "layout_near_identity": true,
+      "e_s_maxabs_vs_reload": 0.0,
+      "bfe_shell_maxabs_vs_reload": 0.0,
+      "near_reload_vs_A_maxabs": 0.0,
+      "shell_reload_vs_fit_e_maxabs": 0.0,
+      "e_s_sha256": "3907414ae1a6b87467d19d8ec95e2ec6cc04f2de0bbac9a855d2f726458de936",
+      "bf_e_sha256": "8ee5d0cc61da0d43da713c98e2be1ccd2ee57737fdb5f07be48bacfa7e5e42cb",
+      "fallback_rays_synthetic": 1,
+      "fallback_present_bf": true,
+      "compose_dir_maxabs": 1.1102230246251565e-16,
+      "ok": true
+    }
+  },
+  "negative": {
+    "shell_omitted": {
+      "raised": true,
+      "returncode": 1,
+      "stderr_tail": "le \"D:\\projPaperNew\\experiments\\head_lock512.py\", line 231, in main\n    verify_child(args.host, args.arm, args.lightpath, args.expected_e,\n  File \"D:\\projPaperNew\\experiments\\head_lock512.py\", line 130, in verify_child\n    raise RuntimeError((\"checkpoint integrity\", direct))\nRuntimeError: ('checkpoint integrity', {'fixed_identical': {'centers': True, 'scales': True, 'quats': True, 'opacities': True, 'meta': True}, 'near_identical': True, 'e_maxabs_vs_expected': 14.753987957087485, 'ok': False})\n"
+    },
+    "near_tampered": {
+      "raised": true,
+      "returncode": 1,
+      "stderr_tail": "   main()\n  File \"D:\\projPaperNew\\experiments\\head_lock512.py\", line 231, in main\n    verify_child(args.host, args.arm, args.lightpath, args.expected_e,\n  File \"D:\\projPaperNew\\experiments\\head_lock512.py\", line 130, in verify_child\n    raise RuntimeError((\"checkpoint integrity\", direct))\nRuntimeError: ('checkpoint integrity', {'fixed_identical': {'centers': True, 'scales': True, 'quats': True, 'opacities': True, 'meta': True}, 'near_identical': False, 'e_maxabs_vs_expected': 0.0, 'ok': False})\n"
+    },
+    "wrong_direction_key": {
+      "raised": true,
+      "returncode": 1,
+      "stderr_tail": "ts/head_direction_59/lights/D.npz'})\nnanobind: leaked 3 instances!\nnanobind: leaked 2 types!\n - leaked type \"cholespy.CholeskySolverF\"\n - leaked type \"cholespy.MatrixType\"\nnanobind: leaked 2 functions!\n - leaked function \"solve\"\n - leaked function \"__init__\"\nnanobind: this is likely caused by a reference counting issue in the binding code.\ndrjit-autodiff: variable leak detected (3 variables remain in use)!\n - variable a7 (2 references)\n - variable a2 (2 references)\n - variable a6 (2 references)\n"
+    },
+    "all_rejected": true
+  },
+  "all_host_checks_ok": true,
+  "all_ok": true
+}

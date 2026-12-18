@@ -1,0 +1,640 @@
+{
+  "round": "5.12",
+  "title": "shared GS shell parameters jointly supervised by background and object illumination",
+  "baseline_commit": "d0b613b10cc915acc1083b746b9c93cb4ff49f4a",
+  "written_utc": "2026-12-18T05:02:26Z",
+  "written_plus08": "2026-12-18T13:02:26+08:00",
+  "software": {
+    "error": "ImportError('Could not import the Dr.Jit binary extension. It is likely that the Python version for which Dr.Jit was compiled (3.10.11) is incompatible with the current interpreter (3.8.20).')"
+  },
+  "inputs": {
+    "pkg_RUN_5_12_md": {
+      "path": "Head_5_12/RUN_5_12.md",
+      "exists": true,
+      "sha256": "c1402f5e3c4f3309b63df030aaed0e4fc41bc084b8ad7047076b76ed62252785",
+      "bytes": 19748
+    },
+    "pkg_audit512_py": {
+      "path": "Head_5_12/audit512.py",
+      "exists": true,
+      "sha256": "dfe307d112b481be1be118d762e492722c115aa6452cd472a33eed83bd9edf15",
+      "bytes": 7853
+    },
+    "pkg_fit512_py": {
+      "path": "Head_5_12/fit512.py",
+      "exists": true,
+      "sha256": "06ddd35f38cffe00fde6115619c423a37434a4814794d1474c7dd54f8b97ac7c",
+      "bytes": 6066
+    },
+    "pkg_regions512_py": {
+      "path": "Head_5_12/regions512.py",
+      "exists": true,
+      "sha256": "6f1257c98cef63d389ce6e0822ba21de717dc031396a72595fd3dd987228f949",
+      "bytes": 2260
+    },
+    "pkg_response512_py": {
+      "path": "Head_5_12/response512.py",
+      "exists": true,
+      "sha256": "19d639778cb9eb688c49055b63b2ea81d3cc38ed474b107695d4e827503f2894",
+      "bytes": 5377
+    },
+    "pkg_score512_py": {
+      "path": "Head_5_12/score512.py",
+      "exists": true,
+      "sha256": "ef9fdfd684a8502b6c772abc8c4a463583df2a3913be9bf20ef4c669071ec3aa",
+      "bytes": 2341
+    },
+    "pkg_test512_py": {
+      "path": "Head_5_12/test512.py",
+      "exists": true,
+      "sha256": "6515f4d0dd15ddcc3448475c31a982d47aaf3ec71285e5bf6eb1403483689728",
+      "bytes": 4700
+    },
+    "pkg_plot512_py": {
+      "path": "Head_5_12/plot512.py",
+      "exists": true,
+      "sha256": "af0a7a8f3928dd33befb9aca39f0f9dc296db01201dfa858c84cc6af452a92ef",
+      "bytes": 2817
+    },
+    "pkg_reference512_json": {
+      "path": "Head_5_12/reference512.json",
+      "exists": true,
+      "sha256": "4cc5663316f1dc13a46bc750b2d1b5e9aad39bc7cf59b96b500dcd9073a1ab40",
+      "bytes": 193952
+    },
+    "head_build512_py": {
+      "path": "experiments/head_build512.py",
+      "exists": true,
+      "sha256": "91f84eed820f82597b334c25885b591ab5fd8dccc59199f6438d57da3afc04b6",
+      "bytes": 30995
+    },
+    "head_closure512_py": {
+      "path": "experiments/head_closure512.py",
+      "exists": true,
+      "sha256": "c381374d5c77a5c95159327ef3e31047f7f89ac5371b108393d56a8671b9742f",
+      "bytes": 17618
+    },
+    "head_lock512_py": {
+      "path": "experiments/head_lock512.py",
+      "exists": true,
+      "sha256": "4ed9f41e6c35829d623f96deab87bf5fd5dcd99940f31a2965ead2408fa5c3f0",
+      "bytes": 17984
+    },
+    "head_mix512_py": {
+      "path": "experiments/head_mix512.py",
+      "exists": true,
+      "sha256": "a5cb70db35d5ec24faf4c9f31cca7e4130660df147b099f49364dd25c351d768",
+      "bytes": 122579
+    },
+    "head_render512_py": {
+      "path": "experiments/head_render512.py",
+      "exists": true,
+      "sha256": "bc4b9c37d9aeac224a801e5dd9ba9f3f89c9a1a5c71956b537c8a9c77e39f033",
+      "bytes": 35620
+    },
+    "head_reuse512_py": {
+      "path": "experiments/head_reuse512.py",
+      "exists": true,
+      "sha256": "d05441c11a0c40a748e31657a610df4445cfa6c8817a5e1f5dc6c0dff9aad53f",
+      "bytes": 13278
+    },
+    "head_verify512_py": {
+      "path": "experiments/head_verify512.py",
+      "exists": true,
+      "sha256": "ac4d27c6c495441ab4af77538d7f73271746b7ba9779096ac859136b3a2d4ced",
+      "bytes": 23550
+    },
+    "head_fastcheck512_py": {
+      "path": "experiments/head_fastcheck512.py",
+      "exists": true,
+      "sha256": "0f88adbff92b1e2a6b9eebb0f1fc2f8510fd759dbc0cab66d780787f9515cce0",
+      "bytes": 9195
+    },
+    "head_maskcheck512_py": {
+      "path": "experiments/head_maskcheck512.py",
+      "exists": true,
+      "sha256": "850d1c0654a70870bbf621880c8b7e5cf61bab91a1e6026601d42d7f60110065",
+      "bytes": 8078
+    },
+    "head_pairclosure512_py": {
+      "path": "experiments/head_pairclosure512.py",
+      "exists": true,
+      "sha256": "2eafa60218babd5513fa7b44f4e90a93cb1feeda9e44f640e621a396a01b647b",
+      "bytes": 6609
+    },
+    "head_reject512_py": {
+      "path": "experiments/head_reject512.py",
+      "exists": true,
+      "sha256": "83f2a8b90725ef513b204c1e27240d542bdac88d60712b5e8614218ee9ac915d",
+      "bytes": 5715
+    },
+    "head_calib512_py": {
+      "path": "experiments/head_calib512.py",
+      "exists": true,
+      "sha256": "1ae216df8dd9f9122cafc98eefd69e40c799cb30fa13d890c6a7ba0bd2fd716a",
+      "bytes": 8533
+    },
+    "head_timing512_py": {
+      "path": "experiments/head_timing512.py",
+      "exists": true,
+      "sha256": "4f1d073e3075b7e86e6da0990060d0327024e14d3a607763c7a10a9f4011c057",
+      "bytes": 6977
+    },
+    "head_analyze512_py": {
+      "path": "experiments/head_analyze512.py",
+      "exists": true,
+      "sha256": "8042c25a550343b6bdec9c88aa738720f5ca71db8409a1afaae565e647252abb",
+      "bytes": 38690
+    },
+    "head_decision512_py": {
+      "path": "experiments/head_decision512.py",
+      "exists": true,
+      "sha256": "fc1dc90efee0c355211d2b2ed7fdf5a61289dda1123d6f3274ab429e36e50a58",
+      "bytes": 14458
+    },
+    "head_plot512_py": {
+      "path": "experiments/head_plot512.py",
+      "exists": true,
+      "sha256": "bfd012da71abb72cee222bea5b97b8220fedc32ef1f9511589dc67ce03480724",
+      "bytes": 5935
+    },
+    "head_manifest512_py": {
+      "path": "experiments/head_manifest512.py",
+      "exists": true,
+      "sha256": "fe89102c2767664bde7ea81cff00b8bc499fba7988972fd6ebee87f19a0de7cf",
+      "bytes": 6140
+    },
+    "head_plan512_py": {
+      "path": "experiments/head_plan512.py",
+      "exists": true,
+      "sha256": "1d478ecd892774a8442fb01e098d249a7497c63e6705fff8f2111bb72b4ae105",
+      "bytes": 12176
+    },
+    "light_A": {
+      "path": "results/head_capacity_55/lights/A.pt",
+      "exists": true,
+      "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+      "bytes": 260785,
+      "matches_plan511_sha256": true
+    },
+    "light_J": {
+      "path": "results/head_direction_59/lights/J.npz",
+      "exists": true,
+      "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+      "bytes": 4406,
+      "matches_plan511_sha256": true
+    },
+    "light_S": {
+      "path": "results/head_direction_59/lights/S.npz",
+      "exists": true,
+      "sha256": "7f93751b6f28405c7ee5dc622aff792f0b51a28d372a35a7a1ee29ddecbf28e0",
+      "bytes": 4406,
+      "matches_plan511_sha256": true
+    },
+    "light_D": {
+      "path": "results/head_direction_59/lights/D.npz",
+      "exists": true,
+      "sha256": "245b1c491c4d6d313448e4ea76f51a30a99c5b1a87929e01cefefa41740066ce",
+      "bytes": 4406,
+      "matches_plan511_sha256": true
+    },
+    "table57": {
+      "path": "results/head_cross_57/table57.npz",
+      "exists": true,
+      "sha256": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8",
+      "bytes": 47205454,
+      "matches_plan511_sha256": true
+    },
+    "coeff59": {
+      "path": "results/head_direction_59/fit/coeff59.npz",
+      "exists": true,
+      "sha256": "68497cfaf4f27f560c5996402560ac80277d95298c82ad3f71602baf89850f26",
+      "bytes": 5950,
+      "matches_plan511_sha256": true
+    },
+    "calib59": {
+      "path": "results/head_direction_59/calib59.json",
+      "exists": true,
+      "sha256": "949a546648720d88692d60b17ebc72a1d89c8679ee0b7702a3d0055b35934af2",
+      "bytes": 63856,
+      "matches_plan511_sha256": true
+    },
+    "gs_checkpoint": {
+      "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt",
+      "exists": true,
+      "sha256": "e5a2b4bed6068bb9e9a3e5d36345ec0b5f5466f2259e7bc511c866dbefff1dea",
+      "bytes": 444390819,
+      "matches_plan511_sha256": true
+    },
+    "nerf_checkpoint": {
+      "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt",
+      "exists": true,
+      "sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+      "bytes": 444391395,
+      "matches_plan511_sha256": true
+    },
+    "gs_eval_config": {
+      "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2_gs_bounded/sdf-nerfacto/v1/eval_config.yml",
+      "exists": true,
+      "sha256": "76af8693b0d3b7b13770a188be0d9e88dd71547da1173a65e18d2b9ba4130c21",
+      "bytes": 10996,
+      "matches_plan511_sha256": true
+    },
+    "nerf_eval_config": {
+      "path": "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/eval_config.yml",
+      "exists": true,
+      "sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+      "bytes": 10935,
+      "matches_plan511_sha256": true
+    },
+    "calib59_5901": {
+      "path": "results/head_direction_59/calib/calib59_calib_gs_5901.npz",
+      "exists": true,
+      "sha256": "b8f885213135195a6ed7ddbd5ed64f08572505dab181393430fb8d2719bc1162",
+      "bytes": 36954
+    },
+    "calib59_5902": {
+      "path": "results/head_direction_59/calib/calib59_calib_gs_5902.npz",
+      "exists": true,
+      "sha256": "cd3248cb13ef5fc46e454ca5b853cea2721508f6f62f66d56463d5e849ddb625",
+      "bytes": 37313
+    },
+    "blocks512_json": {
+      "path": "results/head_shared_512/blocks512.json",
+      "exists": true,
+      "sha256": "c81eed8adec785f0fef68b11f2bdfc7decaa8271da6db6cc67cfbef269f9279e",
+      "bytes": 344845
+    },
+    "e0_npy": {
+      "path": "results/head_shared_512/blocks/e0.npy",
+      "exists": true,
+      "sha256": "d654d886d7fa4f8d00d689957aa84cc9a29aa8a0331a00842ab3b9767df473b3",
+      "bytes": 110648
+    },
+    "active_cols_npy": {
+      "path": "results/head_shared_512/blocks/active_cols.npy",
+      "exists": true,
+      "sha256": "a7bb096c0209a95ed0beece7171a1efd2ec40b371ebc87b31ea7d533a9439b45",
+      "bytes": 13943
+    },
+    "fit512_json": {
+      "path": "results/head_shared_512/fit/fit512.json",
+      "exists": true,
+      "sha256": "dbfd92670d7cc920f21cabd029fc57fff7f7654c0a59db1ac9a5d20dcd644af3",
+      "bytes": 6178
+    },
+    "lights512_lock": {
+      "path": "results/head_shared_512/lights512.lock.json",
+      "exists": true,
+      "sha256": "871b407c0bcc1f5cf4c8e5a0246ec142b2b48db4d3f2b663fa00c6452d20c23e",
+      "bytes": 25633
+    },
+    "closure512_json": {
+      "path": "results/head_shared_512/closure512.json",
+      "exists": true,
+      "sha256": "8f8a237da7977b427562d40c09dcc4be7da31a9fc8d66b45409ebe111d78c141",
+      "bytes": 293485
+    },
+    "fit_SL_npy": {
+      "path": "results/head_shared_512/fit/SL.npy",
+      "exists": true,
+      "sha256": "18c693a4addda19357f6a1ab492f6d4da6e8677b0cb690f8f6dfc34d6f1d96d8",
+      "bytes": 110648
+    },
+    "light_SL_pt": {
+      "path": "results/head_shared_512/lights/SL.pt",
+      "exists": true,
+      "sha256": "822ab7c19a70fa2a1781b24928b3858e8718538b32f679ee9217f9503020bb9c",
+      "bytes": 260792
+    },
+    "light_SL_e_npy": {
+      "path": "results/head_shared_512/lights/SL_e.npy",
+      "exists": true,
+      "sha256": "18c693a4addda19357f6a1ab492f6d4da6e8677b0cb690f8f6dfc34d6f1d96d8",
+      "bytes": 110648
+    },
+    "fit_SB_npy": {
+      "path": "results/head_shared_512/fit/SB.npy",
+      "exists": true,
+      "sha256": "f6e79b93cb58f92ce162c652500c3d2bfbb35de08d2cd5157e48f415ca66e42d",
+      "bytes": 110648
+    },
+    "light_SB_pt": {
+      "path": "results/head_shared_512/lights/SB.pt",
+      "exists": true,
+      "sha256": "891e8ed753295be3050486e3ab67d23547eb578b53229f059086a0b3b97c9826",
+      "bytes": 260792
+    },
+    "light_SB_e_npy": {
+      "path": "results/head_shared_512/lights/SB_e.npy",
+      "exists": true,
+      "sha256": "f6e79b93cb58f92ce162c652500c3d2bfbb35de08d2cd5157e48f415ca66e42d",
+      "bytes": 110648
+    },
+    "fit_SF_npy": {
+      "path": "results/head_shared_512/fit/SF.npy",
+      "exists": true,
+      "sha256": "a56c6f84bdac5a7811e898696848a235645c697fc9a420dbe1ecb63969d4d657",
+      "bytes": 110648
+    },
+    "light_SF_pt": {
+      "path": "results/head_shared_512/lights/SF.pt",
+      "exists": true,
+      "sha256": "51d35717bc905384d9e661c48c8cc97dd4c3709092a38a9737b1d60a15995199",
+      "bytes": 260792
+    },
+    "light_SF_e_npy": {
+      "path": "results/head_shared_512/lights/SF_e.npy",
+      "exists": true,
+      "sha256": "a56c6f84bdac5a7811e898696848a235645c697fc9a420dbe1ecb63969d4d657",
+      "bytes": 110648
+    },
+    "fit_SU_npy": {
+      "path": "results/head_shared_512/fit/SU.npy",
+      "exists": true,
+      "sha256": "42f94f2bc6cf560a9a6052c10aaa4490701970f2ece47a16fe23d5ed1315833a",
+      "bytes": 110648
+    },
+    "light_SU_pt": {
+      "path": "results/head_shared_512/lights/SU.pt",
+      "exists": true,
+      "sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+      "bytes": 260792
+    },
+    "light_SU_e_npy": {
+      "path": "results/head_shared_512/lights/SU_e.npy",
+      "exists": true,
+      "sha256": "42f94f2bc6cf560a9a6052c10aaa4490701970f2ece47a16fe23d5ed1315833a",
+      "bytes": 110648
+    }
+  },
+  "training": {
+    "frames": [
+      "0002",
+      "0008",
+      "0014",
+      "0021",
+      "0027",
+      "0034",
+      "0040",
+      "0046",
+      "0052",
+      "0058",
+      "0064",
+      "0071",
+      "0077",
+      "0084",
+      "0090",
+      "0096",
+      "0102",
+      "0108",
+      "0114",
+      "0121",
+      "0127",
+      "0134",
+      "0140",
+      "0146",
+      "0152",
+      "0158",
+      "0164",
+      "0171",
+      "0177",
+      "0184",
+      "0190",
+      "0196"
+    ],
+    "n_frames": 32,
+    "seeds": [
+      2001,
+      3001
+    ],
+    "batches_per_seed": 4,
+    "spp_batch": 64,
+    "spp_total": 256,
+    "film": "box",
+    "host": "gs",
+    "object": "frozen step-2319 GS SDF",
+    "light_J": "results/head_direction_59/lights/J.npz + A.pt shell e0",
+    "response_definition": "I(e)=I_J + sum_j W[p,j,c](e[j,c]-e0[j,c]); float64 CSR per channel",
+    "response_pick_layers": [
+      4096,
+      2048,
+      2048,
+      2048
+    ],
+    "fit_ridge": 0.0001,
+    "fit_bounds": "-e0/s <= x <= 1",
+    "arms": {
+      "SL": "per-channel global scalar multiplier over all shell rows",
+      "SB": "shell RGB supervised on far background + background side band",
+      "SF": "shell RGB supervised on foreground side band + eroded foreground",
+      "SU": "shell RGB supervised on all four layers (sole pre-registered candidate)"
+    },
+    "forbidden_use": [
+      "NeRF light or host responses in fit/exposure/model selection",
+      "internal 16-frame results or old probe gains/caches in fit",
+      "sealed 20 views never read/rendered/scored",
+      "no SDF/material/NeRF training, no directional VJP, no extra SH",
+      "no geometry/opacity/K/JClear/sampler/mask/exposure/denoiser changes",
+      "no per-frame/rotation models or path-based deployment lights"
+    ]
+  },
+  "protocol": {
+    "frames": [
+      "0004",
+      "0016",
+      "0028",
+      "0041",
+      "0054",
+      "0066",
+      "0078",
+      "0091",
+      "0104",
+      "0116",
+      "0128",
+      "0141",
+      "0154",
+      "0166",
+      "0178",
+      "0191"
+    ],
+    "hosts": [
+      "gs",
+      "nerf"
+    ],
+    "seeds": [
+      1,
+      1001
+    ],
+    "spp": 256,
+    "spp_per_batch": 64,
+    "seed_sequences": {
+      "1": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "1001": [
+        1001,
+        1002,
+        1003,
+        1004
+      ]
+    },
+    "resolution": [
+      512,
+      512
+    ],
+    "filter": "box",
+    "power_of_two": false,
+    "primal_spp_mult": 1,
+    "eval_use_mask": true,
+    "denoise": "optix_plain_no_gbuffer",
+    "metrics": [
+      "psnr",
+      "fg_srgb_psnr",
+      "fg_srgb_psnr_raw",
+      "fg_srgb_mae",
+      "ssim",
+      "lpips"
+    ],
+    "reuse_old_tags": [
+      "A",
+      "S",
+      "N",
+      "J",
+      "JC"
+    ],
+    "new_tags": [
+      "SL",
+      "SB",
+      "SF",
+      "SU",
+      "CT",
+      "CZ",
+      "UC",
+      "UO"
+    ],
+    "closure_validation_frames": [
+      "0004",
+      "0078",
+      "0116",
+      "0128"
+    ],
+    "old_reuse_replay_frames": [
+      "0004",
+      "0104",
+      "0116",
+      "0128"
+    ],
+    "timing_clean_frames": [
+      "0004",
+      "0078",
+      "0116",
+      "0128"
+    ],
+    "timing_clean16_frames": [
+      "0004",
+      "0016",
+      "0028",
+      "0041",
+      "0054",
+      "0066",
+      "0078",
+      "0091",
+      "0104",
+      "0116",
+      "0128",
+      "0141",
+      "0154",
+      "0166",
+      "0178",
+      "0191"
+    ],
+    "bootstrap": {
+      "seed": 512,
+      "resamples": 10000,
+      "scheme": "grouped by 4 rotation groups x 4 frames, paired hosts"
+    }
+  },
+  "modes_semantics": {
+    "CT": "C rows where any shell weight > 0 and T_pre has a nonzero channel -> N",
+    "CZ": "remaining C rows -> N",
+    "UC": "all camera-direct rows (~obj, includes inside) -> SU emission delta",
+    "UO": "all object rows (obj) -> SU emission delta",
+    "closure": "raw J+JC=CT+CZ and J+SU=UC+UO; independently denoised",
+    "near_threshold_alt": "1e-12 reported alongside literal zero"
+  },
+  "preregistered_thresholds": {
+    "rule1_reachability": {
+      "both_hosts_CT_minus_J_mean_min_db": 0.2,
+      "both_hosts_JC_minus_CZ_mean_min_db": 0.2,
+      "both_seeds_positive": true,
+      "report_also": [
+        "CZ-J",
+        "JC-CT"
+      ]
+    },
+    "rule2_main_candidate": {
+      "candidate": "SU",
+      "hosts": [
+        "gs",
+        "nerf"
+      ],
+      "vs": [
+        "J",
+        "A"
+      ],
+      "psnr_mean_min_db": 0.2,
+      "psnr_ci95_low_gt": 0.0,
+      "both_seeds_positive": true,
+      "every_rotation_group_min_db": -0.1,
+      "mean_fg_srgb_mae_negative": true,
+      "mean_lpips_not_up": true,
+      "SU_minus_SL_mean_min_db": 0.1,
+      "SU_minus_SL_ci95_low_gt": 0.0,
+      "joint_supervision_claim": "both hosts SU-SB and SU-SF mean>0 and ci95_low>0"
+    },
+    "rule3_protection": {
+      "pure_obj_fg_raw_srgb_mse_ratio_SU_over_J_max": 1.01,
+      "pure_obj_fg_den_srgb_mse_ratio_SU_over_J_max": 1.01,
+      "background_raw_srgb_mae_SU_over_J_max": 1.0,
+      "L20_core_ring15_SU_over_A_max": 1.02,
+      "near_integral_relative_error_main_max": 1e-05,
+      "near_integral_relative_error_independent_max": 0.01,
+      "SU_hot_over_A_max": 1.25,
+      "N_over_SU_hot_min": 1.5,
+      "frame_equal_seed_mean": true,
+      "illumination_claim_condition": "pure-object raw MSE actual decrease OR (UO-J and SU-UC both positive on both hosts)"
+    },
+    "rule4_next": {
+      "all_main_and_protection_and_speed_pass": "recommend next round validate SU training compatibility and J direction VJP; no retrain this round",
+      "complete_replacement": "also check SU-N under rule2 quality gates on both hosts and same-protocol timing; new paired training + independent test required"
+    }
+  },
+  "formal_outputs_planned": [
+    "results/head_shared_512/eval/{host}_{TAG}.json/_lin.npz (13 modes)",
+    "results/head_shared_512/masks/{host}_{frame}_{seed}_masks.npz",
+    "results/head_shared_512/scores512.json",
+    "results/head_shared_512/validation/verify512_{gs,nerf}.json",
+    "results/head_shared_512/validation/fastcheck512_{gs,nerf}.json",
+    "results/head_shared_512/validation/maskcheck512.json",
+    "results/head_shared_512/pairclosure512.json",
+    "results/head_shared_512/timing512.json",
+    "results/head_shared_512/analysis512.json",
+    "results/head_shared_512/decisions512.json",
+    "results/head_shared_512/manifest512.json",
+    "docs/RESULTS.md §5.12 append"
+  ],
+  "closure_validation_summary": {
+    "all_pass": false,
+    "n_records": 8
+  },
+  "closure_validation_note": "literal full-image relative shell_zero gate on 0052 exceeds 1e-4 (~2.1e-4) because near-only denominator is tiny; diff_rel ~4.8e-8 and relative to J ~4.8e-8; all other masks/variants pass; kept as reported exception",
+  "fast_formal_note": "diagnostic tags CT/CZ/UC/UO use a fast formal route that skips alignment/ledger/detail/N row cache while preserving exact radiance; validated against full ledger route by head_fastcheck512.py",
+  "lock": {
+    "plan_script": "experiments/head_plan512.py",
+    "locked_before_new_formal_scoring": true
+  }
+}
