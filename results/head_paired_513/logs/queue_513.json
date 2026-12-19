@@ -1,0 +1,149 @@
+{
+ "started_utc": "2026-12-18T12:07:17Z",
+ "arms_order": [
+  "N",
+  "SF",
+  "SU",
+  "J",
+  "A"
+ ],
+ "arms": {
+  "N": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "resume_from": null,
+     "rc": 0,
+     "wall_s": 50489.01304960251,
+     "utc": "2026-12-19T02:08:46Z"
+    }
+   ],
+   "status": "complete",
+   "current_cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "D:\\projPaperNew\\experiments\\head_train513.py",
+    "--mode",
+    "arm",
+    "--arm",
+    "N",
+    "--output-root",
+    "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+    "--results-root",
+    "D:\\projPaperNew\\results\\head_paired_513"
+   ],
+   "current_started_utc": "2026-12-18T12:07:17Z",
+   "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_N.log",
+   "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+  },
+  "SF": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "resume_from": null,
+     "rc": 0,
+     "wall_s": 4395.41068148613,
+     "utc": "2026-12-19T03:22:01Z"
+    }
+   ],
+   "status": "complete",
+   "current_cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "D:\\projPaperNew\\experiments\\head_train513.py",
+    "--mode",
+    "arm",
+    "--arm",
+    "SF",
+    "--output-root",
+    "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+    "--results-root",
+    "D:\\projPaperNew\\results\\head_paired_513"
+   ],
+   "current_started_utc": "2026-12-19T02:08:46Z",
+   "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_SF.log",
+   "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+  },
+  "SU": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "resume_from": null,
+     "rc": 0,
+     "wall_s": 4306.151913404465,
+     "utc": "2026-12-19T04:33:47Z"
+    }
+   ],
+   "status": "complete",
+   "current_cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "D:\\projPaperNew\\experiments\\head_train513.py",
+    "--mode",
+    "arm",
+    "--arm",
+    "SU",
+    "--output-root",
+    "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+    "--results-root",
+    "D:\\projPaperNew\\results\\head_paired_513"
+   ],
+   "current_started_utc": "2026-12-19T03:22:01Z",
+   "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_SU.log",
+   "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+  },
+  "J": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "resume_from": null,
+     "rc": 0,
+     "wall_s": 4318.086846590042,
+     "utc": "2026-12-19T05:45:45Z"
+    }
+   ],
+   "status": "complete",
+   "current_cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "D:\\projPaperNew\\experiments\\head_train513.py",
+    "--mode",
+    "arm",
+    "--arm",
+    "J",
+    "--output-root",
+    "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+    "--results-root",
+    "D:\\projPaperNew\\results\\head_paired_513"
+   ],
+   "current_started_utc": "2026-12-19T04:33:47Z",
+   "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_J.log",
+   "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+  },
+  "A": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "resume_from": null,
+     "rc": 0,
+     "wall_s": 3309.6107182502747,
+     "utc": "2026-12-19T06:40:55Z"
+    }
+   ],
+   "status": "complete",
+   "current_cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "D:\\projPaperNew\\experiments\\head_train513.py",
+    "--mode",
+    "arm",
+    "--arm",
+    "A",
+    "--output-root",
+    "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+    "--results-root",
+    "D:\\projPaperNew\\results\\head_paired_513"
+   ],
+   "current_started_utc": "2026-12-19T05:45:45Z",
+   "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_A.log",
+   "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+  }
+ },
+ "finished_utc": "2026-12-19T06:40:55Z",
+ "status": "complete"
+}

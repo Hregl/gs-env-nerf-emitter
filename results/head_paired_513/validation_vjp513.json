@@ -1,0 +1,185 @@
+{
+  "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+  "out": "D:\\projPaperNew\\results\\head_paired_513\\validation_vjp513.json",
+  "tests": {
+    "fixed_hits": {
+      "rgb": [
+        1.0231655975783497e-15,
+        1.5347723092418164e-12
+      ],
+      "do": {
+        "rel_l1": 8.634202748165966e-15,
+        "max_abs": 6.984919309616089e-10,
+        "ref_abs_sum": 243463.10402858644,
+        "abs_l1": 2.1021098018806375e-09
+      },
+      "dd": {
+        "rel_l1": 8.726956979963468e-15,
+        "max_abs": 5.275069270282984e-10,
+        "ref_abs_sum": 183631.15114579527,
+        "abs_l1": 1.6025411562305246e-09
+      },
+      "rel_l1_combined": 8.674082859294281e-15,
+      "max_abs": 6.984919309616089e-10,
+      "patterns": {
+        "cutoff": {
+          "n": 24,
+          "rgb_rel_l1": 3.6497421805143843e-17,
+          "do_rel_l1": 2.5800195607807646e-15,
+          "dd_rel_l1": 1.2198762342000241e-15,
+          "do_max_abs": 2.2524204723595176e-12,
+          "dd_max_abs": 1.1046719095020308e-13,
+          "ref_do_abs_sum": 5839.6702845802665
+        },
+        "keep_false": {
+          "n": 24,
+          "rgb_rel_l1": 1.3000093795682784e-15,
+          "do_rel_l1": 3.173292950159687e-15,
+          "dd_rel_l1": 3.4245526861718315e-15,
+          "do_max_abs": 1.1823875212257917e-14,
+          "dd_max_abs": 1.815214645262131e-14,
+          "ref_do_abs_sum": 4.562866534712494
+        },
+        "miss": {
+          "n": 24,
+          "rgb_rel_l1": null,
+          "do_rel_l1": null,
+          "dd_rel_l1": null,
+          "do_max_abs": 0.0,
+          "dd_max_abs": 0.0,
+          "ref_do_abs_sum": 0.0
+        },
+        "near_near": {
+          "n": 24,
+          "rgb_rel_l1": 8.554811186783491e-17,
+          "do_rel_l1": 8.902429202950938e-15,
+          "dd_rel_l1": 8.599860281120592e-15,
+          "do_max_abs": 6.984919309616089e-10,
+          "dd_max_abs": 5.275069270282984e-10,
+          "ref_do_abs_sum": 202108.89190334856
+        },
+        "near_shell": {
+          "n": 24,
+          "rgb_rel_l1": 7.52996901052931e-16,
+          "do_rel_l1": 1.05009969372099e-14,
+          "dd_rel_l1": 1.0178400373266195e-14,
+          "do_max_abs": 3.4788172342814505e-11,
+          "dd_max_abs": 3.058175934711471e-11,
+          "ref_do_abs_sum": 10224.583496458708
+        },
+        "nonunit": {
+          "n": 24,
+          "rgb_rel_l1": 2.9566547362840135e-15,
+          "do_rel_l1": 7.148056065814207e-15,
+          "dd_rel_l1": 9.53739382262677e-15,
+          "do_max_abs": 6.775735528208315e-11,
+          "dd_max_abs": 6.252776074688882e-11,
+          "ref_do_abs_sum": 25200.897756315386
+        },
+        "shell_near": {
+          "n": 24,
+          "rgb_rel_l1": 1.7070587703484562e-16,
+          "do_rel_l1": 1.9986228844237237e-15,
+          "dd_rel_l1": 1.9871073826446094e-15,
+          "do_max_abs": 1.3808398868775384e-14,
+          "dd_max_abs": 1.9456658506555868e-14,
+          "ref_do_abs_sum": 41.710004908190044
+        },
+        "shell_shell": {
+          "n": 24,
+          "rgb_rel_l1": 7.184641531688874e-17,
+          "do_rel_l1": 4.198516358203122e-15,
+          "dd_rel_l1": 4.2243632492095425e-15,
+          "do_max_abs": 3.6415315207705135e-14,
+          "dd_max_abs": 5.523359547510154e-14,
+          "ref_do_abs_sum": 42.787716440614155
+        }
+      },
+      "pass": true
+    },
+    "actual_real_rays": {
+      "n_rays": 2888,
+      "n_nonzero": 2880,
+      "fallback_rays": 409,
+      "forward_rgb": [
+        9.404058255105036e-16,
+        7.73070496506989e-12
+      ],
+      "do": {
+        "rel_l1": 1.2788614763511946e-14,
+        "max_abs": 8.556526154279709e-09,
+        "ref_abs_sum": 78224762.80675994,
+        "abs_l1": 1.0003863565027503e-06
+      },
+      "dd": {
+        "rel_l1": 1.3661420956062167e-14,
+        "max_abs": 8.68749339133501e-09,
+        "ref_abs_sum": 63608741.11969223,
+        "abs_l1": 8.689857889212967e-07
+      },
+      "rel_l1_combined": 1.3180046277312665e-14,
+      "max_abs": 8.68749339133501e-09,
+      "hit_patterns": {
+        "near_near": 1666,
+        "near_shell": 0,
+        "shell_near": 0,
+        "shell_shell": 1214,
+        "miss": 8,
+        "keep_false": 1080,
+        "n_valid0": 2880,
+        "n_valid1": 2880
+      },
+      "pass": true
+    },
+    "zero_direction": {
+      "n": 8,
+      "forward_finite": true,
+      "grad_finite": true,
+      "go_max": 0.0,
+      "gd_max": 0.0,
+      "fb": 8,
+      "pass": true
+    },
+    "central_fd": {
+      "n": 12,
+      "do_fd_rel_l1": 2.1048967950783763e-10,
+      "do_fd_max_abs": 3.700058037736653e-10,
+      "dd_fd_rel_l1": 3.374171101731211e-10,
+      "dd_fd_max_abs": 7.500642329461016e-10,
+      "pass": true
+    },
+    "constant_degrades_to_A": {
+      "n": 1024,
+      "hit_mismatch": 0,
+      "forward_rel_l1": 0.0,
+      "do_rel_l1": 3.190372499770344e-15,
+      "dd_rel_l1": 3.2268927062474184e-15,
+      "do_max_abs": 5.115907697472721e-13,
+      "dd_max_abs": 7.958078640513122e-13,
+      "pass": true
+    },
+    "pure_emission_direction_gradient": {
+      "ref_gd_l1": 2.2565642102366117,
+      "torch_gd_l1": 2.256564210236613,
+      "diff_rel_l1": 4.2242562641251175e-16,
+      "diff_max_abs": 6.661338147750939e-16,
+      "nonzero": true,
+      "pass": true
+    },
+    "injection": {
+      "wrong_key": "RuntimeError:direction state lost or changed",
+      "raw_enc_aux": "RuntimeError:direction backward requires decoded ids/valid/keep",
+      "wrong_shell_token": "RuntimeError:direction/shell identity changed between forward and backward",
+      "order_cache_sig_equal": false,
+      "shell_mutation": "RuntimeError:direction/shell identity changed between forward and backward",
+      "legacy_n_rows": 16,
+      "legacy_DC_vs_direction_do_rel": 0.6024800025554579,
+      "legacy_DC_vs_direction_dd_rel": 0.6076330451202956,
+      "legacy_differs": true,
+      "all_rejections_raised": true,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "elapsed_s": 21.62824773788452
+}

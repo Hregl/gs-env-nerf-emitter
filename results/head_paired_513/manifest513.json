@@ -1,0 +1,329 @@
+{
+ "round": "5.13",
+ "baseline_commit": "214b3ce2a4f1e7dd6c355130e86895efaf3091a3",
+ "written_utc": "2026-12-19T10:12:24Z",
+ "python": "3.8.20",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "git_head_pre_commit": "214b3ce2a4f1e7dd6c355130e86895efaf3091a3",
+ "git_status_pre_commit_count": 18,
+ "note_local_large_files": "checkpoints, raw EXR/NPZ artifacts, per-arm stdout logs, pre-guard archive and validation copies stay local; curated JSON, plots and docs/RESULTS.md are committed",
+ "eval": {
+  "N": {
+   "json_sha256": "bc75100c57cf14b59ff800aa8a196221a493189f162f1d8672daf3682d95d604",
+   "size": 32641,
+   "completed": true,
+   "nerf_queries_total": 128,
+   "mean": {
+    "1": {
+     "psnr": 24.389711618423462,
+     "n_frames": 16
+    },
+    "1001": {
+     "psnr": 24.392318785190582,
+     "n_frames": 16
+    }
+   },
+   "run513": {
+    "arm": "N",
+    "step": 2319,
+    "reloaded": true,
+    "checkpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+    "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+    "train_seed": 42,
+    "n_mi_updates": 320
+   },
+   "replay_json_sha256": "4dfa428b1e9cbfbff92ff14f19ae20757ec9cfa32dfcd5d9b1c9f6f834935cf8"
+  },
+  "A": {
+   "json_sha256": "4784d7158b5695819ef0cfc43c86efc6adb42673570784aa282da105ac29d9a0",
+   "size": 32748,
+   "completed": true,
+   "nerf_queries_total": 0,
+   "mean": {
+    "1": {
+     "psnr": 31.400628209114075,
+     "n_frames": 16
+    },
+    "1001": {
+     "psnr": 31.383066296577454,
+     "n_frames": 16
+    }
+   },
+   "run513": {
+    "arm": "A",
+    "step": 2319,
+    "reloaded": true,
+    "checkpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+    "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+    "train_seed": 42,
+    "n_mi_updates": 320
+   },
+   "replay_json_sha256": "5a8b24dfbe2fb40163fdf37fa890747690ad1dfe026fa9019141fe9ec5ccf6e3"
+  },
+  "J": {
+   "json_sha256": "2f24ed7dd66cfc13d68c27bb8180b42fd8a9496423a240a70e31cccb1d190478",
+   "size": 33324,
+   "completed": true,
+   "nerf_queries_total": 0,
+   "mean": {
+    "1": {
+     "psnr": 33.885979413986206,
+     "n_frames": 16
+    },
+    "1001": {
+     "psnr": 33.88384938240051,
+     "n_frames": 16
+    }
+   },
+   "run513": {
+    "arm": "J",
+    "step": 2319,
+    "reloaded": true,
+    "checkpoint_sha256": "58d9aa7aba47cf3a05ee2c8f21b686bd2dd6264275f43695e2cebcf989b30e37",
+    "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+    "train_seed": 42,
+    "n_mi_updates": 320
+   },
+   "replay_json_sha256": "3f8dea4e287a3227f2341ba125d05f404a4668a9fd0dd513422b29d952a8e220"
+  },
+  "SF": {
+   "json_sha256": "38f3900cb761bdd0451b02309cf397fad83c20598d6950d5378f3d71711a7da1",
+   "size": 33223,
+   "completed": true,
+   "nerf_queries_total": 0,
+   "mean": {
+    "1": {
+     "psnr": 34.32146942615509,
+     "n_frames": 16
+    },
+    "1001": {
+     "psnr": 34.32953238487244,
+     "n_frames": 16
+    }
+   },
+   "run513": {
+    "arm": "SF",
+    "step": 2319,
+    "reloaded": true,
+    "checkpoint_sha256": "caab30ad9df8c760d311fa01de524df4e303ac9b0954ad85d913c4256580cd0f",
+    "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+    "train_seed": 42,
+    "n_mi_updates": 320
+   },
+   "replay_json_sha256": "5398c7f2450bc00d1bd2db405386c48adbf5259cfa9c63b6f00de294db324a68"
+  },
+  "SU": {
+   "json_sha256": "befff3419d2173b360c04ebc5d940ee5a8c901481692d05b59215bf594e85a49",
+   "size": 33298,
+   "completed": true,
+   "nerf_queries_total": 0,
+   "mean": {
+    "1": {
+     "psnr": 34.734129190444946,
+     "n_frames": 16
+    },
+    "1001": {
+     "psnr": 34.723870038986206,
+     "n_frames": 16
+    }
+   },
+   "run513": {
+    "arm": "SU",
+    "step": 2319,
+    "reloaded": true,
+    "checkpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+    "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+    "train_seed": 42,
+    "n_mi_updates": 320
+   },
+   "replay_json_sha256": "9bafd3f108f661df7b887fc4814b9eb85d944a5ea169ca33964738f99d18aba8"
+  },
+  "Nold": {
+   "json_sha256": "8d102334ee72127e2e62724eac82ef1c0b4d4a05cf39331925a752e0e68b0866",
+   "size": 32501,
+   "completed": true,
+   "nerf_queries_total": 128,
+   "mean": {
+    "1": {
+     "psnr": 35.72876560688019,
+     "n_frames": 16
+    },
+    "1001": {
+     "psnr": 35.7500262260437,
+     "n_frames": 16
+    }
+   },
+   "run513": {
+    "arm": "Nold",
+    "step": 2319,
+    "reloaded": true,
+    "checkpoint_sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf"
+   },
+   "replay_json_sha256": "7e4a3c636dec7f553bb65826a224f331dc6e8a858532bfc7d2630c312eea2d30"
+  }
+ },
+ "timing": {
+  "N": {
+   "json_sha256": "02c7895316ac3d63d6a3dc358c262d55b63ce895a0ddb3c95dfd6885c6b4b147",
+   "hot_mean_s": 71.46049506875,
+   "peak_mib": 5967,
+   "nerf_queries_total": 64
+  },
+  "A": {
+   "json_sha256": "debfcd6204a9ee07879a49c8479cccd4257ffdaa771974ffed1dcb651aefbf34",
+   "hot_mean_s": 1.8162036750000006,
+   "peak_mib": 5027,
+   "nerf_queries_total": 0
+  },
+  "J": {
+   "json_sha256": "4d43b5daa78a4915deb3b1d3830784019025d94a93a6073d0409892387daeb6c",
+   "hot_mean_s": 1.87120440625,
+   "peak_mib": 5027,
+   "nerf_queries_total": 0
+  },
+  "SF": {
+   "json_sha256": "cda4414a569732585bced53467e96a223649e9a1e654d44665247caeb55e311c",
+   "hot_mean_s": 1.8765154937499995,
+   "peak_mib": 5027,
+   "nerf_queries_total": 0
+  },
+  "SU": {
+   "json_sha256": "6d23efc94e2434dd132505373fb43d25c6b0a5763d5b0a713b361c44d30e3301",
+   "hot_mean_s": 1.8738596625000001,
+   "peak_mib": 5027,
+   "nerf_queries_total": 0
+  },
+  "Nold": {
+   "json_sha256": "08925023f5dcae13cb740d576f809a52e5d86224f9adbf79ced3e91f9e8d0b69",
+   "hot_mean_s": 71.0845816875,
+   "peak_mib": 5967,
+   "nerf_queries_total": 64
+  }
+ },
+ "training": {
+  "N": {
+   "n_mi_updates": 320,
+   "step_wall_sum_s": 50158.072530031204,
+   "step_wall_sum_h": 13.932797925008668,
+   "gpu_peak_mib": 11036,
+   "process_elapsed_s": 50473.80611491203,
+   "proposal": {
+    "count": 32,
+    "seconds": 293.02035880088806
+   },
+   "endpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da"
+  },
+  "A": {
+   "n_mi_updates": 320,
+   "step_wall_sum_s": 3260.3896906375885,
+   "step_wall_sum_h": 0.9056638029548857,
+   "gpu_peak_mib": 9428,
+   "process_elapsed_s": 3294.1579320430756,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.809929609298706
+   },
+   "endpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da"
+  },
+  "J": {
+   "n_mi_updates": 320,
+   "step_wall_sum_s": 4254.985421419144,
+   "step_wall_sum_h": 1.181940394838651,
+   "gpu_peak_mib": 9428,
+   "process_elapsed_s": 4290.920030117035,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.909701347351074
+   },
+   "endpoint_sha256": "58d9aa7aba47cf3a05ee2c8f21b686bd2dd6264275f43695e2cebcf989b30e37",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da"
+  },
+  "SF": {
+   "n_mi_updates": 320,
+   "step_wall_sum_s": 4331.430380344391,
+   "step_wall_sum_h": 1.2031751056512197,
+   "gpu_peak_mib": 9428,
+   "process_elapsed_s": 4367.281698226929,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.166015625
+   },
+   "endpoint_sha256": "caab30ad9df8c760d311fa01de524df4e303ac9b0954ad85d913c4256580cd0f",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da"
+  },
+  "SU": {
+   "n_mi_updates": 320,
+   "step_wall_sum_s": 4256.540192365646,
+   "step_wall_sum_h": 1.182372275657124,
+   "gpu_peak_mib": 9428,
+   "process_elapsed_s": 4291.061344861984,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.048659324645996
+   },
+   "endpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da"
+  }
+ },
+ "checks": {
+  "plan_present": true,
+  "plan_amendments_assets_match": true,
+  "u0_verification_all_ok": true,
+  "vjp_validation_all_pass": true,
+  "first_step_summary_present": true,
+  "resume_validation_present": true,
+  "progress_schedule_consistency": true,
+  "config_diffs_only_expected": true,
+  "eval_audit_all_ok": true,
+  "scores_present": true,
+  "summary_present": true,
+  "all_six_timing_present": true,
+  "historical_nold_mean_matches": true
+ },
+ "sealed_views": {
+  "read": 0,
+  "stems": [
+   "0009",
+   "0019",
+   "0029",
+   "0039",
+   "0049",
+   "0059",
+   "0069",
+   "0079",
+   "0089",
+   "0099",
+   "0109",
+   "0119",
+   "0129",
+   "0139",
+   "0149",
+   "0159",
+   "0169",
+   "0179",
+   "0189",
+   "0198"
+  ],
+  "note": "the 20 sealed views were never trained, rendered, scored, tuned or exported in this round; eval_num_images_to_sample_from=0 and the InputDataset guard were verified in every process"
+ },
+ "test_commands": [
+  "python Head_5_13/test513.py",
+  "python Head_5_13/check513.py --repo .",
+  "python Head_5_13/score513.py --historical512 --eval-dir results/head_shared_512/eval --out results/head_paired_513/history513.json",
+  "python experiments/head_plan513.py --write-amendments",
+  "python experiments/head_u0513.py",
+  "python experiments/head_vjp513.py",
+  "python experiments/head_first_step513.py",
+  "python experiments/head_train513.py --mode pretrain ...",
+  "python experiments/head_queue513.py --arms N SF SU J A",
+  "python experiments/head_progress513.py",
+  "python experiments/head_configdiff513.py",
+  "python experiments/head_eval513.py --mode all_eval",
+  "python experiments/head_eval513.py --mode all_timing",
+  "python Head_5_13/score513.py --eval-dir results/head_paired_513/eval --out results/head_paired_513/scores513.json",
+  "python experiments/head_summary513.py --append-results-doc",
+  "python experiments/head_manifest513.py"
+ ]
+}

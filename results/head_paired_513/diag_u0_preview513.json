@@ -1,0 +1,29 @@
+{
+ "utc": "2026-12-19T10:05:59Z",
+ "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+ "step": 1999,
+ "checkpoint_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+ "protocol": "same render_once as head_eval513: 512^2, 256 spp, 4x64, seed 1, box, plain OptiX",
+ "frames": {
+  "0016": {
+   "psnr": 29.21055030822754,
+   "ssim": 0.9812979102134705,
+   "lpips": 0.04129689186811447,
+   "fg_srgb_psnr": 28.770268368676216,
+   "fg_srgb_mae": 0.02055629901587963,
+   "fg_srgb_psnr_raw": 28.699645431062105,
+   "image_mean_raw": 0.6336098313331604,
+   "nerf_queries": 4.0
+  },
+  "0004": {
+   "psnr": 13.20521068572998,
+   "ssim": 0.9457513689994812,
+   "lpips": 0.07244470715522766,
+   "fg_srgb_psnr": 13.15029708073078,
+   "fg_srgb_mae": 0.15074490010738373,
+   "fg_srgb_psnr_raw": 13.152885035603498,
+   "image_mean_raw": 0.08928576856851578,
+   "nerf_queries": 4.0
+  }
+ }
+}

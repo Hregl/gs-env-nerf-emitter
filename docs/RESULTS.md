@@ -17138,3 +17138,310 @@ NeRF 的 SU 质量方向/效应量不一致。
   OptiX；未读 20 个封存视角；代理拟合/残差/远场能量与统计 bootstrap 不能代替封存测试集；
   官方指标与 raw 区域误差不可互换；GS 的 den 保护失败与宿主方向不一致原样保留，0128 等敏感帧
   未删除。后续所有新实验须单独预先登记并保留本轮锁定证据。
+
+## §5.13 同一起点重训五组：3DGS 与 NeRF Emitter 完整系统性能对比（2026-12-19；基线 214b3ce）
+
+### 1 目标、预注册与合规
+
+* **问题。** 在统一 u0 起点、相同物体更新预算（320 次 Mitsuba 更新）
+  下，直接比较五个完整系统：**N**（原生 NeRF Emitter 联合训练）、
+  **A**（A.pt DC 固定 GS 光）、**J**（A.pt + J.npz 方向固定 GS 光）、
+  **SF**（SF.pt + J.npz 固定 GS 光，唯一主候选）、**SU**（SU.pt + J.npz
+  固定 GS 光），并保留历史原作者 v3 step-2319 **Nold** 作为独立强基线。
+  不再以双宿主交叉、所有旋转组全正或 LPIPS 严格不升作为启动训练条件。
+* **预注册。** `results/head_paired_513/plan513.json` 在首次新训练前写入
+  （写于 `2026-12-18T10:28:52Z`，计划 SHA256
+  `a65858ffaa41eee0d2be1d13d2a356a2a423478b8fa3ed1858f6a73b365ceb2f`），
+  锁定基线 `214b3ce2a4f1e7dd6c355130e86895efaf3091a3`、数据白名单、u0
+  设置、五臂顺序 N→SF→SU→J→A、seed 42、320 更新、保存策略、评分与计时
+  协议。`plan513_amendments.json`（`2026-12-19T08:36:51Z`）记录后置源码
+  改动与资产复核：`all_plan_assets_match=true`，灯 A/J/SF/SU、方向键与
+  历史资产 SHA256 均未变化。
+* **封存视图合规。** 发现 `VanillaDataManager` 的 `setup_eval` 默认
+  `CacheDataloader` 会在训练/评估初始化时缓存 20 个封存视角后，立即修复：
+  `eval_num_images_to_sample_from=0`、`eval_num_times_to_repeat_images=0`，
+  并在 `InputDataset.get_data/get_numpy_image` 外层加封存 stem 拦截
+  （`head_train513.py` 与 `head_eval513.py` 均安装）；所有五个正式训练
+  日志均出现 `Caching 0 out of 20 images, resampling every 0 iters.`，每个
+  臂的 `sealed_guard` 见证为真。修复前的旧 u0 / 部分 N / 验证副本已移到
+  `results/head_paired_513_pre_guard_archive/` 与
+  `third_party/nerf-emitter-main/outputs/synthetic/head_paired_513_pre_guard_archive/`
+  （均未用于本报告正式结果）；正式 u0 在拦截启用后重新生成并重跑首步与
+  断点验证。**20 个封存视角本轮未参与训练、读取、渲染、评分、调参或导出**
+  （`0009,0019,...,0189,0198`）；最终封存/重光照验证留待后续独立阶段。
+* **历史资产与原作者基线。** 历史 Head v3 step-2319 只读，不续训；
+  历史 16 帧复算 `history513.json`：Nold 均值 `35.739395916461945` dB，
+  旧 SF−Nold `-2.6464709639549255`，旧 SU−Nold `-3.221062481403351`。
+  Nold 本次重评均值精确等于该历史值（差 0），证明评分口径和绑定一致。
+* **运行环境。** Windows 11，RTX 4070 Ti SUPER 16 GiB，单 GPU，
+  Python 3.8.20 / torch 2.0.1+cu118 / Mitsuba 3.4.1 / Dr.Jit 0.4.4；
+  GS 侧固定环境 `GS_FAST_QUERY=1, GS_FAST_MODE=cuda_shell,
+  GS_FAST_BACKWARD=cuda, GS_MAX_DEPTH=2, GS_CANDIDATE_K=64,
+  GS_QUERY_CHUNK=8192, GS_OP_FORWARD_CHUNK=65536,
+  GS_OP_BACKWARD_CHUNK=32768, GS_DIR_VJP_CHUNK=65536`，全程无回退射线。
+
+### 2 方向性 GS Emitter 反向传播与训练入口验证
+
+* **数学实现。** `ShellCuda.forward` 的方向合成与 `J.npz` 注入沿用已
+  锁定实现；`ShellCuda.backward` 在方向模式下先于旧 DC/C4 核拦截，调用
+  `direction513.torch_vjp` 对固定命中的 `_compose_dir` 分块做 float64
+  PyTorch VJP；`gs_env_op.py` 缓存真实 `qc/decoded global ids`，校验方向
+  key、token、shell hash，禁止 raw `_fast_aux_raw['enc']`、JVP 路径与 DC
+  回退，并提供统计计数（`dir_forward_rays / dir_backward_calls /
+  dir_backward_rays / dir_fallback_rays`）。
+* **独立数值参考。** `experiments/head_vjp513.py`（`validation_vjp513.json`）
+  以包内独立 NumPy 实现 `direction513.reference` 校验 7 组：固定命中
+  forward `1.02e-15` / do `8.63e-15` / dd `8.73e-15`（相对 L1）；真实
+  训练帧 2888 射线（含 near→near、near→shell、shell→near、双 shell、
+  keep=false、miss、fallback、cutoff、非单位向量）forward `9e-16` /
+  do `1.33e-14` / dd `1.45e-14`；零方向梯度有限零值；中心有限差分
+  `<1e-4`；常系数退化到 A 的 forward `0` / do `3.94e-15` / dd
+  `4.12e-15`；纯 emission 方向梯度 L1 `2.25656421` 非零且差
+  `4.22e-16`；错误 key/raw enc/错误 shell token/顺序缓存/shell 篡改/
+  legacy DC 注入全部被拒绝。`all_pass=true`。
+* **真实首步验证。** `experiments/head_first_step513.py` 在与正式训练
+  相同的 u0 副本、相同 6 张训练图（ids `[163,28,6,72,64,59]`）与渲染
+  seeds `[652,1552,2904,4608,6016,7436]` 上比较部署后端与独立 NumPy
+  后端及重复运行（`first_step_validation_summary.json`）：
+  `view_loss` 部署 0.4084189236、NumPy 0.4084770977、重复部署
+  0.4084573686；`upstream_grad_abs` 27.2047688 / 27.2036441 /
+  27.2051561；方向反向调用 114 次、3,551,232 射线、回退 0；前向
+  17,756,160 射线；SDF 与 albedo 均有非零更新。部署-重复与
+  NumPy-部署的差异量级一致（loss 4.8e−5–9.4e−5、参数变化相对 L1
+  约 0.076–0.081），而固定命中 VJP 本身达到机器精度，差异归属于完整
+  GPU 前向的固有 non-determinism。
+* **断点恢复。** `resume_validation513.json`：同一 u0 副本上直跑 3 步
+  与 1 步后中断再恢复至 3 步比较，图像表、渲染 seeds、LR（SDF .003 /
+  albedo .02）、sidecar `pipeline.seed=25920`、opt `t=3`、generator
+  state 数量完全一致；参数差值（SDF rel L1 0.001319、albedo 0.000173）
+  与重复运行非确定性同量级。`head_u0513.py` 检查 u0 见证、五臂隔离
+  u0 副本哈希与初始参数哈希全部通过（`u0_verification.json`）。
+
+### 3 统一 u0 与五组完整训练（320 次 Mitsuba 更新）
+
+* **公共起点。** 重新生成的 u0：`u0_witness.json` 记录 step-1999
+  checkpoint SHA256 `e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da`
+  （180,148,899 字节），sidecar 8,407,222 字节；预训练 2000 步墙钟
+  `119.01 s`，峰值显存 5,940 MiB，config SHA256
+  `b743ccc558c7b66d3b24a918f2a85f1de29ef4540c65b24932f7ea1331eeabfe`；
+  五臂初始物体参数哈希完全相同（SDF `c8429520...`，albedo `6091e2f4...`）。
+* **五臂配置审计。** `config_diffs513.json` 对五个 config 逐行比较，仅
+  允许差异 `experiment_name`、`gs_env_checkpoint`、`no_update_nerf`，
+  其余（data、`load_mask=True`、无外部 `load_voxel_path`、分辨率/
+  upsample、LR、正则、batch、512 spp 训练、schedule）完全相同；
+  `only_expected_differences=true`。五臂图像序列、渲染 seed 与 LR 在
+  320 步内一致（`progress_summary513.json` 的 `schedule_consistency.ok=true`）。
+* **训练结果表**（每臂完整 320 步；64²/128²/256² 阶段平均秒/步；训练
+  墙钟为 320 次更新累计，进程总时长含 load/setup；峰值 MiB 为
+  `PeakMeter` 采样）：
+
+| 臂 | 光/方向 | 64² s/步 | 128² s/步 | 256² s/步 | 320 步墙钟 | 进程总时长 | 训练峰值 MiB | 提议重建 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| N | 原生 NeRF（`no_update_nerf=False`） | 38.28 | 123.54 | 460.07 | 13.9328 h | 14.0205 h | 11,036 | 32 次 / 293.0 s |
+| SF | SF.pt + J.npz（固定） | 9.36 | 12.21 | 24.53 | 1.2032 h | 1.2131 h | 9,428 | 1 次 / 7.2 s |
+| SU | SU.pt + J.npz（固定） | 9.33 | 11.87 | 24.11 | 1.1824 h | 1.1920 h | 9,428 | 1 次 / 7.0 s |
+| J | A.pt + J.npz（固定） | 9.32 | 11.86 | 24.13 | 1.1819 h | 1.1919 h | 9,428 | 1 次 / 7.9 s |
+| A | A.pt DC（固定，无方向） | 8.58 | 9.26 | 15.27 | 0.9057 h | 0.9150 h | 9,428 | 1 次 / 7.8 s |
+
+  * N：保留仓库原生 NeRF emitter 联合更新行为，`no_update_nerf=False`；
+    checkpoint 显示其 nerfacto field 实际被更新（u0→N：`mlp_base_grid`
+    mean 0.008549→0.007249，`mlp_head` mean −0.019386→−0.019841），
+    object SDF/albedo 也更新；SDF/albedo/SDF 光场联合优化，非固定灯。
+    N 使用 vMF 提议重建 32 次（约 293 s，计入墙钟），且每步会
+    重新构建提议；`gs_dir_stats` 全 0、`nerf_queries` 非 0。
+  * SF/SU/J/A：`no_update_nerf=True`，固定各自锁定 GS 灯（SF.pt、SU.pt、
+    A.pt）与方向表；SDF/albedo 更新非零（首步与末步日志），方向臂
+    `dir_backend=torch`、`dir_fallback_rays=0`、`dir_forward_rays` 与
+    `dir_backward_rays` 非零；A 保持 DC C4 无方向表。N 与 GS 四臂的
+    优化变量差异按预注册限制为“N 联合光场 + 物体、GS 固定光 + 物体”，
+    结论限定为同物体预算的系统比较。
+  * 五组均以 `endpoint=True` 保存 `step-000002319.ckpt`，无提前停止、
+    无按中间分数淘汰；总训练墙钟（共享预训练 119 s + 五臂 320 步）约
+    **18.44 h**，队列按 N→SF→SU→J→A 单次自动完成（`queue_513.json`）。
+  * 训练配置差异 `no_update_nerf` 等已逐臂记录，N 与 GS 的物体初始化
+    相同；N 的联合更新使其峰值显存更高（11,036 vs 9,428 MiB），主要
+    来自 NeRF 查询/提议与 256³ 物体共同驻留。
+
+### 4 正式原生评估（16 内部帧 × 2 渲染种子 × 256 spp）
+
+* **协议与绑定。** `experiments/head_eval513.py` 每个臂独立进程重载
+  自己的 step-2319（`eval_setup` + 保存 config），断言 config SHA、实际
+  checkpoint SHA、训练日志 320 步、u0 副本 SHA、物体参数与 checkpoint
+  数组一致（`object_summary.max_abs_diff <=1e-6`）、灯 SHA/方向 key/
+  查询路径；N 使用新 N pipeline 的原生 op，Nold 使用旧 v3 源码重建的
+  历史 config 与旧 pipeline 自身 NeRF 光；GS 四个系统 `gs_env` 存在且
+  `direction_model` 对 J/SF/SU 为锁定 key、对 A 为 null。每臂做
+  `frame 0004 seed 1` 的独立重载回放；`eval_audit513.json` 全部检查
+  `all_ok=true`，重载回放 raw 相对 L1 `2.18e−12–3.91e−12`、den 相对
+  L1 全 0、官方指标差全 0；每系统 32 张共 192 张，`nerf_queries_total`
+  N/Nold=128、GS 四臂=0（均为实际计数，非手填）。
+* **六系统性能表**（16 内部帧等权、双种子均值；PSNR/SSIM/LPIPS/
+  fg sRGB MAE；hot 为 16 帧 seed1 正式干净计时均值，详见 §5；训练时间
+  为 320 次 Mitsuba 更新累计，Nold 为历史未记录）：
+
+| 系统 | PSNR | SSIM | LPIPS | fg sRGB MAE | hot 渲染 s/帧 | 训练时间 | 训练峰值 MiB | 渲染峰值 MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nold | 35.7394 | 0.98010 | 0.02815 | 0.01086 | 71.0846 | —（历史，仅重评） | — | 5,967 |
+| N | 24.3910 | 0.96984 | 0.04516 | 0.05995 | 71.4605 | 13.9328 h | 11,036 | 5,967 |
+| A | 31.3918 | 0.98390 | 0.03012 | 0.01993 | 1.8162 | 0.9057 h | 9,428 | 5,027 |
+| J | 33.8849 | 0.98714 | 0.02471 | 0.01376 | 1.8712 | 1.1819 h | 9,428 | 5,027 |
+| SF | 34.3255 | 0.98721 | 0.02528 | 0.01213 | 1.8765 | 1.2032 h | 9,428 | 5,027 |
+| SU | 34.7290 | 0.98746 | 0.02370 | 0.01185 | 1.8739 | 1.1824 h | 9,428 | 5,027 |
+
+  * 双种子均值：N 24.3897/24.3923；A 31.4006/31.3831；J 33.8860/
+    33.8838；SF 34.3215/34.3295；SU 34.7341/34.7239；Nold 35.7288/
+    35.7500。
+  * 四旋转组（0/90/180/270°）PSNR：N 23.8678/24.6448/25.8655/
+    23.1859；A 30.2679/31.5346/33.0055/30.7594；J 32.6250/35.1030/
+    34.9609/32.8508；SF 33.2344/35.2611/34.8577/33.9488；SU 35.1629/
+    35.7482/35.6531/32.3519；Nold 35.3601/35.8274/36.6857/35.0844。
+  * **N 偏低说明（如实报告，不重跑/不挑选）。** 在明确预览诊断中，共享
+    u0 在内部帧 `0016`（seed 1，正式协议）已只有 29.21 dB、`0004` 只有
+    13.21 dB；N 训练 320 次后 `0016` 改善至 33.22 dB，但 `0004` 仍为
+    11.99 dB（其余帧 13–35 dB），因此 N 的 24.3910 dB 是本次锁定新协议
+    下原生 NeRF 联合训练的真实完整结果，不是评分/绑定错误（Nold 精确
+    复现 35.7394 且回放差 0 已排除评分问题）。N 与 GS 的差异是“同 u0 +
+    同物体预算、但光场在 N 联合更新、GS 固定预拟合灯”的系统差异；
+    不将 N 的低结果解释为原作者 Nold 的水平，也不据此单独宣称 3DGS
+    超过历史原版。u0 预览完整记录见 `diag_u0_preview513.json`（seed 1，
+    0016 PSNR 29.2106、0004 PSNR 13.2052，两项均与完整训练/N 使用同一
+    正式 `render_once` 协议）；`training_object_delta513.json` 另确认
+    GS 四臂的 nerfacto field 参数相对 u0 全部 bit-exact 未变（`changed=false`），
+    而 N 的 field 参数相对 L1 改变：`mlp_base_grid` 5.74%、
+    `mlp_base_mlp` 13.20%、`mlp_head` 2.87%、`embedding_appearance` 0.23%，
+    证明 N 确实联合更新了原生 NeRF 场。
+* **配对 PSNR 对比**（`scores513.json`；16 帧等权，两渲染种子，10k
+  paired bootstrap，seed513；CI 为 95%）：
+
+| 对比 | 配对均值 dB | 95% CI | 种子 1/1001 | 组 0/90/180/270 | 胜帧数 |
+|---|---:|---|---:|---|---:|
+| SF−N | +9.9345 | [+7.3046, +12.6460] | +9.9318/+9.9372 | +9.367/+10.616/+8.992/+10.763 | 16/16 |
+| SF−Nold | −1.4139 | [−2.3034, −0.6285] | −1.4073/−1.4205 | −2.126/−0.566/−1.828/−1.136 | 4/16 |
+| SU−N | +10.3380 | [+7.4909, +13.2237] | +10.3444/+10.3316 | +11.295/+11.103/+9.788/+9.166 | 15/16 |
+| SU−Nold | −1.0104 | [−1.8419, −0.2578] | −0.9946/−1.0262 | −0.197/−0.079/−1.033/−2.732 | 5/16 |
+| J−A | +2.4931 | [+1.8930, +3.1140] | +2.4854/+2.5008 | +2.357/+3.568/+1.955/+2.091 | 16/16 |
+| SF−J | +0.4406 | [−0.2331, +1.1322] | +0.4355/+0.4457 | +0.609/+0.158/−0.103/+1.098 | 10/16 |
+| SU−J | +0.8441 | [−0.2514, +2.0707] | +0.8481/+0.8400 | +2.538/+0.645/+0.692/−0.499 | 10/16 |
+
+  * 其他指标配对（`scores513.json`）：SF−N SSIM +0.01737
+    [+0.01239,+0.02279]、LPIPS −0.01989 [−0.02653,−0.01332]、fg MAE
+    −0.04782 [−0.07654,−0.02290]；SU−N SSIM +0.01762
+    [+0.01234,+0.02349]、LPIPS −0.02146 [−0.02822,−0.01457]、fg MAE
+    −0.04810 [−0.07720,−0.02304]。SF−Nold SSIM +0.00711
+    [+0.00515,+0.00925]、LPIPS −0.00287 [−0.00522,−0.00032]、fg MAE
+    +0.00127 [+0.00009,+0.00257]；SU−Nold SSIM +0.00736
+    [+0.00515,+0.00969]、LPIPS −0.00445 [−0.00733,−0.00174]、fg MAE
+    +0.00099 [+0.00005,+0.00199]。J−A SSIM +0.00324、LPIPS −0.00541、
+    fg MAE −0.00617，全部 CI 不含 0。SF−J PSNR CI 含 0（SSIM 0.00007
+    CI 含 0、LPIPS +0.00056 CI 含 0、fg MAE −0.00163 CI 不含 0）；
+    SU−J PSNR CI 含 0（SSIM +0.00032、LPIPS −0.00101 CI 含 0、fg MAE
+    −0.00191 CI 不含 0）。SF−SU PSNR −0.4035 [−1.1707,+0.3246]，
+    CI 含 0，二者内部均值不可分（SU 点估计更高）；两臂对 Nold 的
+    PSNR 均显著为负，但 SSIM/LPIPS 略优于 Nold，fg MAE 略高（CI
+    上界近 0，方向上不改善）。
+
+### 5 干净渲染计时与完整训练/显存成本
+
+* **计时协议。** 独立进程，每臂 1 帧预热（0004 seed1）后统计 16 帧
+  seed1 的 `hot_total_s = sensor 创建与旋转 + render_aggregate + 同步 +
+  plain OptiX 降噪 + 同步`，无评分、无路径统计、无 npz 捕获，batch
+  64/spp 256，统一 `box` 与 `primal_spp_mult=1`；`run_timing_arm` 记录
+  每帧、均值/中位/P90、峰值显存、冷启动与训练墙钟。
+* **主计时结果（16 帧 seed 1）**：
+
+| 系统 | hot 均值 s | 中位 s | P90 s | 冷启动 s | 渲染峰值 MiB | 备注 |
+|---|---:|---:|---:|---:|---:|---|
+| N | 71.4605 | 71.5708 | 71.9154 | 91.3 | 5,967 | 64 次 NeRF 查询/16 帧（4/帧） |
+| A | 1.8162 | 1.8147 | 1.8889 | 25.4 | 5,027 | GS DC |
+| J | 1.8712 | 1.8568 | 1.9369 | 24.9 | 5,027 | GS+方向 |
+| SF | 1.8765 | 1.8771 | 1.9410 | 26.3 | 5,027 | 主候选 |
+| SU | 1.8739 | 1.8777 | 1.9495 | 25.1 | 5,027 | GS+方向 |
+| Nold | 71.0846 | 71.0018 | 71.5263 | 90.3 | 5,967 | 旧 v3 |
+
+  * 热渲染加速比（均值）：**N/SF = 38.0815×**（中位数比 38.13×），
+    **Nold/SF = 37.8812×**；N/SU = 38.1355×、N/J = 38.1896×、
+    N/A = 39.3461×、Nold/SU = 37.9348×。所有 GS 臂 hot 与 N/Nold
+    的量级差与 §5.12 的 39× 口径一致；本协议成功将 NeRF 查询压到
+    约 71 s/帧，把 GS 查询压到约 1.8 s/帧。
+  * 冷启动：N/Nold 约 90–91 s（含加载、索引/场景建立、预热），GS
+    四臂约 25–26 s；峰值渲染显存 N/Nold 5967 MiB、GS 5027 MiB。
+  * 完整训练加速（320 次更新墙钟）：**N/SF = 11.58×**、N/SU = 11.78×、
+    N/J = 11.79×、N/A = 15.38×（N 13.9328 h 对比 SF 1.2032 h、A
+    0.9057 h）；Nold 历史训练墙钟未记录，不能计算训练加速。共享
+    u0 预训练 119.01 s 为五臂一次性成本；训练峰值 N 11,036 MiB，
+    GS 四臂 9,428 MiB。逐帧计时见 `timing/*_timing.json`。
+* **逆序交错重复计时（repeat 1，硬件可用时的单独复测）：**
+  独立进程按 Nold→A→J→SU→SF→N 顺序重复一预热+16 帧 seed1，结果
+  （hot 均值 s）：Nold 71.1257、A 1.8203、J 1.8985、SU 1.8698、SF
+  1.8677、N 71.0750；相对主计时差异 N −0.54%、A +0.23%、J +1.46%、
+  SF −0.47%、SU −0.22%、Nold +0.06%；重复比值 N/SF 38.055×、
+  Nold/SF 38.082×、N/A 39.045×、N/SU 38.012×、N/J 37.437×；峰值
+  显存 5,967（N/Nold）/5,027（GS）MiB 与主计时一致，所有重复文件为
+  `timing/*_timing_r1.json`。主/复测均显示约 38× 热渲染优势稳定。
+  
+
+### 6 直接回答（§5.13 交付）
+
+1. **是否在统一起点与完整更新预算下比较，方向性 GS 梯度是否正确？**
+   是。五臂共享同一 u0（SHA256 `e6be301f...`，sidecar + 五臂隔离
+   副本一致），每臂完成 320 次 Mitsuba 更新（trainer step
+   2000–2319、`mi_step` 0–319、无提前停/无中途选灯）；方向反向以
+   独立 NumPy `direction513.reference` 固定命中 forward/VJP 机器精度、
+   FD <1e−4、注入拒绝与真实首步验证全部通过；断点恢复的 schedule/
+   seeds/LR/Adam/RNG 一致。训练入口差异仅预注册允许的臂配置。
+2. **3DGS 是否超过同条件原生 NeRF（SF−N、SU−N）及超过多少？**
+   是（内部 16 帧）。SF−N **+9.9345 dB**，95% CI [+7.3046,+12.6460]，
+   两 seed +9.9318/+9.9372、四组 +9.367/+10.616/+8.992/+10.763、
+   16/16 帧为正；SU−N **+10.3380 dB**，CI [+7.4909,+13.2237]、
+   15/16 帧为正。同时 SF hot 比 N 快 **38.08×**（Nold/SF 37.88×），
+   训练墙钟 N/SF **11.58×**、N/A 15.38×。结论限定为同一起点/同
+   物体预算下“内部开发视图均值 + 热渲染 + 训练成本”同时领先；N 的
+   偏低是锁定新协议下原生联合训练结果，且 N 使用 vMF 提议重建
+   （32 次，293 s），不能与历史 Nold 混同。
+3. **3DGS 是否超过原作者历史 NeRF 模型 Nold？**
+   否（内部 PSNR）。SF−Nold **−1.4139 dB**，CI [−2.3034,−0.6285]
+   （4/16 帧正）；SU−Nold **−1.0104 dB**，CI [−1.8419,−0.2578]
+   （5/16 帧正）。两者 SSIM/LPIPS 略优于 Nold、fg MAE 略差或近零，
+   但主指标 PSNR 显著低于 Nold；不能宣称超过原版端点。Nold 均值
+   35.7394 与历史完全一致；Nold 训练时间未知，仅重评。
+4. **哪个 GS 版本画质最好？**
+   内部均值 PSNR 最高为 **SU = 34.7290 dB**（SSIM 0.98746、LPIPS
+   0.02370、fg MAE 0.01185），SF = 34.3255 dB 次之；但 SF−SU
+   PSNR **−0.4035 dB**（CI [−1.1707,+0.3246] 含 0），二者内部不可
+   分。按预注册唯一主候选 **SF**，内部相对 N +9.9345 dB、相对 Nold
+   −1.4139 dB；SU 是探索性同族候选。J−A +2.4931 dB（CI 正、
+   16/16 帧）、SF−J +0.4406 dB（CI 含 0、10/16）、SU−J +0.8441 dB
+   （CI 含 0、10/16）；方向性与联合监督的独立收益在 J−A 明确，但
+   SF/SU 相对 J 的增量在内部证据中不稳定。
+5. **是否值得进入最终封存视角与重光照验证？**
+   建议进入**独立、锁定协议的封存视角最终验证**（不再调参、不据
+   内部结果改灯/配置），候选以 SF 为主、SU 为同族对照，同时保留
+   N/Nold 作为协议与历史参照；理由是同一起点同预算下 SF 对 N 的
+   内部均值与热渲染/训练成本均显著领先，且 16/16 帧一致，值得用
+   20 个封存视角检验泛化。但当前 SF 对 Nold 仍低 1.41 dB、Nold 是
+   更强基线，不能在封存结果前宣称超过原版；重光照验证暂不作为
+   本轮结论，待封存视角结果后再决定是否及如何开启。N 的新协议
+   结果明显低于 Nold，封存阶段应把 N 作为同协议新训参照而非替代
+   Nold。若封存视角显示 SF 对 N 的优势不能保持或低于 Nold，则停止
+   宣称系统胜出。
+
+### 7 归档与限制
+
+* 结果目录 `results/head_paired_513/`：`plan513.json`、
+  `plan513_amendments.json`、`plan513_verify.json`、`history513.json`、
+  `u0_witness.json`、`u0_verification.json`、`validation_vjp513.json`、
+  `first_step_validation_summary.json`、`first_step_*.json`、
+  `resume_validation513.json`、`progress_summary513.json`、
+  `training_summary513.json`、`training_object_delta513.json`、
+  `diag_u0_preview513.json`、`config_diffs513.json`、
+  `eval_audit513.json`、`eval/{N,A,J,SF,SU,Nold}256.json` 及
+  `replay_*.json`、`credentials_*.json`、`timing/*_timing.json` 与
+  `*_timing_r1.json`、`scores513.json`、`summary513.json`、`summary513.md`、`plots/`、
+  `rerun_commands.md`、`manifest513.json`；大体积 checkpoint、原始
+  EXR/NPZ、逐帧像素数组、预拦截归档与本地缓存不提交。
+* 限制：仅有 1 个训练 seed（42）；结论为 16 个内部视图（训练集子集）
+  的双渲染种子结果，不是 20 个封存测试视角；Nold 为历史模型仅重评，
+  无历史训练墙钟/配置可核对；N 与 GS 的优化变量集合不同（N 联合更新
+  NeRF 场，GS 固定预拟合灯），按 RUN_5_13 规定结论限定为同物体预算
+  系统比较；所有指标与统计依赖已锁定协议与实现，未使用代理分数或
+  短程外推替代正式结果。

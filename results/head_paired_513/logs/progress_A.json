@@ -1,0 +1,96 @@
+{
+ "name": "A",
+ "mode": "arm",
+ "arm": "A",
+ "updated_utc": "2026-12-19T06:40:54Z",
+ "elapsed_s": 3294.1579320430756,
+ "loaded_step": 1999,
+ "saved_steps": [
+  2039,
+  2079,
+  2119,
+  2159,
+  2199,
+  2239,
+  2279,
+  2319
+ ],
+ "rolling_step": null,
+ "proposal": {
+  "count": 1,
+  "seconds": 7.809929609298706
+ },
+ "gs": {
+  "dir_stats": {
+   "fwd_calls": 0,
+   "fwd_rays": 0,
+   "bwd_calls": 0,
+   "bwd_rays": 0,
+   "jvp_rejected": 0,
+   "dc_fallbacks_rejected": 0
+  },
+  "gs_shell_stats": {
+   "calls": 9600,
+   "rays": 27450408864,
+   "fb": 0
+  },
+  "shell": {
+   "n_calls": 428160,
+   "n_fallback_calls": 0,
+   "fallback_rays": 0,
+   "dir_calls": 0,
+   "dir_forward_rays": 0,
+   "dir_fallback_rays": 0,
+   "dir_backward_calls": 0,
+   "dir_backward_rays": 0,
+   "dir_bwd_grad_abs": 0.0,
+   "dir_bwd_grad_sq": 0.0,
+   "dir_bwd_grad_n": 0,
+   "dir_backend": "torch",
+   "has_dir": false,
+   "dir_key": null
+  }
+ },
+ "gpu_peak_mib": 9428,
+ "host_peak_rss_mib": 10154.203125,
+ "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1",
+ "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models",
+ "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\config.yml",
+ "light_witness": {
+  "arm": "A",
+  "env_gs_env_checkpoint": null,
+  "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+  "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+  "light_path": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+  "light_sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+  "n_gaussians": 4618,
+  "sh_shape": [
+   4618,
+   1,
+   3
+  ],
+  "query_state_before": {
+   "dir": null,
+   "near_min": 4605,
+   "n_s": 4605,
+   "n_near": 13
+  },
+  "direction": null,
+  "shell_checks": {
+   "e_s": true,
+   "e_n": true,
+   "bf_e": true,
+   "near_global": [
+    4605,
+    4605,
+    4617,
+    13
+   ]
+  },
+  "shell_tensor_sha256": "05a02764b8fc7ffd9c2b08e9253b9d33aa1416bec6dfd5b4628b29bea9c29891",
+  "dir_token_after": "None"
+ },
+ "last_step": 2319,
+ "phase": "arm",
+ "stop_reason": "completed"
+}

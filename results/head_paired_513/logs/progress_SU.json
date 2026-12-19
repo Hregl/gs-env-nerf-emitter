@@ -1,0 +1,115 @@
+{
+ "name": "SU",
+ "mode": "arm",
+ "arm": "SU",
+ "updated_utc": "2026-12-19T04:33:46Z",
+ "elapsed_s": 4291.061344861984,
+ "loaded_step": 1999,
+ "saved_steps": [
+  2039,
+  2079,
+  2119,
+  2159,
+  2199,
+  2239,
+  2279,
+  2319
+ ],
+ "rolling_step": null,
+ "proposal": {
+  "count": 1,
+  "seconds": 7.048659324645996
+ },
+ "gs": {
+  "dir_stats": {
+   "fwd_calls": 9600,
+   "fwd_rays": 27450408864,
+   "bwd_calls": 169344,
+   "bwd_rays": 5490081771,
+   "jvp_rejected": 0,
+   "dc_fallbacks_rejected": 0
+  },
+  "gs_shell_stats": {
+   "calls": 9600,
+   "rays": 27450408864,
+   "fb": 0
+  },
+  "shell": {
+   "n_calls": 428160,
+   "n_fallback_calls": 0,
+   "fallback_rays": 0,
+   "dir_calls": 428160,
+   "dir_forward_rays": 27450408864,
+   "dir_fallback_rays": 0,
+   "dir_backward_calls": 169344,
+   "dir_backward_rays": 5490081771,
+   "dir_bwd_grad_abs": 13524.971910838593,
+   "dir_bwd_grad_sq": 0.14930099322376228,
+   "dir_bwd_grad_n": 16470245313,
+   "dir_backend": "torch",
+   "has_dir": true,
+   "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+  }
+ },
+ "gpu_peak_mib": 9428,
+ "host_peak_rss_mib": 10157.90234375,
+ "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1",
+ "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models",
+ "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\config.yml",
+ "light_witness": {
+  "arm": "SU",
+  "env_gs_env_checkpoint": null,
+  "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+  "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+  "light_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+  "light_sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+  "n_gaussians": 4618,
+  "sh_shape": [
+   4618,
+   1,
+   3
+  ],
+  "query_state_before": {
+   "dir": null,
+   "near_min": 4605,
+   "n_s": 4605,
+   "n_near": 13
+  },
+  "direction": {
+   "path": "D:\\projPaperNew\\results\\head_direction_59\\lights\\J.npz",
+   "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+   "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+   "kind": "J",
+   "width": 0.15,
+   "axes": [
+    -0.7144181775220078,
+    -0.00948706753052627,
+    -0.6996546742327991,
+    -0.035270299436460054,
+    -0.9981487335849109,
+    0.049549082943088615
+   ],
+   "coef_shape": [
+    13,
+    4,
+    3
+   ]
+  },
+  "shell_checks": {
+   "e_s": true,
+   "e_n": true,
+   "bf_e": true,
+   "near_global": [
+    4605,
+    4605,
+    4617,
+    13
+   ]
+  },
+  "shell_tensor_sha256": "7ece8d7be05af97221a7cd83cc761cafdc20ed1808b30e15e630d0df9c120893",
+  "dir_token_after": "(2412514635392, '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', (2411626664240, 47433973760, 0, (13, 4, 3)), (2411626562880, 47392898048, 0, (6,)), 0.15, 2412514571168, (2411626564720, 47434987520, 0, (4605, 3)), (2411626671616, 47435283456, 0, (4605,)), (2411626561600, 47435320320, 0, (4605,)), (2411626562480, 47435357184, 0, (4605, 3)), (2411626564880, 47435098112, 0, (13, 3)), (2411626600864, 47433971712, 0, (13,)), (2411626599504, 47433972224, 0, (13,)), (2411626599264, 47433973248, 0, (13, 3)), 4605, 4605, (2411626598784, 47392879104, 0, (4618,)), (2411626598864, 47392898560, 0, (14,)))"
+ },
+ "last_step": 2319,
+ "phase": "arm",
+ "stop_reason": "completed"
+}

@@ -17,6 +17,17 @@ from emitters.nerf_op import drjit_to_torch, torch_to_drjit, torch_ensure_shape
 
 GS_OP_STATS = {"calls": 0, "rays": 0, "saved": False}
 _GSHELL_STATS = {"calls": 0, "rays": 0, "fb": 0}
+GS_DIR_STATS = {"fwd_calls": 0, "fwd_rays": 0, "bwd_calls": 0, "bwd_rays": 0,
+                "jvp_rejected": 0, "dc_fallbacks_rejected": 0}
+
+
+def _aux_sig(aux, keys):
+    out = []
+    for k in keys:
+        t = aux[k]
+        out.append((k, id(t), t.data_ptr(), int(getattr(t, "_version", -1)),
+                    tuple(t.shape), str(t.dtype)))
+    return tuple(out)
 # §4.78 in-situ timing: paired CUDA events per query call, recorded without
 # synchronising and read once at process exit.
 EVENTS = []
@@ -148,8 +159,16 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                 except Exception as _fe:
                     print("[gsfast] unavailable:", repr(_fe)[:200], flush=True)
                     _fast_env = None
+            _shell_probe = getattr(gs, "_shell_cuda", None)
+            _dir_expected = (getattr(_shell_probe, "_dir", None) is not None)
+            _fmode = os.environ.get("GS_FAST_MODE", "v3")
+            if _dir_expected and (not _fmode.startswith("cuda_shell")
+                                  or _fast_env is None
+                                  or _fast_env is not _shell_probe):
+                GS_DIR_STATS["dc_fallbacks_rejected"] += 1
+                raise RuntimeError("direction table is active; refusing non-cuda_shell "
+                                   "forward path that would fall back to DC")
             if _fast_env is not None:
-                _fmode = os.environ.get("GS_FAST_MODE", "v3")
                 if _fmode.startswith("cuda_shell"):
                     # §5.3: fused shell-indexed kernel + sparse PyTorch backward
                     _se = _fast_env
@@ -167,6 +186,11 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                     self._fast_aux = {k: torch.cat([a[k] for a in _auxs], 0)
                                       for k in ("ids", "valid", "keep", "local")}
                     self._shell_env = _se
+                    self._fast_is_dir = bool(_se._dir is not None)
+                    self._fast_dir_token = _se.dir_token() if self._fast_is_dir else None
+                    self._fast_aux_sig = (_aux_sig(self._fast_aux,
+                                                   ("ids", "valid", "keep", "local"))
+                                          if self._fast_is_dir else None)
                     self._fast_aux_raw = {
                         "enc": torch.cat([a["enc"] for a in _auxs], 0),
                         "valid_raw": torch.cat([a["valid_raw"] for a in _auxs], 0),
@@ -174,11 +198,14 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                     _GSHELL_STATS["calls"] += 1
                     _GSHELL_STATS["rays"] += int(o.shape[0])
                     _GSHELL_STATS["fb"] += _se.fallback_rays
+                    if self._fast_is_dir:
+                        GS_DIR_STATS["fwd_calls"] += 1
+                        GS_DIR_STATS["fwd_rays"] += int(o.shape[0])
                     _se.fallback_rays = 0
                     if _GSHELL_STATS["calls"] % 20 == 0:
-                        print("[gsshell] calls=%d rays=%d fallback_rays=%d"
+                        print("[gsshell] calls=%d rays=%d fallback_rays=%d dir=%s"
                               % (_GSHELL_STATS["calls"], _GSHELL_STATS["rays"],
-                                 _GSHELL_STATS["fb"]), flush=True)
+                                 _GSHELL_STATS["fb"], self._fast_is_dir), flush=True)
                 else:
                     _outs = []
                     _auxs = []
@@ -221,6 +248,13 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
             return torch_to_drjit(self.res_torch.flatten().contiguous())
 
         def forward(self):
+            _se_chk = getattr(self, "_shell_env", None)
+            _sh_probe = getattr(gs, "_shell_cuda", None)
+            if (getattr(self, "_fast_is_dir", False)
+                    or getattr(_se_chk, "_dir", None) is not None
+                    or getattr(_sh_probe, "_dir", None) is not None):
+                GS_DIR_STATS["jvp_rejected"] += 1
+                raise RuntimeError("direction JVP is not implemented; refusing DC/query fallback")
             grad_in = drjit_to_torch(self.grad_in('args'))
             o = self.args_torch[0].t().contiguous()
             d = self.args_torch[1].t().contiguous()
@@ -251,21 +285,47 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
             # §5.2 sparse backward: when the forward used the fast path, the
             # hit ids are cached on this op instance; recompute only the two
             # selected hits instead of the full candidate query.
+            _se_dir = getattr(self, "_shell_env", None)
+            _is_dir = (getattr(self, "_fast_is_dir", False)
+                       or getattr(_se_dir, "_dir", None) is not None)
+            if _is_dir:
+                if (getattr(self, "_shell_env", None) is None
+                        or getattr(self, "_fast_aux", None) is None
+                        or getattr(self, "_fast_dir_token", None) is None):
+                    GS_DIR_STATS["dc_fallbacks_rejected"] += 1
+                    raise RuntimeError("direction backward cache missing; refusing DC fallback")
+                if _se_dir.dir_token() != self._fast_dir_token:
+                    GS_DIR_STATS["dc_fallbacks_rejected"] += 1
+                    raise RuntimeError("direction/shell state changed after forward")
+                if getattr(self, "_fast_aux_sig", None) != _aux_sig(
+                        self._fast_aux, ("ids", "valid", "keep", "local")):
+                    GS_DIR_STATS["dc_fallbacks_rejected"] += 1
+                    raise RuntimeError("direction hit cache was mutated/reordered after forward")
             if (getattr(self, "_fast_env", None) is not None
                     and getattr(self, "_fast_aux", None) is not None):
                 _fe = self._fast_env
                 _CHf = int(os.environ.get("GS_OP_BACKWARD_CHUNK", "32768"))
                 if (getattr(self, "_shell_env", None) is not None
-                        and os.environ.get("GS_FAST_BACKWARD", "v4") == "cuda"):
+                        and (os.environ.get("GS_FAST_BACKWARD", "v4") == "cuda"
+                             or _is_dir)):
                     _se = self._shell_env
                     go = torch.zeros_like(o)
                     gd = torch.zeros_like(d)
                     for _st in range(0, o.shape[0], _CHf):
                         _en = min(_st + _CHf, o.shape[0])
-                        _aux = {k: self._fast_aux_raw[k][_st:_en]
-                                for k in ("enc", "valid_raw", "keep")}
-                        _go, _gd = _se.backward(o[_st:_en], d[_st:_en],
-                                                grad_out[_st:_en], _aux, cfg)
+                        if _is_dir:
+                            _aux = {k: self._fast_aux[k][_st:_en]
+                                    for k in ("ids", "valid", "keep")}
+                            _go, _gd = _se.backward(
+                                o[_st:_en], d[_st:_en], grad_out[_st:_en],
+                                _aux, cfg, expected_token=self._fast_dir_token)
+                            GS_DIR_STATS["bwd_calls"] += 1
+                            GS_DIR_STATS["bwd_rays"] += int(_en - _st)
+                        else:
+                            _aux = {k: self._fast_aux_raw[k][_st:_en]
+                                    for k in ("enc", "valid_raw", "keep")}
+                            _go, _gd = _se.backward(o[_st:_en], d[_st:_en],
+                                                    grad_out[_st:_en], _aux, cfg)
                         go[_st:_en] = _go.to(go.dtype)
                         gd[_st:_en] = _gd.to(gd.dtype)
                     self.set_grad_in('args', (torch_to_drjit(go.t().contiguous()),
@@ -273,8 +333,14 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                     self._fast_aux = None
                     self._fast_aux_raw = None
                     self._shell_env = None
+                    self._fast_dir_token = None
+                    self._fast_aux_sig = None
+                    self._fast_is_dir = False
                     _ev_finish(_ev)
                     return
+                if _is_dir:
+                    GS_DIR_STATS["dc_fallbacks_rejected"] += 1
+                    raise RuntimeError("direction active without CUDA shell cache; refusing FastEnv DC")
                 go = torch.zeros_like(o)
                 gd = torch.zeros_like(d)
                 for _st in range(0, o.shape[0], _CHf):
@@ -294,8 +360,15 @@ def gs_env_op(o_tensor, d_tensor, gs, cfg, index=None):
                 self._fast_aux_raw = None
                 self._shell_env = None
                 self._fast_env = None
+                self._fast_dir_token = None
+                self._fast_aux_sig = None
+                self._fast_is_dir = False
                 _ev_finish(_ev)
                 return
+            _sh_probe = getattr(gs, "_shell_cuda", None)
+            if (getattr(_sh_probe, "_dir", None) is not None):
+                GS_DIR_STATS["dc_fallbacks_rejected"] += 1
+                raise RuntimeError("direction table active without sparse cache; refusing full-query DC")
             from gs_env.query import query, query_indexed
             _trace_b = os.environ.get("GS_TRACE") == "1"
             if _trace_b:

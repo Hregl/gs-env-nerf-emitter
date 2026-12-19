@@ -1,0 +1,53 @@
+{
+ "name": "N",
+ "mode": "arm",
+ "arm": "N",
+ "updated_utc": "2026-12-19T02:08:44Z",
+ "elapsed_s": 50473.80611491203,
+ "loaded_step": 1999,
+ "saved_steps": [
+  2039,
+  2079,
+  2119,
+  2159,
+  2199,
+  2239,
+  2279,
+  2319
+ ],
+ "rolling_step": null,
+ "proposal": {
+  "count": 32,
+  "seconds": 293.02035880088806
+ },
+ "gs": {
+  "dir_stats": {
+   "fwd_calls": 0,
+   "fwd_rays": 0,
+   "bwd_calls": 0,
+   "bwd_rays": 0,
+   "jvp_rejected": 0,
+   "dc_fallbacks_rejected": 0
+  },
+  "gs_shell_stats": {
+   "calls": 0,
+   "rays": 0,
+   "fb": 0
+  }
+ },
+ "gpu_peak_mib": 11036,
+ "host_peak_rss_mib": 10162.6015625,
+ "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1",
+ "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models",
+ "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\config.yml",
+ "light_witness": {
+  "arm": "N",
+  "env_gs_env_checkpoint": null,
+  "config_gs_env_checkpoint": "None",
+  "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+  "host": "native_nerf_emitter"
+ },
+ "last_step": 2319,
+ "phase": "arm",
+ "stop_reason": "completed"
+}

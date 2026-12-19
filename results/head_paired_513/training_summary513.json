@@ -1,0 +1,404 @@
+{
+ "utc": "2026-12-19T06:57:00Z",
+ "arms": {
+  "N": {
+   "n_mi_updates": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "step_wall_sum_s": 50158.072530031204,
+   "step_wall_sum_h": 13.932797925008668,
+   "step_wall_mean_s": 156.7439766563475,
+   "step_wall_min_s": 38.01624083518982,
+   "step_wall_max_s": 477.2279815673828,
+   "stages": {
+    "64": {
+     "n": 128,
+     "mean_s": 38.282978197559714,
+     "median_s": 38.18939447402954,
+     "sum_s": 4900.221209287643
+    },
+    "128": {
+     "n": 128,
+     "mean_s": 123.54026944003999,
+     "median_s": 123.3781623840332,
+     "sum_s": 15813.154488325119
+    },
+    "256": {
+     "n": 64,
+     "mean_s": 460.07338800653815,
+     "median_s": 459.68536472320557,
+     "sum_s": 29444.69683241844
+    }
+   },
+   "process_elapsed_s": 50473.80611491203,
+   "gpu_peak_mib": 11036,
+   "host_peak_rss_mib": 10162.6015625,
+   "proposal": {
+    "count": 32,
+    "seconds": 293.02035880088806
+   },
+   "gs": {
+    "dir_stats": {
+     "fwd_calls": 0,
+     "fwd_rays": 0,
+     "bwd_calls": 0,
+     "bwd_rays": 0,
+     "jvp_rejected": 0,
+     "dc_fallbacks_rejected": 0
+    },
+    "gs_shell_stats": {
+     "calls": 0,
+     "rays": 0,
+     "fb": 0
+    }
+   },
+   "config_sha256": "3f90b0e0ee460494e2817a7315fdcb3d196f966c9e7fa620dc3236e9a34cc158",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "endpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+   "saved_steps": [
+    2039,
+    2079,
+    2119,
+    2159,
+    2199,
+    2239,
+    2279,
+    2319
+   ],
+   "lr_history": null,
+   "stop_reason": "completed"
+  },
+  "SF": {
+   "n_mi_updates": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "step_wall_sum_s": 4331.430380344391,
+   "step_wall_sum_h": 1.2031751056512197,
+   "step_wall_mean_s": 13.535719938576221,
+   "step_wall_min_s": 8.930784940719604,
+   "step_wall_max_s": 50.69818925857544,
+   "stages": {
+    "64": {
+     "n": 128,
+     "mean_s": 9.361847752705216,
+     "median_s": 9.337597489356995,
+     "sum_s": 1198.3165123462677
+    },
+    "128": {
+     "n": 128,
+     "mean_s": 12.210573509335518,
+     "median_s": 11.877657055854797,
+     "sum_s": 1562.9534091949463
+    },
+    "256": {
+     "n": 64,
+     "mean_s": 24.53375716879964,
+     "median_s": 24.112000346183777,
+     "sum_s": 1570.1604588031769
+    }
+   },
+   "process_elapsed_s": 4367.281698226929,
+   "gpu_peak_mib": 9428,
+   "host_peak_rss_mib": 10177.30859375,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.166015625
+   },
+   "gs": {
+    "dir_stats": {
+     "fwd_calls": 9600,
+     "fwd_rays": 27450408863,
+     "bwd_calls": 169344,
+     "bwd_rays": 5490081771,
+     "jvp_rejected": 0,
+     "dc_fallbacks_rejected": 0
+    },
+    "gs_shell_stats": {
+     "calls": 9600,
+     "rays": 27450408863,
+     "fb": 0
+    },
+    "shell": {
+     "n_calls": 428160,
+     "n_fallback_calls": 0,
+     "fallback_rays": 0,
+     "dir_calls": 428160,
+     "dir_forward_rays": 27450408863,
+     "dir_fallback_rays": 0,
+     "dir_backward_calls": 169344,
+     "dir_backward_rays": 5490081771,
+     "dir_bwd_grad_abs": 10833.666555617776,
+     "dir_bwd_grad_sq": 0.08830806019990753,
+     "dir_bwd_grad_n": 16470245313,
+     "dir_backend": "torch",
+     "has_dir": true,
+     "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+    }
+   },
+   "config_sha256": "69fe68939dc115e2bc181a60ea5d8ca56f41e526ac78222fb7e3632c3954383d",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "endpoint_sha256": "caab30ad9df8c760d311fa01de524df4e303ac9b0954ad85d913c4256580cd0f",
+   "saved_steps": [
+    2039,
+    2079,
+    2119,
+    2159,
+    2199,
+    2239,
+    2279,
+    2319
+   ],
+   "lr_history": null,
+   "stop_reason": "completed"
+  },
+  "SU": {
+   "n_mi_updates": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "step_wall_sum_s": 4256.540192365646,
+   "step_wall_sum_h": 1.182372275657124,
+   "step_wall_mean_s": 13.301688101142645,
+   "step_wall_min_s": 8.963587760925293,
+   "step_wall_max_s": 25.03147029876709,
+   "stages": {
+    "64": {
+     "n": 128,
+     "mean_s": 9.329561918973923,
+     "median_s": 9.30070424079895,
+     "sum_s": 1194.183925628662
+    },
+    "128": {
+     "n": 128,
+     "mean_s": 11.870519435033202,
+     "median_s": 11.858023762702942,
+     "sum_s": 1519.4264876842499
+    },
+    "256": {
+     "n": 64,
+     "mean_s": 24.108277797698975,
+     "median_s": 24.10189712047577,
+     "sum_s": 1542.9297790527344
+    }
+   },
+   "process_elapsed_s": 4291.061344861984,
+   "gpu_peak_mib": 9428,
+   "host_peak_rss_mib": 10157.90234375,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.048659324645996
+   },
+   "gs": {
+    "dir_stats": {
+     "fwd_calls": 9600,
+     "fwd_rays": 27450408864,
+     "bwd_calls": 169344,
+     "bwd_rays": 5490081771,
+     "jvp_rejected": 0,
+     "dc_fallbacks_rejected": 0
+    },
+    "gs_shell_stats": {
+     "calls": 9600,
+     "rays": 27450408864,
+     "fb": 0
+    },
+    "shell": {
+     "n_calls": 428160,
+     "n_fallback_calls": 0,
+     "fallback_rays": 0,
+     "dir_calls": 428160,
+     "dir_forward_rays": 27450408864,
+     "dir_fallback_rays": 0,
+     "dir_backward_calls": 169344,
+     "dir_backward_rays": 5490081771,
+     "dir_bwd_grad_abs": 13524.971910838593,
+     "dir_bwd_grad_sq": 0.14930099322376228,
+     "dir_bwd_grad_n": 16470245313,
+     "dir_backend": "torch",
+     "has_dir": true,
+     "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+    }
+   },
+   "config_sha256": "ca0645aa86d17e57ad2d5512ee654f777598d72588d2898c7bcd410fa592f690",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "endpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+   "saved_steps": [
+    2039,
+    2079,
+    2119,
+    2159,
+    2199,
+    2239,
+    2279,
+    2319
+   ],
+   "lr_history": null,
+   "stop_reason": "completed"
+  },
+  "J": {
+   "n_mi_updates": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "step_wall_sum_s": 4254.985421419144,
+   "step_wall_sum_h": 1.181940394838651,
+   "step_wall_mean_s": 13.296829441934824,
+   "step_wall_min_s": 8.958952188491821,
+   "step_wall_max_s": 24.875520706176758,
+   "stages": {
+    "64": {
+     "n": 128,
+     "mean_s": 9.31571077182889,
+     "median_s": 9.306360483169556,
+     "sum_s": 1192.410978794098
+    },
+    "128": {
+     "n": 128,
+     "mean_s": 11.858881602063775,
+     "median_s": 11.847915649414062,
+     "sum_s": 1517.9368450641632
+    },
+    "256": {
+     "n": 64,
+     "mean_s": 24.13496246188879,
+     "median_s": 24.115313291549683,
+     "sum_s": 1544.6375975608826
+    }
+   },
+   "process_elapsed_s": 4290.920030117035,
+   "gpu_peak_mib": 9428,
+   "host_peak_rss_mib": 10154.140625,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.909701347351074
+   },
+   "gs": {
+    "dir_stats": {
+     "fwd_calls": 9600,
+     "fwd_rays": 27450408864,
+     "bwd_calls": 169344,
+     "bwd_rays": 5490081771,
+     "jvp_rejected": 0,
+     "dc_fallbacks_rejected": 0
+    },
+    "gs_shell_stats": {
+     "calls": 9600,
+     "rays": 27450408864,
+     "fb": 0
+    },
+    "shell": {
+     "n_calls": 428160,
+     "n_fallback_calls": 0,
+     "fallback_rays": 0,
+     "dir_calls": 428160,
+     "dir_forward_rays": 27450408864,
+     "dir_fallback_rays": 0,
+     "dir_backward_calls": 169344,
+     "dir_backward_rays": 5490081771,
+     "dir_bwd_grad_abs": 13627.653028982064,
+     "dir_bwd_grad_sq": 0.16258117442263642,
+     "dir_bwd_grad_n": 16470245313,
+     "dir_backend": "torch",
+     "has_dir": true,
+     "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+    }
+   },
+   "config_sha256": "92e2dcf4988a9fb684892a067ae05743f4a94633ce41e1c2342e80b35ae11c2f",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "endpoint_sha256": "58d9aa7aba47cf3a05ee2c8f21b686bd2dd6264275f43695e2cebcf989b30e37",
+   "saved_steps": [
+    2039,
+    2079,
+    2119,
+    2159,
+    2199,
+    2239,
+    2279,
+    2319
+   ],
+   "lr_history": null,
+   "stop_reason": "completed"
+  },
+  "A": {
+   "n_mi_updates": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "step_wall_sum_s": 3260.3896906375885,
+   "step_wall_sum_h": 0.9056638029548857,
+   "step_wall_mean_s": 10.188717783242463,
+   "step_wall_min_s": 8.239964008331299,
+   "step_wall_max_s": 15.709112644195557,
+   "stages": {
+    "64": {
+     "n": 128,
+     "mean_s": 8.577188355848193,
+     "median_s": 8.536901593208313,
+     "sum_s": 1097.8801095485687
+    },
+    "128": {
+     "n": 128,
+     "mean_s": 9.257563596591353,
+     "median_s": 9.224032044410706,
+     "sum_s": 1184.9681403636932
+    },
+    "256": {
+     "n": 64,
+     "mean_s": 15.274085011333227,
+     "median_s": 15.27834403514862,
+     "sum_s": 977.5414407253265
+    }
+   },
+   "process_elapsed_s": 3294.1579320430756,
+   "gpu_peak_mib": 9428,
+   "host_peak_rss_mib": 10154.203125,
+   "proposal": {
+    "count": 1,
+    "seconds": 7.809929609298706
+   },
+   "gs": {
+    "dir_stats": {
+     "fwd_calls": 0,
+     "fwd_rays": 0,
+     "bwd_calls": 0,
+     "bwd_rays": 0,
+     "jvp_rejected": 0,
+     "dc_fallbacks_rejected": 0
+    },
+    "gs_shell_stats": {
+     "calls": 9600,
+     "rays": 27450408864,
+     "fb": 0
+    },
+    "shell": {
+     "n_calls": 428160,
+     "n_fallback_calls": 0,
+     "fallback_rays": 0,
+     "dir_calls": 0,
+     "dir_forward_rays": 0,
+     "dir_fallback_rays": 0,
+     "dir_backward_calls": 0,
+     "dir_backward_rays": 0,
+     "dir_bwd_grad_abs": 0.0,
+     "dir_bwd_grad_sq": 0.0,
+     "dir_bwd_grad_n": 0,
+     "dir_backend": "torch",
+     "has_dir": false,
+     "dir_key": null
+    }
+   },
+   "config_sha256": "529d6d0cb1a7d6797590888d8aad85d0469a8733b0cf1f3ea97cecda2e050042",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "endpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+   "saved_steps": [
+    2039,
+    2079,
+    2119,
+    2159,
+    2199,
+    2239,
+    2279,
+    2319
+   ],
+   "lr_history": null,
+   "stop_reason": "completed"
+  }
+ }
+}

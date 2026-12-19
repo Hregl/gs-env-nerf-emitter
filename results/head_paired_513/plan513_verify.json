@@ -1,0 +1,271 @@
+{
+ "utc": "2026-12-19T10:10:40Z",
+ "plan_path": "D:\\projPaperNew\\results\\head_paired_513\\plan513.json",
+ "plan_sha256": "a65858ffaa41eee0d2be1d13d2a356a2a423478b8fa3ed1858f6a73b365ceb2f",
+ "plan_written_utc": "2026-12-18T10:28:52Z",
+ "baseline_commit": "214b3ce2a4f1e7dd6c355130e86895efaf3091a3",
+ "asset_checks": {
+  "light_A": {
+   "path": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+   "sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+   "plan_sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+   "match": true,
+   "bytes": 260785
+  },
+  "light_J_table": {
+   "path": "D:\\projPaperNew\\results\\head_direction_59\\lights\\J.npz",
+   "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+   "plan_sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+   "match": true,
+   "bytes": 4406
+  },
+  "light_SF": {
+   "path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SF.pt",
+   "sha256": "51d35717bc905384d9e661c48c8cc97dd4c3709092a38a9737b1d60a15995199",
+   "plan_sha256": "51d35717bc905384d9e661c48c8cc97dd4c3709092a38a9737b1d60a15995199",
+   "match": true,
+   "bytes": 260792
+  },
+  "light_SU": {
+   "path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+   "sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+   "plan_sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+   "match": true,
+   "bytes": 260792
+  },
+  "table57": {
+   "path": "D:\\projPaperNew\\results\\head_cross_57\\table57.npz",
+   "sha256": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8",
+   "plan_sha256": "4e2a89cdfc3f8b5dcd3f677a02c9bd6053d8c12d7a55a4dd9f4381ed9319e7b8",
+   "match": true,
+   "bytes": 47205454
+  },
+  "Nold_ckpt": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_staircase_v2\\sdf-nerfacto\\v3\\nerfstudio_models\\step-000002319.ckpt",
+   "sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+   "plan_sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+   "match": true,
+   "bytes": 444391395
+  },
+  "Nold_eval_config": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_staircase_v2\\sdf-nerfacto\\v3\\eval_config.yml",
+   "sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+   "plan_sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+   "match": true,
+   "bytes": 10935
+  },
+  "lights512_lock": {
+   "path": "D:\\projPaperNew\\results\\head_shared_512\\lights512.lock.json",
+   "sha256": "871b407c0bcc1f5cf4c8e5a0246ec142b2b48db4d3f2b663fa00c6452d20c23e",
+   "plan_sha256": "871b407c0bcc1f5cf4c8e5a0246ec142b2b48db4d3f2b663fa00c6452d20c23e",
+   "match": true,
+   "bytes": 25633
+  },
+  "direction59_lock": {
+   "path": "D:\\projPaperNew\\results\\head_direction_59\\lights.lock.json",
+   "sha256": "fb0b13f74f306d63946917911113c3f041a0d9be82ff8ca940125d803231f5f6",
+   "plan_sha256": "fb0b13f74f306d63946917911113c3f041a0d9be82ff8ca940125d803231f5f6",
+   "match": true,
+   "bytes": 17531
+  }
+ },
+ "source_hashes_now": {
+  "patched_shell_cuda": {
+   "path": "D:\\projPaperNew\\gs_env\\shell_cuda.py",
+   "sha256": "fe85ab67319870354a240d763997b44f2eb7089b9847e5321ebc2bc6fc6cd8a9",
+   "bytes": 20666
+  },
+  "patched_gs_env_op": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\differentiable-sdf-rendering\\python\\emitters\\gs_env_op.py",
+   "sha256": "b0787092a975ae32699306ca760c67a60942c8cc03619780e8db9cbb428f57dc",
+   "bytes": 21734
+  },
+  "head_train513": {
+   "path": "D:\\projPaperNew\\experiments\\head_train513.py",
+   "sha256": "5b5fc39eafc84f5edefb5a5d6711f0d9a545aafa17735822dea5aeabee7d4b05",
+   "bytes": 60155
+  },
+  "head_vjp513": {
+   "path": "D:\\projPaperNew\\experiments\\head_vjp513.py",
+   "sha256": "ec37dfb643e58c52aacbe03f68106a81461a388018d43d80df310d53859a2a76",
+   "bytes": 26620
+  },
+  "head_queue513": {
+   "path": "D:\\projPaperNew\\experiments\\head_queue513.py",
+   "sha256": "4bf6bbac2397b4c383a8fd6d3488dcc12a9149bd095ef30b1c5ce043bf81bfc0",
+   "bytes": 6147
+  },
+  "head_eval513": {
+   "path": "D:\\projPaperNew\\experiments\\head_eval513.py",
+   "sha256": "b8eb733aa9e7f2b591df7846625140c9bae3ee18a04bd3698254a54a8414eedc",
+   "bytes": 40679
+  },
+  "head_first_step513": {
+   "path": "D:\\projPaperNew\\experiments\\head_first_step513.py",
+   "sha256": "23940490d5c017217451f628cfe1d14ca62d388faa9e815c27cbe3f39a20eb35",
+   "bytes": 8272
+  },
+  "head_plan513": {
+   "path": "D:\\projPaperNew\\experiments\\head_plan513.py",
+   "sha256": "83e6ae7c28c7dbf507762e0b9bbbf3f9ac532531997cdfbcad26cae43143469a",
+   "bytes": 8218
+  },
+  "head_u0513": {
+   "path": "D:\\projPaperNew\\experiments\\head_u0513.py",
+   "sha256": "ff98f46765ab1f88fd3478ba3db02a00ec6aec7b38dc06b896ac8602dc319e55",
+   "bytes": 9230
+  },
+  "head_progress513": {
+   "path": "D:\\projPaperNew\\experiments\\head_progress513.py",
+   "sha256": "ae2fc398aa9cc1bd29c2b12f18784e8d18ea0cc7a0a02686e748a9eabaf4e496",
+   "bytes": 5948
+  },
+  "head_summary513": {
+   "path": "D:\\projPaperNew\\experiments\\head_summary513.py",
+   "sha256": "c9ad17233306756d58345465f3380bb45bafae810e2dea6ea84548e6bef167e3",
+   "bytes": 15166
+  },
+  "pkg_direction513": {
+   "path": "D:\\projPaperNew\\Head_5_13\\direction513.py",
+   "sha256": "fa25623d9a0a07e68faba02cf86516539f6c0d65f19efcb70258d96c123e8497",
+   "bytes": 3919
+  },
+  "pkg_score513": {
+   "path": "D:\\projPaperNew\\Head_5_13\\score513.py",
+   "sha256": "30f6630643010fb8861342368b70701c9b1762cb3f638b06ff0f11be5c3da481",
+   "bytes": 4502
+  },
+  "pkg_check513": {
+   "path": "D:\\projPaperNew\\Head_5_13\\check513.py",
+   "sha256": "b636e1f1bea0c04f7c54e8f2171077c6352a393978fd02afc61d80f7e19fd422",
+   "bytes": 3235
+  }
+ },
+ "data_check": {
+  "transforms_json_exists": true,
+  "images_count": 200,
+  "masks_count": 200,
+  "plan_train_count": 180,
+  "plan_internal_eval": [
+   "0004",
+   "0016",
+   "0028",
+   "0041",
+   "0054",
+   "0066",
+   "0078",
+   "0091",
+   "0104",
+   "0116",
+   "0128",
+   "0141",
+   "0154",
+   "0166",
+   "0178",
+   "0191"
+  ],
+  "plan_sealed_count": 0
+ },
+ "all_plan_assets_match": true,
+ "plan_source_hashes_changed_by_amendments": true,
+ "u0_witness": {
+  "step": 1999,
+  "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+  "checkpoint_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+  "checkpoint_bytes": 180148899,
+  "sidecar": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000001999.pt",
+   "bytes": 8407222,
+   "opt_state_keys": [
+    "Emitter.dummy_nerf_parameter",
+    "SamplingIntegrator.sdf.data",
+    "diffuse-bsdf.reflectance.volume.data"
+   ],
+   "opt_lr": {
+    "SamplingIntegrator.sdf.data": 0.003,
+    "diffuse-bsdf.reflectance.volume.data": 0.02
+   },
+   "opt_t": {
+    "SamplingIntegrator.sdf.data": 0,
+    "Emitter.dummy_nerf_parameter": 0,
+    "diffuse-bsdf.reflectance.volume.data": 0
+   },
+   "means": {
+    "SamplingIntegrator.sdf.data": null,
+    "diffuse-bsdf.reflectance.volume.data": null
+   },
+   "gen_states": 3
+  },
+  "pretrain_wall_s": 119.01282978057861,
+  "gpu_peak_mib": 5940,
+  "host_peak_rss_mib": 3745.25390625,
+  "witness": {
+   "host": "pretrain",
+   "light": null
+  },
+  "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\u0\\sdf-nerfacto\\v1\\config.yml",
+  "config_sha256": "b743ccc558c7b66d3b24a918f2a85f1de29ef4540c65b24932f7ea1331eeabfe"
+ },
+ "sealed_view_guard": {
+  "guard_installed_in": [
+   "experiments/head_train513.py",
+   "experiments/head_eval513.py"
+  ],
+  "eval_num_images_to_sample_from": 0,
+  "blocked_stems": [
+   "0009",
+   "0019",
+   "0029",
+   "0039",
+   "0049",
+   "0059",
+   "0069",
+   "0079",
+   "0089",
+   "0099",
+   "0109",
+   "0119",
+   "0129",
+   "0139",
+   "0149",
+   "0159",
+   "0169",
+   "0179",
+   "0189",
+   "0198"
+  ],
+  "verified_log_line": "Caching 0 out of 20 images",
+  "pre_guard_archive": "results/head_paired_513_pre_guard_archive (validation copies only; no official arm from it)"
+ },
+ "amendments": [
+  {
+   "what": "ShellCuda.direction_vjp instrumentation",
+   "files": [
+    "gs_env/shell_cuda.py"
+   ],
+   "before_sha256": "e1d3d1ea879736f5c037f369bc3c997002d041cea145c9f94c34246de3e41031",
+   "after_sha256": "fe85ab67319870354a240d763997b44f2eb7089b9847e5321ebc2bc6fc6cd8a9",
+   "reason": "Record real direction-backward upstream gradient statistics (dir_bwd_grad_abs/sq/n) for §5.13 first-step validation; does not change VJP math or forward/backward semantics.",
+   "status": "instrumentation_only"
+  },
+  {
+   "what": "GSOp / trainer / evaluator integration",
+   "files": [
+    "differentiable-sdf-rendering/python/emitters/gs_env_op.py",
+    "experiments/head_train513.py",
+    "experiments/head_vjp513.py",
+    "experiments/head_queue513.py",
+    "experiments/head_eval513.py",
+    "experiments/head_plan513.py",
+    "experiments/head_u0513.py",
+    "experiments/head_progress513.py",
+    "experiments/head_summary513.py",
+    "experiments/head_first_step513.py"
+   ],
+   "gs_env_op_before_sha256": "b0787092a975ae32699306ca760c67a60942c8cc03619780e8db9cbb428f57dc",
+   "gs_env_op_after_sha256": "b0787092a975ae32699306ca760c67a60942c8cc03619780e8db9cbb428f57dc",
+   "reason": "After plan513.json was written, added §5.13 launchers and validation-only hooks: locked ellipse boundary registration (head_dir59.ellipse_from_A(A.pt)) before GSM shell queries; CPU-safe shell tensor witness; pipeline.seed and sidecar restore on resume; first-step loss/gradient/parameter capture; independent NumPy direction backend; resumable queue and native reload evaluator/timing; sealed-view guard (eval_num_images_to_sample_from=0 and InputDataset get_data/get_numpy_image guard rejecting all 20 sealed stems) so no sealed RGB/mask is read; pretrain u0 was regenerated under this guard and all arm runs start from the new read-only u0. Protocol, arms, assets and data whitelist in plan513.json are unchanged.",
+   "status": "amendment_recorded"
+  }
+ ]
+}

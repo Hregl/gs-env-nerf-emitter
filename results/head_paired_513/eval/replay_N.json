@@ -1,0 +1,242 @@
+{
+ "arm": "N",
+ "frame": "0004",
+ "seed": 1,
+ "host": "nerf",
+ "reloaded": true,
+ "checkpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+ "canonical_checkpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+ "config_sha256": "3f90b0e0ee460494e2817a7315fdcb3d196f966c9e7fa620dc3236e9a34cc158",
+ "raw_replay_diff": {
+  "max_abs": 1.4901161193847656e-08,
+  "l1": 1.4225952327251434e-07,
+  "mean_abs": 1.8089233814559216e-13,
+  "rel_l1": 3.1265936926697714e-12,
+  "equal": false
+ },
+ "den_replay_diff": {
+  "max_abs": 0.0,
+  "l1": 0.0,
+  "mean_abs": 0.0,
+  "rel_l1": 0.0,
+  "equal": true
+ },
+ "official_metric_replay_diff": {
+  "psnr": {
+   "canonical": 11.993278503417969,
+   "replay": 11.993278503417969,
+   "diff": 0.0
+  },
+  "ssim": {
+   "canonical": 0.9469627141952515,
+   "replay": 0.9469627141952515,
+   "diff": 0.0
+  },
+  "lpips": {
+   "canonical": 0.06630810350179672,
+   "replay": 0.06630810350179672,
+   "diff": 0.0
+  },
+  "mape": {
+   "canonical": 0.11794402450323105,
+   "replay": 0.11794402450323105,
+   "diff": 0.0
+  },
+  "fg_srgb_psnr": {
+   "canonical": 11.990935494828106,
+   "replay": 11.990935494828106,
+   "diff": 0.0
+  },
+  "fg_srgb_mae": {
+   "canonical": 0.19292305409908295,
+   "replay": 0.19292305409908295,
+   "diff": 0.0
+  },
+  "fg_srgb_psnr_raw": {
+   "canonical": 11.972619319529674,
+   "replay": 11.972619319529674,
+   "diff": 0.0
+  }
+ },
+ "canonical_nerf_queries": 4,
+ "replay_nerf_queries": 4,
+ "replay_peak_mib": 5528,
+ "credential": {
+  "arm": "N",
+  "process_pid": 21160,
+  "cwd": "D:\\projPaperNew\\third_party\\nerf-emitter-main",
+  "started_utc": "2026-12-19T07:47:30Z",
+  "import_plus_env_s": 12.997655868530273,
+  "host": "nerf",
+  "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\config.yml",
+  "config_sha256": "3f90b0e0ee460494e2817a7315fdcb3d196f966c9e7fa620dc3236e9a34cc158",
+  "expected_checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "eval_overrides": {
+   "vis": "none",
+   "load_step": 2319,
+   "load_mi_var": true,
+   "pipeline.model.eval_use_mask": true,
+   "pipeline.datamanager.dataparser.load_mask": true,
+   "eval_num_images_to_sample_from": 0,
+   "eval_num_times_to_repeat_images": 0,
+   "output_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513"
+  },
+  "method_name": "sdf-nerfacto",
+  "machine_seed": 42,
+  "dataparser_data": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\data\\instant-ngp\\head_in_staircase_v2_rotated",
+  "gs_env_checkpoint_cfg": null,
+  "takeover_step": 2000,
+  "load_mean_step": 2319,
+  "checkpoint_loaded": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "checkpoint_step": 2319,
+  "checkpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+  "load_s": 2.8811707496643066,
+  "config_after_load_load_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models",
+  "gs_dir_stats_start": {
+   "fwd_calls": 0,
+   "fwd_rays": 0,
+   "bwd_calls": 0,
+   "bwd_rays": 0,
+   "jvp_rejected": 0,
+   "dc_fallbacks_rejected": 0
+  },
+  "env_class": "VonMisesFisherEmitter",
+  "query_path": {
+   "kind": "native_nerf_emitter_new_N",
+   "env_class": "VonMisesFisherEmitter",
+   "gs_env": null,
+   "emitter_op_bound_to_loaded_pipeline": true
+  },
+  "light_witness": {
+   "arm": "N",
+   "env_gs_env_checkpoint": null,
+   "config_gs_env_checkpoint": "None",
+   "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+   "host": "native_nerf_emitter"
+  },
+  "light_sha256": null,
+  "direction_model": null,
+  "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+  "n_mi_updates": 320,
+  "train_seed": 42,
+  "run513": {
+   "arm": "N",
+   "step": 2319,
+   "reloaded": true,
+   "checkpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "train_seed": 42,
+   "n_mi_updates": 320
+  },
+  "training_log_sha256": {
+   "start": "37c785037fb550a0190609b0daf5248986c203147b3c83be0e8e8220d6446b7a",
+   "checkpoints": "5b92f6f7adc6ccbe82ac06514146a5536d5bd6e9ec4f0664c0ec1b49dea975b2",
+   "steps": "91fa9f0b77d7406e2687469e889c6aa570664f5cd92660d7dce7a059905e2e27"
+  },
+  "object_summary": {
+   "SamplingIntegrator.sdf.data": {
+    "checkpoint_shape": [
+     256,
+     256,
+     256,
+     1
+    ],
+    "checkpoint_sha256": "40467caa79a14a8c0980929fdcf8b6f87cda18dc0c2a2f812c82bfc27c31ec15",
+    "loaded_shape": [
+     256,
+     256,
+     256,
+     1
+    ],
+    "loaded_sha256": "40467caa79a14a8c0980929fdcf8b6f87cda18dc0c2a2f812c82bfc27c31ec15",
+    "max_abs_diff": 0.0
+   },
+   "diffuse-bsdf.reflectance.volume.data": {
+    "checkpoint_shape": [
+     256,
+     256,
+     256,
+     3
+    ],
+    "checkpoint_sha256": "5cf9703e3af9709a1a6668dd29e1a82946918b3577c04bcbd87a89e2f45f7cf8",
+    "loaded_shape": [
+     256,
+     256,
+     256,
+     3
+    ],
+    "loaded_sha256": "5cf9703e3af9709a1a6668dd29e1a82946918b3577c04bcbd87a89e2f45f7cf8",
+    "max_abs_diff": 0.0
+   }
+  },
+  "frames_checked": {
+   "0004": {
+    "j": 4,
+    "group": 0.0
+   },
+   "0016": {
+    "j": 15,
+    "group": 0.0
+   },
+   "0028": {
+    "j": 26,
+    "group": 0.0
+   },
+   "0041": {
+    "j": 37,
+    "group": 0.0
+   },
+   "0054": {
+    "j": 49,
+    "group": 90.0
+   },
+   "0066": {
+    "j": 60,
+    "group": 90.0
+   },
+   "0078": {
+    "j": 71,
+    "group": 90.0
+   },
+   "0091": {
+    "j": 82,
+    "group": 90.0
+   },
+   "0104": {
+    "j": 94,
+    "group": 180.0
+   },
+   "0116": {
+    "j": 105,
+    "group": 180.0
+   },
+   "0128": {
+    "j": 116,
+    "group": 180.0
+   },
+   "0141": {
+    "j": 127,
+    "group": 180.0
+   },
+   "0154": {
+    "j": 139,
+    "group": 270.0
+   },
+   "0166": {
+    "j": 150,
+    "group": 270.0
+   },
+   "0178": {
+    "j": 161,
+    "group": 270.0
+   },
+   "0191": {
+    "j": 172,
+    "group": 270.0
+   }
+  },
+  "dataset_scale": 0.3333,
+  "setup_total_s": 15.850746393203735
+ },
+ "written_utc": "2026-12-19T07:48:47Z"
+}

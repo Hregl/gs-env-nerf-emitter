@@ -1,0 +1,522 @@
+{
+ "utc": "2026-12-19T10:09:32Z",
+ "u0_step": 1999,
+ "arms": {
+  "N": {
+   "step": 2319,
+   "object": {
+    "SamplingIntegrator.sdf.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      1
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "u0_mean": 0.1889564296761117,
+     "final_mean": 0.22798099493253748,
+     "same_shape": false
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      3
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "u0_mean": 0.5,
+     "final_mean": 0.4837051732632684,
+     "same_shape": false
+    }
+   },
+   "field": {
+    "_model.field.mlp_base_grid.tcnn_encoding.params": {
+     "u0_shape": [
+      12196240
+     ],
+     "final_shape": [
+      12196240
+     ],
+     "u0_mean": 0.00854945986747258,
+     "final_mean": 0.007248999581777771,
+     "same_shape": true,
+     "max_abs": 0.12897756695747375,
+     "l1": 157454.04200677105,
+     "rel_l1": 0.0574013442655425,
+     "changed": true
+    },
+    "_model.field.mlp_base_mlp.tcnn_encoding.params": {
+     "u0_shape": [
+      3072
+     ],
+     "final_shape": [
+      3072
+     ],
+     "u0_mean": -0.008506698984040403,
+     "final_mean": -0.008591830648895793,
+     "same_shape": true,
+     "max_abs": 0.14094191789627075,
+     "l1": 71.9059598940238,
+     "rel_l1": 0.13196741631585127,
+     "changed": true
+    },
+    "_model.field.mlp_head.tcnn_encoding.params": {
+     "u0_shape": [
+      9216
+     ],
+     "final_shape": [
+      9216
+     ],
+     "u0_mean": -0.019385575846145444,
+     "final_mean": -0.019840632930877542,
+     "same_shape": true,
+     "max_abs": 0.07951619103550911,
+     "l1": 38.96947917901298,
+     "rel_l1": 0.028700069352577233,
+     "changed": true
+    },
+    "_model.field.embedding_appearance.embedding.weight": {
+     "u0_shape": [
+      4,
+      32
+     ],
+     "final_shape": [
+      4,
+      32
+     ],
+     "u0_mean": 0.06132883910322562,
+     "final_mean": 0.06177077823667787,
+     "same_shape": true,
+     "max_abs": 0.016353696584701538,
+     "l1": 0.2006797306239605,
+     "rel_l1": 0.0022834777548247755,
+     "changed": true
+    }
+   }
+  },
+  "SF": {
+   "step": 2319,
+   "object": {
+    "SamplingIntegrator.sdf.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      1
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "u0_mean": 0.1889564296761117,
+     "final_mean": 0.2280534092892299,
+     "same_shape": false
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      3
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "u0_mean": 0.5,
+     "final_mean": 0.45472534975257606,
+     "same_shape": false
+    }
+   },
+   "field": {
+    "_model.field.mlp_base_grid.tcnn_encoding.params": {
+     "u0_shape": [
+      12196240
+     ],
+     "final_shape": [
+      12196240
+     ],
+     "u0_mean": 0.00854945986747258,
+     "final_mean": 0.00854945986747258,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_base_mlp.tcnn_encoding.params": {
+     "u0_shape": [
+      3072
+     ],
+     "final_shape": [
+      3072
+     ],
+     "u0_mean": -0.008506698984040403,
+     "final_mean": -0.008506698984040403,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_head.tcnn_encoding.params": {
+     "u0_shape": [
+      9216
+     ],
+     "final_shape": [
+      9216
+     ],
+     "u0_mean": -0.019385575846145444,
+     "final_mean": -0.019385575846145444,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.embedding_appearance.embedding.weight": {
+     "u0_shape": [
+      4,
+      32
+     ],
+     "final_shape": [
+      4,
+      32
+     ],
+     "u0_mean": 0.06132883910322562,
+     "final_mean": 0.06132883910322562,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    }
+   }
+  },
+  "SU": {
+   "step": 2319,
+   "object": {
+    "SamplingIntegrator.sdf.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      1
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "u0_mean": 0.1889564296761117,
+     "final_mean": 0.22799004545582194,
+     "same_shape": false
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      3
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "u0_mean": 0.5,
+     "final_mean": 0.46194855434958826,
+     "same_shape": false
+    }
+   },
+   "field": {
+    "_model.field.mlp_base_grid.tcnn_encoding.params": {
+     "u0_shape": [
+      12196240
+     ],
+     "final_shape": [
+      12196240
+     ],
+     "u0_mean": 0.00854945986747258,
+     "final_mean": 0.00854945986747258,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_base_mlp.tcnn_encoding.params": {
+     "u0_shape": [
+      3072
+     ],
+     "final_shape": [
+      3072
+     ],
+     "u0_mean": -0.008506698984040403,
+     "final_mean": -0.008506698984040403,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_head.tcnn_encoding.params": {
+     "u0_shape": [
+      9216
+     ],
+     "final_shape": [
+      9216
+     ],
+     "u0_mean": -0.019385575846145444,
+     "final_mean": -0.019385575846145444,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.embedding_appearance.embedding.weight": {
+     "u0_shape": [
+      4,
+      32
+     ],
+     "final_shape": [
+      4,
+      32
+     ],
+     "u0_mean": 0.06132883910322562,
+     "final_mean": 0.06132883910322562,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    }
+   }
+  },
+  "J": {
+   "step": 2319,
+   "object": {
+    "SamplingIntegrator.sdf.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      1
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "u0_mean": 0.1889564296761117,
+     "final_mean": 0.2279216656181186,
+     "same_shape": false
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      3
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "u0_mean": 0.5,
+     "final_mean": 0.45522611957327075,
+     "same_shape": false
+    }
+   },
+   "field": {
+    "_model.field.mlp_base_grid.tcnn_encoding.params": {
+     "u0_shape": [
+      12196240
+     ],
+     "final_shape": [
+      12196240
+     ],
+     "u0_mean": 0.00854945986747258,
+     "final_mean": 0.00854945986747258,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_base_mlp.tcnn_encoding.params": {
+     "u0_shape": [
+      3072
+     ],
+     "final_shape": [
+      3072
+     ],
+     "u0_mean": -0.008506698984040403,
+     "final_mean": -0.008506698984040403,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_head.tcnn_encoding.params": {
+     "u0_shape": [
+      9216
+     ],
+     "final_shape": [
+      9216
+     ],
+     "u0_mean": -0.019385575846145444,
+     "final_mean": -0.019385575846145444,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.embedding_appearance.embedding.weight": {
+     "u0_shape": [
+      4,
+      32
+     ],
+     "final_shape": [
+      4,
+      32
+     ],
+     "u0_mean": 0.06132883910322562,
+     "final_mean": 0.06132883910322562,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    }
+   }
+  },
+  "A": {
+   "step": 2319,
+   "object": {
+    "SamplingIntegrator.sdf.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      1
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "u0_mean": 0.1889564296761117,
+     "final_mean": 0.2278462242757121,
+     "same_shape": false
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "u0_shape": [
+      64,
+      64,
+      64,
+      3
+     ],
+     "final_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "u0_mean": 0.5,
+     "final_mean": 0.45553099055100543,
+     "same_shape": false
+    }
+   },
+   "field": {
+    "_model.field.mlp_base_grid.tcnn_encoding.params": {
+     "u0_shape": [
+      12196240
+     ],
+     "final_shape": [
+      12196240
+     ],
+     "u0_mean": 0.00854945986747258,
+     "final_mean": 0.00854945986747258,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_base_mlp.tcnn_encoding.params": {
+     "u0_shape": [
+      3072
+     ],
+     "final_shape": [
+      3072
+     ],
+     "u0_mean": -0.008506698984040403,
+     "final_mean": -0.008506698984040403,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.mlp_head.tcnn_encoding.params": {
+     "u0_shape": [
+      9216
+     ],
+     "final_shape": [
+      9216
+     ],
+     "u0_mean": -0.019385575846145444,
+     "final_mean": -0.019385575846145444,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    },
+    "_model.field.embedding_appearance.embedding.weight": {
+     "u0_shape": [
+      4,
+      32
+     ],
+     "final_shape": [
+      4,
+      32
+     ],
+     "u0_mean": 0.06132883910322562,
+     "final_mean": 0.06132883910322562,
+     "same_shape": true,
+     "max_abs": 0.0,
+     "l1": 0.0,
+     "rel_l1": 0.0,
+     "changed": false
+    }
+   }
+  }
+ },
+ "note": "object shapes upsample 64^3->256^3; field array shapes fixed"
+}

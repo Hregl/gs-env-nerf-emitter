@@ -1,0 +1,310 @@
+{
+ "arm": "SU",
+ "frame": "0004",
+ "seed": 1,
+ "host": "gs",
+ "reloaded": true,
+ "checkpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+ "canonical_checkpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+ "config_sha256": "ca0645aa86d17e57ad2d5512ee654f777598d72588d2898c7bcd410fa592f690",
+ "raw_replay_diff": {
+  "max_abs": 1.4901161193847656e-08,
+  "l1": 1.3597309589385986e-07,
+  "mean_abs": 1.7289873236829104e-13,
+  "rel_l1": 2.175344178463416e-12,
+  "equal": false
+ },
+ "den_replay_diff": {
+  "max_abs": 0.0,
+  "l1": 0.0,
+  "mean_abs": 0.0,
+  "rel_l1": 0.0,
+  "equal": true
+ },
+ "official_metric_replay_diff": {
+  "psnr": {
+   "canonical": 32.90813064575195,
+   "replay": 32.90813064575195,
+   "diff": 0.0
+  },
+  "ssim": {
+   "canonical": 0.9876234531402588,
+   "replay": 0.9876234531402588,
+   "diff": 0.0
+  },
+  "lpips": {
+   "canonical": 0.019501399248838425,
+   "replay": 0.019501399248838425,
+   "diff": 0.0
+  },
+  "mape": {
+   "canonical": 0.07977939397096634,
+   "replay": 0.07977939397096634,
+   "diff": 0.0
+  },
+  "fg_srgb_psnr": {
+   "canonical": 32.85722765610923,
+   "replay": 32.85722765610923,
+   "diff": 0.0
+  },
+  "fg_srgb_mae": {
+   "canonical": 0.017957963049411774,
+   "replay": 0.017957963049411774,
+   "diff": 0.0
+  },
+  "fg_srgb_psnr_raw": {
+   "canonical": 27.56689440710379,
+   "replay": 27.56689440710379,
+   "diff": 0.0
+  }
+ },
+ "canonical_nerf_queries": 0,
+ "replay_nerf_queries": 0,
+ "replay_peak_mib": 4778,
+ "credential": {
+  "arm": "SU",
+  "process_pid": 5768,
+  "cwd": "D:\\projPaperNew\\third_party\\nerf-emitter-main",
+  "started_utc": "2026-12-19T06:51:52Z",
+  "import_plus_env_s": 13.128498315811157,
+  "host": "gs",
+  "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\config.yml",
+  "config_sha256": "ca0645aa86d17e57ad2d5512ee654f777598d72588d2898c7bcd410fa592f690",
+  "expected_checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "eval_overrides": {
+   "vis": "none",
+   "load_step": 2319,
+   "load_mi_var": true,
+   "pipeline.model.eval_use_mask": true,
+   "pipeline.datamanager.dataparser.load_mask": true,
+   "eval_num_images_to_sample_from": 0,
+   "eval_num_times_to_repeat_images": 0,
+   "output_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513"
+  },
+  "method_name": "sdf-nerfacto",
+  "machine_seed": 42,
+  "dataparser_data": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\data\\instant-ngp\\head_in_staircase_v2_rotated",
+  "gs_env_checkpoint_cfg": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+  "takeover_step": 2000,
+  "load_mean_step": 2319,
+  "checkpoint_loaded": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "checkpoint_step": 2319,
+  "checkpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+  "load_s": 3.775402784347534,
+  "config_after_load_load_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models",
+  "gs_dir_stats_start": {
+   "fwd_calls": 0,
+   "fwd_rays": 0,
+   "bwd_calls": 0,
+   "bwd_rays": 0,
+   "jvp_rejected": 0,
+   "dc_fallbacks_rejected": 0
+  },
+  "env_class": "VonMisesFisherEmitter",
+  "query_path": {
+   "kind": "gs_env_cuda_shell_direction",
+   "env_class": "VonMisesFisherEmitter",
+   "gs_env_present": true,
+   "has_dir": true,
+   "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+   "dir_backend": "torch",
+   "shell_cuda": true
+  },
+  "light_witness": {
+   "arm": "SU",
+   "env_gs_env_checkpoint": null,
+   "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+   "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+   "light_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+   "light_sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+   "n_gaussians": 4618,
+   "sh_shape": [
+    4618,
+    1,
+    3
+   ],
+   "query_state_before": {
+    "dir": null,
+    "near_min": 4605,
+    "n_s": 4605,
+    "n_near": 13
+   },
+   "direction": {
+    "path": "D:\\projPaperNew\\results\\head_direction_59\\lights\\J.npz",
+    "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+    "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+    "kind": "J",
+    "width": 0.15,
+    "axes": [
+     -0.7144181775220078,
+     -0.00948706753052627,
+     -0.6996546742327991,
+     -0.035270299436460054,
+     -0.9981487335849109,
+     0.049549082943088615
+    ],
+    "coef_shape": [
+     13,
+     4,
+     3
+    ]
+   },
+   "shell_checks": {
+    "e_s": true,
+    "e_n": true,
+    "bf_e": true,
+    "near_global": [
+     4605,
+     4605,
+     4617,
+     13
+    ]
+   },
+   "shell_tensor_sha256": "7ece8d7be05af97221a7cd83cc761cafdc20ed1808b30e15e630d0df9c120893",
+   "dir_token_after": "(2100795964096, '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', (2101038457456, 47435478016, 0, (13, 4, 3)), (2100976217040, 47435476992, 0, (6,)), 0.15, 2101038316464, (2101038742320, 47318208512, 0, (4605, 3)), (2101036595456, 47318077440, 0, (4605,)), (2101038742480, 47435209216, 0, (4605,)), (2102315950464, 47435246080, 0, (4605, 3)), (2102315952144, 47434106880, 0, (13, 3)), (2102315952944, 47434107392, 0, (13,)), (2102315953184, 47435475968, 0, (13,)), (2102315954064, 47435476480, 0, (13, 3)), 4605, 4605, (2101036420928, 47433918976, 0, (4618,)), (2101036417888, 47435477504, 0, (14,)))"
+  },
+  "light_sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+  "direction_model": {
+   "path": "D:\\projPaperNew\\results\\head_direction_59\\lights\\J.npz",
+   "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+   "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+   "kind": "J",
+   "width": 0.15,
+   "axes": [
+    -0.7144181775220078,
+    -0.00948706753052627,
+    -0.6996546742327991,
+    -0.035270299436460054,
+    -0.9981487335849109,
+    0.049549082943088615
+   ],
+   "coef_shape": [
+    13,
+    4,
+    3
+   ]
+  },
+  "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+  "n_mi_updates": 320,
+  "train_seed": 42,
+  "run513": {
+   "arm": "SU",
+   "step": 2319,
+   "reloaded": true,
+   "checkpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "train_seed": 42,
+   "n_mi_updates": 320
+  },
+  "training_log_sha256": {
+   "start": "9826517b050215daefc021e4c9100f9af3d2710936205e3a3b62c0354b196195",
+   "checkpoints": "52142f0e31ab19cec65a837bf04e9913c7f42e5f2abf50713b23a1fe57b75b2d",
+   "steps": "4cf8e98476eab56edefb81eb3cef3cf81b43c64bc65530c104d7c958130e3616"
+  },
+  "object_summary": {
+   "SamplingIntegrator.sdf.data": {
+    "checkpoint_shape": [
+     256,
+     256,
+     256,
+     1
+    ],
+    "checkpoint_sha256": "c439c8f97c68636f26b86b56cb811b471526771f7c1176a08916d29df2621388",
+    "loaded_shape": [
+     256,
+     256,
+     256,
+     1
+    ],
+    "loaded_sha256": "c439c8f97c68636f26b86b56cb811b471526771f7c1176a08916d29df2621388",
+    "max_abs_diff": 0.0
+   },
+   "diffuse-bsdf.reflectance.volume.data": {
+    "checkpoint_shape": [
+     256,
+     256,
+     256,
+     3
+    ],
+    "checkpoint_sha256": "6b59c33e0bc661bcc257d18a5aba69e7f2eea0c1a113e9d7d9513cff7b9d703a",
+    "loaded_shape": [
+     256,
+     256,
+     256,
+     3
+    ],
+    "loaded_sha256": "6b59c33e0bc661bcc257d18a5aba69e7f2eea0c1a113e9d7d9513cff7b9d703a",
+    "max_abs_diff": 0.0
+   }
+  },
+  "frames_checked": {
+   "0004": {
+    "j": 4,
+    "group": 0.0
+   },
+   "0016": {
+    "j": 15,
+    "group": 0.0
+   },
+   "0028": {
+    "j": 26,
+    "group": 0.0
+   },
+   "0041": {
+    "j": 37,
+    "group": 0.0
+   },
+   "0054": {
+    "j": 49,
+    "group": 90.0
+   },
+   "0066": {
+    "j": 60,
+    "group": 90.0
+   },
+   "0078": {
+    "j": 71,
+    "group": 90.0
+   },
+   "0091": {
+    "j": 82,
+    "group": 90.0
+   },
+   "0104": {
+    "j": 94,
+    "group": 180.0
+   },
+   "0116": {
+    "j": 105,
+    "group": 180.0
+   },
+   "0128": {
+    "j": 116,
+    "group": 180.0
+   },
+   "0141": {
+    "j": 127,
+    "group": 180.0
+   },
+   "0154": {
+    "j": 139,
+    "group": 270.0
+   },
+   "0166": {
+    "j": 150,
+    "group": 270.0
+   },
+   "0178": {
+    "j": 161,
+    "group": 270.0
+   },
+   "0191": {
+    "j": 172,
+    "group": 270.0
+   }
+  },
+  "dataset_scale": 0.3333,
+  "setup_total_s": 20.632781505584717
+ },
+ "written_utc": "2026-12-19T06:52:04Z"
+}

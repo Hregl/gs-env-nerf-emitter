@@ -1,0 +1,46 @@
+{
+ "2079": {
+  "step": 2079,
+  "u": 80,
+  "mi_step": 79,
+  "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002079.ckpt",
+  "checkpoint_sha256": "4eea8b6a45f9281a12d8e22f9858ff56df03df868dab6da3125aef787df22570",
+  "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002079.pt",
+  "sidecar_bytes": 14206774,
+  "wall_since_arm_start_s": 749.0732080936432,
+  "gpu_peak_mib": 4538
+ },
+ "2159": {
+  "step": 2159,
+  "u": 160,
+  "mi_step": 159,
+  "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002159.ckpt",
+  "checkpoint_sha256": "ea81d2137f22a8a00e1a60da1ed5e69ac3208c74f12a34b1870f54971bad03e9",
+  "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002159.pt",
+  "sidecar_bytes": 110123766,
+  "wall_since_arm_start_s": 1610.4420711994171,
+  "gpu_peak_mib": 4926
+ },
+ "2239": {
+  "step": 2239,
+  "u": 240,
+  "mi_step": 239,
+  "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002239.ckpt",
+  "checkpoint_sha256": "5708423579d9396834116ac99f23b7e28729528bf5d860582263528a1862531a",
+  "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002239.pt",
+  "sidecar_bytes": 110223990,
+  "wall_since_arm_start_s": 2577.268149137497,
+  "gpu_peak_mib": 4926
+ },
+ "2319": {
+  "step": 2319,
+  "u": 320,
+  "mi_step": 319,
+  "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "checkpoint_sha256": "caab30ad9df8c760d311fa01de524df4e303ac9b0954ad85d913c4256580cd0f",
+  "sidecar": null,
+  "sidecar_bytes": null,
+  "wall_since_arm_start_s": 4347.897744417191,
+  "gpu_peak_mib": 9428
+ }
+}

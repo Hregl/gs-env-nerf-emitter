@@ -1,0 +1,112 @@
+{
+ "utc": "2026-12-19T06:42:41Z",
+ "present_arms": [
+  "A",
+  "J",
+  "N",
+  "SF",
+  "SU"
+ ],
+ "configs": {
+  "N": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\config.yml",
+   "sha256": "3f90b0e0ee460494e2817a7315fdcb3d196f966c9e7fa620dc3236e9a34cc158",
+   "lines": 347
+  },
+  "SF": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\config.yml",
+   "sha256": "69fe68939dc115e2bc181a60ea5d8ca56f41e526ac78222fb7e3632c3954383d",
+   "lines": 353
+  },
+  "SU": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\config.yml",
+   "sha256": "ca0645aa86d17e57ad2d5512ee654f777598d72588d2898c7bcd410fa592f690",
+   "lines": 353
+  },
+  "J": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\config.yml",
+   "sha256": "92e2dcf4988a9fb684892a067ae05743f4a94633ce41e1c2342e80b35ae11c2f",
+   "lines": 353
+  },
+  "A": {
+   "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\config.yml",
+   "sha256": "529d6d0cb1a7d6797590888d8aad85d0469a8733b0cf1f3ea97cecda2e050042",
+   "lines": 353
+  }
+ },
+ "pairwise_text_diffs": {
+  "N_vs_SF": {
+   "n_diff_lines": 12,
+   "diff_lines": [
+    "-experiment_name: N",
+    "+experiment_name: SF",
+    "-  gs_env_checkpoint: null",
+    "+  gs_env_checkpoint: !!python/object/apply:pathlib.WindowsPath",
+    "+  - D:\\",
+    "+  - projPaperNew",
+    "+  - results",
+    "+  - head_shared_512",
+    "+  - lights",
+    "+  - SF.pt",
+    "-  no_update_nerf: false",
+    "+  no_update_nerf: true"
+   ],
+   "unexpected_diff_lines": []
+  },
+  "N_vs_SU": {
+   "n_diff_lines": 12,
+   "diff_lines": [
+    "-experiment_name: N",
+    "+experiment_name: SU",
+    "-  gs_env_checkpoint: null",
+    "+  gs_env_checkpoint: !!python/object/apply:pathlib.WindowsPath",
+    "+  - D:\\",
+    "+  - projPaperNew",
+    "+  - results",
+    "+  - head_shared_512",
+    "+  - lights",
+    "+  - SU.pt",
+    "-  no_update_nerf: false",
+    "+  no_update_nerf: true"
+   ],
+   "unexpected_diff_lines": []
+  },
+  "N_vs_J": {
+   "n_diff_lines": 12,
+   "diff_lines": [
+    "-experiment_name: N",
+    "+experiment_name: J",
+    "-  gs_env_checkpoint: null",
+    "+  gs_env_checkpoint: !!python/object/apply:pathlib.WindowsPath",
+    "+  - D:\\",
+    "+  - projPaperNew",
+    "+  - results",
+    "+  - head_capacity_55",
+    "+  - lights",
+    "+  - A.pt",
+    "-  no_update_nerf: false",
+    "+  no_update_nerf: true"
+   ],
+   "unexpected_diff_lines": []
+  },
+  "N_vs_A": {
+   "n_diff_lines": 12,
+   "diff_lines": [
+    "-experiment_name: N",
+    "+experiment_name: A",
+    "-  gs_env_checkpoint: null",
+    "+  gs_env_checkpoint: !!python/object/apply:pathlib.WindowsPath",
+    "+  - D:\\",
+    "+  - projPaperNew",
+    "+  - results",
+    "+  - head_capacity_55",
+    "+  - lights",
+    "+  - A.pt",
+    "-  no_update_nerf: false",
+    "+  no_update_nerf: true"
+   ],
+   "unexpected_diff_lines": []
+  }
+ },
+ "only_expected_differences": true
+}

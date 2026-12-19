@@ -1,0 +1,235 @@
+{
+ "utc": "2026-12-18T12:06:35Z",
+ "purpose": "interruption/resume consistency on SF copies; u0 read-only",
+ "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+ "sealed_guard_logged": "Caching 0 out of 20 images",
+ "runs": {
+  "resume_straight": {
+   "steps": [
+    2000,
+    2001,
+    2002
+   ],
+   "images": [
+    [
+     163,
+     28,
+     6,
+     72,
+     64,
+     59
+    ],
+    [
+     37,
+     27,
+     146,
+     23,
+     160,
+     116
+    ],
+    [
+     9,
+     8,
+     29,
+     65,
+     70,
+     143
+    ]
+   ],
+   "seeds": [
+    [
+     0,
+     1440,
+     2880,
+     4320,
+     5760,
+     7200
+    ],
+    [
+     8640,
+     10080,
+     11520,
+     12960,
+     14400,
+     15840
+    ],
+    [
+     17280,
+     18720,
+     20160,
+     21600,
+     23040,
+     24480
+    ]
+   ],
+   "lr": [
+    {
+     "SamplingIntegrator.sdf.data": 0.003,
+     "diffuse-bsdf.reflectance.volume.data": 0.02
+    },
+    {
+     "SamplingIntegrator.sdf.data": 0.003,
+     "diffuse-bsdf.reflectance.volume.data": 0.02
+    },
+    {
+     "SamplingIntegrator.sdf.data": 0.003,
+     "diffuse-bsdf.reflectance.volume.data": 0.02
+    }
+   ],
+   "sidecar_pipeline_seed": 25920,
+   "sidecar_opt_t": {
+    "SamplingIntegrator.sdf.data": 3,
+    "Emitter.dummy_nerf_parameter": 3,
+    "diffuse-bsdf.reflectance.volume.data": 3
+   },
+   "sidecar_opt_lr": {
+    "SamplingIntegrator.sdf.data": 0.003,
+    "diffuse-bsdf.reflectance.volume.data": 0.02
+   },
+   "gen_states": 3,
+   "checkpoint_step": 2002,
+   "checkpoint_sha256": "cb00651156f25823d45932560c19ce838592417080e982847117af8a0f6b52e8",
+   "emitter_proposal_files": [
+    "primal"
+   ],
+   "proposal_build_calls_logged": [
+    1,
+    1,
+    1
+   ]
+  },
+  "resume_split": {
+   "steps": [
+    2000,
+    2001,
+    2002
+   ],
+   "images": [
+    [
+     163,
+     28,
+     6,
+     72,
+     64,
+     59
+    ],
+    [
+     37,
+     27,
+     146,
+     23,
+     160,
+     116
+    ],
+    [
+     9,
+     8,
+     29,
+     65,
+     70,
+     143
+    ]
+   ],
+   "seeds": [
+    [
+     0,
+     1440,
+     2880,
+     4320,
+     5760,
+     7200
+    ],
+    [
+     8640,
+     10080,
+     11520,
+     12960,
+     14400,
+     15840
+    ],
+    [
+     17280,
+     18720,
+     20160,
+     21600,
+     23040,
+     24480
+    ]
+   ],
+   "lr": [
+    {
+     "SamplingIntegrator.sdf.data": 0.003,
+     "diffuse-bsdf.reflectance.volume.data": 0.02
+    },
+    {
+     "SamplingIntegrator.sdf.data": 0.003,
+     "diffuse-bsdf.reflectance.volume.data": 0.02
+    },
+    {
+     "SamplingIntegrator.sdf.data": 0.003,
+     "diffuse-bsdf.reflectance.volume.data": 0.02
+    }
+   ],
+   "sidecar_pipeline_seed": 25920,
+   "sidecar_opt_t": {
+    "SamplingIntegrator.sdf.data": 3,
+    "Emitter.dummy_nerf_parameter": 3,
+    "diffuse-bsdf.reflectance.volume.data": 3
+   },
+   "sidecar_opt_lr": {
+    "SamplingIntegrator.sdf.data": 0.003,
+    "diffuse-bsdf.reflectance.volume.data": 0.02
+   },
+   "gen_states": 3,
+   "checkpoint_step": 2002,
+   "checkpoint_sha256": "8215debaa44338f592bcdb2c3ff6e5906dc834f7eb8360538bd988c0b8085066",
+   "emitter_proposal_files": [
+    "primal"
+   ],
+   "proposal_build_calls_logged": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "comparison": {
+  "schedule_images_equal": true,
+  "render_seeds_equal": true,
+  "lr_equal": true,
+  "sidecar_seed_equal": true,
+  "sidecar_t_equal": true,
+  "param_diffs_straight_vs_split": {
+   "SamplingIntegrator.sdf.data": {
+    "max_abs": 0.015135586727410555,
+    "rel_l1": 0.0013193841021722048
+   },
+   "vmf.position": {
+    "max_abs": 0.8127242187038064,
+    "rel_l1": 0.31582734435924903,
+    "shape": [
+     192
+    ]
+   },
+   "vmf.weight": {
+    "max_abs": 0.10745487963868072,
+    "rel_l1": 1.595831040363427,
+    "shape": [
+     64
+    ]
+   },
+   "vmf.std": {
+    "max_abs": 0.039811858208850026,
+    "rel_l1": 0.8736604851794224,
+    "shape": [
+     64
+    ]
+   },
+   "diffuse-bsdf.reflectance.volume.data": {
+    "max_abs": 0.08058810234069824,
+    "rel_l1": 0.0001734924691743735
+   }
+  },
+  "note": "Same-backend full-step GPU nondeterminism is of the same order as the deployed_1/deployed_2 repeat; resume restores exact pipeline.seed, RNG, opt t/LR/moments, EMA vars, generators and continuation schedule."
+ }
+}

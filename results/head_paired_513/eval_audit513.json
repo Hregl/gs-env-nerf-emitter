@@ -1,0 +1,401 @@
+{
+ "utc": "2026-12-19T10:10:40Z",
+ "arms": {
+  "N": {
+   "ok": true,
+   "checks": {
+    "completed": true,
+    "frame_set": true,
+    "seed_set": true,
+    "groups": true,
+    "nerfq_rule": true,
+    "run513_match": true,
+    "replay_ckpt_match": true,
+    "replay_raw_rel_l1_lt_1e-9": true,
+    "replay_den_equal": true,
+    "replay_psnr_diff_0": true,
+    "object_loaded_matches_ckpt": true,
+    "n_mi_320_new": true,
+    "u0_same_new": true,
+    "train_seed_42": true
+   },
+   "psnr_mean": 24.391015201807022,
+   "nerf_queries_total": 128,
+   "checkpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+   "replay_raw_rel_l1": 3.1265936926697714e-12,
+   "replay_den_rel_l1": 0.0,
+   "replay_psnr_diff": 0.0,
+   "object_summary": {
+    "SamplingIntegrator.sdf.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      1
+     ]
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      3
+     ]
+    }
+   },
+   "query_path": {
+    "kind": "native_nerf_emitter_new_N",
+    "env_class": "VonMisesFisherEmitter",
+    "gs_env": null,
+    "emitter_op_bound_to_loaded_pipeline": true
+   }
+  },
+  "A": {
+   "ok": true,
+   "checks": {
+    "completed": true,
+    "frame_set": true,
+    "seed_set": true,
+    "groups": true,
+    "nerfq_rule": true,
+    "run513_match": true,
+    "replay_ckpt_match": true,
+    "replay_raw_rel_l1_lt_1e-9": true,
+    "replay_den_equal": true,
+    "replay_psnr_diff_0": true,
+    "object_loaded_matches_ckpt": true,
+    "n_mi_320_new": true,
+    "u0_same_new": true,
+    "train_seed_42": true,
+    "no_dir": true
+   },
+   "psnr_mean": 31.391847252845764,
+   "nerf_queries_total": 0,
+   "checkpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+   "replay_raw_rel_l1": 1.9712347858241836e-12,
+   "replay_den_rel_l1": 0.0,
+   "replay_psnr_diff": 0.0,
+   "object_summary": {
+    "SamplingIntegrator.sdf.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      1
+     ]
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      3
+     ]
+    }
+   },
+   "query_path": {
+    "kind": "gs_env_cuda_shell",
+    "env_class": "VonMisesFisherEmitter",
+    "gs_env_present": true,
+    "has_dir": false,
+    "dir_key": null,
+    "dir_backend": "torch",
+    "shell_cuda": true
+   }
+  },
+  "J": {
+   "ok": true,
+   "checks": {
+    "completed": true,
+    "frame_set": true,
+    "seed_set": true,
+    "groups": true,
+    "nerfq_rule": true,
+    "run513_match": true,
+    "replay_ckpt_match": true,
+    "replay_raw_rel_l1_lt_1e-9": true,
+    "replay_den_equal": true,
+    "replay_psnr_diff_0": true,
+    "object_loaded_matches_ckpt": true,
+    "n_mi_320_new": true,
+    "u0_same_new": true,
+    "train_seed_42": true,
+    "dir_key": true
+   },
+   "psnr_mean": 33.88491439819336,
+   "nerf_queries_total": 0,
+   "checkpoint_sha256": "58d9aa7aba47cf3a05ee2c8f21b686bd2dd6264275f43695e2cebcf989b30e37",
+   "replay_raw_rel_l1": 3.0956077895338355e-12,
+   "replay_den_rel_l1": 0.0,
+   "replay_psnr_diff": 0.0,
+   "object_summary": {
+    "SamplingIntegrator.sdf.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      1
+     ]
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      3
+     ]
+    }
+   },
+   "query_path": {
+    "kind": "gs_env_cuda_shell_direction",
+    "env_class": "VonMisesFisherEmitter",
+    "gs_env_present": true,
+    "has_dir": true,
+    "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+    "dir_backend": "torch",
+    "shell_cuda": true
+   }
+  },
+  "SF": {
+   "ok": true,
+   "checks": {
+    "completed": true,
+    "frame_set": true,
+    "seed_set": true,
+    "groups": true,
+    "nerfq_rule": true,
+    "run513_match": true,
+    "replay_ckpt_match": true,
+    "replay_raw_rel_l1_lt_1e-9": true,
+    "replay_den_equal": true,
+    "replay_psnr_diff_0": true,
+    "object_loaded_matches_ckpt": true,
+    "n_mi_320_new": true,
+    "u0_same_new": true,
+    "train_seed_42": true,
+    "dir_key": true
+   },
+   "psnr_mean": 34.32550090551376,
+   "nerf_queries_total": 0,
+   "checkpoint_sha256": "caab30ad9df8c760d311fa01de524df4e303ac9b0954ad85d913c4256580cd0f",
+   "replay_raw_rel_l1": 3.11566917987338e-12,
+   "replay_den_rel_l1": 0.0,
+   "replay_psnr_diff": 0.0,
+   "object_summary": {
+    "SamplingIntegrator.sdf.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      1
+     ]
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      3
+     ]
+    }
+   },
+   "query_path": {
+    "kind": "gs_env_cuda_shell_direction",
+    "env_class": "VonMisesFisherEmitter",
+    "gs_env_present": true,
+    "has_dir": true,
+    "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+    "dir_backend": "torch",
+    "shell_cuda": true
+   }
+  },
+  "SU": {
+   "ok": true,
+   "checks": {
+    "completed": true,
+    "frame_set": true,
+    "seed_set": true,
+    "groups": true,
+    "nerfq_rule": true,
+    "run513_match": true,
+    "replay_ckpt_match": true,
+    "replay_raw_rel_l1_lt_1e-9": true,
+    "replay_den_equal": true,
+    "replay_psnr_diff_0": true,
+    "object_loaded_matches_ckpt": true,
+    "n_mi_320_new": true,
+    "u0_same_new": true,
+    "train_seed_42": true,
+    "dir_key": true
+   },
+   "psnr_mean": 34.728999614715576,
+   "nerf_queries_total": 0,
+   "checkpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+   "replay_raw_rel_l1": 2.175344178463416e-12,
+   "replay_den_rel_l1": 0.0,
+   "replay_psnr_diff": 0.0,
+   "object_summary": {
+    "SamplingIntegrator.sdf.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      1
+     ]
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      3
+     ]
+    }
+   },
+   "query_path": {
+    "kind": "gs_env_cuda_shell_direction",
+    "env_class": "VonMisesFisherEmitter",
+    "gs_env_present": true,
+    "has_dir": true,
+    "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+    "dir_backend": "torch",
+    "shell_cuda": true
+   }
+  },
+  "Nold": {
+   "ok": true,
+   "checks": {
+    "completed": true,
+    "frame_set": true,
+    "seed_set": true,
+    "groups": true,
+    "nerfq_rule": true,
+    "run513_match": true,
+    "replay_ckpt_match": true,
+    "replay_raw_rel_l1_lt_1e-9": true,
+    "replay_den_equal": true,
+    "replay_psnr_diff_0": true,
+    "object_loaded_matches_ckpt": true,
+    "n_mi_320_new": true,
+    "u0_same_new": true,
+    "train_seed_42": true,
+    "nold_mean_expected": true
+   },
+   "psnr_mean": 35.739395916461945,
+   "nerf_queries_total": 128,
+   "checkpoint_sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+   "replay_raw_rel_l1": 3.9066338915246886e-12,
+   "replay_den_rel_l1": 0.0,
+   "replay_psnr_diff": 0.0,
+   "object_summary": {
+    "SamplingIntegrator.sdf.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      1
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      1
+     ]
+    },
+    "diffuse-bsdf.reflectance.volume.data": {
+     "max_abs_diff": 0.0,
+     "ckpt_shape": [
+      256,
+      256,
+      256,
+      3
+     ],
+     "loaded_shape": [
+      256,
+      256,
+      256,
+      3
+     ]
+    }
+   },
+   "query_path": {
+    "kind": "native_nerf_emitter_old_v3",
+    "ns_env_gs_env": null,
+    "emitter_op_bound_to_loaded_pipeline": true,
+    "light_source": "historical v3 checkpoint neural emitter weights"
+   }
+  }
+ },
+ "all_ok": true
+}

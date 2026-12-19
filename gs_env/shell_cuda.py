@@ -104,6 +104,15 @@ class ShellCuda:
         self._dir = None
         self.dir_key = None
         self.dir_calls = 0
+        self.dir_forward_rays = 0
+        self.dir_fallback_rays = 0
+        self.dir_backward_calls = 0
+        self.dir_backward_rays = 0
+        self.dir_bwd_grad_abs = 0.0
+        self.dir_bwd_grad_sq = 0.0
+        self.dir_bwd_grad_n = 0
+        self._last_dir_token = None
+        self._last_dir_cfg = None
 
     # ------------------------------------------------------------------ util
     def _ensure(self):
@@ -154,6 +163,10 @@ class ShellCuda:
         width = float(width)
         if not (np.isfinite(f1).all() and np.isfinite(f2).all() and width > 0):
             raise ValueError("direction axes/width")
+        if abs(float(np.linalg.norm(f1)) - 1.0) > 1e-9 or \
+                abs(float(np.linalg.norm(f2)) - 1.0) > 1e-9 or \
+                abs(float(f1 @ f2)) > 1e-9:
+            raise ValueError("direction axes must be orthonormal unit vectors")
         axes = np.concatenate([f1, f2]).astype(np.float64)
         if key is None:
             key = hashlib.sha256(np.ascontiguousarray(C).tobytes() +
@@ -169,12 +182,52 @@ class ShellCuda:
             "key": str(key)}
         self.dir_key = str(key)
         self.dir_calls = 0
+        self.dir_forward_rays = 0
+        self.dir_fallback_rays = 0
+        self.dir_backward_calls = 0
+        self.dir_backward_rays = 0
+        self.dir_bwd_grad_abs = 0.0
+        self.dir_bwd_grad_sq = 0.0
+        self.dir_bwd_grad_n = 0
+        self._last_dir_token = None
+        self._last_dir_cfg = None
         return self.dir_key
+
+    def dir_token(self):
+        """Identity/state witness for the direction model and its shell."""
+        d = self._dir
+        if d is None:
+            return None
+        def tv(t):
+            return (id(t), t.data_ptr(), int(getattr(t, "_version", -1)), tuple(t.shape))
+        return (id(self), self.dir_key, d["key"], tv(d["coef"]), tv(d["axes"]),
+                float(d["width"]), id(self.env), tv(self.cen_s), tv(self.sig2_s),
+                tv(self.opac_s), tv(self.e_s), tv(self.cen_n), tv(self.sig2_n),
+                tv(self.opac_n), tv(self.e_n), int(self.near_min), int(self.n_s),
+                tv(self.gmap), tv(self.bnd))
 
     def clear_direction(self):
         self._dir = None
         self.dir_key = None
         self.dir_calls = 0
+        self.dir_forward_rays = 0
+        self.dir_fallback_rays = 0
+        self.dir_backward_calls = 0
+        self.dir_backward_rays = 0
+        self.dir_bwd_grad_abs = 0.0
+        self.dir_bwd_grad_sq = 0.0
+        self.dir_bwd_grad_n = 0
+        self._last_dir_token = None
+        self._last_dir_cfg = None
+        self.dir_forward_rays = 0
+        self.dir_fallback_rays = 0
+        self.dir_backward_calls = 0
+        self.dir_backward_rays = 0
+        self.dir_bwd_grad_abs = 0.0
+        self.dir_bwd_grad_sq = 0.0
+        self.dir_bwd_grad_n = 0
+        self._last_dir_token = None
+        self._last_dir_cfg = None
 
     def _compose_dir(self, o, d, ids, valid, keep, is_local, cfg):
         """Torch direction-model two-hit composition (fallback path)."""
@@ -218,6 +271,8 @@ class ShellCuda:
         o = o.to(device=self.device, dtype=torch.float64).contiguous()
         d = d.to(device=self.device, dtype=torch.float64).contiguous()
         self.n_calls += 1
+        if self._dir is not None and self.dir_key != self._dir["key"]:
+            raise RuntimeError("ShellCuda direction key/state mismatch before forward")
         if self._dir is not None:
             out, ids, valid, keep, fb = mod.shell_forward_dir(
                 o, d, self.cen_s, self.sig2_s, self.opac_s, self.e_s,
@@ -242,6 +297,8 @@ class ShellCuda:
         if bool(fbm.any()):
             self.n_fallback_calls += 1
             self.fallback_rays += int(fbm.sum())
+            if self._dir is not None:
+                self.dir_fallback_rays += int(fbm.sum())
             ids, valid, out = self._fallback(fbm, o, d, ids, valid, out, cfg)
         gid, is_near = self._decode(ids.long())
         gid = torch.where(valid.bool(), gid, torch.zeros_like(gid))
@@ -250,10 +307,67 @@ class ShellCuda:
                "enc": torch.where(gid < self.near_min, gid,
                                   self.n_s + (gid - self.near_min)).to(torch.int32),
                "valid_raw": valid}
+        if self._dir is not None:
+            self.dir_forward_rays += int(o.shape[0])
+            self._last_dir_token = self.dir_token()
+            self._last_dir_cfg = (float(cfg.alpha_clamp),
+                                  float(cfg.transmittance_cutoff))
         return out, aux
 
-    def backward(self, o, d, grad_out, aux, cfg):
-        """C4 analytic two-hit backward (ids fixed)."""
+    def direction_vjp(self, o, d, grad_out, aux, cfg, expected_token=None):
+        """Verified f64 PyTorch VJP of _compose_dir on cached decoded hits.
+
+        This is the only backward admitted while a direction table is active;
+        it must use the decoded global ids from the forward CustomOp cache
+        (never the dense ``enc``/``valid_raw`` fields used by the old C4 path).
+        """
+        if self._dir is None or self.dir_key != self._dir["key"]:
+            raise RuntimeError("direction backwards called without a consistent direction table")
+        need = ("ids", "valid", "keep")
+        if not isinstance(aux, dict) or any(k not in aux for k in need):
+            raise RuntimeError("direction backward requires decoded ids/valid/keep")
+        n = int(o.shape[0])
+        ids = aux["ids"]
+        valid = aux["valid"]
+        keep = aux["keep"]
+        if ids.shape != (n, 2) or valid.shape != (n, 2) or keep.shape != (n,):
+            raise ValueError(("direction aux shape", tuple(ids.shape),
+                              tuple(valid.shape), tuple(keep.shape), n))
+        if not torch.is_tensor(ids) or not torch.is_tensor(valid) or not torch.is_tensor(keep):
+            raise TypeError("direction aux must be tensors")
+        token = self.dir_token()
+        expected = expected_token if expected_token is not None else self._last_dir_token
+        if expected is None or token != expected:
+            raise RuntimeError("direction/shell identity changed between forward and backward")
+        cur_cfg = (float(cfg.alpha_clamp), float(cfg.transmittance_cutoff))
+        if self._last_dir_cfg != cur_cfg:
+            raise RuntimeError(("direction cfg changed between forward and backward",
+                                self._last_dir_cfg, cur_cfg))
+        import importlib
+        try:
+            direction513 = importlib.import_module("direction513")
+        except Exception as exc:
+            raise RuntimeError("direction513 reference module is required for direction VJP") from exc
+        chunk = int(os.environ.get("GS_DIR_VJP_CHUNK", "65536"))
+        self.dir_bwd_grad_abs += float(grad_out.abs().sum())
+        self.dir_bwd_grad_sq += float((grad_out * grad_out).sum())
+        self.dir_bwd_grad_n += int(grad_out.numel())
+        go, gd = direction513.torch_vjp(
+            self, o, d, grad_out,
+            {"ids": ids.long(), "valid": valid.bool(), "keep": keep.bool()},
+            cfg, self._dir["key"], chunk=chunk)
+        self.dir_backward_calls += 1
+        self.dir_backward_rays += n
+        return go, gd
+
+    def backward(self, o, d, grad_out, aux, cfg, expected_token=None):
+        """Backward for fixed hits; direction mode is intercepted before C4."""
+        if self._dir is not None:
+            oo = o.to(device=self.device, dtype=torch.float64).contiguous()
+            dd = d.to(device=self.device, dtype=torch.float64).contiguous()
+            gg = grad_out.to(device=self.device, dtype=torch.float64).contiguous()
+            return self.direction_vjp(oo, dd, gg, aux, cfg,
+                                      expected_token=expected_token)
         mod = self._ensure()
         o = o.to(device=self.device, dtype=torch.float64).contiguous()
         d = d.to(device=self.device, dtype=torch.float64).contiguous()

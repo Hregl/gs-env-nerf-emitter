@@ -1,0 +1,1239 @@
+{
+ "utc": "2026-12-19T06:41:30Z",
+ "arms": {
+  "N": {
+   "present": true,
+   "n_mi_updates_logged": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "last_u": 320,
+   "mi_step_range": [
+    0,
+    319
+   ],
+   "missing_steps": [],
+   "duplicate_steps": 0,
+   "step_wall_s": {
+    "sum": 50158.072530031204,
+    "mean": 156.7439766563475,
+    "min": 38.01624083518982,
+    "max": 477.2279815673828,
+    "last": 460.2119665145874
+   },
+   "lr_change_history": [
+    {
+     "step": 2000,
+     "u": 1,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.003,
+      "diffuse-bsdf.reflectance.volume.data": 0.02
+     },
+     "t": null
+    },
+    {
+     "step": 2127,
+     "u": 128,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.0015,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    },
+    {
+     "step": 2255,
+     "u": 256,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.001,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    }
+   ],
+   "progress": {
+    "name": "N",
+    "mode": "arm",
+    "arm": "N",
+    "updated_utc": "2026-12-19T02:08:44Z",
+    "elapsed_s": 50473.80611491203,
+    "loaded_step": 1999,
+    "saved_steps": [
+     2039,
+     2079,
+     2119,
+     2159,
+     2199,
+     2239,
+     2279,
+     2319
+    ],
+    "rolling_step": null,
+    "proposal": {
+     "count": 32,
+     "seconds": 293.02035880088806
+    },
+    "gs": {
+     "dir_stats": {
+      "fwd_calls": 0,
+      "fwd_rays": 0,
+      "bwd_calls": 0,
+      "bwd_rays": 0,
+      "jvp_rejected": 0,
+      "dc_fallbacks_rejected": 0
+     },
+     "gs_shell_stats": {
+      "calls": 0,
+      "rays": 0,
+      "fb": 0
+     }
+    },
+    "gpu_peak_mib": 11036,
+    "host_peak_rss_mib": 10162.6015625,
+    "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1",
+    "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models",
+    "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\config.yml",
+    "light_witness": {
+     "arm": "N",
+     "env_gs_env_checkpoint": null,
+     "config_gs_env_checkpoint": "None",
+     "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+     "host": "native_nerf_emitter"
+    },
+    "last_step": 2319,
+    "phase": "arm",
+    "stop_reason": "completed"
+   },
+   "checkpoint_log": {
+    "2079": {
+     "step": 2079,
+     "u": 80,
+     "mi_step": 79,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002079.ckpt",
+     "checkpoint_sha256": "97486eb745947c577a00e9214c59b5243f238d4961c967b8ba80c9dcdc947458",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002079.pt",
+     "sidecar_bytes": 14230134,
+     "wall_since_arm_start_s": 3126.4944264888763,
+     "gpu_peak_mib": 6836
+    },
+    "2159": {
+     "step": 2159,
+     "u": 160,
+     "mi_step": 159,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002159.ckpt",
+     "checkpoint_sha256": "1c95a2c6e68ede1f63caeb72e9a92ac2d3a4546c166c638409075e59158dfc89",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002159.pt",
+     "sidecar_bytes": 110065270,
+     "wall_since_arm_start_s": 9004.505204439163,
+     "gpu_peak_mib": 6840
+    },
+    "2239": {
+     "step": 2239,
+     "u": 240,
+     "mi_step": 239,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002239.ckpt",
+     "checkpoint_sha256": "8754a74ff39922331d9891a03bd8a4ac0c4b5262899f925534fb33e86d6d4270",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002239.pt",
+     "sidecar_bytes": 110279350,
+     "wall_since_arm_start_s": 18954.517504930496,
+     "gpu_peak_mib": 6906
+    },
+    "2319": {
+     "step": 2319,
+     "u": 320,
+     "mi_step": 319,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+     "checkpoint_sha256": "1c0eba337120a2406fdbd3926001eb2dd1ed89b90aec97e8555e96348acba245",
+     "sidecar": null,
+     "sidecar_bytes": null,
+     "wall_since_arm_start_s": 50459.30812168121,
+     "gpu_peak_mib": 11036
+    }
+   },
+   "ckpt_files": [
+    "sidecar-000001999.pt",
+    "sidecar-000002079.pt",
+    "sidecar-000002159.pt",
+    "sidecar-000002239.pt",
+    "step-000001999.ckpt",
+    "step-000002079.ckpt",
+    "step-000002159.ckpt",
+    "step-000002239.ckpt",
+    "step-000002319.ckpt"
+   ],
+   "endpoint_present": true,
+   "milestones_present": {
+    "80": true,
+    "160": true,
+    "240": true,
+    "320": true
+   },
+   "u0_copy_present": true,
+   "start_present": true,
+   "stop_reason_logged": null,
+   "log_tail_last_200": "ble a16655313 (1 references)\n - variable a16657283 (2 references)\n - variable a16657296 (2 references)\n - variable a16657292 (2 references)\ndrjit-autodiff: edge leak detected (1 edges remain in use)!\n"
+  },
+  "SF": {
+   "present": true,
+   "n_mi_updates_logged": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "last_u": 320,
+   "mi_step_range": [
+    0,
+    319
+   ],
+   "missing_steps": [],
+   "duplicate_steps": 0,
+   "step_wall_s": {
+    "sum": 4331.430380344391,
+    "mean": 13.535719938576221,
+    "min": 8.930784940719604,
+    "max": 50.69818925857544,
+    "last": 24.068048238754272
+   },
+   "lr_change_history": [
+    {
+     "step": 2000,
+     "u": 1,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.003,
+      "diffuse-bsdf.reflectance.volume.data": 0.02
+     },
+     "t": null
+    },
+    {
+     "step": 2127,
+     "u": 128,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.0015,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    },
+    {
+     "step": 2255,
+     "u": 256,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.001,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    }
+   ],
+   "progress": {
+    "name": "SF",
+    "mode": "arm",
+    "arm": "SF",
+    "updated_utc": "2026-12-19T03:22:00Z",
+    "elapsed_s": 4367.281698226929,
+    "loaded_step": 1999,
+    "saved_steps": [
+     2039,
+     2079,
+     2119,
+     2159,
+     2199,
+     2239,
+     2279,
+     2319
+    ],
+    "rolling_step": null,
+    "proposal": {
+     "count": 1,
+     "seconds": 7.166015625
+    },
+    "gs": {
+     "dir_stats": {
+      "fwd_calls": 9600,
+      "fwd_rays": 27450408863,
+      "bwd_calls": 169344,
+      "bwd_rays": 5490081771,
+      "jvp_rejected": 0,
+      "dc_fallbacks_rejected": 0
+     },
+     "gs_shell_stats": {
+      "calls": 9600,
+      "rays": 27450408863,
+      "fb": 0
+     },
+     "shell": {
+      "n_calls": 428160,
+      "n_fallback_calls": 0,
+      "fallback_rays": 0,
+      "dir_calls": 428160,
+      "dir_forward_rays": 27450408863,
+      "dir_fallback_rays": 0,
+      "dir_backward_calls": 169344,
+      "dir_backward_rays": 5490081771,
+      "dir_bwd_grad_abs": 10833.666555617776,
+      "dir_bwd_grad_sq": 0.08830806019990753,
+      "dir_bwd_grad_n": 16470245313,
+      "dir_backend": "torch",
+      "has_dir": true,
+      "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+     }
+    },
+    "gpu_peak_mib": 9428,
+    "host_peak_rss_mib": 10177.30859375,
+    "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1",
+    "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models",
+    "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\config.yml",
+    "light_witness": {
+     "arm": "SF",
+     "env_gs_env_checkpoint": null,
+     "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SF.pt",
+     "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+     "light_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SF.pt",
+     "light_sha256": "51d35717bc905384d9e661c48c8cc97dd4c3709092a38a9737b1d60a15995199",
+     "n_gaussians": 4618,
+     "sh_shape": [
+      4618,
+      1,
+      3
+     ],
+     "query_state_before": {
+      "dir": null,
+      "near_min": 4605,
+      "n_s": 4605,
+      "n_near": 13
+     },
+     "direction": {
+      "path": "D:\\projPaperNew\\results\\head_direction_59\\lights\\J.npz",
+      "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+      "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "kind": "J",
+      "width": 0.15,
+      "axes": [
+       -0.7144181775220078,
+       -0.00948706753052627,
+       -0.6996546742327991,
+       -0.035270299436460054,
+       -0.9981487335849109,
+       0.049549082943088615
+      ],
+      "coef_shape": [
+       13,
+       4,
+       3
+      ]
+     },
+     "shell_checks": {
+      "e_s": true,
+      "e_n": true,
+      "bf_e": true,
+      "near_global": [
+       4605,
+       4605,
+       4617,
+       13
+      ]
+     },
+     "shell_tensor_sha256": "29e8c30a2d4a36fb9988850ea3cbd275e5faac05840165cac1931b051c3d387b",
+     "dir_token_after": "(1160747845472, '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', (1159650199568, 60318875648, 0, (13, 4, 3)), (1159650240288, 60277799936, 0, (6,)), 0.15, 1160748006992, (1159650199088, 60319889408, 0, (4605, 3)), (1159650239968, 60320185344, 0, (4605,)), (1159650198128, 60320222208, 0, (4605,)), (1159650198448, 60320259072, 0, (4605, 3)), (1159650198768, 60320000000, 0, (13, 3)), (1159650197968, 60318873600, 0, (13,)), (1159650197808, 60318874112, 0, (13,)), (1159650197648, 60318875136, 0, (13, 3)), 4605, 4605, (1159650201408, 60277780992, 0, (4618,)), (1159650201328, 60277800448, 0, (14,)))"
+    },
+    "last_step": 2319,
+    "phase": "arm",
+    "stop_reason": "completed"
+   },
+   "checkpoint_log": {
+    "2079": {
+     "step": 2079,
+     "u": 80,
+     "mi_step": 79,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002079.ckpt",
+     "checkpoint_sha256": "4eea8b6a45f9281a12d8e22f9858ff56df03df868dab6da3125aef787df22570",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002079.pt",
+     "sidecar_bytes": 14206774,
+     "wall_since_arm_start_s": 749.0732080936432,
+     "gpu_peak_mib": 4538
+    },
+    "2159": {
+     "step": 2159,
+     "u": 160,
+     "mi_step": 159,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002159.ckpt",
+     "checkpoint_sha256": "ea81d2137f22a8a00e1a60da1ed5e69ac3208c74f12a34b1870f54971bad03e9",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002159.pt",
+     "sidecar_bytes": 110123766,
+     "wall_since_arm_start_s": 1610.4420711994171,
+     "gpu_peak_mib": 4926
+    },
+    "2239": {
+     "step": 2239,
+     "u": 240,
+     "mi_step": 239,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002239.ckpt",
+     "checkpoint_sha256": "5708423579d9396834116ac99f23b7e28729528bf5d860582263528a1862531a",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002239.pt",
+     "sidecar_bytes": 110223990,
+     "wall_since_arm_start_s": 2577.268149137497,
+     "gpu_peak_mib": 4926
+    },
+    "2319": {
+     "step": 2319,
+     "u": 320,
+     "mi_step": 319,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+     "checkpoint_sha256": "caab30ad9df8c760d311fa01de524df4e303ac9b0954ad85d913c4256580cd0f",
+     "sidecar": null,
+     "sidecar_bytes": null,
+     "wall_since_arm_start_s": 4347.897744417191,
+     "gpu_peak_mib": 9428
+    }
+   },
+   "ckpt_files": [
+    "sidecar-000001999.pt",
+    "sidecar-000002079.pt",
+    "sidecar-000002159.pt",
+    "sidecar-000002239.pt",
+    "step-000001999.ckpt",
+    "step-000002079.ckpt",
+    "step-000002159.ckpt",
+    "step-000002239.ckpt",
+    "step-000002319.ckpt"
+   ],
+   "endpoint_present": true,
+   "milestones_present": {
+    "80": true,
+    "160": true,
+    "240": true,
+    "320": true
+   },
+   "u0_copy_present": true,
+   "start_present": true,
+   "stop_reason_logged": null,
+   "log_tail_last_200": "ble a16676435 (1 references)\n - variable a16678403 (2 references)\n - variable a16678416 (2 references)\n - variable a16676422 (1 references)\ndrjit-autodiff: edge leak detected (1 edges remain in use)!\n"
+  },
+  "SU": {
+   "present": true,
+   "n_mi_updates_logged": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "last_u": 320,
+   "mi_step_range": [
+    0,
+    319
+   ],
+   "missing_steps": [],
+   "duplicate_steps": 0,
+   "step_wall_s": {
+    "sum": 4256.540192365646,
+    "mean": 13.301688101142645,
+    "min": 8.963587760925293,
+    "max": 25.03147029876709,
+    "last": 24.116997957229614
+   },
+   "lr_change_history": [
+    {
+     "step": 2000,
+     "u": 1,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.003,
+      "diffuse-bsdf.reflectance.volume.data": 0.02
+     },
+     "t": null
+    },
+    {
+     "step": 2127,
+     "u": 128,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.0015,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    },
+    {
+     "step": 2255,
+     "u": 256,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.001,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    }
+   ],
+   "progress": {
+    "name": "SU",
+    "mode": "arm",
+    "arm": "SU",
+    "updated_utc": "2026-12-19T04:33:46Z",
+    "elapsed_s": 4291.061344861984,
+    "loaded_step": 1999,
+    "saved_steps": [
+     2039,
+     2079,
+     2119,
+     2159,
+     2199,
+     2239,
+     2279,
+     2319
+    ],
+    "rolling_step": null,
+    "proposal": {
+     "count": 1,
+     "seconds": 7.048659324645996
+    },
+    "gs": {
+     "dir_stats": {
+      "fwd_calls": 9600,
+      "fwd_rays": 27450408864,
+      "bwd_calls": 169344,
+      "bwd_rays": 5490081771,
+      "jvp_rejected": 0,
+      "dc_fallbacks_rejected": 0
+     },
+     "gs_shell_stats": {
+      "calls": 9600,
+      "rays": 27450408864,
+      "fb": 0
+     },
+     "shell": {
+      "n_calls": 428160,
+      "n_fallback_calls": 0,
+      "fallback_rays": 0,
+      "dir_calls": 428160,
+      "dir_forward_rays": 27450408864,
+      "dir_fallback_rays": 0,
+      "dir_backward_calls": 169344,
+      "dir_backward_rays": 5490081771,
+      "dir_bwd_grad_abs": 13524.971910838593,
+      "dir_bwd_grad_sq": 0.14930099322376228,
+      "dir_bwd_grad_n": 16470245313,
+      "dir_backend": "torch",
+      "has_dir": true,
+      "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+     }
+    },
+    "gpu_peak_mib": 9428,
+    "host_peak_rss_mib": 10157.90234375,
+    "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1",
+    "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models",
+    "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\config.yml",
+    "light_witness": {
+     "arm": "SU",
+     "env_gs_env_checkpoint": null,
+     "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+     "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+     "light_path": "D:\\projPaperNew\\results\\head_shared_512\\lights\\SU.pt",
+     "light_sha256": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+     "n_gaussians": 4618,
+     "sh_shape": [
+      4618,
+      1,
+      3
+     ],
+     "query_state_before": {
+      "dir": null,
+      "near_min": 4605,
+      "n_s": 4605,
+      "n_near": 13
+     },
+     "direction": {
+      "path": "D:\\projPaperNew\\results\\head_direction_59\\lights\\J.npz",
+      "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+      "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "kind": "J",
+      "width": 0.15,
+      "axes": [
+       -0.7144181775220078,
+       -0.00948706753052627,
+       -0.6996546742327991,
+       -0.035270299436460054,
+       -0.9981487335849109,
+       0.049549082943088615
+      ],
+      "coef_shape": [
+       13,
+       4,
+       3
+      ]
+     },
+     "shell_checks": {
+      "e_s": true,
+      "e_n": true,
+      "bf_e": true,
+      "near_global": [
+       4605,
+       4605,
+       4617,
+       13
+      ]
+     },
+     "shell_tensor_sha256": "7ece8d7be05af97221a7cd83cc761cafdc20ed1808b30e15e630d0df9c120893",
+     "dir_token_after": "(2412514635392, '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', (2411626664240, 47433973760, 0, (13, 4, 3)), (2411626562880, 47392898048, 0, (6,)), 0.15, 2412514571168, (2411626564720, 47434987520, 0, (4605, 3)), (2411626671616, 47435283456, 0, (4605,)), (2411626561600, 47435320320, 0, (4605,)), (2411626562480, 47435357184, 0, (4605, 3)), (2411626564880, 47435098112, 0, (13, 3)), (2411626600864, 47433971712, 0, (13,)), (2411626599504, 47433972224, 0, (13,)), (2411626599264, 47433973248, 0, (13, 3)), 4605, 4605, (2411626598784, 47392879104, 0, (4618,)), (2411626598864, 47392898560, 0, (14,)))"
+    },
+    "last_step": 2319,
+    "phase": "arm",
+    "stop_reason": "completed"
+   },
+   "checkpoint_log": {
+    "2079": {
+     "step": 2079,
+     "u": 80,
+     "mi_step": 79,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002079.ckpt",
+     "checkpoint_sha256": "4cef517ae60ab84a3347cd79a2f2838e90fb6778ff8870a64f85093af22daf14",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002079.pt",
+     "sidecar_bytes": 14199222,
+     "wall_since_arm_start_s": 747.3121774196625,
+     "gpu_peak_mib": 4538
+    },
+    "2159": {
+     "step": 2159,
+     "u": 160,
+     "mi_step": 159,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002159.ckpt",
+     "checkpoint_sha256": "31aae78fea4a9e0b6cc0e3d0a17375bd5f549df5da4af0c7a6b8e0c53b0ace6c",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002159.pt",
+     "sidecar_bytes": 110066294,
+     "wall_since_arm_start_s": 1578.878348827362,
+     "gpu_peak_mib": 4926
+    },
+    "2239": {
+     "step": 2239,
+     "u": 240,
+     "mi_step": 239,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002239.ckpt",
+     "checkpoint_sha256": "f25acee26939c130bf04124165a28a1eb430400fe4599f6e7275f04c1ea87c5f",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002239.pt",
+     "sidecar_bytes": 110230262,
+     "wall_since_arm_start_s": 2530.1225349903107,
+     "gpu_peak_mib": 4926
+    },
+    "2319": {
+     "step": 2319,
+     "u": 320,
+     "mi_step": 319,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+     "checkpoint_sha256": "fface2bbb9023ed8fc6d1af777d88379390404aacf858b1a4d6af82f3b0b7c1b",
+     "sidecar": null,
+     "sidecar_bytes": null,
+     "wall_since_arm_start_s": 4272.575984954834,
+     "gpu_peak_mib": 9428
+    }
+   },
+   "ckpt_files": [
+    "sidecar-000001999.pt",
+    "sidecar-000002079.pt",
+    "sidecar-000002159.pt",
+    "sidecar-000002239.pt",
+    "step-000001999.ckpt",
+    "step-000002079.ckpt",
+    "step-000002159.ckpt",
+    "step-000002239.ckpt",
+    "step-000002319.ckpt"
+   ],
+   "endpoint_present": true,
+   "milestones_present": {
+    "80": true,
+    "160": true,
+    "240": true,
+    "320": true
+   },
+   "u0_copy_present": true,
+   "start_present": true,
+   "stop_reason_logged": null,
+   "log_tail_last_200": "ble a16676435 (1 references)\n - variable a16678403 (2 references)\n - variable a16678416 (2 references)\n - variable a16676422 (1 references)\ndrjit-autodiff: edge leak detected (1 edges remain in use)!\n"
+  },
+  "J": {
+   "present": true,
+   "n_mi_updates_logged": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "last_u": 320,
+   "mi_step_range": [
+    0,
+    319
+   ],
+   "missing_steps": [],
+   "duplicate_steps": 0,
+   "step_wall_s": {
+    "sum": 4254.985421419144,
+    "mean": 13.296829441934824,
+    "min": 8.958952188491821,
+    "max": 24.875520706176758,
+    "last": 24.12254285812378
+   },
+   "lr_change_history": [
+    {
+     "step": 2000,
+     "u": 1,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.003,
+      "diffuse-bsdf.reflectance.volume.data": 0.02
+     },
+     "t": null
+    },
+    {
+     "step": 2127,
+     "u": 128,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.0015,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    },
+    {
+     "step": 2255,
+     "u": 256,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.001,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    }
+   ],
+   "progress": {
+    "name": "J",
+    "mode": "arm",
+    "arm": "J",
+    "updated_utc": "2026-12-19T05:45:44Z",
+    "elapsed_s": 4290.920030117035,
+    "loaded_step": 1999,
+    "saved_steps": [
+     2039,
+     2079,
+     2119,
+     2159,
+     2199,
+     2239,
+     2279,
+     2319
+    ],
+    "rolling_step": null,
+    "proposal": {
+     "count": 1,
+     "seconds": 7.909701347351074
+    },
+    "gs": {
+     "dir_stats": {
+      "fwd_calls": 9600,
+      "fwd_rays": 27450408864,
+      "bwd_calls": 169344,
+      "bwd_rays": 5490081771,
+      "jvp_rejected": 0,
+      "dc_fallbacks_rejected": 0
+     },
+     "gs_shell_stats": {
+      "calls": 9600,
+      "rays": 27450408864,
+      "fb": 0
+     },
+     "shell": {
+      "n_calls": 428160,
+      "n_fallback_calls": 0,
+      "fallback_rays": 0,
+      "dir_calls": 428160,
+      "dir_forward_rays": 27450408864,
+      "dir_fallback_rays": 0,
+      "dir_backward_calls": 169344,
+      "dir_backward_rays": 5490081771,
+      "dir_bwd_grad_abs": 13627.653028982064,
+      "dir_bwd_grad_sq": 0.16258117442263642,
+      "dir_bwd_grad_n": 16470245313,
+      "dir_backend": "torch",
+      "has_dir": true,
+      "dir_key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887"
+     }
+    },
+    "gpu_peak_mib": 9428,
+    "host_peak_rss_mib": 10154.140625,
+    "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1",
+    "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models",
+    "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\config.yml",
+    "light_witness": {
+     "arm": "J",
+     "env_gs_env_checkpoint": null,
+     "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+     "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+     "light_path": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+     "light_sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+     "n_gaussians": 4618,
+     "sh_shape": [
+      4618,
+      1,
+      3
+     ],
+     "query_state_before": {
+      "dir": null,
+      "near_min": 4605,
+      "n_s": 4605,
+      "n_near": 13
+     },
+     "direction": {
+      "path": "D:\\projPaperNew\\results\\head_direction_59\\lights\\J.npz",
+      "sha256": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+      "key": "6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887",
+      "kind": "J",
+      "width": 0.15,
+      "axes": [
+       -0.7144181775220078,
+       -0.00948706753052627,
+       -0.6996546742327991,
+       -0.035270299436460054,
+       -0.9981487335849109,
+       0.049549082943088615
+      ],
+      "coef_shape": [
+       13,
+       4,
+       3
+      ]
+     },
+     "shell_checks": {
+      "e_s": true,
+      "e_n": true,
+      "bf_e": true,
+      "near_global": [
+       4605,
+       4605,
+       4617,
+       13
+      ]
+     },
+     "shell_tensor_sha256": "05a02764b8fc7ffd9c2b08e9253b9d33aa1416bec6dfd5b4628b29bea9c29891",
+     "dir_token_after": "(2180610705104, '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', '6b498afb5eaae0c8411f0a3b12bc5bad2449e9863ea86480a16dc44b82bc7887', (2179696607936, 47433973760, 0, (13, 4, 3)), (2179696678608, 47392898048, 0, (6,)), 0.15, 2180610666112, (2179696613472, 47434987520, 0, (4605, 3)), (2179696678448, 47435283456, 0, (4605,)), (2179696613312, 47435320320, 0, (4605,)), (2179696612512, 47435357184, 0, (4605, 3)), (2179696614272, 47435098112, 0, (13, 3)), (2179696612352, 47433971712, 0, (13,)), (2179696612192, 47433972224, 0, (13,)), (2179696612032, 47433973248, 0, (13, 3)), 4605, 4605, (2179696611712, 47392879104, 0, (4618,)), (2179696611552, 47392898560, 0, (14,)))"
+    },
+    "last_step": 2319,
+    "phase": "arm",
+    "stop_reason": "completed"
+   },
+   "checkpoint_log": {
+    "2079": {
+     "step": 2079,
+     "u": 80,
+     "mi_step": 79,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002079.ckpt",
+     "checkpoint_sha256": "2d4238c3c2e9a39cced6bba470d80ea4bbdde39b5bd839c6a8ec85a9a4f6258b",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002079.pt",
+     "sidecar_bytes": 14195510,
+     "wall_since_arm_start_s": 745.7163519859314,
+     "gpu_peak_mib": 4538
+    },
+    "2159": {
+     "step": 2159,
+     "u": 160,
+     "mi_step": 159,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002159.ckpt",
+     "checkpoint_sha256": "8d9738bf146d0a1e6d4c4232839e4951d2cf557bcc740927d183a802bd652a8b",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002159.pt",
+     "sidecar_bytes": 110090678,
+     "wall_since_arm_start_s": 1577.6354007720947,
+     "gpu_peak_mib": 4926
+    },
+    "2239": {
+     "step": 2239,
+     "u": 240,
+     "mi_step": 239,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002239.ckpt",
+     "checkpoint_sha256": "cbe73f234b8f87b73a5bbef27f21e6ccfc212b42d4929ed0419f574636bf616c",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002239.pt",
+     "sidecar_bytes": 110218038,
+     "wall_since_arm_start_s": 2526.486335039139,
+     "gpu_peak_mib": 4926
+    },
+    "2319": {
+     "step": 2319,
+     "u": 320,
+     "mi_step": 319,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+     "checkpoint_sha256": "58d9aa7aba47cf3a05ee2c8f21b686bd2dd6264275f43695e2cebcf989b30e37",
+     "sidecar": null,
+     "sidecar_bytes": null,
+     "wall_since_arm_start_s": 4270.841840028763,
+     "gpu_peak_mib": 9428
+    }
+   },
+   "ckpt_files": [
+    "sidecar-000001999.pt",
+    "sidecar-000002079.pt",
+    "sidecar-000002159.pt",
+    "sidecar-000002239.pt",
+    "step-000001999.ckpt",
+    "step-000002079.ckpt",
+    "step-000002159.ckpt",
+    "step-000002239.ckpt",
+    "step-000002319.ckpt"
+   ],
+   "endpoint_present": true,
+   "milestones_present": {
+    "80": true,
+    "160": true,
+    "240": true,
+    "320": true
+   },
+   "u0_copy_present": true,
+   "start_present": true,
+   "stop_reason_logged": null,
+   "log_tail_last_200": "ble a16676435 (1 references)\n - variable a16678403 (2 references)\n - variable a16678416 (2 references)\n - variable a16676422 (1 references)\ndrjit-autodiff: edge leak detected (1 edges remain in use)!\n"
+  },
+  "A": {
+   "present": true,
+   "n_mi_updates_logged": 320,
+   "first_step": 2000,
+   "last_step": 2319,
+   "last_u": 320,
+   "mi_step_range": [
+    0,
+    319
+   ],
+   "missing_steps": [],
+   "duplicate_steps": 0,
+   "step_wall_s": {
+    "sum": 3260.3896906375885,
+    "mean": 10.188717783242463,
+    "min": 8.239964008331299,
+    "max": 15.709112644195557,
+    "last": 15.349637985229492
+   },
+   "lr_change_history": [
+    {
+     "step": 2000,
+     "u": 1,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.003,
+      "diffuse-bsdf.reflectance.volume.data": 0.02
+     },
+     "t": null
+    },
+    {
+     "step": 2127,
+     "u": 128,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.0015,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    },
+    {
+     "step": 2255,
+     "u": 256,
+     "lr": {
+      "SamplingIntegrator.sdf.data": 0.001,
+      "diffuse-bsdf.reflectance.volume.data": 0.015
+     },
+     "t": null
+    }
+   ],
+   "progress": {
+    "name": "A",
+    "mode": "arm",
+    "arm": "A",
+    "updated_utc": "2026-12-19T06:40:54Z",
+    "elapsed_s": 3294.1579320430756,
+    "loaded_step": 1999,
+    "saved_steps": [
+     2039,
+     2079,
+     2119,
+     2159,
+     2199,
+     2239,
+     2279,
+     2319
+    ],
+    "rolling_step": null,
+    "proposal": {
+     "count": 1,
+     "seconds": 7.809929609298706
+    },
+    "gs": {
+     "dir_stats": {
+      "fwd_calls": 0,
+      "fwd_rays": 0,
+      "bwd_calls": 0,
+      "bwd_rays": 0,
+      "jvp_rejected": 0,
+      "dc_fallbacks_rejected": 0
+     },
+     "gs_shell_stats": {
+      "calls": 9600,
+      "rays": 27450408864,
+      "fb": 0
+     },
+     "shell": {
+      "n_calls": 428160,
+      "n_fallback_calls": 0,
+      "fallback_rays": 0,
+      "dir_calls": 0,
+      "dir_forward_rays": 0,
+      "dir_fallback_rays": 0,
+      "dir_backward_calls": 0,
+      "dir_backward_rays": 0,
+      "dir_bwd_grad_abs": 0.0,
+      "dir_bwd_grad_sq": 0.0,
+      "dir_bwd_grad_n": 0,
+      "dir_backend": "torch",
+      "has_dir": false,
+      "dir_key": null
+     }
+    },
+    "gpu_peak_mib": 9428,
+    "host_peak_rss_mib": 10154.203125,
+    "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1",
+    "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models",
+    "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\config.yml",
+    "light_witness": {
+     "arm": "A",
+     "env_gs_env_checkpoint": null,
+     "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+     "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+     "light_path": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+     "light_sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+     "n_gaussians": 4618,
+     "sh_shape": [
+      4618,
+      1,
+      3
+     ],
+     "query_state_before": {
+      "dir": null,
+      "near_min": 4605,
+      "n_s": 4605,
+      "n_near": 13
+     },
+     "direction": null,
+     "shell_checks": {
+      "e_s": true,
+      "e_n": true,
+      "bf_e": true,
+      "near_global": [
+       4605,
+       4605,
+       4617,
+       13
+      ]
+     },
+     "shell_tensor_sha256": "05a02764b8fc7ffd9c2b08e9253b9d33aa1416bec6dfd5b4628b29bea9c29891",
+     "dir_token_after": "None"
+    },
+    "last_step": 2319,
+    "phase": "arm",
+    "stop_reason": "completed"
+   },
+   "checkpoint_log": {
+    "2079": {
+     "step": 2079,
+     "u": 80,
+     "mi_step": 79,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002079.ckpt",
+     "checkpoint_sha256": "939b4f614525b8a250d24db23c25fa0af83a2821297022b610cd0ff4bf36538e",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002079.pt",
+     "sidecar_bytes": 14194102,
+     "wall_since_arm_start_s": 685.8035848140717,
+     "gpu_peak_mib": 4538
+    },
+    "2159": {
+     "step": 2159,
+     "u": 160,
+     "mi_step": 159,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002159.ckpt",
+     "checkpoint_sha256": "6dc51b4527066356516baaf0c66cd3dd2d40ff6e09a63dc0452e420b9bb37d38",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002159.pt",
+     "sidecar_bytes": 110124342,
+     "wall_since_arm_start_s": 1398.5886256694794,
+     "gpu_peak_mib": 4926
+    },
+    "2239": {
+     "step": 2239,
+     "u": 240,
+     "mi_step": 239,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002239.ckpt",
+     "checkpoint_sha256": "66b8acd8d28d9e73a1254a8b7f3bd732a42cf25234118c0e5de695b9bf514d43",
+     "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002239.pt",
+     "sidecar_bytes": 110265782,
+     "wall_since_arm_start_s": 2140.8194122314453,
+     "gpu_peak_mib": 4926
+    },
+    "2319": {
+     "step": 2319,
+     "u": 320,
+     "mi_step": 319,
+     "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+     "checkpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+     "sidecar": null,
+     "sidecar_bytes": null,
+     "wall_since_arm_start_s": 3276.025269985199,
+     "gpu_peak_mib": 9428
+    }
+   },
+   "ckpt_files": [
+    "sidecar-000001999.pt",
+    "sidecar-000002079.pt",
+    "sidecar-000002159.pt",
+    "sidecar-000002239.pt",
+    "step-000001999.ckpt",
+    "step-000002079.ckpt",
+    "step-000002159.ckpt",
+    "step-000002239.ckpt",
+    "step-000002319.ckpt"
+   ],
+   "endpoint_present": true,
+   "milestones_present": {
+    "80": true,
+    "160": true,
+    "240": true,
+    "320": true
+   },
+   "u0_copy_present": true,
+   "start_present": true,
+   "stop_reason_logged": null,
+   "log_tail_last_200": "ble a16676435 (1 references)\n - variable a16678403 (2 references)\n - variable a16678416 (2 references)\n - variable a16676422 (1 references)\ndrjit-autodiff: edge leak detected (1 edges remain in use)!\n"
+  }
+ },
+ "schedule_consistency": {
+  "overlap_steps_checked": 320,
+  "image_or_seed_mismatch_steps": [],
+  "lr_mismatch_steps": [],
+  "ok": true
+ },
+ "queue": {
+  "started_utc": "2026-12-18T12:07:17Z",
+  "arms_order": [
+   "N",
+   "SF",
+   "SU",
+   "J",
+   "A"
+  ],
+  "arms": {
+   "N": {
+    "attempts": [
+     {
+      "attempt": 1,
+      "resume_from": null,
+      "rc": 0,
+      "wall_s": 50489.01304960251,
+      "utc": "2026-12-19T02:08:46Z"
+     }
+    ],
+    "status": "complete",
+    "current_cmd": [
+     "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+     "D:\\projPaperNew\\experiments\\head_train513.py",
+     "--mode",
+     "arm",
+     "--arm",
+     "N",
+     "--output-root",
+     "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+     "--results-root",
+     "D:\\projPaperNew\\results\\head_paired_513"
+    ],
+    "current_started_utc": "2026-12-18T12:07:17Z",
+    "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_N.log",
+    "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\N\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+   },
+   "SF": {
+    "attempts": [
+     {
+      "attempt": 1,
+      "resume_from": null,
+      "rc": 0,
+      "wall_s": 4395.41068148613,
+      "utc": "2026-12-19T03:22:01Z"
+     }
+    ],
+    "status": "complete",
+    "current_cmd": [
+     "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+     "D:\\projPaperNew\\experiments\\head_train513.py",
+     "--mode",
+     "arm",
+     "--arm",
+     "SF",
+     "--output-root",
+     "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+     "--results-root",
+     "D:\\projPaperNew\\results\\head_paired_513"
+    ],
+    "current_started_utc": "2026-12-19T02:08:46Z",
+    "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_SF.log",
+    "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SF\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+   },
+   "SU": {
+    "attempts": [
+     {
+      "attempt": 1,
+      "resume_from": null,
+      "rc": 0,
+      "wall_s": 4306.151913404465,
+      "utc": "2026-12-19T04:33:47Z"
+     }
+    ],
+    "status": "complete",
+    "current_cmd": [
+     "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+     "D:\\projPaperNew\\experiments\\head_train513.py",
+     "--mode",
+     "arm",
+     "--arm",
+     "SU",
+     "--output-root",
+     "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+     "--results-root",
+     "D:\\projPaperNew\\results\\head_paired_513"
+    ],
+    "current_started_utc": "2026-12-19T03:22:01Z",
+    "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_SU.log",
+    "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+   },
+   "J": {
+    "attempts": [
+     {
+      "attempt": 1,
+      "resume_from": null,
+      "rc": 0,
+      "wall_s": 4318.086846590042,
+      "utc": "2026-12-19T05:45:45Z"
+     }
+    ],
+    "status": "complete",
+    "current_cmd": [
+     "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+     "D:\\projPaperNew\\experiments\\head_train513.py",
+     "--mode",
+     "arm",
+     "--arm",
+     "J",
+     "--output-root",
+     "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+     "--results-root",
+     "D:\\projPaperNew\\results\\head_paired_513"
+    ],
+    "current_started_utc": "2026-12-19T04:33:47Z",
+    "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_J.log",
+    "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+   },
+   "A": {
+    "attempts": [
+     {
+      "attempt": 1,
+      "resume_from": null,
+      "rc": 0,
+      "wall_s": 3309.6107182502747,
+      "utc": "2026-12-19T06:40:55Z"
+     }
+    ],
+    "status": "complete",
+    "current_cmd": [
+     "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+     "D:\\projPaperNew\\experiments\\head_train513.py",
+     "--mode",
+     "arm",
+     "--arm",
+     "A",
+     "--output-root",
+     "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513",
+     "--results-root",
+     "D:\\projPaperNew\\results\\head_paired_513"
+    ],
+    "current_started_utc": "2026-12-19T05:45:45Z",
+    "last_log": "D:\\projPaperNew\\results\\head_paired_513\\logs\\run_A.log",
+    "endpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt"
+   }
+  },
+  "finished_utc": "2026-12-19T06:40:55Z",
+  "status": "complete"
+ }
+}

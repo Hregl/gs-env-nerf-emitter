@@ -1,0 +1,272 @@
+{
+ "arm": "A",
+ "frame": "0004",
+ "seed": 1,
+ "host": "gs",
+ "reloaded": true,
+ "checkpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+ "canonical_checkpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+ "config_sha256": "529d6d0cb1a7d6797590888d8aad85d0469a8733b0cf1f3ea97cecda2e050042",
+ "raw_replay_diff": {
+  "max_abs": 1.4901161193847656e-08,
+  "l1": 1.2933742254972458e-07,
+  "mean_abs": 1.6446103738113985e-13,
+  "rel_l1": 1.9712347858241836e-12,
+  "equal": false
+ },
+ "den_replay_diff": {
+  "max_abs": 0.0,
+  "l1": 0.0,
+  "mean_abs": 0.0,
+  "rel_l1": 0.0,
+  "equal": true
+ },
+ "official_metric_replay_diff": {
+  "psnr": {
+   "canonical": 24.79173469543457,
+   "replay": 24.79173469543457,
+   "diff": 0.0
+  },
+  "ssim": {
+   "canonical": 0.979324221611023,
+   "replay": 0.979324221611023,
+   "diff": 0.0
+  },
+  "lpips": {
+   "canonical": 0.034110963344573975,
+   "replay": 0.034110963344573975,
+   "diff": 0.0
+  },
+  "mape": {
+   "canonical": 0.11218605190515518,
+   "replay": 0.11218605190515518,
+   "diff": 0.0
+  },
+  "fg_srgb_psnr": {
+   "canonical": 24.775804572398915,
+   "replay": 24.775804572398915,
+   "diff": 0.0
+  },
+  "fg_srgb_mae": {
+   "canonical": 0.046018701046705246,
+   "replay": 0.046018701046705246,
+   "diff": 0.0
+  },
+  "fg_srgb_psnr_raw": {
+   "canonical": 21.055608550596165,
+   "replay": 21.055608550596165,
+   "diff": 0.0
+  }
+ },
+ "canonical_nerf_queries": 0,
+ "replay_nerf_queries": 0,
+ "replay_peak_mib": 4778,
+ "credential": {
+  "arm": "A",
+  "process_pid": 21332,
+  "cwd": "D:\\projPaperNew\\third_party\\nerf-emitter-main",
+  "started_utc": "2026-12-19T06:46:55Z",
+  "import_plus_env_s": 14.9080228805542,
+  "host": "gs",
+  "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\config.yml",
+  "config_sha256": "529d6d0cb1a7d6797590888d8aad85d0469a8733b0cf1f3ea97cecda2e050042",
+  "expected_checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "eval_overrides": {
+   "vis": "none",
+   "load_step": 2319,
+   "load_mi_var": true,
+   "pipeline.model.eval_use_mask": true,
+   "pipeline.datamanager.dataparser.load_mask": true,
+   "eval_num_images_to_sample_from": 0,
+   "eval_num_times_to_repeat_images": 0,
+   "output_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513"
+  },
+  "method_name": "sdf-nerfacto",
+  "machine_seed": 42,
+  "dataparser_data": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\data\\instant-ngp\\head_in_staircase_v2_rotated",
+  "gs_env_checkpoint_cfg": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+  "takeover_step": 2000,
+  "load_mean_step": 2319,
+  "checkpoint_loaded": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "checkpoint_step": 2319,
+  "checkpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+  "load_s": 3.3616342544555664,
+  "config_after_load_load_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\head_paired_513\\A\\sdf-nerfacto\\v1\\nerfstudio_models",
+  "gs_dir_stats_start": {
+   "fwd_calls": 0,
+   "fwd_rays": 0,
+   "bwd_calls": 0,
+   "bwd_rays": 0,
+   "jvp_rejected": 0,
+   "dc_fallbacks_rejected": 0
+  },
+  "env_class": "VonMisesFisherEmitter",
+  "query_path": {
+   "kind": "gs_env_cuda_shell",
+   "env_class": "VonMisesFisherEmitter",
+   "gs_env_present": true,
+   "has_dir": false,
+   "dir_key": null,
+   "dir_backend": "torch",
+   "shell_cuda": true
+  },
+  "light_witness": {
+   "arm": "A",
+   "env_gs_env_checkpoint": null,
+   "config_gs_env_checkpoint": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+   "boundary_source": "head_dir59.ellipse_from_A(A.pt)",
+   "light_path": "D:\\projPaperNew\\results\\head_capacity_55\\lights\\A.pt",
+   "light_sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+   "n_gaussians": 4618,
+   "sh_shape": [
+    4618,
+    1,
+    3
+   ],
+   "query_state_before": {
+    "dir": null,
+    "near_min": 4605,
+    "n_s": 4605,
+    "n_near": 13
+   },
+   "direction": null,
+   "shell_checks": {
+    "e_s": true,
+    "e_n": true,
+    "bf_e": true,
+    "near_global": [
+     4605,
+     4605,
+     4617,
+     13
+    ]
+   },
+   "shell_tensor_sha256": "05a02764b8fc7ffd9c2b08e9253b9d33aa1416bec6dfd5b4628b29bea9c29891",
+   "dir_token_after": "None"
+  },
+  "light_sha256": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+  "direction_model": null,
+  "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+  "n_mi_updates": 320,
+  "train_seed": 42,
+  "run513": {
+   "arm": "A",
+   "step": 2319,
+   "reloaded": true,
+   "checkpoint_sha256": "c02e0695c0c2747fb32f8e69f04415c38ec5919cd5e9f8211bac5bb35e5e352d",
+   "u0_sha256": "e6be301f775c21bee95d7119c33ad79999661187af02385dc63d84caf59fc6da",
+   "train_seed": 42,
+   "n_mi_updates": 320
+  },
+  "training_log_sha256": {
+   "start": "7314b66556c8db62e437819f3212e51df2e4c4488183a515e038695e595a9110",
+   "checkpoints": "5f5141daf9a8044d0663528864c178eeb170bb261c00fb86ed440ed66d99b4d2",
+   "steps": "c66f3c55e3643aaf8ba6a50c37828223ea9e471a11872f20590eb0bb25746692"
+  },
+  "object_summary": {
+   "SamplingIntegrator.sdf.data": {
+    "checkpoint_shape": [
+     256,
+     256,
+     256,
+     1
+    ],
+    "checkpoint_sha256": "8bacb88f2000adffa5b7b4c69a2b1df9a9bb79a31a8934e3352dc44c556f461e",
+    "loaded_shape": [
+     256,
+     256,
+     256,
+     1
+    ],
+    "loaded_sha256": "8bacb88f2000adffa5b7b4c69a2b1df9a9bb79a31a8934e3352dc44c556f461e",
+    "max_abs_diff": 0.0
+   },
+   "diffuse-bsdf.reflectance.volume.data": {
+    "checkpoint_shape": [
+     256,
+     256,
+     256,
+     3
+    ],
+    "checkpoint_sha256": "6ddeb5d6dbc4a05a755146629f1b65a31c8025c1a14f7ebeed274017fe9ef208",
+    "loaded_shape": [
+     256,
+     256,
+     256,
+     3
+    ],
+    "loaded_sha256": "6ddeb5d6dbc4a05a755146629f1b65a31c8025c1a14f7ebeed274017fe9ef208",
+    "max_abs_diff": 0.0
+   }
+  },
+  "frames_checked": {
+   "0004": {
+    "j": 4,
+    "group": 0.0
+   },
+   "0016": {
+    "j": 15,
+    "group": 0.0
+   },
+   "0028": {
+    "j": 26,
+    "group": 0.0
+   },
+   "0041": {
+    "j": 37,
+    "group": 0.0
+   },
+   "0054": {
+    "j": 49,
+    "group": 90.0
+   },
+   "0066": {
+    "j": 60,
+    "group": 90.0
+   },
+   "0078": {
+    "j": 71,
+    "group": 90.0
+   },
+   "0091": {
+    "j": 82,
+    "group": 90.0
+   },
+   "0104": {
+    "j": 94,
+    "group": 180.0
+   },
+   "0116": {
+    "j": 105,
+    "group": 180.0
+   },
+   "0128": {
+    "j": 116,
+    "group": 180.0
+   },
+   "0141": {
+    "j": 127,
+    "group": 180.0
+   },
+   "0154": {
+    "j": 139,
+    "group": 270.0
+   },
+   "0166": {
+    "j": 150,
+    "group": 270.0
+   },
+   "0178": {
+    "j": 161,
+    "group": 270.0
+   },
+   "0191": {
+    "j": 172,
+    "group": 270.0
+   }
+  },
+  "dataset_scale": 0.3333,
+  "setup_total_s": 21.96707510948181
+ },
+ "written_utc": "2026-12-19T06:47:07Z"
+}
