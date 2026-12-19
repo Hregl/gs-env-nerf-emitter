@@ -1,0 +1,167 @@
+{
+  "round": "5.14",
+  "written_utc": "2026-12-19T12:03:05Z",
+  "written_plus08": "2026-12-19T20:03:05+08:00",
+  "baseline_commit": "74c6a6c88c76aed5599ed20048ee6757cb7c2f18",
+  "plan_path": "D:\\projPaperNew\\results\\head_generalization_514\\plan514.json",
+  "plan_sha256": "e38f42e11930612680191c5d92a0340db0e60fc3fc301ffcc34839c8cf04a3e4",
+  "lock_path": "D:\\projPaperNew\\results\\head_generalization_514\\lock514.json",
+  "lock_sha256": "a61347edd360cb8e55ed8e253371a69febf54caa095439b7f3f3105545f21e12",
+  "type": "technical implementation amendments only; no algorithm/protocol/model/light/material/camera/exposure/seed/test-set change",
+  "changes": [
+    {
+      "id": "A1",
+      "kind": "implementation decomposition",
+      "files": [
+        "experiments/head_common514.py",
+        "experiments/head_guard514.py"
+      ],
+      "what": "shared §5.14 environment/loader/metric utilities and a new restricted read-only whitelist for fresh eval processes; old §5.13 guard untouched; plan code list omitted these two helper files",
+      "impact": "all §5.14 eval processes; no rendering protocol change",
+      "rerun": "full formal runs use these helpers"
+    },
+    {
+      "id": "A2",
+      "kind": "technical fix (test whitelist compatibility)",
+      "files": [
+        "experiments/head_common514.py"
+      ],
+      "what": "eval-side overrides set train_num_images_to_sample_from=0 and train_num_times_to_repeat_images=0 and cache_images returns [] so evaluation setup never eagerly reads the 180 training images; source config files untouched",
+      "impact": "in-memory eval config/setup only; no weights or render values changed",
+      "rerun": "all six arms; smoke SF/Nold/N verified Caching 0/180 and 0/20"
+    },
+    {
+      "id": "A3",
+      "kind": "technical verification fix",
+      "files": [
+        "experiments/head_common514.py"
+      ],
+      "what": "verify_eval_dataset checks wanted 20 eval frames are present in transforms metadata (transforms.json contains 200 frames for novel), verifying exact 20 ordered filenames/poses/FOV/rotation groups rather than requiring metadata frame count == 20",
+      "impact": "verification only; verified all 20 exact frames and poses",
+      "rerun": "all arms"
+    },
+    {
+      "id": "A4",
+      "kind": "technical counter fix",
+      "files": [
+        "experiments/head_eval514.py",
+        "experiments/head_common514.py"
+      ],
+      "what": "vMF GS_EVAL_STATS calls are GS evaluation calls, not NeRF light queries; enforce native NeRF batch count (4) for N/Nold and 0 NeRF queries with positive GS calls/rays and positive vMF eval calls for GS arms; direction calls positive only for J/SF/SU",
+      "impact": "query count attribution only; no render change",
+      "rerun": "all arms; smoke N/SF passed"
+    },
+    {
+      "id": "A5",
+      "kind": "evaluation safety safeguard",
+      "files": [
+        "experiments/head_common514.py",
+        "experiments/head_eval514.py",
+        "experiments/head_relight514.py"
+      ],
+      "what": "freeze_eval_state sets pipeline/model eval, freezes torch parameters (requires_grad=False), disables global autograd, detaches optimizer attributes, records freeze state; torch parameter digest checked unchanged before/after evaluation; row now also records gt_exr/gt_mask paths",
+      "impact": "prevents any train-side gradient/optimizer writeback; parameter values unchanged; metrics/outputs unchanged (smoke before/after parameter digest identical)",
+      "rerun": "all formal runs use freeze check; checkpoints untouched"
+    },
+    {
+      "id": "A6",
+      "kind": "official eval wrapper verification",
+      "files": [
+        "experiments/head_relight514.py"
+      ],
+      "what": "fresh process per (arm, env) runs official nerfstudio/scripts/eval.py ComputePSNR.main via in-memory preloaded config shim only for the exact source config text (load_dir/load_step/eval overrides never saved to source); requires shim hit exactly once; compares official aggregate vs per-row mean (smoke max diff 1.9e-7)",
+      "impact": "official eval path preserved; relight smoke SF/lythwood completed 20 frames; env class Emitter, XML/texture hashes recorded, rotation identity verified",
+      "rerun": "all 18 arm-env relight runs"
+    },
+    {
+      "id": "A7",
+      "kind": "independent verification script",
+      "files": [
+        "experiments/head_verify514.py"
+      ],
+      "what": "new fresh-process script loads each arm model and recomputes official metrics + fg sRGB MAE from saved linear EXR files and paired GT after formal export; not part of rendering/scoring",
+      "impact": "post-run independent verification; no rendering protocol change",
+      "rerun": "all six novel exports"
+    },
+    {
+      "id": "A8",
+      "kind": "technical validation-tolerance fix",
+      "files": [
+        "experiments/head_relight514.py"
+      ],
+      "what": "official eval.py aggregate vs per-row mean cross-check tolerance changed from 1e-6 to 1e-4. Ballroom SU passed rendering and official eval.py saved its result, then failed only this over-strict check: psnr diff 1.43e-6 dB (ssim 2.38e-8, lpips 2.24e-9, mape 0.0), caused by torch float32 aggregate vs NumPy float64 row mean. No protocol/render/metric/weights/light/camera change.",
+      "old_relight_source_sha256": "257b5ed31cbd38d89c672b1a3a09288ca56803ee8b713e14c8c4b168cd686e87",
+      "new_relight_source_sha256": "8ec019dba8d38ba104296f9aa77885b2904bce03964128490e185388932b0176",
+      "impact": "validation threshold only. Eleven completed relight exports (all lythwood six + ballroom Nold,N,A,J,SF) were produced with the older stricter 1e-6 check and passed; preserved unchanged. Ballroom SU failed after official result and will rerun with fixed check; cathedral_prerotate six had not started.",
+      "rerun_list": [
+        "relight ballroom SU",
+        "relight cathedral_prerotate Nold,N,A,J,SF,SU"
+      ],
+      "preserve_old_outputs": true,
+      "written_utc": "2026-12-19T14:10:49Z"
+    },
+    {
+      "id": "A9",
+      "kind": "post-run verification/reporting additions (no evaluation protocol or rendered-data change)",
+      "files": [
+        "experiments/head_coldstart514.py",
+        "experiments/head_summary514.py",
+        "experiments/head_configdiff514.py",
+        "experiments/head_manifest514.py"
+      ],
+      "what": "added dedicated fresh-process cold-start timing after relight (process launch->warmup render+denoise complete) because raw novel_timing_*.json field cold_start_s had recorded end-of-process elapsed and is preserved raw but not used; first coldstart child attempt hit KeyError import in utility, fixed before successful measurement. Summary figure script corrected to display only scored foreground mask (mask outside neutral gray, error maps masked, fixed 0-0.25 sRGB color scale + colorbar, exposure x1.0, no normalization), bar baseline zero, and metric win direction labels (positive is algebraic >0; lower-better wins use <0). These are reporting/verification utilities only.",
+      "evidence": "cold_start514.json; summary514.json; tables514.md; figures/*.png; novel_verify max abs diff 0.0; full score comparability_review=false",
+      "impact": "none on rendered metrics, export JSON rows, scoring, protocol, weights, lights, cameras, seeds, or checkpoints; figures use saved linear outputs and paired GT masks only",
+      "rerun": "no formal eval rerun; summary/manifest regenerated",
+      "source_hashes": {
+        "experiments/head_coldstart514.py": "c5e666fa5f1a08d645224f5c978b21899cd68f7dc29ba88f66b2666a71d81a8a",
+        "experiments/head_summary514.py": "8829a5c17fd3d46e8adfdb804f3479f1d54678cdd67743dfd3872e6fe9816d01",
+        "experiments/head_configdiff514.py": "e81e05cdc60adf907a293b618d2528c6c5099e0228235cb2c4beafdeb8de45cd",
+        "experiments/head_manifest514.py": "3b4cc54bbf70849f0848bbab48ac5a8726ba995402b65df02750e19633191339"
+      },
+      "written_utc": "2026-12-19T14:35:14Z"
+    }
+  ],
+  "source_hashes_at_amendment": {
+    "experiments/head_plan514.py": {
+      "sha256": "60bd45e6cda208c452c14b49c4b39c20c29296685fd8bae139d50ad49bb655b3",
+      "bytes": 16243
+    },
+    "experiments/head_common514.py": {
+      "sha256": "bba603ea1b36f26c20fdb30518a7a9176192552ed9778bbd799db93b78219809",
+      "bytes": 37565
+    },
+    "experiments/head_guard514.py": {
+      "sha256": "6a304ac2cf4182d0d9b68737ac423275d79141b4ef330a67ce2f60d49b5fe47a",
+      "bytes": 5864
+    },
+    "experiments/head_audit514.py": {
+      "sha256": "3017370b45f5ef945dd36881f196ef310b33c8e51e3b82063411ac3e42d01eac",
+      "bytes": 16433
+    },
+    "experiments/head_eval514.py": {
+      "sha256": "e7a4034bcc8b552369923de98f8fc78cc013f2dc0f0d65b346c11e9ea94ad951",
+      "bytes": 22090
+    },
+    "experiments/head_relight514.py": {
+      "sha256": "257b5ed31cbd38d89c672b1a3a09288ca56803ee8b713e14c8c4b168cd686e87",
+      "bytes": 21967
+    },
+    "experiments/head_verify514.py": {
+      "sha256": "970df7176d37f3f2b2d3b37324dc227d58b4d360a90ad00de7a603ba981e5015",
+      "bytes": 7487
+    }
+  },
+  "smoke_evidence": [
+    "logs_smoke_SF.log",
+    "logs_smoke_Nold.log",
+    "logs_smoke_N.log",
+    "logs/smoke_relight_lythwood_SF.log",
+    "smoke_archive/*"
+  ],
+  "notes": [
+    "Nold frame 0009 seed 0 smoke EXR was bit-exact equal to historical results/head_metric_lock/novel256/0009.exr (PSNR 37.71467208862305).",
+    "SF smoke before freeze safeguard passed; parameter digest before/after identical in relight smoke.",
+    "All code changes are technical; no test-set score inspection was used to make any change."
+  ]
+}

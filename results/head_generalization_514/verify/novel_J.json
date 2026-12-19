@@ -1,0 +1,1626 @@
+{
+ "arm": "J",
+ "mode": "novel_verify",
+ "frames": {
+  "0009": {
+   "sensor_index": 0,
+   "fg_pixels_loader": 25378,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0009_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0009_seed0.exr",
+     "export": {
+      "psnr": 40.6996955871582,
+      "ssim": 0.9955182075500488,
+      "lpips": 0.004204376135021448,
+      "fg_srgb_mae": 0.006673114839941263,
+      "raw_psnr": 36.71870422363281,
+      "raw_ssim": 0.983666181564331,
+      "raw_lpips": 0.018125804141163826,
+      "raw_fg_srgb_mae": 0.010923896916210651
+     },
+     "recomputed": {
+      "psnr": 40.6996955871582,
+      "ssim": 0.9955182075500488,
+      "lpips": 0.004204376135021448,
+      "fg_srgb_mae": 0.006673114839941263,
+      "raw_psnr": 36.71870422363281,
+      "raw_ssim": 0.983666181564331,
+      "raw_lpips": 0.018125804141163826,
+      "raw_fg_srgb_mae": 0.010923896916210651
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0009_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0009_seed1000.exr",
+     "export": {
+      "psnr": 40.627262115478516,
+      "ssim": 0.995624303817749,
+      "lpips": 0.004333397839218378,
+      "fg_srgb_mae": 0.0067126075737178326,
+      "raw_psnr": 36.66383361816406,
+      "raw_ssim": 0.9841734170913696,
+      "raw_lpips": 0.01846572570502758,
+      "raw_fg_srgb_mae": 0.010966850444674492
+     },
+     "recomputed": {
+      "psnr": 40.627262115478516,
+      "ssim": 0.995624303817749,
+      "lpips": 0.004333397839218378,
+      "fg_srgb_mae": 0.0067126075737178326,
+      "raw_psnr": 36.66383361816406,
+      "raw_ssim": 0.9841734170913696,
+      "raw_lpips": 0.01846572570502758,
+      "raw_fg_srgb_mae": 0.010966850444674492
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0019": {
+   "sensor_index": 1,
+   "fg_pixels_loader": 42050,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0019_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0019_seed0.exr",
+     "export": {
+      "psnr": 37.70376205444336,
+      "ssim": 0.9892992377281189,
+      "lpips": 0.017591364681720734,
+      "fg_srgb_mae": 0.00801754742860794,
+      "raw_psnr": 34.323604583740234,
+      "raw_ssim": 0.9705041646957397,
+      "raw_lpips": 0.045737482607364655,
+      "raw_fg_srgb_mae": 0.012890258803963661
+     },
+     "recomputed": {
+      "psnr": 37.70376205444336,
+      "ssim": 0.9892992377281189,
+      "lpips": 0.017591364681720734,
+      "fg_srgb_mae": 0.00801754742860794,
+      "raw_psnr": 34.323604583740234,
+      "raw_ssim": 0.9705041646957397,
+      "raw_lpips": 0.045737482607364655,
+      "raw_fg_srgb_mae": 0.012890258803963661
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0019_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0019_seed1000.exr",
+     "export": {
+      "psnr": 37.697662353515625,
+      "ssim": 0.9886683225631714,
+      "lpips": 0.01894437149167061,
+      "fg_srgb_mae": 0.007989885285496712,
+      "raw_psnr": 34.34813690185547,
+      "raw_ssim": 0.9655241966247559,
+      "raw_lpips": 0.045335184782743454,
+      "raw_fg_srgb_mae": 0.012891535647213459
+     },
+     "recomputed": {
+      "psnr": 37.697662353515625,
+      "ssim": 0.9886683225631714,
+      "lpips": 0.01894437149167061,
+      "fg_srgb_mae": 0.007989885285496712,
+      "raw_psnr": 34.34813690185547,
+      "raw_ssim": 0.9655241966247559,
+      "raw_lpips": 0.045335184782743454,
+      "raw_fg_srgb_mae": 0.012891535647213459
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0029": {
+   "sensor_index": 2,
+   "fg_pixels_loader": 34918,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0029_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0029_seed0.exr",
+     "export": {
+      "psnr": 32.20698547363281,
+      "ssim": 0.9851840734481812,
+      "lpips": 0.025433816015720367,
+      "fg_srgb_mae": 0.01758655719459057,
+      "raw_psnr": 28.530147552490234,
+      "raw_ssim": 0.9519621133804321,
+      "raw_lpips": 0.0523977056145668,
+      "raw_fg_srgb_mae": 0.02669268101453781
+     },
+     "recomputed": {
+      "psnr": 32.20698547363281,
+      "ssim": 0.9851840734481812,
+      "lpips": 0.025433816015720367,
+      "fg_srgb_mae": 0.01758655719459057,
+      "raw_psnr": 28.530147552490234,
+      "raw_ssim": 0.9519621133804321,
+      "raw_lpips": 0.0523977056145668,
+      "raw_fg_srgb_mae": 0.02669268101453781
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0029_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0029_seed1000.exr",
+     "export": {
+      "psnr": 32.145965576171875,
+      "ssim": 0.9851815700531006,
+      "lpips": 0.025948626920580864,
+      "fg_srgb_mae": 0.017710011452436447,
+      "raw_psnr": 28.528823852539062,
+      "raw_ssim": 0.95208740234375,
+      "raw_lpips": 0.05144514515995979,
+      "raw_fg_srgb_mae": 0.026708627119660378
+     },
+     "recomputed": {
+      "psnr": 32.145965576171875,
+      "ssim": 0.9851815700531006,
+      "lpips": 0.025948626920580864,
+      "fg_srgb_mae": 0.017710011452436447,
+      "raw_psnr": 28.528823852539062,
+      "raw_ssim": 0.95208740234375,
+      "raw_lpips": 0.05144514515995979,
+      "raw_fg_srgb_mae": 0.026708627119660378
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0039": {
+   "sensor_index": 3,
+   "fg_pixels_loader": 95814,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0039_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0039_seed0.exr",
+     "export": {
+      "psnr": 29.568506240844727,
+      "ssim": 0.9627553820610046,
+      "lpips": 0.08297647535800934,
+      "fg_srgb_mae": 0.022903619334101677,
+      "raw_psnr": 27.90741729736328,
+      "raw_ssim": 0.8731945753097534,
+      "raw_lpips": 0.19769486784934998,
+      "raw_fg_srgb_mae": 0.02609093487262726
+     },
+     "recomputed": {
+      "psnr": 29.568506240844727,
+      "ssim": 0.9627553820610046,
+      "lpips": 0.08297647535800934,
+      "fg_srgb_mae": 0.022903619334101677,
+      "raw_psnr": 27.90741729736328,
+      "raw_ssim": 0.8731945753097534,
+      "raw_lpips": 0.19769486784934998,
+      "raw_fg_srgb_mae": 0.02609093487262726
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0039_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0039_seed1000.exr",
+     "export": {
+      "psnr": 29.563274383544922,
+      "ssim": 0.961353063583374,
+      "lpips": 0.08586912602186203,
+      "fg_srgb_mae": 0.022922372445464134,
+      "raw_psnr": 27.925148010253906,
+      "raw_ssim": 0.8652598261833191,
+      "raw_lpips": 0.1929328292608261,
+      "raw_fg_srgb_mae": 0.026089373975992203
+     },
+     "recomputed": {
+      "psnr": 29.563274383544922,
+      "ssim": 0.961353063583374,
+      "lpips": 0.08586912602186203,
+      "fg_srgb_mae": 0.022922372445464134,
+      "raw_psnr": 27.925148010253906,
+      "raw_ssim": 0.8652598261833191,
+      "raw_lpips": 0.1929328292608261,
+      "raw_fg_srgb_mae": 0.026089373975992203
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0049": {
+   "sensor_index": 4,
+   "fg_pixels_loader": 35062,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0049_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0049_seed0.exr",
+     "export": {
+      "psnr": 30.689537048339844,
+      "ssim": 0.9851047396659851,
+      "lpips": 0.020700622349977493,
+      "fg_srgb_mae": 0.022591473534703255,
+      "raw_psnr": 26.93349838256836,
+      "raw_ssim": 0.9392865896224976,
+      "raw_lpips": 0.04997663199901581,
+      "raw_fg_srgb_mae": 0.03432817757129669
+     },
+     "recomputed": {
+      "psnr": 30.689537048339844,
+      "ssim": 0.9851047396659851,
+      "lpips": 0.020700622349977493,
+      "fg_srgb_mae": 0.022591473534703255,
+      "raw_psnr": 26.93349838256836,
+      "raw_ssim": 0.9392865896224976,
+      "raw_lpips": 0.04997663199901581,
+      "raw_fg_srgb_mae": 0.03432817757129669
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0049_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0049_seed1000.exr",
+     "export": {
+      "psnr": 30.587793350219727,
+      "ssim": 0.9846236109733582,
+      "lpips": 0.02051084116101265,
+      "fg_srgb_mae": 0.02300151251256466,
+      "raw_psnr": 26.901012420654297,
+      "raw_ssim": 0.9389472007751465,
+      "raw_lpips": 0.04918355494737625,
+      "raw_fg_srgb_mae": 0.034488577395677567
+     },
+     "recomputed": {
+      "psnr": 30.587793350219727,
+      "ssim": 0.9846236109733582,
+      "lpips": 0.02051084116101265,
+      "fg_srgb_mae": 0.02300151251256466,
+      "raw_psnr": 26.901012420654297,
+      "raw_ssim": 0.9389472007751465,
+      "raw_lpips": 0.04918355494737625,
+      "raw_fg_srgb_mae": 0.034488577395677567
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0059": {
+   "sensor_index": 5,
+   "fg_pixels_loader": 34827,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0059_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0059_seed0.exr",
+     "export": {
+      "psnr": 32.12922668457031,
+      "ssim": 0.9860243797302246,
+      "lpips": 0.025308001786470413,
+      "fg_srgb_mae": 0.017193131148815155,
+      "raw_psnr": 28.29751968383789,
+      "raw_ssim": 0.9463635683059692,
+      "raw_lpips": 0.05580649524927139,
+      "raw_fg_srgb_mae": 0.028573080897331238
+     },
+     "recomputed": {
+      "psnr": 32.12922668457031,
+      "ssim": 0.9860243797302246,
+      "lpips": 0.025308001786470413,
+      "fg_srgb_mae": 0.017193131148815155,
+      "raw_psnr": 28.29751968383789,
+      "raw_ssim": 0.9463635683059692,
+      "raw_lpips": 0.05580649524927139,
+      "raw_fg_srgb_mae": 0.028573080897331238
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0059_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0059_seed1000.exr",
+     "export": {
+      "psnr": 32.132164001464844,
+      "ssim": 0.9856957793235779,
+      "lpips": 0.024783361703157425,
+      "fg_srgb_mae": 0.017306391149759293,
+      "raw_psnr": 28.264440536499023,
+      "raw_ssim": 0.9459442496299744,
+      "raw_lpips": 0.05583721399307251,
+      "raw_fg_srgb_mae": 0.02874489314854145
+     },
+     "recomputed": {
+      "psnr": 32.132164001464844,
+      "ssim": 0.9856957793235779,
+      "lpips": 0.024783361703157425,
+      "fg_srgb_mae": 0.017306391149759293,
+      "raw_psnr": 28.264440536499023,
+      "raw_ssim": 0.9459442496299744,
+      "raw_lpips": 0.05583721399307251,
+      "raw_fg_srgb_mae": 0.02874489314854145
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0069": {
+   "sensor_index": 6,
+   "fg_pixels_loader": 35126,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0069_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0069_seed0.exr",
+     "export": {
+      "psnr": 39.4078369140625,
+      "ssim": 0.9923266172409058,
+      "lpips": 0.0073301708325743675,
+      "fg_srgb_mae": 0.007348268758505583,
+      "raw_psnr": 36.15561294555664,
+      "raw_ssim": 0.9720233678817749,
+      "raw_lpips": 0.02711334265768528,
+      "raw_fg_srgb_mae": 0.011295001022517681
+     },
+     "recomputed": {
+      "psnr": 39.4078369140625,
+      "ssim": 0.9923266172409058,
+      "lpips": 0.0073301708325743675,
+      "fg_srgb_mae": 0.007348268758505583,
+      "raw_psnr": 36.15561294555664,
+      "raw_ssim": 0.9720233678817749,
+      "raw_lpips": 0.02711334265768528,
+      "raw_fg_srgb_mae": 0.011295001022517681
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0069_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0069_seed1000.exr",
+     "export": {
+      "psnr": 39.400794982910156,
+      "ssim": 0.9922723174095154,
+      "lpips": 0.007796433288604021,
+      "fg_srgb_mae": 0.0073288921266794205,
+      "raw_psnr": 36.155696868896484,
+      "raw_ssim": 0.9725955724716187,
+      "raw_lpips": 0.026541832834482193,
+      "raw_fg_srgb_mae": 0.011317386291921139
+     },
+     "recomputed": {
+      "psnr": 39.400794982910156,
+      "ssim": 0.9922723174095154,
+      "lpips": 0.007796433288604021,
+      "fg_srgb_mae": 0.0073288921266794205,
+      "raw_psnr": 36.155696868896484,
+      "raw_ssim": 0.9725955724716187,
+      "raw_lpips": 0.026541832834482193,
+      "raw_fg_srgb_mae": 0.011317386291921139
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0079": {
+   "sensor_index": 7,
+   "fg_pixels_loader": 33658,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0079_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0079_seed0.exr",
+     "export": {
+      "psnr": 30.35120391845703,
+      "ssim": 0.9896844625473022,
+      "lpips": 0.010397093370556831,
+      "fg_srgb_mae": 0.021712854504585266,
+      "raw_psnr": 27.92976188659668,
+      "raw_ssim": 0.9561290144920349,
+      "raw_lpips": 0.05629207193851471,
+      "raw_fg_srgb_mae": 0.029895765706896782
+     },
+     "recomputed": {
+      "psnr": 30.35120391845703,
+      "ssim": 0.9896844625473022,
+      "lpips": 0.010397093370556831,
+      "fg_srgb_mae": 0.021712854504585266,
+      "raw_psnr": 27.92976188659668,
+      "raw_ssim": 0.9561290144920349,
+      "raw_lpips": 0.05629207193851471,
+      "raw_fg_srgb_mae": 0.029895765706896782
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0079_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0079_seed1000.exr",
+     "export": {
+      "psnr": 30.357080459594727,
+      "ssim": 0.9902386665344238,
+      "lpips": 0.010830620303750038,
+      "fg_srgb_mae": 0.021648623049259186,
+      "raw_psnr": 27.904956817626953,
+      "raw_ssim": 0.9560686349868774,
+      "raw_lpips": 0.05715111643075943,
+      "raw_fg_srgb_mae": 0.029831496998667717
+     },
+     "recomputed": {
+      "psnr": 30.357080459594727,
+      "ssim": 0.9902386665344238,
+      "lpips": 0.010830620303750038,
+      "fg_srgb_mae": 0.021648623049259186,
+      "raw_psnr": 27.904956817626953,
+      "raw_ssim": 0.9560686349868774,
+      "raw_lpips": 0.05715111643075943,
+      "raw_fg_srgb_mae": 0.029831496998667717
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0089": {
+   "sensor_index": 8,
+   "fg_pixels_loader": 95177,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0089_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0089_seed0.exr",
+     "export": {
+      "psnr": 33.33811950683594,
+      "ssim": 0.9545810222625732,
+      "lpips": 0.08243191242218018,
+      "fg_srgb_mae": 0.011957713402807713,
+      "raw_psnr": 31.61673927307129,
+      "raw_ssim": 0.8865209817886353,
+      "raw_lpips": 0.1105244904756546,
+      "raw_fg_srgb_mae": 0.016913264989852905
+     },
+     "recomputed": {
+      "psnr": 33.33811950683594,
+      "ssim": 0.9545810222625732,
+      "lpips": 0.08243191242218018,
+      "fg_srgb_mae": 0.011957713402807713,
+      "raw_psnr": 31.61673927307129,
+      "raw_ssim": 0.8865209817886353,
+      "raw_lpips": 0.1105244904756546,
+      "raw_fg_srgb_mae": 0.016913264989852905
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0089_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0089_seed1000.exr",
+     "export": {
+      "psnr": 33.367156982421875,
+      "ssim": 0.9522877931594849,
+      "lpips": 0.08395976573228836,
+      "fg_srgb_mae": 0.01196175068616867,
+      "raw_psnr": 31.657567977905273,
+      "raw_ssim": 0.8747875094413757,
+      "raw_lpips": 0.109157994389534,
+      "raw_fg_srgb_mae": 0.016833070665597916
+     },
+     "recomputed": {
+      "psnr": 33.367156982421875,
+      "ssim": 0.9522877931594849,
+      "lpips": 0.08395976573228836,
+      "fg_srgb_mae": 0.01196175068616867,
+      "raw_psnr": 31.657567977905273,
+      "raw_ssim": 0.8747875094413757,
+      "raw_lpips": 0.109157994389534,
+      "raw_fg_srgb_mae": 0.016833070665597916
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0099": {
+   "sensor_index": 9,
+   "fg_pixels_loader": 66545,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0099_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0099_seed0.exr",
+     "export": {
+      "psnr": 36.08972930908203,
+      "ssim": 0.9866892695426941,
+      "lpips": 0.02799789048731327,
+      "fg_srgb_mae": 0.008509387262165546,
+      "raw_psnr": 34.39659118652344,
+      "raw_ssim": 0.9677769541740417,
+      "raw_lpips": 0.053715698421001434,
+      "raw_fg_srgb_mae": 0.01108404342085123
+     },
+     "recomputed": {
+      "psnr": 36.08972930908203,
+      "ssim": 0.9866892695426941,
+      "lpips": 0.02799789048731327,
+      "fg_srgb_mae": 0.008509387262165546,
+      "raw_psnr": 34.39659118652344,
+      "raw_ssim": 0.9677769541740417,
+      "raw_lpips": 0.053715698421001434,
+      "raw_fg_srgb_mae": 0.01108404342085123
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0099_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0099_seed1000.exr",
+     "export": {
+      "psnr": 36.11165237426758,
+      "ssim": 0.986666202545166,
+      "lpips": 0.02823304943740368,
+      "fg_srgb_mae": 0.008498956449329853,
+      "raw_psnr": 34.422584533691406,
+      "raw_ssim": 0.9674791097640991,
+      "raw_lpips": 0.053543273359537125,
+      "raw_fg_srgb_mae": 0.011076425202190876
+     },
+     "recomputed": {
+      "psnr": 36.11165237426758,
+      "ssim": 0.986666202545166,
+      "lpips": 0.02823304943740368,
+      "fg_srgb_mae": 0.008498956449329853,
+      "raw_psnr": 34.422584533691406,
+      "raw_ssim": 0.9674791097640991,
+      "raw_lpips": 0.053543273359537125,
+      "raw_fg_srgb_mae": 0.011076425202190876
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0109": {
+   "sensor_index": 10,
+   "fg_pixels_loader": 21971,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0109_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0109_seed0.exr",
+     "export": {
+      "psnr": 29.53132438659668,
+      "ssim": 0.9914027452468872,
+      "lpips": 0.010612569749355316,
+      "fg_srgb_mae": 0.025868400931358337,
+      "raw_psnr": 26.729463577270508,
+      "raw_ssim": 0.9674762487411499,
+      "raw_lpips": 0.031136637553572655,
+      "raw_fg_srgb_mae": 0.03543337807059288
+     },
+     "recomputed": {
+      "psnr": 29.53132438659668,
+      "ssim": 0.9914027452468872,
+      "lpips": 0.010612569749355316,
+      "fg_srgb_mae": 0.025868400931358337,
+      "raw_psnr": 26.729463577270508,
+      "raw_ssim": 0.9674762487411499,
+      "raw_lpips": 0.031136637553572655,
+      "raw_fg_srgb_mae": 0.03543337807059288
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0109_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0109_seed1000.exr",
+     "export": {
+      "psnr": 29.378646850585938,
+      "ssim": 0.9908814430236816,
+      "lpips": 0.011757687665522099,
+      "fg_srgb_mae": 0.0263424851000309,
+      "raw_psnr": 26.63332176208496,
+      "raw_ssim": 0.967182993888855,
+      "raw_lpips": 0.03080470860004425,
+      "raw_fg_srgb_mae": 0.03577059879899025
+     },
+     "recomputed": {
+      "psnr": 29.378646850585938,
+      "ssim": 0.9908814430236816,
+      "lpips": 0.011757687665522099,
+      "fg_srgb_mae": 0.0263424851000309,
+      "raw_psnr": 26.63332176208496,
+      "raw_ssim": 0.967182993888855,
+      "raw_lpips": 0.03080470860004425,
+      "raw_fg_srgb_mae": 0.03577059879899025
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0119": {
+   "sensor_index": 11,
+   "fg_pixels_loader": 47591,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0119_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0119_seed0.exr",
+     "export": {
+      "psnr": 34.372806549072266,
+      "ssim": 0.985237717628479,
+      "lpips": 0.024221790954470634,
+      "fg_srgb_mae": 0.01135336421430111,
+      "raw_psnr": 32.88787078857422,
+      "raw_ssim": 0.9628942012786865,
+      "raw_lpips": 0.04514724761247635,
+      "raw_fg_srgb_mae": 0.0148128941655159
+     },
+     "recomputed": {
+      "psnr": 34.372806549072266,
+      "ssim": 0.985237717628479,
+      "lpips": 0.024221790954470634,
+      "fg_srgb_mae": 0.01135336421430111,
+      "raw_psnr": 32.88787078857422,
+      "raw_ssim": 0.9628942012786865,
+      "raw_lpips": 0.04514724761247635,
+      "raw_fg_srgb_mae": 0.0148128941655159
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0119_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0119_seed1000.exr",
+     "export": {
+      "psnr": 34.3823356628418,
+      "ssim": 0.9854146838188171,
+      "lpips": 0.02412458136677742,
+      "fg_srgb_mae": 0.011323346756398678,
+      "raw_psnr": 32.88503646850586,
+      "raw_ssim": 0.9630867838859558,
+      "raw_lpips": 0.045678917318582535,
+      "raw_fg_srgb_mae": 0.014782574027776718
+     },
+     "recomputed": {
+      "psnr": 34.3823356628418,
+      "ssim": 0.9854146838188171,
+      "lpips": 0.02412458136677742,
+      "fg_srgb_mae": 0.011323346756398678,
+      "raw_psnr": 32.88503646850586,
+      "raw_ssim": 0.9630867838859558,
+      "raw_lpips": 0.045678917318582535,
+      "raw_fg_srgb_mae": 0.014782574027776718
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0129": {
+   "sensor_index": 12,
+   "fg_pixels_loader": 49153,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0129_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0129_seed0.exr",
+     "export": {
+      "psnr": 33.33819580078125,
+      "ssim": 0.9839354753494263,
+      "lpips": 0.03651276230812073,
+      "fg_srgb_mae": 0.014650093391537666,
+      "raw_psnr": 31.378751754760742,
+      "raw_ssim": 0.9544293284416199,
+      "raw_lpips": 0.06098315119743347,
+      "raw_fg_srgb_mae": 0.019326908513903618
+     },
+     "recomputed": {
+      "psnr": 33.33819580078125,
+      "ssim": 0.9839354753494263,
+      "lpips": 0.03651276230812073,
+      "fg_srgb_mae": 0.014650093391537666,
+      "raw_psnr": 31.378751754760742,
+      "raw_ssim": 0.9544293284416199,
+      "raw_lpips": 0.06098315119743347,
+      "raw_fg_srgb_mae": 0.019326908513903618
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0129_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0129_seed1000.exr",
+     "export": {
+      "psnr": 33.32024383544922,
+      "ssim": 0.9837064743041992,
+      "lpips": 0.03650180995464325,
+      "fg_srgb_mae": 0.014747675508260727,
+      "raw_psnr": 31.32343864440918,
+      "raw_ssim": 0.9552202224731445,
+      "raw_lpips": 0.058847054839134216,
+      "raw_fg_srgb_mae": 0.019477659836411476
+     },
+     "recomputed": {
+      "psnr": 33.32024383544922,
+      "ssim": 0.9837064743041992,
+      "lpips": 0.03650180995464325,
+      "fg_srgb_mae": 0.014747675508260727,
+      "raw_psnr": 31.32343864440918,
+      "raw_ssim": 0.9552202224731445,
+      "raw_lpips": 0.058847054839134216,
+      "raw_fg_srgb_mae": 0.019477659836411476
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0139": {
+   "sensor_index": 13,
+   "fg_pixels_loader": 57368,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0139_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0139_seed0.exr",
+     "export": {
+      "psnr": 30.408748626708984,
+      "ssim": 0.9740807414054871,
+      "lpips": 0.05903908610343933,
+      "fg_srgb_mae": 0.01670418493449688,
+      "raw_psnr": 29.780227661132812,
+      "raw_ssim": 0.946901798248291,
+      "raw_lpips": 0.06197851151227951,
+      "raw_fg_srgb_mae": 0.01965933106839657
+     },
+     "recomputed": {
+      "psnr": 30.408748626708984,
+      "ssim": 0.9740807414054871,
+      "lpips": 0.05903908610343933,
+      "fg_srgb_mae": 0.01670418493449688,
+      "raw_psnr": 29.780227661132812,
+      "raw_ssim": 0.946901798248291,
+      "raw_lpips": 0.06197851151227951,
+      "raw_fg_srgb_mae": 0.01965933106839657
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0139_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0139_seed1000.exr",
+     "export": {
+      "psnr": 30.406660079956055,
+      "ssim": 0.9739736318588257,
+      "lpips": 0.06013686582446098,
+      "fg_srgb_mae": 0.01667705364525318,
+      "raw_psnr": 29.75583267211914,
+      "raw_ssim": 0.9459337592124939,
+      "raw_lpips": 0.06207938492298126,
+      "raw_fg_srgb_mae": 0.01972322352230549
+     },
+     "recomputed": {
+      "psnr": 30.406660079956055,
+      "ssim": 0.9739736318588257,
+      "lpips": 0.06013686582446098,
+      "fg_srgb_mae": 0.01667705364525318,
+      "raw_psnr": 29.75583267211914,
+      "raw_ssim": 0.9459337592124939,
+      "raw_lpips": 0.06207938492298126,
+      "raw_fg_srgb_mae": 0.01972322352230549
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0149": {
+   "sensor_index": 14,
+   "fg_pixels_loader": 23216,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0149_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0149_seed0.exr",
+     "export": {
+      "psnr": 31.605602264404297,
+      "ssim": 0.9950806498527527,
+      "lpips": 0.00536947138607502,
+      "fg_srgb_mae": 0.019275637343525887,
+      "raw_psnr": 27.979183197021484,
+      "raw_ssim": 0.9721541404724121,
+      "raw_lpips": 0.031393930315971375,
+      "raw_fg_srgb_mae": 0.030050775036215782
+     },
+     "recomputed": {
+      "psnr": 31.605602264404297,
+      "ssim": 0.9950806498527527,
+      "lpips": 0.00536947138607502,
+      "fg_srgb_mae": 0.019275637343525887,
+      "raw_psnr": 27.979183197021484,
+      "raw_ssim": 0.9721541404724121,
+      "raw_lpips": 0.031393930315971375,
+      "raw_fg_srgb_mae": 0.030050775036215782
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0149_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0149_seed1000.exr",
+     "export": {
+      "psnr": 31.486865997314453,
+      "ssim": 0.9948859214782715,
+      "lpips": 0.006069941446185112,
+      "fg_srgb_mae": 0.019549017772078514,
+      "raw_psnr": 27.941240310668945,
+      "raw_ssim": 0.972210168838501,
+      "raw_lpips": 0.031487055122852325,
+      "raw_fg_srgb_mae": 0.030110936611890793
+     },
+     "recomputed": {
+      "psnr": 31.486865997314453,
+      "ssim": 0.9948859214782715,
+      "lpips": 0.006069941446185112,
+      "fg_srgb_mae": 0.019549017772078514,
+      "raw_psnr": 27.941240310668945,
+      "raw_ssim": 0.972210168838501,
+      "raw_lpips": 0.031487055122852325,
+      "raw_fg_srgb_mae": 0.030110936611890793
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0159": {
+   "sensor_index": 15,
+   "fg_pixels_loader": 43845,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0159_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0159_seed0.exr",
+     "export": {
+      "psnr": 33.565521240234375,
+      "ssim": 0.9872968196868896,
+      "lpips": 0.02805311605334282,
+      "fg_srgb_mae": 0.01310768909752369,
+      "raw_psnr": 31.72003746032715,
+      "raw_ssim": 0.9661156535148621,
+      "raw_lpips": 0.05008470267057419,
+      "raw_fg_srgb_mae": 0.017047960311174393
+     },
+     "recomputed": {
+      "psnr": 33.565521240234375,
+      "ssim": 0.9872968196868896,
+      "lpips": 0.02805311605334282,
+      "fg_srgb_mae": 0.01310768909752369,
+      "raw_psnr": 31.72003746032715,
+      "raw_ssim": 0.9661156535148621,
+      "raw_lpips": 0.05008470267057419,
+      "raw_fg_srgb_mae": 0.017047960311174393
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0159_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0159_seed1000.exr",
+     "export": {
+      "psnr": 33.48836135864258,
+      "ssim": 0.9869569540023804,
+      "lpips": 0.028371073305606842,
+      "fg_srgb_mae": 0.01317132730036974,
+      "raw_psnr": 31.637304306030273,
+      "raw_ssim": 0.9675027132034302,
+      "raw_lpips": 0.051323533058166504,
+      "raw_fg_srgb_mae": 0.017103318125009537
+     },
+     "recomputed": {
+      "psnr": 33.48836135864258,
+      "ssim": 0.9869569540023804,
+      "lpips": 0.028371073305606842,
+      "fg_srgb_mae": 0.01317132730036974,
+      "raw_psnr": 31.637304306030273,
+      "raw_ssim": 0.9675027132034302,
+      "raw_lpips": 0.051323533058166504,
+      "raw_fg_srgb_mae": 0.017103318125009537
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0169": {
+   "sensor_index": 16,
+   "fg_pixels_loader": 23266,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0169_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0169_seed0.exr",
+     "export": {
+      "psnr": 34.85924530029297,
+      "ssim": 0.9928037524223328,
+      "lpips": 0.011624574661254883,
+      "fg_srgb_mae": 0.012442679144442081,
+      "raw_psnr": 31.23902702331543,
+      "raw_ssim": 0.9808506965637207,
+      "raw_lpips": 0.02743770182132721,
+      "raw_fg_srgb_mae": 0.01882767863571644
+     },
+     "recomputed": {
+      "psnr": 34.85924530029297,
+      "ssim": 0.9928037524223328,
+      "lpips": 0.011624574661254883,
+      "fg_srgb_mae": 0.012442679144442081,
+      "raw_psnr": 31.23902702331543,
+      "raw_ssim": 0.9808506965637207,
+      "raw_lpips": 0.02743770182132721,
+      "raw_fg_srgb_mae": 0.01882767863571644
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0169_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0169_seed1000.exr",
+     "export": {
+      "psnr": 35.16472244262695,
+      "ssim": 0.9934061765670776,
+      "lpips": 0.011554708704352379,
+      "fg_srgb_mae": 0.012086408212780952,
+      "raw_psnr": 31.24151611328125,
+      "raw_ssim": 0.9805192351341248,
+      "raw_lpips": 0.027944840490818024,
+      "raw_fg_srgb_mae": 0.018891526386141777
+     },
+     "recomputed": {
+      "psnr": 35.16472244262695,
+      "ssim": 0.9934061765670776,
+      "lpips": 0.011554708704352379,
+      "fg_srgb_mae": 0.012086408212780952,
+      "raw_psnr": 31.24151611328125,
+      "raw_ssim": 0.9805192351341248,
+      "raw_lpips": 0.027944840490818024,
+      "raw_fg_srgb_mae": 0.018891526386141777
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0179": {
+   "sensor_index": 17,
+   "fg_pixels_loader": 57557,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0179_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0179_seed0.exr",
+     "export": {
+      "psnr": 34.44830322265625,
+      "ssim": 0.9740571975708008,
+      "lpips": 0.04275129735469818,
+      "fg_srgb_mae": 0.010889043100178242,
+      "raw_psnr": 33.137542724609375,
+      "raw_ssim": 0.945572555065155,
+      "raw_lpips": 0.060496844351291656,
+      "raw_fg_srgb_mae": 0.014217889867722988
+     },
+     "recomputed": {
+      "psnr": 34.44830322265625,
+      "ssim": 0.9740571975708008,
+      "lpips": 0.04275129735469818,
+      "fg_srgb_mae": 0.010889043100178242,
+      "raw_psnr": 33.137542724609375,
+      "raw_ssim": 0.945572555065155,
+      "raw_lpips": 0.060496844351291656,
+      "raw_fg_srgb_mae": 0.014217889867722988
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0179_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0179_seed1000.exr",
+     "export": {
+      "psnr": 34.43547058105469,
+      "ssim": 0.973979651927948,
+      "lpips": 0.042613156139850616,
+      "fg_srgb_mae": 0.010887580923736095,
+      "raw_psnr": 33.137996673583984,
+      "raw_ssim": 0.9524244070053101,
+      "raw_lpips": 0.06160407513380051,
+      "raw_fg_srgb_mae": 0.01416851207613945
+     },
+     "recomputed": {
+      "psnr": 34.43547058105469,
+      "ssim": 0.973979651927948,
+      "lpips": 0.042613156139850616,
+      "fg_srgb_mae": 0.010887580923736095,
+      "raw_psnr": 33.137996673583984,
+      "raw_ssim": 0.9524244070053101,
+      "raw_lpips": 0.06160407513380051,
+      "raw_fg_srgb_mae": 0.01416851207613945
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0189": {
+   "sensor_index": 18,
+   "fg_pixels_loader": 73777,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0189_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0189_seed0.exr",
+     "export": {
+      "psnr": 31.49577522277832,
+      "ssim": 0.974686324596405,
+      "lpips": 0.06833136081695557,
+      "fg_srgb_mae": 0.01763058453798294,
+      "raw_psnr": 29.642412185668945,
+      "raw_ssim": 0.9199727773666382,
+      "raw_lpips": 0.1099657192826271,
+      "raw_fg_srgb_mae": 0.022140007466077805
+     },
+     "recomputed": {
+      "psnr": 31.49577522277832,
+      "ssim": 0.974686324596405,
+      "lpips": 0.06833136081695557,
+      "fg_srgb_mae": 0.01763058453798294,
+      "raw_psnr": 29.642412185668945,
+      "raw_ssim": 0.9199727773666382,
+      "raw_lpips": 0.1099657192826271,
+      "raw_fg_srgb_mae": 0.022140007466077805
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0189_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0189_seed1000.exr",
+     "export": {
+      "psnr": 31.550825119018555,
+      "ssim": 0.9752697944641113,
+      "lpips": 0.06740430742502213,
+      "fg_srgb_mae": 0.01750858686864376,
+      "raw_psnr": 29.658430099487305,
+      "raw_ssim": 0.9154958724975586,
+      "raw_lpips": 0.11042538285255432,
+      "raw_fg_srgb_mae": 0.02203725092113018
+     },
+     "recomputed": {
+      "psnr": 31.550825119018555,
+      "ssim": 0.9752697944641113,
+      "lpips": 0.06740430742502213,
+      "fg_srgb_mae": 0.01750858686864376,
+      "raw_psnr": 29.658430099487305,
+      "raw_ssim": 0.9154958724975586,
+      "raw_lpips": 0.11042538285255432,
+      "raw_fg_srgb_mae": 0.02203725092113018
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  },
+  "0198": {
+   "sensor_index": 19,
+   "fg_pixels_loader": 44267,
+   "gt_copy_sha256_matches_source": true,
+   "seeds": {
+    "0": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0198_seed0.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0198_seed0.exr",
+     "export": {
+      "psnr": 35.00642776489258,
+      "ssim": 0.9913119077682495,
+      "lpips": 0.019168412312865257,
+      "fg_srgb_mae": 0.008345313370227814,
+      "raw_psnr": 33.35251998901367,
+      "raw_ssim": 0.9736685752868652,
+      "raw_lpips": 0.03843151032924652,
+      "raw_fg_srgb_mae": 0.012439683079719543
+     },
+     "recomputed": {
+      "psnr": 35.00642776489258,
+      "ssim": 0.9913119077682495,
+      "lpips": 0.019168412312865257,
+      "fg_srgb_mae": 0.008345313370227814,
+      "raw_psnr": 33.35251998901367,
+      "raw_ssim": 0.9736685752868652,
+      "raw_lpips": 0.03843151032924652,
+      "raw_fg_srgb_mae": 0.012439683079719543
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    },
+    "1000": {
+     "den_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\den\\0198_seed1000.exr",
+     "raw_exr": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\J\\exr\\raw\\0198_seed1000.exr",
+     "export": {
+      "psnr": 34.951229095458984,
+      "ssim": 0.9913937449455261,
+      "lpips": 0.019252680242061615,
+      "fg_srgb_mae": 0.008333937264978886,
+      "raw_psnr": 33.28916931152344,
+      "raw_ssim": 0.9734792113304138,
+      "raw_lpips": 0.039742741733789444,
+      "raw_fg_srgb_mae": 0.012516994960606098
+     },
+     "recomputed": {
+      "psnr": 34.951229095458984,
+      "ssim": 0.9913937449455261,
+      "lpips": 0.019252680242061615,
+      "fg_srgb_mae": 0.008333937264978886,
+      "raw_psnr": 33.28916931152344,
+      "raw_ssim": 0.9734792113304138,
+      "raw_lpips": 0.039742741733789444,
+      "raw_fg_srgb_mae": 0.012516994960606098
+     },
+     "diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+     },
+     "tol_ok": true
+    }
+   }
+  }
+ },
+ "tolerance": {
+  "official_metrics_abs": 0.0001,
+  "fg_srgb_mae_abs": 1e-05
+ },
+ "source_export_sha256": "68d1d485cddd255157ec8af7cfdeab2094454e6990cc0c57b1f189dbaf3998eb",
+ "checkpoint_sha256": "58d9aa7aba47cf3a05ee2c8f21b686bd2dd6264275f43695e2cebcf989b30e37",
+ "source_config_sha256": "92e2dcf4988a9fb684892a067ae05743f4a94633ce41e1c2342e80b35ae11c2f",
+ "max_abs_diff": {
+  "psnr": 0.0,
+  "ssim": 0.0,
+  "lpips": 0.0,
+  "fg_srgb_mae": 0.0,
+  "raw_psnr": 0.0,
+  "raw_ssim": 0.0,
+  "raw_lpips": 0.0,
+  "raw_fg_srgb_mae": 0.0
+ },
+ "failures": [],
+ "all_within_tolerance": true,
+ "guard": {
+  "mode": "novel",
+  "env": null,
+  "n_allowed_paths": 40,
+  "train_cache_disabled": true,
+  "reads": {
+   "image:0009": 3,
+   "image:0019": 3,
+   "image:0029": 3,
+   "image:0039": 3,
+   "image:0049": 3,
+   "image:0059": 3,
+   "image:0069": 3,
+   "image:0079": 3,
+   "image:0089": 3,
+   "image:0099": 3,
+   "image:0109": 3,
+   "image:0119": 3,
+   "image:0129": 3,
+   "image:0139": 3,
+   "image:0149": 3,
+   "image:0159": 3,
+   "image:0169": 3,
+   "image:0179": 3,
+   "image:0189": 3,
+   "image:0198": 3,
+   "mask:0009": 1,
+   "mask:0019": 1,
+   "mask:0029": 1,
+   "mask:0039": 1,
+   "mask:0049": 1,
+   "mask:0059": 1,
+   "mask:0069": 1,
+   "mask:0079": 1,
+   "mask:0089": 1,
+   "mask:0099": 1,
+   "mask:0109": 1,
+   "mask:0119": 1,
+   "mask:0129": 1,
+   "mask:0139": 1,
+   "mask:0149": 1,
+   "mask:0159": 1,
+   "mask:0169": 1,
+   "mask:0179": 1,
+   "mask:0189": 1,
+   "mask:0198": 1
+  },
+  "blocked": [],
+  "installed": true
+ },
+ "torch_param_digest_before": {
+  "sha256": "e9d388a1f7dec79fa2a5aff75f09762ce2d5d1d38f0da3d1941f8886f9f72cc9",
+  "numel": 16307216,
+  "params": 26
+ },
+ "torch_param_digest_after": {
+  "sha256": "e9d388a1f7dec79fa2a5aff75f09762ce2d5d1d38f0da3d1941f8886f9f72cc9",
+  "numel": 16307216,
+  "params": 26
+ },
+ "wall_s": 27.4225070476532
+}

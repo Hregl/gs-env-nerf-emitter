@@ -1,0 +1,816 @@
+{
+  "round": "5.14",
+  "written_utc": "2026-12-19T14:38:06Z",
+  "baseline_commit": "74c6a6c88c76aed5599ed20048ee6757cb7c2f18",
+  "host": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.8.20",
+    "node": "DESKTOP-GNNPNBD",
+    "cpu_count": 12
+  },
+  "artifacts": {
+    "audit513.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\audit513.json",
+      "sha256": "6c76815f33d6fe92a0546ee924ff1faac6c946e8f34a305f9c0bc9f4bb4aa612",
+      "bytes": 82469
+    },
+    "audit514_full.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\audit514_full.json",
+      "sha256": "fb58149f7ccd79f2e09f1f041728109652e788bea08f193af7c943b9f7380dc5",
+      "bytes": 35606
+    },
+    "plan514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\plan514.json",
+      "sha256": "e38f42e11930612680191c5d92a0340db0e60fc3fc301ffcc34839c8cf04a3e4",
+      "bytes": 22775
+    },
+    "lock514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\lock514.json",
+      "sha256": "a61347edd360cb8e55ed8e253371a69febf54caa095439b7f3f3105545f21e12",
+      "bytes": 20887
+    },
+    "plan514_amendments.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\plan514_amendments.json",
+      "sha256": "e8e7d8d54340650d2a638607ff6de26a60f429dc52857f01d969574010253e03",
+      "bytes": 9772
+    },
+    "lock514_sources.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\lock514_sources.json",
+      "sha256": "22a2f223653aab384b88028c0564f07602e77c5c928023eec5ceb1c4561c16da",
+      "bytes": 1900
+    },
+    "novel_archive514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel_archive514.json",
+      "sha256": "6b8454c9664683f5105625c7bc50c7fd4e9c1b4909ce16ec1c6e9c3d8d5348f0",
+      "bytes": 4410
+    },
+    "novel514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel514.json",
+      "sha256": "6323adde3a5782214971fd7bb7da924fdf1aa4131aea47c0dfb91a57aeb88023",
+      "bytes": 62133
+    },
+    "scores514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\scores514.json",
+      "sha256": "540a48bd3f548e18f956cb8af3dba58a696587a1acfb075282a41b63c9fcea7c",
+      "bytes": 79328
+    },
+    "nold_historical_check.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\nold_historical_check.json",
+      "sha256": "a3ab1574fb0c5d35876f93b5d596b89aef4167a950a9fed975d5b20fca75ec64",
+      "bytes": 4921
+    },
+    "summary514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\summary514.json",
+      "sha256": "183a7560b2989bb5e95ac17e644cf7f3c0435886af7ea3adb86d4aa662e67ba8",
+      "bytes": 124704
+    },
+    "tables514.md": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\tables514.md",
+      "sha256": "905e8ca632080eabc32b3d1ba67d7f1e40e13fde6a7a92274e17a39fb00bfed1",
+      "bytes": 4721
+    },
+    "config_diffs514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\config_diffs514.json",
+      "sha256": "0b0c61bdda483cb417bdcb735c9db74e7f463b7ab320169eea6a59627ece5c5a",
+      "bytes": 186987
+    },
+    "run_commands514.md": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\run_commands514.md",
+      "sha256": "3a0643d907d5236aa18fcd20091d30b38240a46e24a4b8e2a3a7f341b0a9b09d",
+      "bytes": 3062
+    },
+    "cold_start514.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\cold_start514.json",
+      "sha256": "cba30602221c5b431e8006e1738bd63d6466d90eafd627ceb9c537977e6bc5b8",
+      "bytes": 4345
+    },
+    "replay513/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\replay513\\N.json",
+      "sha256": "2b39580068cdb84dc7ecad131a54e739c30cf5ffbe33bba280f9c2175ff1395f",
+      "bytes": 1901
+    },
+    "replay513/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\replay513\\Nold.json",
+      "sha256": "878dc3151410411182eae3e3fc41047b8c80086f542bc3bd3e7b666354174524",
+      "bytes": 1903
+    },
+    "replay513/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\replay513\\SF.json",
+      "sha256": "32c63a2d8bfd743ccf2f33c81e33063ce4723af1553d0c931906ba80492bd58e",
+      "bytes": 1904
+    },
+    "replay513/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\replay513\\SU.json",
+      "sha256": "a818ecabe6c17b6f47eca0bde34022340d4822b5956736211d4c579c4ecda12d",
+      "bytes": 1908
+    },
+    "export/ballroom/A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\ballroom\\A.json",
+      "sha256": "b4a648bf32be355d0691216f955b43c32ed18333784c0c607258894ba6679f93",
+      "bytes": 11845
+    },
+    "export/ballroom/J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\ballroom\\J.json",
+      "sha256": "616e5421fc4209cb5fc5244a6d2c023c4e5856c5d6280ef482dfd8a6ec1fb990",
+      "bytes": 11855
+    },
+    "export/ballroom/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\ballroom\\N.json",
+      "sha256": "141d5e99f526640c969516e4a0279e34fc036fb9a7ffcbb579dadc28aad17b12",
+      "bytes": 11830
+    },
+    "export/ballroom/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\ballroom\\Nold.json",
+      "sha256": "08be398bd2d95cc401ea85f503df2f7b6a1a529f2376f3ec7f6c8bb1b88dff0d",
+      "bytes": 11915
+    },
+    "export/ballroom/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\ballroom\\SF.json",
+      "sha256": "9fd5b9d948ed821146393120da665c56f6cc183f9edf20d81592a3774ea6508a",
+      "bytes": 11866
+    },
+    "export/ballroom/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\ballroom\\SU.json",
+      "sha256": "9aef43419aecd9d010390f6a7a22f039792c0b12fb57038617cac0a1a25c4230",
+      "bytes": 11873
+    },
+    "export/cathedral_prerotate/A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\cathedral_prerotate\\A.json",
+      "sha256": "3765ea635c6a6be811c08caa4fdb7d362808adc177bfac564944c4af2ecf3e61",
+      "bytes": 12069
+    },
+    "export/cathedral_prerotate/J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\cathedral_prerotate\\J.json",
+      "sha256": "f94e92e5514223e060742fec3c9e81b2f5e4061fd8c10e2bc6705a13605fc7e0",
+      "bytes": 12102
+    },
+    "export/cathedral_prerotate/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\cathedral_prerotate\\N.json",
+      "sha256": "6a2bfd998ae937890c1aa66133b3e8760b619536c6dd06a557ef1c042b5643f4",
+      "bytes": 12089
+    },
+    "export/cathedral_prerotate/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\cathedral_prerotate\\Nold.json",
+      "sha256": "228fe5bf8824bc941dd322ca5610513195a461bcd9e8e75fb32de53f2dc4ce04",
+      "bytes": 12156
+    },
+    "export/cathedral_prerotate/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\cathedral_prerotate\\SF.json",
+      "sha256": "e774ae26e2536a07efe38368690770d55d17015b36bce6bb7d87269f920f1b48",
+      "bytes": 12099
+    },
+    "export/cathedral_prerotate/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\cathedral_prerotate\\SU.json",
+      "sha256": "39fc4bd9548588d53c2ed3d09add23394184520dd19d6f9a7131c69e680d961c",
+      "bytes": 12106
+    },
+    "export/lythwood/A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\lythwood\\A.json",
+      "sha256": "68dede84523bcc0b12764014b8914198fbb9b3ea0b8c9136bb870175cd8541fb",
+      "bytes": 11848
+    },
+    "export/lythwood/J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\lythwood\\J.json",
+      "sha256": "31de570c1d86145b9a45af0932541c02567a7baee55c6126c9922ed21dd43dbd",
+      "bytes": 11866
+    },
+    "export/lythwood/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\lythwood\\N.json",
+      "sha256": "a795f21dddfc3681aaace2bec9c9467421dc61b4f7418bd41fa094579afe705e",
+      "bytes": 11847
+    },
+    "export/lythwood/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\lythwood\\Nold.json",
+      "sha256": "655c7029e6ea17e10ce9bd60ea804c6f5fb705bf60e8b5bd8096a1fcb4da17f4",
+      "bytes": 11913
+    },
+    "export/lythwood/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\lythwood\\SF.json",
+      "sha256": "7ba70a66f778099634282465da788b0c0b3066b1ce1eed6be11775771eec19d9",
+      "bytes": 11870
+    },
+    "export/lythwood/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\lythwood\\SU.json",
+      "sha256": "ccc9bf11abd09d58821540935dd96e5d4cbff10b79c8a81b3b748a1136acb4ed",
+      "bytes": 11856
+    },
+    "export/novel/A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\novel\\A.json",
+      "sha256": "93d898d16a7efed4757b5418973b96d52d34eed7a3e9c05f341ad7ac7333a2e1",
+      "bytes": 80233
+    },
+    "export/novel/J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\novel\\J.json",
+      "sha256": "68d1d485cddd255157ec8af7cfdeab2094454e6990cc0c57b1f189dbaf3998eb",
+      "bytes": 80406
+    },
+    "export/novel/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\novel\\N.json",
+      "sha256": "b706512262dc171b0884c91a81e6b2ced330f795fcbc252f1009601ae712c32a",
+      "bytes": 79783
+    },
+    "export/novel/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\novel\\Nold.json",
+      "sha256": "aedeef764c394f1950ab95426958c336b503b43f4423df326deddecb8864b8c4",
+      "bytes": 80088
+    },
+    "export/novel/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\novel\\SF.json",
+      "sha256": "e0d2489c483620e46b6ee82ffd802f5ba9ee9e243a2cbf3c478f058435b96e70",
+      "bytes": 80247
+    },
+    "export/novel/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\export\\novel\\SU.json",
+      "sha256": "69119f0eaaaa2d7f598de58e55c4e3d8a6cba611160a96704440568154d89680",
+      "bytes": 80523
+    },
+    "verify/novel_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\verify\\novel_A.json",
+      "sha256": "0302fe86bd325bf97f85e4e20b72ddb2bf880e19335bca7ffd96fa955a070b5b",
+      "bytes": 51276
+    },
+    "verify/novel_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\verify\\novel_J.json",
+      "sha256": "4b2a9b0367dccbdf600d7869ad79c35e73c596aea6576c0ab0c2930cc715517d",
+      "bytes": 51325
+    },
+    "verify/novel_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\verify\\novel_N.json",
+      "sha256": "0ac1b60e6f29cbca863578f6cb5b24a05ebd553becbc05febcf690a383405712",
+      "bytes": 51247
+    },
+    "verify/novel_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\verify\\novel_Nold.json",
+      "sha256": "d045843e76871d85997665d66d0e2f8c9069980ab45c29f4b3fc935e71185cd0",
+      "bytes": 51544
+    },
+    "verify/novel_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\verify\\novel_SF.json",
+      "sha256": "79e0358dc7bd749c55be95c6e523080a06316f50da9b9b812259dfb5c2ab4b46",
+      "bytes": 51416
+    },
+    "verify/novel_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\verify\\novel_SU.json",
+      "sha256": "075322d5a491e7d0d0f381b92f1b3e09fcb318518e1de5c583cbc4b9b9a2ded9",
+      "bytes": 51402
+    },
+    "timing/novel_timing_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\timing\\novel_timing_A.json",
+      "sha256": "167952929458be63a327d0ff1cb21ac456f0967a7853de4a334fe1125489b54e",
+      "bytes": 3805
+    },
+    "timing/novel_timing_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\timing\\novel_timing_J.json",
+      "sha256": "627a1196cc537155f9060d5927092bc4e6acc9085063be30e4f3c384bb9e872f",
+      "bytes": 3821
+    },
+    "timing/novel_timing_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\timing\\novel_timing_N.json",
+      "sha256": "56af6ce7aa80b22f7e44d82017189edde25ed937cecda5b465cd6dd83c72ed24",
+      "bytes": 3793
+    },
+    "timing/novel_timing_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\timing\\novel_timing_Nold.json",
+      "sha256": "ec5d2321f8ddfdffbfcff1fb9ad2ecc957837370ef114d974142b5b9b0c096c2",
+      "bytes": 3798
+    },
+    "timing/novel_timing_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\timing\\novel_timing_SF.json",
+      "sha256": "4cba0629c2e99ccf05d2ba33f1c890270b187e124fcb0c56049150000d8b349e",
+      "bytes": 3807
+    },
+    "timing/novel_timing_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\timing\\novel_timing_SU.json",
+      "sha256": "1e95fdc0faa0c3d82754049d9b634bd76bb5b2979c4ed93aeaadb3125d0cc1df",
+      "bytes": 3816
+    },
+    "novel/credentials/credentials_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\credentials_A.json",
+      "sha256": "4d059988ac3103352697ca5945675033683a5dd934159aa359e1efc75d58ae60",
+      "bytes": 23658
+    },
+    "novel/credentials/credentials_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\credentials_J.json",
+      "sha256": "3750b9791de089771ad6f35fb74d41ab6f817e858d5b8467845d2c53a98fc696",
+      "bytes": 25559
+    },
+    "novel/credentials/credentials_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\credentials_N.json",
+      "sha256": "1b6174626f6253d79ed0e41fa850afaa534756ee482dab2c78512efcb36cbdfe",
+      "bytes": 22430
+    },
+    "novel/credentials/credentials_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\credentials_Nold.json",
+      "sha256": "e1f6a6f67fd32d0333dee2e98e9fb962cfadd38133f493c481b2993fd1e47140",
+      "bytes": 21852
+    },
+    "novel/credentials/credentials_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\credentials_SF.json",
+      "sha256": "c818f1b0244c556728b4c0c4fef9dc44126848863c30d5ac304c72cc3e645c07",
+      "bytes": 25561
+    },
+    "novel/credentials/credentials_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\credentials_SU.json",
+      "sha256": "7676a01a048dbd5e0c1787a4cd0ff180cffbb3b4ce3add7dde3869a69ac1e0f8",
+      "bytes": 25565
+    },
+    "novel/credentials/witness_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\witness_A.json",
+      "sha256": "1e470bc05d19a35b37eed653146208a6e95142edc1f772627d8802cb9da5650d",
+      "bytes": 1195
+    },
+    "novel/credentials/witness_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\witness_J.json",
+      "sha256": "5fb182569d017ba7b3c75aedc928ff19c6b4e94e25fc4bb010f162c13235bc44",
+      "bytes": 2514
+    },
+    "novel/credentials/witness_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\witness_N.json",
+      "sha256": "ff5e19fb80166512bb8317b76cf9bfaee5101f85426d8a479a430f9db0d3375f",
+      "bytes": 177
+    },
+    "novel/credentials/witness_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\witness_Nold.json",
+      "sha256": "708d31c13f00201eb55366830f755b3c7da7657e62bec355387188b8d1254cb6",
+      "bytes": 220
+    },
+    "novel/credentials/witness_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\witness_SF.json",
+      "sha256": "b689aeaf05105c05fbe30c6076b009cadecc3d5168e925a65fecd0b0013c672e",
+      "bytes": 2515
+    },
+    "novel/credentials/witness_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\novel\\credentials\\witness_SU.json",
+      "sha256": "87b48a98a5c0ae6bfef51f07944968afa8f611b0c81eebdc2b817c1ef2c96bff",
+      "bytes": 2515
+    },
+    "relight/credentials/credentials_ballroom_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_ballroom_A.json",
+      "sha256": "e14d19cf81b75b9a849744bfeabe583a0109f65963c63ba721afd35c0b2ef640",
+      "bytes": 17537
+    },
+    "relight/credentials/credentials_ballroom_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_ballroom_J.json",
+      "sha256": "fdfa7ad372c730dbb91f92ed7aac278f848dbd57fb6786db33a342349539062d",
+      "bytes": 17544
+    },
+    "relight/credentials/credentials_ballroom_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_ballroom_N.json",
+      "sha256": "f409c006a8c1b3b8ac87f656dba3dd8f3eb1b53eba2bda60d65f6e2f08c0cfaa",
+      "bytes": 17541
+    },
+    "relight/credentials/credentials_ballroom_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_ballroom_Nold.json",
+      "sha256": "21d48207d10a8ad97b56c18c4b5772215f0e6387290f89200dd9e8f91b61097e",
+      "bytes": 17549
+    },
+    "relight/credentials/credentials_ballroom_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_ballroom_SF.json",
+      "sha256": "31988609c3aed96b4ba9c3afd0eeb33057cee63c592183a265a3ab21a60c5f8d",
+      "bytes": 17545
+    },
+    "relight/credentials/credentials_ballroom_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_ballroom_SU.json",
+      "sha256": "8facfe588dc9fb0f72607f82ec5e7fef6df2153a8e54367b7ad0f81f376e4cdf",
+      "bytes": 17542
+    },
+    "relight/credentials/credentials_cathedral_prerotate_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_cathedral_prerotate_A.json",
+      "sha256": "8de674159d82bb014f5776603ea168b690afc1354bbdcf59d55d2e1f3e0e7944",
+      "bytes": 18522
+    },
+    "relight/credentials/credentials_cathedral_prerotate_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_cathedral_prerotate_J.json",
+      "sha256": "46079895aa03d0d4d46467eeaa46bad59305d4f4647f49b4b0b1717f96288189",
+      "bytes": 18535
+    },
+    "relight/credentials/credentials_cathedral_prerotate_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "sha256": "4ddf84527d7c400dabed83c0f185229bdcd19d64bd657b1dd9e79c1ef90d466c",
+      "bytes": 18526
+    },
+    "relight/credentials/credentials_cathedral_prerotate_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_cathedral_prerotate_Nold.json",
+      "sha256": "01d82b16db3be7f492af7a2c63c140bc032839d95bdc99f59964b2648822dbf1",
+      "bytes": 18529
+    },
+    "relight/credentials/credentials_cathedral_prerotate_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_cathedral_prerotate_SF.json",
+      "sha256": "384fd1d73c4bd41581ba6ef190aae89ddf5d02404bf92b4c6ee0b0293c1e47a6",
+      "bytes": 18542
+    },
+    "relight/credentials/credentials_cathedral_prerotate_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "sha256": "2d9cf2b92981d5374b951e04e272c1ac8f42b508d87aede258ad83ba0812a299",
+      "bytes": 18546
+    },
+    "relight/credentials/credentials_lythwood_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_lythwood_A.json",
+      "sha256": "e865278bfb4e13597bb152125afc101a6d1f2cfcb32408091f7e8eeb8791909d",
+      "bytes": 17522
+    },
+    "relight/credentials/credentials_lythwood_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_lythwood_J.json",
+      "sha256": "1a156164abad070cb9cec8c195fbc8868ec7f1e0afe9fd1bb25ad615ee76b253",
+      "bytes": 17526
+    },
+    "relight/credentials/credentials_lythwood_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_lythwood_N.json",
+      "sha256": "92f1c50e006ce5c6e3a7798617ffa92396c1d256838f45d324fc7c47a98c4f7b",
+      "bytes": 17534
+    },
+    "relight/credentials/credentials_lythwood_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_lythwood_Nold.json",
+      "sha256": "42b365005045a34cc6eacad6f2763c0e64cb04c2d77d9d0511f84a8c96ddf226",
+      "bytes": 17550
+    },
+    "relight/credentials/credentials_lythwood_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_lythwood_SF.json",
+      "sha256": "212fbae7dc2c6608ac4f8a0ed01f81c4d524089d452f7cb02a81c94efed4eb0e",
+      "bytes": 17540
+    },
+    "relight/credentials/credentials_lythwood_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\credentials\\credentials_lythwood_SU.json",
+      "sha256": "61652dcdc172df3cc8da60900e69279bd516d98a0483283dfafd5ebf89e38c9f",
+      "bytes": 17547
+    },
+    "relight/ballroom/rows_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\ballroom\\rows_A.json",
+      "sha256": "552f6fc74c6c4f601356caa80c036890325210c1ae126b8ad5ea2984c3273ce6",
+      "bytes": 13833
+    },
+    "relight/ballroom/rows_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\ballroom\\rows_J.json",
+      "sha256": "dfdd1146817a07854b0dd6e4e68c00b000a3563702ac5b6775ad03e579f3e913",
+      "bytes": 13846
+    },
+    "relight/ballroom/rows_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\ballroom\\rows_N.json",
+      "sha256": "cc27ed2306740b049ec505dd91ba422afd5ec82fae5b4ef1eb886c50753912f6",
+      "bytes": 13810
+    },
+    "relight/ballroom/rows_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\ballroom\\rows_Nold.json",
+      "sha256": "1471e782cabe817f79733c4105975d3e82524625742a21f05c4c87f8316d1136",
+      "bytes": 13935
+    },
+    "relight/ballroom/rows_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\ballroom\\rows_SF.json",
+      "sha256": "586d6b2feaec331156a39f94b9956e943400e6cb8503c1001b31a3b738898b15",
+      "bytes": 13854
+    },
+    "relight/ballroom/rows_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\ballroom\\rows_SU.json",
+      "sha256": "34ce1d01664573ea34ac7b1d4719db74bb9429011aa93b97945019c14c5e196b",
+      "bytes": 13868
+    },
+    "relight/cathedral_prerotate/rows_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\cathedral_prerotate\\rows_A.json",
+      "sha256": "5372e4696798acf6576a12b45df7c1b9e6e958684f4a1160a2566c3d5883af12",
+      "bytes": 14053
+    },
+    "relight/cathedral_prerotate/rows_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\cathedral_prerotate\\rows_J.json",
+      "sha256": "7f8a32417fad92c9df53146b7315b78bb62767b200075db3d1c3092cd828008b",
+      "bytes": 14095
+    },
+    "relight/cathedral_prerotate/rows_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\cathedral_prerotate\\rows_N.json",
+      "sha256": "6cd6150060c4cfa5dc83620711a3feda4d43aa918f8a5788169619046eca4f8f",
+      "bytes": 14086
+    },
+    "relight/cathedral_prerotate/rows_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\cathedral_prerotate\\rows_Nold.json",
+      "sha256": "9b956227fc30c7795ec299290cbbe262e09adf8d3eb08ec415f76003ed7130ac",
+      "bytes": 14166
+    },
+    "relight/cathedral_prerotate/rows_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\cathedral_prerotate\\rows_SF.json",
+      "sha256": "7f881cc25cf6276913b650f2f7d0c562035aa390d0ddd6ebed1a466b1b3f96ea",
+      "bytes": 14106
+    },
+    "relight/cathedral_prerotate/rows_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\cathedral_prerotate\\rows_SU.json",
+      "sha256": "416c7622a27e30be64bc2ded364befa5dd5a8ef1e629d49f509315c47325ba63",
+      "bytes": 14107
+    },
+    "relight/lythwood/rows_A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\lythwood\\rows_A.json",
+      "sha256": "4f5f71faa1de58b2338b737a4ad1cd61cfc9a813c76da40369a34bc5dcfbe80a",
+      "bytes": 13815
+    },
+    "relight/lythwood/rows_J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\lythwood\\rows_J.json",
+      "sha256": "98050a5956654a40e74e851678cec1c4fea343a72799179b017c3b5558a48c8d",
+      "bytes": 13834
+    },
+    "relight/lythwood/rows_N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\lythwood\\rows_N.json",
+      "sha256": "72dab1d90ac2b3a5bfa79de9f0aedfff017ce3d6c7dae7135b2c750671489607",
+      "bytes": 13831
+    },
+    "relight/lythwood/rows_Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\lythwood\\rows_Nold.json",
+      "sha256": "6a1fe236408d86d4dee576b37bec0ea65c476015e2a5d5d9e55678e8c3920577",
+      "bytes": 13936
+    },
+    "relight/lythwood/rows_SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\lythwood\\rows_SF.json",
+      "sha256": "aa86d71be6416e13d0906b366a65314c9858f11d518193b6a2118fd00b9f2e29",
+      "bytes": 13864
+    },
+    "relight/lythwood/rows_SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\lythwood\\rows_SU.json",
+      "sha256": "44a8586863904c4609dd90d5326ed827a00078c151ca3f2b0e6b74fb0a8b7866",
+      "bytes": 13848
+    },
+    "relight/official/ballroom/A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\ballroom\\A.json",
+      "sha256": "8c7f366f82be9b58fff55ff1245ed9b458b795a7518cd3e184686724dc869695",
+      "bytes": 1802
+    },
+    "relight/official/ballroom/J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\ballroom\\J.json",
+      "sha256": "1e0c0558ddb1ccf379336ff31e82f548f98ebaa677009ae5174edb8131695dbb",
+      "bytes": 1805
+    },
+    "relight/official/ballroom/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\ballroom\\N.json",
+      "sha256": "c5f5cce435b43a8cc2f22ddbb4863377c7dd01f8f98b7e59b0dfe6b3a2b95c59",
+      "bytes": 1798
+    },
+    "relight/official/ballroom/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\ballroom\\Nold.json",
+      "sha256": "9e0fb3a68c8ea9054e992b0c0fdffcc56bedbba0883cb2a1a2802bee6db007d8",
+      "bytes": 1834
+    },
+    "relight/official/ballroom/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\ballroom\\SF.json",
+      "sha256": "92b3d75936dffbf7c45e0daef3a96387a88df02030a8936a9bc9f107490c140c",
+      "bytes": 1807
+    },
+    "relight/official/ballroom/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\ballroom\\SU.json",
+      "sha256": "a15146a41ec7fbec1f47d0736c4f0db920be5629d73120479379406ec859e111",
+      "bytes": 1811
+    },
+    "relight/official/cathedral_prerotate/A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\cathedral_prerotate\\A.json",
+      "sha256": "66983d13f1160900ed6d7160695fd6192a0ae25dffd8a4356101e0e728cc6f64",
+      "bytes": 1816
+    },
+    "relight/official/cathedral_prerotate/J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\cathedral_prerotate\\J.json",
+      "sha256": "edd51d305a0c2a15a5ea314ba4cb84ad3308f4eded02a7f6d92cf9af83ddf5e7",
+      "bytes": 1812
+    },
+    "relight/official/cathedral_prerotate/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\cathedral_prerotate\\N.json",
+      "sha256": "075a79f53681d5c41f82fae39c6eae46cf48daafd4423ae93c27babc49814c87",
+      "bytes": 1815
+    },
+    "relight/official/cathedral_prerotate/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\cathedral_prerotate\\Nold.json",
+      "sha256": "7f2e1dd19b3dd57725f8168e81858163c7c0fa631f8d0862c25624ec22b3babe",
+      "bytes": 1840
+    },
+    "relight/official/cathedral_prerotate/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\cathedral_prerotate\\SF.json",
+      "sha256": "cc146b794ec84c4a04ee4d3c4c4ed38d7a303419bc0af76543136069d38afa77",
+      "bytes": 1823
+    },
+    "relight/official/cathedral_prerotate/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\cathedral_prerotate\\SU.json",
+      "sha256": "0df435762376512278d83a48d1e76e84b904978eb06ec3c88479d896f96ef4a4",
+      "bytes": 1816
+    },
+    "relight/official/lythwood/A.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\lythwood\\A.json",
+      "sha256": "0f5976f032b2423b8d80ec20b9c143b8888b92a6ad7b8b19572c5364a3a40f76",
+      "bytes": 1803
+    },
+    "relight/official/lythwood/J.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\lythwood\\J.json",
+      "sha256": "a92370a8ba2add8eb52ff7a1f441cb18bc5f5922ecfe303cf425bcac42666606",
+      "bytes": 1802
+    },
+    "relight/official/lythwood/N.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\lythwood\\N.json",
+      "sha256": "a5ac7d1d8462871b8959d75642ed2d59dde51105572c57bb659c99d8c8623ea2",
+      "bytes": 1804
+    },
+    "relight/official/lythwood/Nold.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\lythwood\\Nold.json",
+      "sha256": "5714618ea303e8ab8fe4dd3978d7121f09d2598419b347fef346e997170411da",
+      "bytes": 1835
+    },
+    "relight/official/lythwood/SF.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\lythwood\\SF.json",
+      "sha256": "dd9f823ab4fb91401a4420754895833a162a0f63e278169be81adc3c40b9c915",
+      "bytes": 1808
+    },
+    "relight/official/lythwood/SU.json": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\relight\\official\\lythwood\\SU.json",
+      "sha256": "1da2cbbe8601bbab2580a822d3f92febb9f372d27f4c3ea87e8bd05fa9270875",
+      "bytes": 1808
+    },
+    "figures/novel_paired.png": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\figures\\novel_paired.png",
+      "sha256": "6332616e3684d20d47e39b05eb4b153d902d5128c4faa36553243c0982959782",
+      "bytes": 176932
+    },
+    "figures/novel_paired_metrics.png": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\figures\\novel_paired_metrics.png",
+      "sha256": "743de8e45c4eb95772b4ce296007e65b9b2b9ddfeb68b13678abcc6e24a2a31c",
+      "bytes": 95399
+    },
+    "figures/novel_typical_worst.png": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\figures\\novel_typical_worst.png",
+      "sha256": "3d5ee465d7ac14cea30d0d4dad19ff632195f77b09439ab99346a4d8ff91f822",
+      "bytes": 359844
+    },
+    "figures/relight_psnr.png": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\figures\\relight_psnr.png",
+      "sha256": "0e0f4b65bf9442a9c69edf0e677d72e43d32ba9814bea7d3234f0f9291d83d3b",
+      "bytes": 69753
+    },
+    "figures/relight_typical_worst_ballroom.png": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\figures\\relight_typical_worst_ballroom.png",
+      "sha256": "c4a803ccb1cadc9cac9b842183bb60483a09c1eb2bfd43bfcebe3c20a3619f16",
+      "bytes": 831575
+    },
+    "figures/relight_typical_worst_cathedral_prerotate.png": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\figures\\relight_typical_worst_cathedral_prerotate.png",
+      "sha256": "22ab421a871ad3eb1ff42081dfe92f014a164d364559b8627cc423104ce38298",
+      "bytes": 840101
+    },
+    "figures/relight_typical_worst_lythwood.png": {
+      "path": "D:\\projPaperNew\\results\\head_generalization_514\\figures\\relight_typical_worst_lythwood.png",
+      "sha256": "89bb0e03e601ad9ad02544a7aed07a39aa62668470a04474d85be75a3a95babb",
+      "bytes": 1041205
+    }
+  },
+  "counts": {
+    "novel_exr_files": 480,
+    "novel_export_files": 6,
+    "relight_raw_npy_files": 360,
+    "relight_export_files": 18,
+    "relight_official_files": 18,
+    "gt_copy_files": 40,
+    "novel_credentials": 6,
+    "novel_witnesses": 6,
+    "relight_credentials": 18,
+    "verify_files": 6,
+    "figures": 7
+  },
+  "checks": {
+    "novel_verify_all_within_tol": true,
+    "novel_verify_max_abs_diff": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 0.0,
+      "fg_srgb_mae": 0.0,
+      "raw_psnr": 0.0,
+      "raw_ssim": 0.0,
+      "raw_lpips": 0.0,
+      "raw_fg_srgb_mae": 0.0
+    },
+    "audit_replay_within_limit": true,
+    "audit_source_locks": true,
+    "novel_primary": "SF-Nold",
+    "novel_comparability_review": false,
+    "full_comparability_review": false,
+    "hot_speedup": {
+      "A": {
+        "Nold": 38.91048651268232,
+        "N": 38.90589542099631
+      },
+      "J": {
+        "Nold": 38.01361647961966,
+        "N": 38.009131210628794
+      },
+      "SF": {
+        "Nold": 37.63168773262153,
+        "N": 37.62724752782935
+      },
+      "SU": {
+        "Nold": 37.7884738412369,
+        "N": 37.784015137076956
+      }
+    },
+    "relight_Nold_minus_legacy_psnr": {
+      "lythwood": -3.8146972514141453e-07,
+      "ballroom": -9.536743306171047e-08,
+      "cathedral_prerotate": 0.0
+    },
+    "credentials_blocked_reads_zero": true,
+    "credentials_train_cache_disabled": true,
+    "credentials_param_digest_unchanged": true,
+    "n_credentials": 24
+  },
+  "notes": [],
+  "code_and_docs": {
+    "experiments/head_audit514.py": {
+      "sha256": "3017370b45f5ef945dd36881f196ef310b33c8e51e3b82063411ac3e42d01eac",
+      "bytes": 16433
+    },
+    "experiments/head_coldstart514.py": {
+      "sha256": "c5e666fa5f1a08d645224f5c978b21899cd68f7dc29ba88f66b2666a71d81a8a",
+      "bytes": 3682
+    },
+    "experiments/head_common514.py": {
+      "sha256": "bba603ea1b36f26c20fdb30518a7a9176192552ed9778bbd799db93b78219809",
+      "bytes": 37565
+    },
+    "experiments/head_configdiff514.py": {
+      "sha256": "e81e05cdc60adf907a293b618d2528c6c5099e0228235cb2c4beafdeb8de45cd",
+      "bytes": 4481
+    },
+    "experiments/head_eval514.py": {
+      "sha256": "e7a4034bcc8b552369923de98f8fc78cc013f2dc0f0d65b346c11e9ea94ad951",
+      "bytes": 22090
+    },
+    "experiments/head_guard514.py": {
+      "sha256": "6a304ac2cf4182d0d9b68737ac423275d79141b4ef330a67ce2f60d49b5fe47a",
+      "bytes": 5864
+    },
+    "experiments/head_manifest514.py": {
+      "sha256": "3b4cc54bbf70849f0848bbab48ac5a8726ba995402b65df02750e19633191339",
+      "bytes": 6240
+    },
+    "experiments/head_plan514.py": {
+      "sha256": "60bd45e6cda208c452c14b49c4b39c20c29296685fd8bae139d50ad49bb655b3",
+      "bytes": 16243
+    },
+    "experiments/head_relight514.py": {
+      "sha256": "8ec019dba8d38ba104296f9aa77885b2904bce03964128490e185388932b0176",
+      "bytes": 22120
+    },
+    "experiments/head_summary514.py": {
+      "sha256": "8829a5c17fd3d46e8adfdb804f3479f1d54678cdd67743dfd3872e6fe9816d01",
+      "bytes": 22874
+    },
+    "experiments/head_verify514.py": {
+      "sha256": "970df7176d37f3f2b2d3b37324dc227d58b4d360a90ad00de7a603ba981e5015",
+      "bytes": 7487
+    },
+    "Head_5_14/audit513.png": {
+      "sha256": "5657381eaf35b78c5098a1c36b80939ecec4b0b1f6727a82ac45c7ceac083346",
+      "bytes": 177164
+    },
+    "Head_5_14/audit514.py": {
+      "sha256": "c0e3b3ffa974fba25c51c13eb7349a4a8655e8e2af6be4a918717bc79f7f7764",
+      "bytes": 7018
+    },
+    "Head_5_14/plot514.py": {
+      "sha256": "07e85fc14d523159118026ff46b1bce31c317dc5ca3a762010f5c0e3de479185",
+      "bytes": 3117
+    },
+    "Head_5_14/reference513.json": {
+      "sha256": "a1b47d8366eb8595638182b73486bd6d5df10cafc5373213725d20a629d0e7fa",
+      "bytes": 79841
+    },
+    "Head_5_14/RUN_5_14.md": {
+      "sha256": "19f452f129ba846b17c0fdc5f0d5b360f387fdf7918481c6de1d3fca53e61813",
+      "bytes": 13461
+    },
+    "Head_5_14/score514.py": {
+      "sha256": "658674317aa86de33ec95122a2e891dfbb77f50b3f2c8a019c21d61ca9286b7c",
+      "bytes": 5792
+    },
+    "Head_5_14/SHA256SUMS.txt": {
+      "sha256": "f5535edd2ad52903dab49951284de4045743bc846f90844a439404304dbd73f2",
+      "bytes": 551
+    },
+    "Head_5_14/test514.py": {
+      "sha256": "a15b0c9be8474db0dadc53d5e9d541d6d2323ac7bce5a7f852bb4379a61b2ae6",
+      "bytes": 3230
+    },
+    "docs/RESULTS.md": {
+      "sha256": "3326691c65d6c25caf12967b294aead59a7fb717a8fe3b2127b9a6c385061d3a",
+      "bytes": 1153047
+    }
+  },
+  "source_plan_lock": {
+    "plan514.json": {
+      "sha256": "e38f42e11930612680191c5d92a0340db0e60fc3fc301ffcc34839c8cf04a3e4",
+      "bytes": 22775
+    },
+    "lock514.json": {
+      "sha256": "a61347edd360cb8e55ed8e253371a69febf54caa095439b7f3f3105545f21e12",
+      "bytes": 20887
+    },
+    "plan514_amendments.json": {
+      "sha256": "e8e7d8d54340650d2a638607ff6de26a60f429dc52857f01d969574010253e03",
+      "bytes": 9772
+    },
+    "lock514_sources.json": {
+      "sha256": "22a2f223653aab384b88028c0564f07602e77c5c928023eec5ceb1c4561c16da",
+      "bytes": 1900
+    },
+    "novel_archive514.json": {
+      "sha256": "6b8454c9664683f5105625c7bc50c7fd4e9c1b4909ce16ec1c6e9c3d8d5348f0",
+      "bytes": 4410
+    }
+  }
+}

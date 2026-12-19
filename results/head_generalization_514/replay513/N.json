@@ -1,0 +1,66 @@
+{
+ "arm": "N",
+ "replay_status": {},
+ "historical_source": "results/head_paired_513/eval/{arm}256.json",
+ "frames": {
+  "0004": {
+   "seed": 1,
+   "replayed_psnr": 11.993278503417969,
+   "historical_psnr": 11.993278503417969,
+   "diff_db": 0.0,
+   "abs_diff_db": 0.0,
+   "pass": true,
+   "nerf_queries": 4,
+   "ssim_replayed": 0.9469627141952515,
+   "ssim_historical": 0.9469627141952515,
+   "lpips_replayed": 0.06630810350179672,
+   "lpips_historical": 0.06630810350179672,
+   "raw_fg_srgb_mae": 0.19292305409908295
+  },
+  "0016": {
+   "seed": 1,
+   "replayed_psnr": 33.21916198730469,
+   "historical_psnr": 33.21916198730469,
+   "diff_db": 0.0,
+   "abs_diff_db": 0.0,
+   "pass": true,
+   "nerf_queries": 4,
+   "ssim_replayed": 0.986956775188446,
+   "ssim_historical": 0.986956775188446,
+   "lpips_replayed": 0.019950859248638153,
+   "lpips_historical": 0.019950859248638153,
+   "raw_fg_srgb_mae": 0.011622672900557518
+  },
+  "0104": {
+   "seed": 1,
+   "replayed_psnr": 15.552302360534668,
+   "historical_psnr": 15.552302360534668,
+   "diff_db": 0.0,
+   "abs_diff_db": 0.0,
+   "pass": true,
+   "nerf_queries": 4,
+   "ssim_replayed": 0.9658767580986023,
+   "ssim_historical": 0.9658767580986023,
+   "lpips_replayed": 0.03529684618115425,
+   "lpips_historical": 0.03529684618115425,
+   "raw_fg_srgb_mae": 0.1278373897075653
+  },
+  "0166": {
+   "seed": 1,
+   "replayed_psnr": 20.323938369750977,
+   "historical_psnr": 20.323938369750977,
+   "diff_db": 0.0,
+   "abs_diff_db": 0.0,
+   "pass": true,
+   "nerf_queries": 4,
+   "ssim_replayed": 0.9708744883537292,
+   "ssim_historical": 0.9708744883537292,
+   "lpips_replayed": 0.037379663437604904,
+   "lpips_historical": 0.037379663437604904,
+   "raw_fg_srgb_mae": 0.05352376028895378
+  }
+ },
+ "target_abs_psnr_diff": 0.001,
+ "all_within_limit": true,
+ "written_utc": "2026-12-19T11:49:53Z"
+}

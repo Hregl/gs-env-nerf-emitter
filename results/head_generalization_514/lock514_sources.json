@@ -1,0 +1,41 @@
+{
+  "round": "5.14",
+  "written_utc": "2026-12-19T12:03:05Z",
+  "plan_sha256": "e38f42e11930612680191c5d92a0340db0e60fc3fc301ffcc34839c8cf04a3e4",
+  "lock514_sha256": "a61347edd360cb8e55ed8e253371a69febf54caa095439b7f3f3105545f21e12",
+  "amendments_sha256": "e8e7d8d54340650d2a638607ff6de26a60f429dc52857f01d969574010253e03",
+  "baseline_commit": "74c6a6c88c76aed5599ed20048ee6757cb7c2f18",
+  "files": {
+    "experiments/head_plan514.py": {
+      "sha256": "60bd45e6cda208c452c14b49c4b39c20c29296685fd8bae139d50ad49bb655b3",
+      "bytes": 16243
+    },
+    "experiments/head_common514.py": {
+      "sha256": "bba603ea1b36f26c20fdb30518a7a9176192552ed9778bbd799db93b78219809",
+      "bytes": 37565
+    },
+    "experiments/head_guard514.py": {
+      "sha256": "6a304ac2cf4182d0d9b68737ac423275d79141b4ef330a67ce2f60d49b5fe47a",
+      "bytes": 5864
+    },
+    "experiments/head_audit514.py": {
+      "sha256": "3017370b45f5ef945dd36881f196ef310b33c8e51e3b82063411ac3e42d01eac",
+      "bytes": 16433
+    },
+    "experiments/head_eval514.py": {
+      "sha256": "e7a4034bcc8b552369923de98f8fc78cc013f2dc0f0d65b346c11e9ea94ad951",
+      "bytes": 22090
+    },
+    "experiments/head_relight514.py": {
+      "sha256": "8ec019dba8d38ba104296f9aa77885b2904bce03964128490e185388932b0176",
+      "bytes": 22120
+    },
+    "experiments/head_verify514.py": {
+      "sha256": "970df7176d37f3f2b2d3b37324dc227d58b4d360a90ad00de7a603ba981e5015",
+      "bytes": 7487
+    }
+  },
+  "rule": "formal novel/relight evaluations run with these exact source hashes; further changes require an appended amendment and affected rerun list",
+  "updated_utc": "2026-12-19T14:35:14Z",
+  "note": "source hashes updated after amendment A8; prior 11 relight exports ran before A8 with old relight hash 257b5ed31cbd38d89c672b1a3a09288ca56803ee8b713e14c8c4b168cd686e87 (validation tolerance only)"
+}

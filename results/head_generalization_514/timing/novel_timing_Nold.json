@@ -1,0 +1,198 @@
+{
+ "arm": "Nold",
+ "mode": "novel_timing",
+ "seed": 0,
+ "frames": [
+  "0009",
+  "0019",
+  "0029",
+  "0039",
+  "0049",
+  "0059",
+  "0069",
+  "0079",
+  "0089",
+  "0099",
+  "0109",
+  "0119",
+  "0129",
+  "0139",
+  "0149",
+  "0159",
+  "0169",
+  "0179",
+  "0189",
+  "0198"
+ ],
+ "caliber": "same clean per-arm process; warmup on 0009 seed0; hot_total_s = pipeline.get_mi_sensor + rotation + render_aggregate(4x64 spp) + sync + OptixDenoiser + sync; excludes GT/metrics/export/disk",
+ "warmup_frame": "0009",
+ "per_frame": [
+  {
+   "frame": "0009",
+   "seed": 0,
+   "hot_total_s": 73.2316152
+  },
+  {
+   "frame": "0019",
+   "seed": 0,
+   "hot_total_s": 73.28706779999999
+  },
+  {
+   "frame": "0029",
+   "seed": 0,
+   "hot_total_s": 73.22970909999998
+  },
+  {
+   "frame": "0039",
+   "seed": 0,
+   "hot_total_s": 74.65722169999992
+  },
+  {
+   "frame": "0049",
+   "seed": 0,
+   "hot_total_s": 73.48345410000002
+  },
+  {
+   "frame": "0059",
+   "seed": 0,
+   "hot_total_s": 73.33026519999999
+  },
+  {
+   "frame": "0069",
+   "seed": 0,
+   "hot_total_s": 72.55305999999996
+  },
+  {
+   "frame": "0079",
+   "seed": 0,
+   "hot_total_s": 73.0376867
+  },
+  {
+   "frame": "0089",
+   "seed": 0,
+   "hot_total_s": 74.25426970000012
+  },
+  {
+   "frame": "0099",
+   "seed": 0,
+   "hot_total_s": 74.24983390000011
+  },
+  {
+   "frame": "0109",
+   "seed": 0,
+   "hot_total_s": 73.14373790000013
+  },
+  {
+   "frame": "0119",
+   "seed": 0,
+   "hot_total_s": 73.09905909999998
+  },
+  {
+   "frame": "0129",
+   "seed": 0,
+   "hot_total_s": 73.25808669999992
+  },
+  {
+   "frame": "0139",
+   "seed": 0,
+   "hot_total_s": 73.47890280000001
+  },
+  {
+   "frame": "0149",
+   "seed": 0,
+   "hot_total_s": 73.01953120000007
+  },
+  {
+   "frame": "0159",
+   "seed": 0,
+   "hot_total_s": 73.02516629999991
+  },
+  {
+   "frame": "0169",
+   "seed": 0,
+   "hot_total_s": 73.0222561999999
+  },
+  {
+   "frame": "0179",
+   "seed": 0,
+   "hot_total_s": 72.96352149999984
+  },
+  {
+   "frame": "0189",
+   "seed": 0,
+   "hot_total_s": 73.73048729999982
+  },
+  {
+   "frame": "0198",
+   "seed": 0,
+   "hot_total_s": 73.23182140000017
+  }
+ ],
+ "stats": {
+  "mean": 73.36433768999999,
+  "median": 73.23171830000008,
+  "p90": 74.25027748000011,
+  "min": 72.55305999999996,
+  "max": 74.65722169999992,
+  "std": 0.4937734298094735,
+  "n": 20
+ },
+ "peak_gpu_mib": 5340,
+ "peak_render_mib": 5340,
+ "host_peak_rss_mib": 3171.73828125,
+ "cold_start_s": 3044.2152247428894,
+ "setup_s": 8.476415157318115,
+ "process_wall_s": 3041.9272890090942,
+ "checkpoint_sha256": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf",
+ "source_config_sha256": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+ "guard": {
+  "mode": "novel",
+  "env": null,
+  "n_allowed_paths": 40,
+  "train_cache_disabled": true,
+  "reads": {
+   "image:0009": 3,
+   "image:0019": 3,
+   "image:0029": 3,
+   "image:0039": 3,
+   "image:0049": 3,
+   "image:0059": 3,
+   "image:0069": 3,
+   "image:0079": 3,
+   "image:0089": 3,
+   "image:0099": 3,
+   "image:0109": 3,
+   "image:0119": 3,
+   "image:0129": 3,
+   "image:0139": 3,
+   "image:0149": 3,
+   "image:0159": 3,
+   "image:0169": 3,
+   "image:0179": 3,
+   "image:0189": 3,
+   "image:0198": 3,
+   "mask:0009": 1,
+   "mask:0019": 1,
+   "mask:0029": 1,
+   "mask:0039": 1,
+   "mask:0049": 1,
+   "mask:0059": 1,
+   "mask:0069": 1,
+   "mask:0079": 1,
+   "mask:0089": 1,
+   "mask:0099": 1,
+   "mask:0109": 1,
+   "mask:0119": 1,
+   "mask:0129": 1,
+   "mask:0139": 1,
+   "mask:0149": 1,
+   "mask:0159": 1,
+   "mask:0169": 1,
+   "mask:0179": 1,
+   "mask:0189": 1,
+   "mask:0198": 1
+  },
+  "blocked": [],
+  "installed": true
+ }
+}

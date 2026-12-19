@@ -1,0 +1,151 @@
+{
+  "round": "5.14",
+  "definition": "parent wall time from fresh process launch to warmup render+denoise complete (imports+guard+eval_setup+step-2319 reload+verification+warmup on 0009 seed0; no GT/metrics/export/disk); warmup excludes scored frames",
+  "arms": {
+    "Nold": {
+      "cold_start_s": 91.51508164405823,
+      "child": {
+        "arm": "Nold",
+        "child_internal_s": 90.49615454673767,
+        "setup_s": 8.585806846618652,
+        "warmup_frame": "0009",
+        "seed": 0,
+        "guard": {
+          "mode": "novel",
+          "env": null,
+          "n_allowed_paths": 40,
+          "train_cache_disabled": true,
+          "reads": {},
+          "blocked": [],
+          "installed": true
+        },
+        "param_digest": {
+          "sha256": "7a8aaee6aff0a5bb0f457201fd9286764a8beaa978a5dc966f74bca79b0faca1",
+          "numel": 16307216,
+          "params": 26
+        }
+      }
+    },
+    "N": {
+      "cold_start_s": 91.51789712905884,
+      "child": {
+        "arm": "N",
+        "child_internal_s": 90.52600049972534,
+        "setup_s": 8.480443716049194,
+        "warmup_frame": "0009",
+        "seed": 0,
+        "guard": {
+          "mode": "novel",
+          "env": null,
+          "n_allowed_paths": 40,
+          "train_cache_disabled": true,
+          "reads": {},
+          "blocked": [],
+          "installed": true
+        },
+        "param_digest": {
+          "sha256": "9cdebfc959286697f383d1b1e4fc35210ce002230edeae1a45e3708b0c9a60fb",
+          "numel": 16307216,
+          "params": 26
+        }
+      }
+    },
+    "A": {
+      "cold_start_s": 25.124637842178345,
+      "child": {
+        "arm": "A",
+        "child_internal_s": 24.114908695220947,
+        "setup_s": 8.977131128311157,
+        "warmup_frame": "0009",
+        "seed": 0,
+        "guard": {
+          "mode": "novel",
+          "env": null,
+          "n_allowed_paths": 40,
+          "train_cache_disabled": true,
+          "reads": {},
+          "blocked": [],
+          "installed": true
+        },
+        "param_digest": {
+          "sha256": "e9d388a1f7dec79fa2a5aff75f09762ce2d5d1d38f0da3d1941f8886f9f72cc9",
+          "numel": 16307216,
+          "params": 26
+        }
+      }
+    },
+    "J": {
+      "cold_start_s": 25.074106693267822,
+      "child": {
+        "arm": "J",
+        "child_internal_s": 24.029109716415405,
+        "setup_s": 8.889378547668457,
+        "warmup_frame": "0009",
+        "seed": 0,
+        "guard": {
+          "mode": "novel",
+          "env": null,
+          "n_allowed_paths": 40,
+          "train_cache_disabled": true,
+          "reads": {},
+          "blocked": [],
+          "installed": true
+        },
+        "param_digest": {
+          "sha256": "e9d388a1f7dec79fa2a5aff75f09762ce2d5d1d38f0da3d1941f8886f9f72cc9",
+          "numel": 16307216,
+          "params": 26
+        }
+      }
+    },
+    "SF": {
+      "cold_start_s": 24.965490579605103,
+      "child": {
+        "arm": "SF",
+        "child_internal_s": 23.9499933719635,
+        "setup_s": 8.852970361709595,
+        "warmup_frame": "0009",
+        "seed": 0,
+        "guard": {
+          "mode": "novel",
+          "env": null,
+          "n_allowed_paths": 40,
+          "train_cache_disabled": true,
+          "reads": {},
+          "blocked": [],
+          "installed": true
+        },
+        "param_digest": {
+          "sha256": "e9d388a1f7dec79fa2a5aff75f09762ce2d5d1d38f0da3d1941f8886f9f72cc9",
+          "numel": 16307216,
+          "params": 26
+        }
+      }
+    },
+    "SU": {
+      "cold_start_s": 25.760390281677246,
+      "child": {
+        "arm": "SU",
+        "child_internal_s": 24.74798274040222,
+        "setup_s": 8.956295251846313,
+        "warmup_frame": "0009",
+        "seed": 0,
+        "guard": {
+          "mode": "novel",
+          "env": null,
+          "n_allowed_paths": 40,
+          "train_cache_disabled": true,
+          "reads": {},
+          "blocked": [],
+          "installed": true
+        },
+        "param_digest": {
+          "sha256": "e9d388a1f7dec79fa2a5aff75f09762ce2d5d1d38f0da3d1941f8886f9f72cc9",
+          "numel": 16307216,
+          "params": 26
+        }
+      }
+    }
+  },
+  "written_utc": "2026-12-19T14:19:40Z"
+}

@@ -1,0 +1,191 @@
+{
+  "historical_ref": "D:\\projPaperNew\\results\\head_metric_lock\\novel256\\official.json",
+  "historical_sha256": "ac8eae53981e172fabf627e30456ebecedf1eb15915caa729e341a2c2f788802",
+  "replayed_export": "D:\\projPaperNew\\results\\head_generalization_514\\export\\novel\\Nold.json",
+  "replayed_seed0_mean": {
+    "psnr": 34.94716825485229,
+    "ssim": 0.979878893494606,
+    "lpips": 0.03295744960196316,
+    "fg_srgb_mae": 0.012220600293949247
+  },
+  "historical_mean": {
+    "psnr": 34.94716825485229,
+    "ssim": 0.979878893494606,
+    "lpips": 0.03295744960196316
+  },
+  "mean_diff": {
+    "psnr": 0.0,
+    "ssim": 0.0,
+    "lpips": 0.0
+  },
+  "per_frame": [
+    {
+      "frame": "0009",
+      "seed": 0,
+      "replayed_psnr": 37.71467208862305,
+      "historical_psnr": 37.71467208862305,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0019",
+      "seed": 0,
+      "replayed_psnr": 35.52676010131836,
+      "historical_psnr": 35.52676010131836,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0029",
+      "seed": 0,
+      "replayed_psnr": 30.563554763793945,
+      "historical_psnr": 30.563554763793945,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0039",
+      "seed": 0,
+      "replayed_psnr": 36.435882568359375,
+      "historical_psnr": 36.435882568359375,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0049",
+      "seed": 0,
+      "replayed_psnr": 31.746427536010742,
+      "historical_psnr": 31.746427536010742,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0059",
+      "seed": 0,
+      "replayed_psnr": 30.207334518432617,
+      "historical_psnr": 30.207334518432617,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0069",
+      "seed": 0,
+      "replayed_psnr": 38.400146484375,
+      "historical_psnr": 38.400146484375,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0079",
+      "seed": 0,
+      "replayed_psnr": 33.031166076660156,
+      "historical_psnr": 33.031166076660156,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0089",
+      "seed": 0,
+      "replayed_psnr": 38.35209655761719,
+      "historical_psnr": 38.35209655761719,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0099",
+      "seed": 0,
+      "replayed_psnr": 36.75801086425781,
+      "historical_psnr": 36.75801086425781,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0109",
+      "seed": 0,
+      "replayed_psnr": 32.11417770385742,
+      "historical_psnr": 32.11417770385742,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0119",
+      "seed": 0,
+      "replayed_psnr": 36.60544204711914,
+      "historical_psnr": 36.60544204711914,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0129",
+      "seed": 0,
+      "replayed_psnr": 34.905426025390625,
+      "historical_psnr": 34.905426025390625,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0139",
+      "seed": 0,
+      "replayed_psnr": 36.260562896728516,
+      "historical_psnr": 36.260562896728516,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0149",
+      "seed": 0,
+      "replayed_psnr": 33.5647087097168,
+      "historical_psnr": 33.5647087097168,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0159",
+      "seed": 0,
+      "replayed_psnr": 34.26573181152344,
+      "historical_psnr": 34.26573181152344,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0169",
+      "seed": 0,
+      "replayed_psnr": 32.46656799316406,
+      "historical_psnr": 32.46656799316406,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0179",
+      "seed": 0,
+      "replayed_psnr": 38.063201904296875,
+      "historical_psnr": 38.063201904296875,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0189",
+      "seed": 0,
+      "replayed_psnr": 35.760887145996094,
+      "historical_psnr": 35.760887145996094,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    },
+    {
+      "frame": "0198",
+      "seed": 0,
+      "replayed_psnr": 36.20060729980469,
+      "historical_psnr": 36.20060729980469,
+      "diff_db": 0.0,
+      "abs_diff_db": 0.0
+    }
+  ],
+  "max_abs_per_frame_psnr_diff_db": 0.0,
+  "thresholds": {
+    "psnr_mean_db": 0.01,
+    "ssim_mean": 0.0001,
+    "lpips_mean": 0.0001
+  },
+  "pass": true,
+  "note": "compare re-evaluated Nold seed 0 against historical single-seed reference; new formal dual-seed mean is not directly compared with historical single-seed mean"
+}

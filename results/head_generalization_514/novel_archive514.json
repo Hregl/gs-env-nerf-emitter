@@ -1,0 +1,133 @@
+{
+  "round": "5.14",
+  "archive": "novel fixed 20-view results (frozen before relight)",
+  "written_utc": "2026-12-19T13:58:57Z",
+  "files": [
+    {
+      "path": "export/novel/A.json",
+      "sha256": "93d898d16a7efed4757b5418973b96d52d34eed7a3e9c05f341ad7ac7333a2e1",
+      "bytes": 80233
+    },
+    {
+      "path": "export/novel/J.json",
+      "sha256": "68d1d485cddd255157ec8af7cfdeab2094454e6990cc0c57b1f189dbaf3998eb",
+      "bytes": 80406
+    },
+    {
+      "path": "export/novel/N.json",
+      "sha256": "b706512262dc171b0884c91a81e6b2ced330f795fcbc252f1009601ae712c32a",
+      "bytes": 79783
+    },
+    {
+      "path": "export/novel/Nold.json",
+      "sha256": "aedeef764c394f1950ab95426958c336b503b43f4423df326deddecb8864b8c4",
+      "bytes": 80088
+    },
+    {
+      "path": "export/novel/SF.json",
+      "sha256": "e0d2489c483620e46b6ee82ffd802f5ba9ee9e243a2cbf3c478f058435b96e70",
+      "bytes": 80247
+    },
+    {
+      "path": "export/novel/SU.json",
+      "sha256": "69119f0eaaaa2d7f598de58e55c4e3d8a6cba611160a96704440568154d89680",
+      "bytes": 80523
+    },
+    {
+      "path": "verify/novel_A.json",
+      "sha256": "0302fe86bd325bf97f85e4e20b72ddb2bf880e19335bca7ffd96fa955a070b5b",
+      "bytes": 51276
+    },
+    {
+      "path": "verify/novel_J.json",
+      "sha256": "4b2a9b0367dccbdf600d7869ad79c35e73c596aea6576c0ab0c2930cc715517d",
+      "bytes": 51325
+    },
+    {
+      "path": "verify/novel_N.json",
+      "sha256": "0ac1b60e6f29cbca863578f6cb5b24a05ebd553becbc05febcf690a383405712",
+      "bytes": 51247
+    },
+    {
+      "path": "verify/novel_Nold.json",
+      "sha256": "d045843e76871d85997665d66d0e2f8c9069980ab45c29f4b3fc935e71185cd0",
+      "bytes": 51544
+    },
+    {
+      "path": "verify/novel_SF.json",
+      "sha256": "79e0358dc7bd749c55be95c6e523080a06316f50da9b9b812259dfb5c2ab4b46",
+      "bytes": 51416
+    },
+    {
+      "path": "verify/novel_SU.json",
+      "sha256": "075322d5a491e7d0d0f381b92f1b3e09fcb318518e1de5c583cbc4b9b9a2ded9",
+      "bytes": 51402
+    },
+    {
+      "path": "timing/novel_timing_A.json",
+      "sha256": "167952929458be63a327d0ff1cb21ac456f0967a7853de4a334fe1125489b54e",
+      "bytes": 3805
+    },
+    {
+      "path": "timing/novel_timing_J.json",
+      "sha256": "627a1196cc537155f9060d5927092bc4e6acc9085063be30e4f3c384bb9e872f",
+      "bytes": 3821
+    },
+    {
+      "path": "timing/novel_timing_N.json",
+      "sha256": "56af6ce7aa80b22f7e44d82017189edde25ed937cecda5b465cd6dd83c72ed24",
+      "bytes": 3793
+    },
+    {
+      "path": "timing/novel_timing_Nold.json",
+      "sha256": "ec5d2321f8ddfdffbfcff1fb9ad2ecc957837370ef114d974142b5b9b0c096c2",
+      "bytes": 3798
+    },
+    {
+      "path": "timing/novel_timing_SF.json",
+      "sha256": "4cba0629c2e99ccf05d2ba33f1c890270b187e124fcb0c56049150000d8b349e",
+      "bytes": 3807
+    },
+    {
+      "path": "timing/novel_timing_SU.json",
+      "sha256": "1e95fdc0faa0c3d82754049d9b634bd76bb5b2979c4ed93aeaadb3125d0cc1df",
+      "bytes": 3816
+    },
+    {
+      "path": "novel514.json",
+      "sha256": "6323adde3a5782214971fd7bb7da924fdf1aa4131aea47c0dfb91a57aeb88023",
+      "bytes": 62133
+    },
+    {
+      "path": "novel/credentials/credentials_A.json",
+      "sha256": "4d059988ac3103352697ca5945675033683a5dd934159aa359e1efc75d58ae60",
+      "bytes": 23658
+    },
+    {
+      "path": "novel/credentials/credentials_J.json",
+      "sha256": "3750b9791de089771ad6f35fb74d41ab6f817e858d5b8467845d2c53a98fc696",
+      "bytes": 25559
+    },
+    {
+      "path": "novel/credentials/credentials_N.json",
+      "sha256": "1b6174626f6253d79ed0e41fa850afaa534756ee482dab2c78512efcb36cbdfe",
+      "bytes": 22430
+    },
+    {
+      "path": "novel/credentials/credentials_Nold.json",
+      "sha256": "e1f6a6f67fd32d0333dee2e98e9fb962cfadd38133f493c481b2993fd1e47140",
+      "bytes": 21852
+    },
+    {
+      "path": "novel/credentials/credentials_SF.json",
+      "sha256": "c818f1b0244c556728b4c0c4fef9dc44126848863c30d5ac304c72cc3e645c07",
+      "bytes": 25561
+    },
+    {
+      "path": "novel/credentials/credentials_SU.json",
+      "sha256": "7676a01a048dbd5e0c1787a4cd0ff180cffbb3b4ce3add7dde3869a69ac1e0f8",
+      "bytes": 25565
+    }
+  ],
+  "rule": "novel files archived read-only in workflow; relight writes only relight/ and export/<env>/"
+}
