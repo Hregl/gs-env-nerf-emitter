@@ -1,0 +1,138 @@
+{
+  "system": "3407_J",
+  "fixed_novel_view": "0009",
+  "seed": 0,
+  "den_exr_sha_matches": true,
+  "raw_exr_sha_matches": true,
+  "export": {
+    "psnr": 41.46671676635742,
+    "ssim": 0.9957236647605896,
+    "lpips": 0.004310444928705692,
+    "fg_srgb_mae": 0.0061988201923668385,
+    "raw_psnr": 37.03980255126953,
+    "raw_ssim": 0.9849626421928406,
+    "raw_lpips": 0.017824489623308182,
+    "raw_fg_srgb_mae": 0.010575059801340103
+  },
+  "recomputed": {
+    "psnr": 41.46671676635742,
+    "ssim": 0.9957236647605896,
+    "lpips": 0.004310444928705692,
+    "fg_srgb_mae": 0.0061988201923668385,
+    "raw_psnr": 37.03980255126953,
+    "raw_ssim": 0.9849626421928406,
+    "raw_lpips": 0.017824489623308182,
+    "raw_fg_srgb_mae": 0.010575059801340103
+  },
+  "diff": {
+    "psnr": 0.0,
+    "ssim": 0.0,
+    "lpips": 0.0,
+    "fg_srgb_mae": 0.0,
+    "raw_psnr": 0.0,
+    "raw_ssim": 0.0,
+    "raw_lpips": 0.0,
+    "raw_fg_srgb_mae": 0.0
+  },
+  "novel_tolerance_ok": true,
+  "relight_fixed_frame_0000": {
+    "lythwood": {
+      "official_path": "D:\\projPaperNew\\results\\head_replication_515\\s3407\\relight\\official\\lythwood\\J.json",
+      "official_sha_matches_credential": true,
+      "row_mean": {
+        "psnr": 28.68063144683838,
+        "ssim": 0.9445748329162598,
+        "lpips": 0.07416137903928757,
+        "mape": 0.037625736370682714
+      },
+      "official_mean": {
+        "psnr": 28.680631637573242,
+        "ssim": 0.9445748329162598,
+        "lpips": 0.07416138052940369,
+        "mape": 0.037625737488269806
+      },
+      "row_minus_official": {
+        "psnr": -1.9073486257070726e-07,
+        "ssim": 0.0,
+        "lpips": -1.4901161138336505e-09,
+        "mape": -1.1175870923141318e-09
+      },
+      "max_abs_diff": 1.9073486257070726e-07,
+      "saved_frame_0000_npy": "D:\\projPaperNew\\results\\head_replication_515\\s3407\\relight\\raw\\lythwood\\J\\0000.npy",
+      "saved_npy_exists": true,
+      "saved_npy_sha256": "ee5dbd8628d141f23a1aaf9f0a67f572801edfbf71a2f3512a502c3784267a97",
+      "saved_npy_shape": [
+        512,
+        512,
+        3
+      ],
+      "saved_npy_finite": true
+    },
+    "ballroom": {
+      "official_path": "D:\\projPaperNew\\results\\head_replication_515\\s3407\\relight\\official\\ballroom\\J.json",
+      "official_sha_matches_credential": true,
+      "row_mean": {
+        "psnr": 30.227584457397462,
+        "ssim": 0.9449559569358825,
+        "lpips": 0.08817861005663871,
+        "mape": 0.03719491995871067
+      },
+      "official_mean": {
+        "psnr": 30.227584838867188,
+        "ssim": 0.9449559450149536,
+        "lpips": 0.0881786122918129,
+        "mape": 0.03719491884112358
+      },
+      "row_minus_official": {
+        "psnr": -3.8146972514141453e-07,
+        "ssim": 1.1920928910669204e-08,
+        "lpips": -2.2351741846282636e-09,
+        "mape": 1.1175870923141318e-09
+      },
+      "max_abs_diff": 3.8146972514141453e-07,
+      "saved_frame_0000_npy": "D:\\projPaperNew\\results\\head_replication_515\\s3407\\relight\\raw\\ballroom\\J\\0000.npy",
+      "saved_npy_exists": true,
+      "saved_npy_sha256": "c5d1d84c727d44c0f09a8e226ebcc23bb75b170ca7a405b4dcbe005134d6f653",
+      "saved_npy_shape": [
+        512,
+        512,
+        3
+      ],
+      "saved_npy_finite": true
+    },
+    "cathedral_prerotate": {
+      "official_path": "D:\\projPaperNew\\results\\head_replication_515\\s3407\\relight\\official\\cathedral_prerotate\\J.json",
+      "official_sha_matches_credential": true,
+      "row_mean": {
+        "psnr": 29.559503650665285,
+        "ssim": 0.9433552503585816,
+        "lpips": 0.09714718088507653,
+        "mape": 0.04120918484404683
+      },
+      "official_mean": {
+        "psnr": 29.55950355529785,
+        "ssim": 0.9433552622795105,
+        "lpips": 0.09714718163013458,
+        "mape": 0.041209183633327484
+      },
+      "row_minus_official": {
+        "psnr": 9.536743306171047e-08,
+        "ssim": -1.1920928910669204e-08,
+        "lpips": -7.450580569168253e-10,
+        "mape": 1.2107193442245645e-09
+      },
+      "max_abs_diff": 9.536743306171047e-08,
+      "saved_frame_0000_npy": "D:\\projPaperNew\\results\\head_replication_515\\s3407\\relight\\raw\\cathedral_prerotate\\J\\0000.npy",
+      "saved_npy_exists": true,
+      "saved_npy_sha256": "21578efe3a234dc58a811472a7a94aa31df9eb0e9661cc4c4e4f839420f0b23a",
+      "saved_npy_shape": [
+        512,
+        512,
+        3
+      ],
+      "saved_npy_finite": true
+    }
+  },
+  "relight_official_ok": true,
+  "all_ok": true
+}

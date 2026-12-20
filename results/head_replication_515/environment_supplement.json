@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-19T16:33:15.925540+00:00",
+  "note": "Supplement to plan515.json environment (plan created before adding the clean-path and driver queries); provenance only.",
+  "mitsuba": "3.4.1, drjit 0.4.4 (import verified with cuda_ad_rgb; direct version access requires mitsuba.set_variant first)",
+  "nvidia_smi": "NVIDIA GeForce RTX 4070 Ti SUPER, 610.88, 16376 MiB",
+  "torch": "2.0.1+cu118 11.8 NVIDIA GeForce RTX 4070 Ti SUPER",
+  "python": "3.8.20 (default, Oct  3 2024, 15:19:54) [MSC v.1929 64 bit (AMD64)]",
+  "nvidia_smi_head": "Sun Dec 20 00:33:16 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+"
+}

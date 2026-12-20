@@ -1,0 +1,17 @@
+{
+  "systems": [
+    "Nold",
+    "123_SU",
+    "123_J",
+    "2027_SU",
+    "2027_J",
+    "3407_SU",
+    "3407_J"
+  ],
+  "all_ok": true,
+  "novel_fixed_view": "0009",
+  "novel_seed": 0,
+  "relight_fixed_frame": "0000",
+  "max_novel_abs_diff": 0.0,
+  "max_relight_official_abs_diff": 9.5367431640625e-07
+}

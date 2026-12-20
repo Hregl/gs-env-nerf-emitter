@@ -1,0 +1,85 @@
+{
+  "baseline": "382232c74e38ba4b5fca39a7574ddeb66a2b6ab8",
+  "utc": "2026-12-19T16:00:54.259403+00:00",
+  "seeds": [
+    123,
+    2027,
+    3407
+  ],
+  "arms": [
+    "SU",
+    "J"
+  ],
+  "arm_order": {
+    "123": [
+      "SU",
+      "J"
+    ],
+    "2027": [
+      "J",
+      "SU"
+    ],
+    "3407": [
+      "SU",
+      "J"
+    ]
+  },
+  "schedule_sha256": {
+    "123": "0e5ba2f0832d2ca0078d73c197ef436664e8857f6734eeb5f5f5b5c5587f064f",
+    "2027": "55b7ffe6eeef07c72cfefd6863beb558d10ec686c5b7cfee931faa306e8b0766",
+    "3407": "f051250d8c35d3a80b098aeeac5a989cd20c5b7094cbeb6ccce13058b09f6968"
+  },
+  "sources": {
+    "experiments/head_train513.py": "5b5fc39eafc84f5edefb5a5d6711f0d9a545aafa17735822dea5aeabee7d4b05",
+    "experiments/head_common514.py": "bba603ea1b36f26c20fdb30518a7a9176192552ed9778bbd799db93b78219809",
+    "experiments/head_eval514.py": "e7a4034bcc8b552369923de98f8fc78cc013f2dc0f0d65b346c11e9ea94ad951",
+    "experiments/head_guard514.py": "6a304ac2cf4182d0d9b68737ac423275d79141b4ef330a67ce2f60d49b5fe47a",
+    "experiments/head_relight514.py": "8ec019dba8d38ba104296f9aa77885b2904bce03964128490e185388932b0176",
+    "Head_5_14/audit514.py": "c0e3b3ffa974fba25c51c13eb7349a4a8655e8e2af6be4a918717bc79f7f7764",
+    "Head_5_14/score514.py": "658674317aa86de33ec95122a2e891dfbb77f50b3f2c8a019c21d61ca9286b7c",
+    "Head_5_14/reference513.json": "a1b47d8366eb8595638182b73486bd6d5df10cafc5373213725d20a629d0e7fa",
+    "Head_5_15/score515.py": "0bf6a75d53b64ede8dc2fa9926314231aa520d5ef2bb5842316e4a00df8a7ad2",
+    "Head_5_15/run515.py": "d0f1f17b648662ba40a92181e48eb0e23120ec10b8daaf2582e4fcb6309ccdcd",
+    "Head_5_15/RUN_5_15.md": "3166ccc1db8151902d11ab480ccbe0784c78ab06304be0b51f530a2cc64f9b23",
+    "Head_5_15/reference514.json": "0deb56ab03e74ffdf505bb3563193600a0a32b335028da8c12dab1e698965e05"
+  },
+  "assets": {
+    "results/head_capacity_55/lights/A.pt": "83de9c91d70ed1a4590ae1653ea216425f1b790ce7e10b8c7c7cc1b42d2c9163",
+    "results/head_shared_512/lights/SU.pt": "00423c3bb94296c191f088631cdd475549d7433b3a293b1ff67fc9596121360a",
+    "results/head_direction_59/lights/J.npz": "19ffadb6e0f650a074ca302b7349b99b26d60d5e7935dd9ebf27767040ab9ae7",
+    "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/eval_config.yml": "25b274c24d1a0fff4fc146ec8c27d7a76586e328db86c7a4bebd14247cdde1a8",
+    "third_party/nerf-emitter-main/outputs/synthetic/head_staircase_v2/sdf-nerfacto/v3/nerfstudio_models/step-000002319.ckpt": "770c9b60f582016b4b01ed8431db2797014e445f30e67624ef0aaa131bee0edf"
+  },
+  "hypothesis": "SU-Nold, macro PSNR on the three fixed XMLs, camera-clustered, fixed lights",
+  "secondary": [
+    "SU-J",
+    "novel SU-Nold",
+    "training seed consistency",
+    "novel Nold/SU hot speed"
+  ],
+  "train": "separate u0 per seed, 2000 steps then 320 paired MI updates, no emitter refit",
+  "render_seeds": [
+    0,
+    1000
+  ],
+  "relight_seed": 0,
+  "envs": [
+    "lythwood",
+    "ballroom",
+    "cathedral_prerotate"
+  ],
+  "decision": "score515.py verdict",
+  "python": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+  "environment": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "python": "3.8.20 (default, Oct  3 2024, 15:19:54) [MSC v.1929 64 bit (AMD64)]",
+    "python_executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "torch": "2.0.1+cu118 cuda 11.8 avail True dev NVIDIA GeForce RTX 4070 Ti SUPER",
+    "mitsuba": null,
+    "drjit": "0.4.4",
+    "nvidia_smi": null,
+    "git_head": "382232c74e38ba4b5fca39a7574ddeb66a2b6ab8",
+    "git_branch": "master",
+    "git_status_porcelain": "?? \"Head 5.10 本地实验指令与复算脚本.md\"\n?? Head_5_15/"
+  }
+}

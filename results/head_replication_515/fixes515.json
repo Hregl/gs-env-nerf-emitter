@@ -1,0 +1,21 @@
+{
+  "baseline": "382232c74e38ba4b5fca39a7574ddeb66a2b6ab8",
+  "utc": "2026-12-19T16:00:39.848848+00:00",
+  "fixes": [
+    {
+      "file": "Head_5_15/run515.py",
+      "original_sha256": "ceee0c86418cfe5d94cfc079f5f62a5c2f67d343fac3e8aae7114cdabee48f4d",
+      "patched_sha256": "d0f1f17b648662ba40a92181e48eb0e23120ec10b8daaf2582e4fcb6309ccdcd",
+      "kind": "technical compatibility and provenance only",
+      "problems": [
+        "Python 3.8.20 lacks Path.is_relative_to (added in Python 3.9); worker path check failed in test_isolated_worker_paths with AttributeError.",
+        "RUN_5_15.md requires plan515.json to record GPU/driver/CUDA/dependency versions and Git status, which start() did not include."
+      ],
+      "changes": [
+        "Added is_relative_to(path, base) helper using Path.resolve().relative_to() and used it in worker output-path check.",
+        "Added plan_environment() and stored it under plan['environment'] with platform, Python, torch/CUDA/device, Mitsuba, DrJit, nvidia-smi, git HEAD/branch/status."
+      ],
+      "semantics": "No change to training, lighting, rendering, evaluation, seeds, schedules, scoring, or decision logic. Tested with 15/15 CPU tests and score515 audit."
+    }
+  ]
+}
