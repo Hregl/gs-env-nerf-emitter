@@ -1,0 +1,18 @@
+{
+  "plan": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4",
+  "env": "cathedral_prerotate",
+  "cell": "U0",
+  "seed": 3407,
+  "receiver": "85f0ec7a70c16219f23d70e8ee8783ee9d0a3aafba579a9ede5c5b17a79c6b05",
+  "baseline_albedo": "8cd079afb29a50d4027d36aab3e03b577001884f1e89d51292455b30e0bdbcb1",
+  "sdf": "5f6a52ba526cbd6969fa75c2c9092d7f411fdf173c68e11e6ae57d93a63e852d",
+  "map_sha": null,
+  "coverage": [],
+  "lookup_mae": [],
+  "installed": "8cd079afb29a50d4027d36aab3e03b577001884f1e89d51292455b30e0bdbcb1",
+  "sdf_unchanged": true,
+  "albedo_bound": true,
+  "restored": true,
+  "export": "4216bb0af15ed4f0f31bd32291565293f11f796fc430c31d4d14133469adc4dc",
+  "credential": "eeb0b41385ab34efe88abc62aace79ee8a4ff1e8ab5c6a2889691daf81eed663"
+}

@@ -1,0 +1,18 @@
+{
+  "plan": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4",
+  "env": "lythwood",
+  "cell": "U0",
+  "seed": 123,
+  "receiver": "11c9f3788cb5bba3035a1916cbcee88153040364f18ab498224b9384b39a98d8",
+  "baseline_albedo": "a7dabbcd2fbcd393145b77fa9a3a25f9c810ed0798667188b14a897b42542ab5",
+  "sdf": "e328eeedf24ec175dfc3aca9f16f9f041716008df635e5a7ecd8d8706c030c97",
+  "map_sha": null,
+  "coverage": [],
+  "lookup_mae": [],
+  "installed": "a7dabbcd2fbcd393145b77fa9a3a25f9c810ed0798667188b14a897b42542ab5",
+  "sdf_unchanged": true,
+  "albedo_bound": true,
+  "restored": true,
+  "export": "396d67a20406c9ee8cf30838d78445a26b61de389b6732e274cafd69c9e1874a",
+  "credential": "4616e8186fd44d31fd090af8c5365622f6f196df1b070098a5b154402e5a84d6"
+}

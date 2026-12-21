@@ -1,0 +1,45 @@
+{
+  "seed": 3407,
+  "host": "R",
+  "plan": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4",
+  "receiver": "f38894035c67ae652cad13d4bd6abeb0f9cb087d7c858b6aa3bb9b80e175ef86",
+  "donor": "85f0ec7a70c16219f23d70e8ee8783ee9d0a3aafba579a9ede5c5b17a79c6b05",
+  "sdf": "80693c4a8e32371dc9d8c1bb041c05fa1a333f0fc2585db2e79416f64acb8e84",
+  "albedo": "a108f86c02f66d0ad7a811f00cb8e6aad3b5e29652316cce4a7bc26743685b50",
+  "stats": {
+    "own_resolution": 256,
+    "other_resolution": 256,
+    "reflectance_resolution": 256,
+    "band": 0.02,
+    "n_band": 800318,
+    "valid_grid": 799167,
+    "grid_fraction": 0.9985618216758838,
+    "distance_cycle_cos_p10_p50_p90": [
+      [
+        7.991127495188266e-05,
+        4.6890238536434515e-06,
+        0.935934454202652
+      ],
+      [
+        0.0005122442380525172,
+        5.5911003073561005e-05,
+        0.9924510717391968
+      ],
+      [
+        0.0026510908501222734,
+        0.0006713562877848746,
+        0.9993353486061096
+      ]
+    ]
+  },
+  "tensor_sha": {
+    "R.npy": "165770fb4425c247dfb3cfd8881c3a6280c4f7b9f911ac48e2dbc8f29247dc44",
+    "U.npy": "352110b5b901b3090ed4987d71b37f06a216fe22f5ebadebc13441f46899232c",
+    "valid.npy": "8375f6e7e8ebc0dafb8412cd230d269570cd46f0800ed0e4e2cbec22fc785936"
+  },
+  "hashes": {
+    "R.npy": "752a161794eb57427fde175799148918208c90699ffbd61dfedcadf59d91cb11",
+    "U.npy": "3cd97436864b3ed4a1921f60772fbc57cb74ea47123032cfdc57523ae2175267",
+    "valid.npy": "965f44b30e172d60ac1e9ee1ce185d4ced0fb09f4264e3ab7475255ef84f0032"
+  }
+}

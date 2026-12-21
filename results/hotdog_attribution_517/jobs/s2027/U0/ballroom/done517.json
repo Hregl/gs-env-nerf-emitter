@@ -1,0 +1,18 @@
+{
+  "plan": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4",
+  "env": "ballroom",
+  "cell": "U0",
+  "seed": 2027,
+  "receiver": "12ba9f65fb6357f3f225a704fc62d43f3268830bec3ed6a03371f57b4f7c7392",
+  "baseline_albedo": "044cc04ce251141e8746a1704b1d26bf935a21dad42903e6d317d4bc73e1a393",
+  "sdf": "34765aeab21b5d4baf4ec15d518d7415b6ec5a7b7536e5fbd8f9905a44b3c676",
+  "map_sha": null,
+  "coverage": [],
+  "lookup_mae": [],
+  "installed": "044cc04ce251141e8746a1704b1d26bf935a21dad42903e6d317d4bc73e1a393",
+  "sdf_unchanged": true,
+  "albedo_bound": true,
+  "restored": true,
+  "export": "e19d880719348841aa23161f7df68bc9927dd32c1fc0688ddc93eb4426670278",
+  "credential": "de9254045b69c5bd22333061b82d6e15d92b786b3e56b435444a432a8c49bb1e"
+}

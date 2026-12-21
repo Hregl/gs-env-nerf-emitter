@@ -1,0 +1,2846 @@
+{
+  "protocol": "5.17",
+  "baseline_commit": "681069975ddbd4476c7cb6ca955c57aed1214253",
+  "plan_sha256": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4",
+  "plan_utc": "2026-12-21T16:01:18.773329+00:00",
+  "written_utc": "2026-12-21T17:04:59.675501+00:00",
+  "work": "E:\\projPaperNew_516r_work\\hotdog_517",
+  "backup_root": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R",
+  "scope": "Exploratory frozen XML attribution. No training, selection or new confirmatory claim.",
+  "package": {
+    "audit517.py": {
+      "bytes": 8172,
+      "sha256": "054b43601dfe2eddc01a919d01e07e6eb8dcde72ce5d88d906ad593f6deb40b2"
+    },
+    "reference517.json": {
+      "bytes": 12226,
+      "sha256": "137c97d908d35f64dc9257cc73f39604879751124d0993c14f437a1d39198dfc"
+    },
+    "rehearse517.py": {
+      "bytes": 3026,
+      "sha256": "036e2d0e42ad2a608a703f7089be26c6b8ec5e275399f0385600717d88a2ec01"
+    },
+    "run517.py": {
+      "bytes": 10687,
+      "sha256": "791814b51a32dc77d3a4ea7f27ffdc90b86f9b4fa1f4cd7feee3f7b2d8e60e6a"
+    },
+    "RUN_5_17.md": {
+      "bytes": 10702,
+      "sha256": "a56bcd84ed427b9bc4e75fdfe444649e3f2f0efc1c1e9a2aa392aff512f1913a"
+    },
+    "score517.py": {
+      "bytes": 7754,
+      "sha256": "2615913c0a89d68f05555a15944118abf7895d4b997526e8e242a05024294b23"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 632,
+      "sha256": "3e4f97645221b70947ca1d34f52d12d39628af784f1d5533bf1d96582f5356d3"
+    },
+    "surface517.py": {
+      "bytes": 3065,
+      "sha256": "d5ffa0feef6ce14e74f79887b81c97d5e08ac217d142310092a5a519abd25273"
+    },
+    "test517.py": {
+      "bytes": 3334,
+      "sha256": "6bc201fdc2adc7284458f63e7ab114a49ce571464376fc5eca4b152a4c96034b"
+    }
+  },
+  "plan_source": {
+    "experiments/hotdog_relight516r.py": {
+      "bytes": 28099,
+      "sha256": "f6e6e9e184624f995db78913d33f928f8ca30c9a423138265d47c2f044ddfdf4"
+    },
+    "experiments/hotdog_guard516r.py": {
+      "bytes": 5927,
+      "sha256": "e1ce24bcd01e3bdbb578286cc54549ca21cc184c23e314cc25f24f154a40127e"
+    },
+    "experiments/hotdog_common516r.py": {
+      "bytes": 33550,
+      "sha256": "debd6683ca7d70880476b88e0429fd75e4fcfe3434eea40d6af109fd179ca49a"
+    },
+    "results/hotdog_transfer_516r/scores516r_full.json": {
+      "bytes": 384094,
+      "sha256": "45d3b284540bac2d7e3802cf68b03be09c20c5544939153126d0794406a6bc46"
+    },
+    "results/hotdog_transfer_516r/endpoints516.json": {
+      "bytes": 13458,
+      "sha256": "94aa447a0606eb8790b26f78e2d7c45adbb3789ecf55deda8ffed5fd39077ec1"
+    },
+    "results/hotdog_transfer_516r/hr516r.json": {
+      "bytes": 1082,
+      "sha256": "4e5d542571580144a6a6091b01201eda659d5c951ec5bb57943ec0b95dcdc579"
+    },
+    "results/hotdog_transfer_516r/plan516r.json": {
+      "bytes": 40633,
+      "sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104"
+    },
+    "Hotdog_5_17/audit517.py": {
+      "bytes": 8172,
+      "sha256": "054b43601dfe2eddc01a919d01e07e6eb8dcde72ce5d88d906ad593f6deb40b2"
+    },
+    "Hotdog_5_17/rehearse517.py": {
+      "bytes": 3026,
+      "sha256": "036e2d0e42ad2a608a703f7089be26c6b8ec5e275399f0385600717d88a2ec01"
+    },
+    "Hotdog_5_17/run517.py": {
+      "bytes": 10687,
+      "sha256": "791814b51a32dc77d3a4ea7f27ffdc90b86f9b4fa1f4cd7feee3f7b2d8e60e6a"
+    },
+    "Hotdog_5_17/RUN_5_17.md": {
+      "bytes": 10702,
+      "sha256": "a56bcd84ed427b9bc4e75fdfe444649e3f2f0efc1c1e9a2aa392aff512f1913a"
+    },
+    "Hotdog_5_17/score517.py": {
+      "bytes": 7754,
+      "sha256": "2615913c0a89d68f05555a15944118abf7895d4b997526e8e242a05024294b23"
+    },
+    "Hotdog_5_17/surface517.py": {
+      "bytes": 3065,
+      "sha256": "d5ffa0feef6ce14e74f79887b81c97d5e08ac217d142310092a5a519abd25273"
+    },
+    "Hotdog_5_17/test517.py": {
+      "bytes": 3334,
+      "sha256": "6bc201fdc2adc7284458f63e7ab114a49ce571464376fc5eca4b152a4c96034b"
+    }
+  },
+  "evidence": [
+    {
+      "path": "results/hotdog_attribution_517/attribution517.json",
+      "bytes": 78354,
+      "sha256": "2d3fff61b64bdfab6b4a418195fc76a90b07b75711563a6b1b154a1d2345abe7"
+    },
+    {
+      "path": "results/hotdog_attribution_517/audit517.json",
+      "bytes": 12226,
+      "sha256": "137c97d908d35f64dc9257cc73f39604879751124d0993c14f437a1d39198dfc"
+    },
+    {
+      "path": "results/hotdog_attribution_517/audit_jobs517.json",
+      "bytes": 81307,
+      "sha256": "9a2ce7fa27abc365a40fd32ff7df0d0c1b01dd7376243a9c09742db5cfa0a340"
+    },
+    {
+      "path": "results/hotdog_attribution_517/commands517.jsonl",
+      "bytes": 3113,
+      "sha256": "8f61b057676ef9e78797b1acf5a22d2783fa3cea83754fd5760c9773c8fc13f5"
+    },
+    {
+      "path": "results/hotdog_attribution_517/cost517.json",
+      "bytes": 1365,
+      "sha256": "6a41756a106ad64c7477a12ed0489e8d48c38cfa16b3cbeab8f3a23deae77377"
+    },
+    {
+      "path": "results/hotdog_attribution_517/docs_RESULTS_5_17.md",
+      "bytes": 19449,
+      "sha256": "9838f4db07c73cf3504a332a20afa2e611ace132ed3e5854e9927b357e8a88ec"
+    },
+    {
+      "path": "results/hotdog_attribution_517/fig1_effects517.png",
+      "bytes": 133892,
+      "sha256": "59c79963d8b243b85f344151388c172b708ef0dd5d86eb5a33d0036c8802e567"
+    },
+    {
+      "path": "results/hotdog_attribution_517/fig2_per_camera517.png",
+      "bytes": 299218,
+      "sha256": "2be94afe58770077b1616b1581833b4bc4a8cefc83e801ae305231f792843236"
+    },
+    {
+      "path": "results/hotdog_attribution_517/fig3_examples517.png",
+      "bytes": 1150937,
+      "sha256": "38877eda40e7e6f737b4ef4da1c23ed2737a9baad52ba3202a350300c739c714"
+    },
+    {
+      "path": "results/hotdog_attribution_517/figures517.json",
+      "bytes": 366,
+      "sha256": "d4b40215d6fc5f5c8cac639d660b99b10745186840a86ea35484d779d22974be"
+    },
+    {
+      "path": "results/hotdog_attribution_517/fixes517.json",
+      "bytes": 2730,
+      "sha256": "b84b6424546e0e43a84dc7bc3cd3fa691f6bfd87443bb4d054be3fce8c9159da"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/done517.json",
+      "bytes": 754,
+      "sha256": "e1031fbbcf80c64e19c50454515515f54f45e9e92ab3ca47f9e6870f492386a8"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/export/ballroom/N.json",
+      "bytes": 23255,
+      "sha256": "be1d803b527421754295762d13d3ebe2b2980df935532e4ba9cf839c5d65281b"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "bytes": 18530,
+      "sha256": "dd3e48217dad2cc1ce8f5354e17af4b4b0be51a197eb206c681f03960f2fddd6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/relight/official/ballroom/N.json",
+      "bytes": 1928,
+      "sha256": "822facff8f3a384a300287ffecc4959c540942384851ff28d630143f734ffaeb"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/done517.json",
+      "bytes": 765,
+      "sha256": "db6672d330f7e591c3560ad325e91d3185b9ef2db036349d203a2cfa8af54826"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "bytes": 24379,
+      "sha256": "89bba14065acc059dbd8c48d336734c6fef9cc8790566216b7598a771b3ac2fd"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "bytes": 19517,
+      "sha256": "43ef4cc3a6fa1b3251bc9efa2fc02ffc46ba1a5f72f21b5d7370222496aa0bb1"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "bytes": 1935,
+      "sha256": "98e466f2270f748cb70097069bc00ae0b94c7f6b9f2f7d4b39ecb20a29aecc53"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/done517.json",
+      "bytes": 754,
+      "sha256": "39dcb9791fb357049769190723793a9327c7dcffa853ab37534b08cd6c3e012f"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/export/lythwood/N.json",
+      "bytes": 23255,
+      "sha256": "91d520a8f59f5771890b1303ea8e6f5e52f70cddfaf248db0bcb4eb059a6f1da"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "bytes": 18534,
+      "sha256": "40e447ae7b8b877c5c831bbf10d61a426086dd12c362de835be855b84f8880c2"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/relight/official/lythwood/N.json",
+      "bytes": 1928,
+      "sha256": "f050c148f9e3b43241219a08e14c382cede25f17678ae8227684fe709e16849c"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/done517.json",
+      "bytes": 1992,
+      "sha256": "608d77d1e67ee49337aeefb14f28a9563051e2e5447166f46e9646c5366201bd"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/export/ballroom/N.json",
+      "bytes": 23250,
+      "sha256": "32bd086305b06e81cbd204e5b3455bd4772baa3146eeb32157a8770c0092a459"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "bytes": 18527,
+      "sha256": "8f5ba140e6e03abcb5df8089eb01d9ffab5dc6db654c7b662dd24127d985444c"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/relight/official/ballroom/N.json",
+      "bytes": 1929,
+      "sha256": "60446ee37abb6eadd97892b0779ce35c0ab1790598a2da2bb95e8afd9fb109ad"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/done517.json",
+      "bytes": 2003,
+      "sha256": "7149b4a27a37e5e5b5ed8a9de6629764f3adaf4014a5c5dd65f47edb6de7a535"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "bytes": 24380,
+      "sha256": "29ae90bf610ea11b63eb686ef084501cb7f5fb89373054e843984709b4d9eee7"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "bytes": 19543,
+      "sha256": "9c1e6eb62546d583a26df4f78b955c49fcd6e8d033a366e3dc0c5e76e4f6e24e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "bytes": 1937,
+      "sha256": "57cd67dfb37e934b5ad9a1cff5f50ef6eedfef15a652fe932d4ebe2b7ca9ba6a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/done517.json",
+      "bytes": 1992,
+      "sha256": "0757446f9d73277db1e53d07bd4476abb6afa74f3cbdf8cf5cfe28e92780c33c"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/export/lythwood/N.json",
+      "bytes": 23272,
+      "sha256": "ed5e4f0fbf4f215f5f2e0f129745260b9bf1e41d42377ccbe6c167a382a4e225"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "bytes": 18535,
+      "sha256": "b13c20d485f40e739c4100362b4d85c452944a3ae9b24e9e64362a562958ba05"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/relight/official/lythwood/N.json",
+      "bytes": 1924,
+      "sha256": "b000cc7640c8b6f53cfcf69f80fb70d908594bdc4c16463fa7688eb2938ec046"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/done517.json",
+      "bytes": 1995,
+      "sha256": "485c399097d80794bbed071a45acf810117654331434059bd93aefb820f4476d"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/export/ballroom/N.json",
+      "bytes": 23256,
+      "sha256": "d6da027c4ca20ad1e7056a812e0356b440d2e244ce8e0632153f014033f3bca8"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "bytes": 18536,
+      "sha256": "05c79d8b128f870ba0eda61533c01b39a9f1b2e863acae7653400b307f5347d9"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/relight/official/ballroom/N.json",
+      "bytes": 1923,
+      "sha256": "bd6f350a31089b7d89c76fd451d03273ba3672ac106f9e0953fe6a3d0d498c42"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/done517.json",
+      "bytes": 2006,
+      "sha256": "d63fb1b65743d7d1c191ebd93bb2e1323a2313c73154e0f1ffb16110be6b59dc"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "bytes": 24386,
+      "sha256": "274d6a529174dea0b30003658363ec915e65f245c03e29dee08dcf93a19ec8b7"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "bytes": 19539,
+      "sha256": "57e25754a2fdfecd0e88ada27a51974fb2c6dff72d7706636a6856924bf46752"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "bytes": 1938,
+      "sha256": "65988c57afa9971ef20f1f8a05d04790a5f92bc66b1b732f22e2512dc2266509"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/done517.json",
+      "bytes": 1995,
+      "sha256": "ab1d5aecefd5c8d4f86b22fa0baf04df4c4da3bbfa644c11991cb0e8a2867f73"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/export/lythwood/N.json",
+      "bytes": 23249,
+      "sha256": "80c26385fa633ee78283eb0e5640b0c5d10129e0bfaf7ba720c43419e8ac5e99"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "bytes": 18542,
+      "sha256": "09bdb492461f707e275ad4b9a1213c70d943326fdec27494cfb8d0fea4efd190"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/relight/official/lythwood/N.json",
+      "bytes": 1928,
+      "sha256": "539b5bebc2047519af49a017c3cdd268e16ada68497210e54fd2365bb5e5c640"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/done517.json",
+      "bytes": 754,
+      "sha256": "d102eb45a060e90a47e0ea0120bed6aab46aa88441fb1a7f033eac592e4d2531"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/export/ballroom/SU.json",
+      "bytes": 23276,
+      "sha256": "763fa5de70f383ed0f45e8fb7a11e0f2136202d5ccb415793bf70466a524cee6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18439,
+      "sha256": "d101fcdb869a8871934c12d444b1c9c3fef55c418f73cc96a2748c7c1a17b404"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1841,
+      "sha256": "a9309091c1a1051971cd81d6f8ad0b1e8a5abd73cd1e3a1265d143a9d98b1d3f"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/done517.json",
+      "bytes": 765,
+      "sha256": "1bf2e0c3cb24dac2d6fcafea699166ad0379e58c9c8e1c556cdd4ca8270490e0"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24372,
+      "sha256": "4699e06e262f06a50d89fec1ac31253a1b0b7e97eb7b86b41d3f619c822b0e8a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19466,
+      "sha256": "3a31779c73a0c94e80bab58a901914c2a3a276052379135c0150deb4558258a0"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1855,
+      "sha256": "ba79222d7f9862e931774f81e60f42857b6854f9b0e0280795b26f94cdfe8be4"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/done517.json",
+      "bytes": 754,
+      "sha256": "040802e32dc1ebbd4a749ac99322b701d7e8fee88761fa63b379c239b914f5cb"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/export/lythwood/SU.json",
+      "bytes": 23288,
+      "sha256": "396d67a20406c9ee8cf30838d78445a26b61de389b6732e274cafd69c9e1874a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18452,
+      "sha256": "4616e8186fd44d31fd090af8c5365622f6f196df1b070098a5b154402e5a84d6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1843,
+      "sha256": "65b58e72bc63067c1a40fd71241bc30a0e4dc2562489ffd77e14bb156fe68161"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/done517.json",
+      "bytes": 2010,
+      "sha256": "1d66861ddd30c34e8c348b3033704cdd8cc0e7f496cbd861d34f5f71ddc65f8b"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/export/ballroom/SU.json",
+      "bytes": 23279,
+      "sha256": "307dbd17df0aa9dd2c1c008163a449775996f17d3f5713b0334c16dd04578ef5"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18450,
+      "sha256": "1f84d1a7c4d86394666c80bc219a2d4ad82e04f3a17f3927facb5eb9a240f1b8"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1845,
+      "sha256": "d2b3ab9318c4ec93bccb6cac6f4ff6273388dc68cb962fe40a71923fff76b6da"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/done517.json",
+      "bytes": 2021,
+      "sha256": "ddfc7518dbf7464ecd9179d4bd6cfea58cf07cf232f13e782b1045da3fc79069"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24385,
+      "sha256": "bbb57fbccb7a924c2acebcba8cb116e6984ef0056c8dc02379b3acb52f042fee"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19462,
+      "sha256": "182f675954f0fc0ab9c4daf13bbe93c6c1ae69a7e181a2bee580beb1bf4c73ac"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1861,
+      "sha256": "54f4dd57dcbc2a818e226248cd13cb8dd978e04c003423ea75ef7c110c7fa1f4"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/done517.json",
+      "bytes": 2010,
+      "sha256": "36621ed2dda5f0edf782a281b6000f78791960bf389cab66a630e51de51cf0d0"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/export/lythwood/SU.json",
+      "bytes": 23289,
+      "sha256": "cba6b7d6dee8d1f23c3b041ec270f39f6b822f1b8f30b432e5394c049fcda07b"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18435,
+      "sha256": "f7c81afa32e1568972996a48c7506cc39860b012359176be62a300a556f629a3"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1850,
+      "sha256": "9df248c05f6b1e0c34da2ae487034f6c60ea1996b0c6c7bfd48817f2080d6d42"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/done517.json",
+      "bytes": 2010,
+      "sha256": "493fee9ef3b512404626b6ef54172de162dbc21038a91305c829554cc74aa7a6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/export/ballroom/SU.json",
+      "bytes": 23265,
+      "sha256": "433ad7784f775b849a2cec728584b35349a3b9f90c09c7fb5fa704003e394657"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18457,
+      "sha256": "9e1b3d24128e347b14ca5e08547594d5b3a1ab235facd30ece12c07bf2a10ba1"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1848,
+      "sha256": "3a12c29bf4d331b7b9bf8c1921a28bc72d6cf8aa5d1ee3d591e3ff069fd154aa"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/done517.json",
+      "bytes": 2021,
+      "sha256": "30c8385cbd79f6f9446402fd7244d1b95f6383489a155c2815edd486746c1b19"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24405,
+      "sha256": "a98b2b46fb65ee2fd15d8ac59d38fefd20a5513e9d07a94bbc2fa0b3cc7d60a6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19460,
+      "sha256": "ca0b0cf0759c1aa436e53273c149eea561b33409c7132bca0274448a2eb8a262"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1860,
+      "sha256": "f536a3422c80f2ac0e94823f110c56c78e2c0b40c88992052ac15cd91b84b78e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/done517.json",
+      "bytes": 2010,
+      "sha256": "b727764439b84bffa96757f85dd80ff6bb853379f7ec36475b92dbd317f04847"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/export/lythwood/SU.json",
+      "bytes": 23275,
+      "sha256": "e1e8f4f10f7c60d64e38bddd0d6f717ace97e41da10c53e605048d4706669d47"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18451,
+      "sha256": "c9c31fe8487297ca6466642a26c3d97eb43fdca37faafcf3f79bfb25bdbf7e11"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1849,
+      "sha256": "21526aa124a6f8b03029d332d23a24aa7cd519fa181bac51264cd696763965c1"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/done517.json",
+      "bytes": 1998,
+      "sha256": "2ecce1390e10e43d8ef355a0330162ba507d59e1afb6cfc4d45c7aed40d54be9"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/export/ballroom/N.json",
+      "bytes": 23291,
+      "sha256": "ebd255f5098eaf979c81b4db752d8eb048e1ff95c30347cae07a3258dc2e82d5"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "bytes": 18537,
+      "sha256": "3cbded9bf5ab4adcbb17f6ca8870ba20752a4de5dae0f4ec7e135ea28f8e5c53"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/relight/official/ballroom/N.json",
+      "bytes": 1924,
+      "sha256": "5a7eb7b1f3e7c15afb2a795b9e3252ea63805903d863610a2341862274db30f2"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/done517.json",
+      "bytes": 2009,
+      "sha256": "4237491addc5703774cd3c8a8c3cfc967369a992e2ea56bad7c676f54836a095"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "bytes": 24388,
+      "sha256": "a81a322bd7e538917d1722626d8ff55f88a22b4d70ea285ed6887697fcc9a2be"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "bytes": 19545,
+      "sha256": "dbb31a170b7c1ade74d2c9ecb0aa49c3baed0225aa3a4497a87daf617a632ec8"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "bytes": 1941,
+      "sha256": "3b10a03b1c0b2dea3d450e31980056a27cb52b873ce313fa7f1d7d0fa8bd6818"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/done517.json",
+      "bytes": 1998,
+      "sha256": "0e379b26d0599071ebc7b0fd5e598ecef598407030e2d947534240d76d2aaf3a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/export/lythwood/N.json",
+      "bytes": 23287,
+      "sha256": "65fb899c320d35d0345df594b601c3653318912ec1d6e7028d5fea9f799d5061"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "bytes": 18539,
+      "sha256": "4991feb14cd44cd0c990d959906427156463265041b8f2d51c0474186cb37c68"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/relight/official/lythwood/N.json",
+      "bytes": 1929,
+      "sha256": "4923af0365fd061297a6cb0a1035715fa189619e4b0c3228ec45b662da553801"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/done517.json",
+      "bytes": 1997,
+      "sha256": "ec26e7926cf948eaf7b1c7eb63d8b65b4951e91f4677f45f299540c9e0360fcf"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/export/ballroom/N.json",
+      "bytes": 23273,
+      "sha256": "d0b9af53ca5039f681323a81f35c3c0ff286fd4928ec0c838b123982752055df"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "bytes": 18533,
+      "sha256": "a0a7201f9311782087ebbf99ebaf56d2b6b35d88b285a28052ea32aff2b0e05d"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/relight/official/ballroom/N.json",
+      "bytes": 1923,
+      "sha256": "472c07c065ed5aac50e044567f33dbac712c99c2c94701c93a8cb5d4f9e68460"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/done517.json",
+      "bytes": 2008,
+      "sha256": "976666686b4071d029166da4afc4ffe9506439bc354b043e789c16c3b3b0be46"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "bytes": 24393,
+      "sha256": "c4f913b32611af797b88fad6471185a1b89225652d6310ebe5548cf709b67088"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "bytes": 19543,
+      "sha256": "18e6dc8facbc46c5116616f9ff2cc5b48b240facf05d122b4f05952a6aff1c61"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "bytes": 1941,
+      "sha256": "a5d3d7926daafa9a0d25b41faf2daa0ee64b6a451e284da1fcac1c2ffe1c8e6a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/done517.json",
+      "bytes": 1997,
+      "sha256": "4c1f56cd590561c923087cb4b1bf7406f188bd3d9f88af66fd77b0a5b906aed5"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/export/lythwood/N.json",
+      "bytes": 23275,
+      "sha256": "697793b6eafcc0a1cd18f44a41350508f442947471b3a1663745b20c14b8f7fb"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "bytes": 18533,
+      "sha256": "dfa715c03f785020d27f6667beb856e399787c85697301b188c82e3c27e3b162"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/relight/official/lythwood/N.json",
+      "bytes": 1928,
+      "sha256": "60d07c81c81c0eda008bc8c1c786027a3eb5200da53c45e369fa641af80aad17"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/done517.json",
+      "bytes": 755,
+      "sha256": "4d8fef8c74da0718ee921e3cfd6cf9709565a966ccad717b348d4ef9f95af37e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/export/ballroom/SU.json",
+      "bytes": 23274,
+      "sha256": "e19d880719348841aa23161f7df68bc9927dd32c1fc0688ddc93eb4426670278"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18459,
+      "sha256": "de9254045b69c5bd22333061b82d6e15d92b786b3e56b435444a432a8c49bb1e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1849,
+      "sha256": "917bc81658d9f3e2915a78a439b787fef629b97928d7cfeb2d3a03cca52a1e04"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/done517.json",
+      "bytes": 766,
+      "sha256": "1c6751a9602832f59abc45ca67115bb2ec8d9a3be262adb1561a6bf4a2cf08d9"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24403,
+      "sha256": "e731075ef1d094477d588fc1d603f8d596ff072cf66bdf65757e32a1de7077fe"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19466,
+      "sha256": "f6361c00fcbd818789d9c9b94999ce183adb42dab1c8fd83d22e035f0ca5a278"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1856,
+      "sha256": "431f52aa837797d4786d522c0282d6e4c34e14eb6dd6f38923386b8a1403da2a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/done517.json",
+      "bytes": 755,
+      "sha256": "eb0c10fa1433dd1675af48a450fb20888692b3f168c19db36ddad4795eb642ed"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/export/lythwood/SU.json",
+      "bytes": 23298,
+      "sha256": "fe65c4bf06d188c294b9bc1a06f01ea54d1a27a3e481f517fb1f62a52a9d88c9"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18455,
+      "sha256": "639a18173694701c01eef5927d7fefdfc733968b14711231ff4aa43fd5ad3e57"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1848,
+      "sha256": "6b76cd6392a5ee93b08bdc653d1dbc55a428ee15b30e305d7a47ee0d34deb0d6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/done517.json",
+      "bytes": 2008,
+      "sha256": "9461aca551b94d25b4f21ae4ebbfe0c1bc505df8abc79dd430e2e083e22beee6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/export/ballroom/SU.json",
+      "bytes": 23278,
+      "sha256": "9bf01de749663b7f532995681d0d90c746de37b891c631353b51a2a2bb2b26b0"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18460,
+      "sha256": "e61ef095a7512236f961fa529cb2d08fa54402f88e7605a8eb4878c0ec3ca3d7"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1847,
+      "sha256": "be4f2bf89f773d64c7e17b0190bc7e3c322e9ecd589d7403175f7b517fca37f4"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/done517.json",
+      "bytes": 2019,
+      "sha256": "efe0e6d3bd29003b3a047128190d2e3454e1b98fe347ad0bf5e196aee69a52e7"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24427,
+      "sha256": "958e8cb52ff229e69d8a8e2d279cd49379c4d69596bda2f032a913ec7464806e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19450,
+      "sha256": "809aad5398595614d169f0c674c0e0cab1edc82137558a6dbbfda3bbf275dc02"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1864,
+      "sha256": "76fa9b02420c3957c2b6cd063c4de05b4b938b983719acc3926c7da9ccb7cf0a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/done517.json",
+      "bytes": 2008,
+      "sha256": "d043c18049231e643fc5fd05fe1b19466231e2f0f0f1c51c0500650ef7838cb3"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/export/lythwood/SU.json",
+      "bytes": 23312,
+      "sha256": "af9a3636c8eb7477571774eefe17cbf7cfecfc46818822ed56deb16a78b70720"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18458,
+      "sha256": "a1ffc481ee48f2de2b33155dae66109e22d3d93aeeee2e4a6838f1e1e23b534b"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1844,
+      "sha256": "3de024c2c5264d27407586e2ed85e3b060e4342e1797ea52d784daac3e878cf2"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/done517.json",
+      "bytes": 2015,
+      "sha256": "6a2d99752a495d8116d4e30b55d862b6b253615497c5346f9ca1a15c150f1b47"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/export/ballroom/SU.json",
+      "bytes": 23295,
+      "sha256": "904a10b3244bf4351d07dec9afd00b4c70ea0be07ef70899c0f0ec524ce3f358"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18425,
+      "sha256": "3e09de938a83eadcf3a19c7bb39d499fcf2a85aa67658963c2062eeb41d6f34e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1845,
+      "sha256": "54257851ca1ad2b4c9522534b8adb40fe26317725cc7ff175d04c85026eb4d0b"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/done517.json",
+      "bytes": 2026,
+      "sha256": "a19477cdfbe972faaecb1d6b442892abcd4b8d62cb061f270b83f374d6cb17cc"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24403,
+      "sha256": "768300e3fb13f6bc1ba3578ca6c817656511cf863f3606fc974bccf331c6ee77"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19468,
+      "sha256": "e71eb3dfd2eed367750c708a5edc337abb8a96cf126ef9fd076ff900e5ea2c68"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1862,
+      "sha256": "b79c4487db793a73a37dd60a869277245a784f33df093053db0eb7e6a66f0969"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/done517.json",
+      "bytes": 2015,
+      "sha256": "52aed6a2ddd91483f46c1b536b13379440c8aaaf2dd76b06c986f2e0493b0f11"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/export/lythwood/SU.json",
+      "bytes": 23308,
+      "sha256": "85fec378e686b1d4c7868cb6cce1c6b170e21c84bb1e79d6687fb7b51588eeb1"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18453,
+      "sha256": "5780b23999f35a5a7587a06af82c4fae35c322ea418111a537c7edb32057eddc"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1853,
+      "sha256": "c3b54a960cb16e48ebf9684d5d31fd545af1cf18a69cc060c6e0258f6a19ab6f"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/done517.json",
+      "bytes": 1998,
+      "sha256": "c5b41fc178d5c0d1eedc49f5ae8e57deee9d02e7bd90dfe84e484cf7bdc99c0f"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/export/ballroom/N.json",
+      "bytes": 23273,
+      "sha256": "db32a585802437b0e0949f81c2cb0accffbb1829fdee28a3a9645ecee952a475"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "bytes": 18541,
+      "sha256": "9d1c8fbfbf384379ddb10890623c112a4a074134e9f4ff66c62d50bbf29148c2"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/relight/official/ballroom/N.json",
+      "bytes": 1929,
+      "sha256": "8aa5dccac71c485c0d6921dc339d7bfbedd536f91c095bf50acf41444c613b03"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/done517.json",
+      "bytes": 2009,
+      "sha256": "c79947ad0dbf0a2a0ae72600a665b369849206fb9b05d0babca289bd214fdbde"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "bytes": 24404,
+      "sha256": "1b9989b90ff5df5275eb7b24dbd3e511dfdfc27767af0943ab4302d250061249"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "bytes": 19546,
+      "sha256": "167c5f3b7fde937b781db05ba0514b0848d8584902a45423b1872953c39d8d7e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "bytes": 1939,
+      "sha256": "0aee65098e504ee6c98089cb3a8858eaefd898eebadff5bc0506cc3dc2e56bea"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/done517.json",
+      "bytes": 1998,
+      "sha256": "ccad2684f1e7170700cf2c7c3c73cb918c6ae84ef675665d4277d6e6e07b11a9"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/export/lythwood/N.json",
+      "bytes": 23288,
+      "sha256": "5159eae1c4b632cd6b0dbe043fc3c9efb79ba89bde2d3f43100b9347d1adb9ce"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "bytes": 18540,
+      "sha256": "ec2549a22cabb817ed43d8248e6fd428ffc5b1e09ce87a597ed8ea0d38ac08ac"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/relight/official/lythwood/N.json",
+      "bytes": 1929,
+      "sha256": "284adc415e4d283a15130e4eb7976bc3a20346cef73f2294194e969d4f2a1f10"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/done517.json",
+      "bytes": 1999,
+      "sha256": "1222c342bdb924e95a1b4225314353fd7a7d3338fa487cd5272c1aa4a543694e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/export/ballroom/N.json",
+      "bytes": 23292,
+      "sha256": "aa4e2c5f32ab6c0ad30bbd96635083e2bc9f217b5a1d76caf320d0e012a25942"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "bytes": 18537,
+      "sha256": "defaf7ceb4bd4153c6f03dc3fba799b9b6c7e4c83223d74d25f048b938187664"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/relight/official/ballroom/N.json",
+      "bytes": 1926,
+      "sha256": "cc5c4d45148b17345b46aa86229b8e7716a4cbb01176f0a00cce0ab15378823b"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/done517.json",
+      "bytes": 2010,
+      "sha256": "595ca62ce555fafe1a93fbf4d3211244dca07893745681dcd4bfafa2b4b4009c"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "bytes": 24400,
+      "sha256": "9df92051e60aa33d652e34ad10df40c26b3bee7ff5c61020f96042e0d8caf8c4"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "bytes": 19546,
+      "sha256": "9c0322466694b3c0dbf364268d4158d78de646145977b66b852e066c6181c23f"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "bytes": 1936,
+      "sha256": "42194f6b0288dc4ca43e6b9cb5af6745f1e6d35c4fdd242b226ad5549e184bf6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/done517.json",
+      "bytes": 1999,
+      "sha256": "a2970a0c0db9a61db8e193c7714f353f07e97ea7e7d923bed8ca4f687f9df1bd"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/export/lythwood/N.json",
+      "bytes": 23293,
+      "sha256": "82d10a01dbbc3043aa54202abe9dcccdbb23bf62ae19963c5cfbaecb016ac30d"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "bytes": 18536,
+      "sha256": "1525bf4f7fc2a42cc722ce6d16ad1caa72c22e1eab4847967bcc945d1ef4b81f"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/relight/official/lythwood/N.json",
+      "bytes": 1927,
+      "sha256": "685ae915687d68c848b25f53412b8a9b5d2aaa21551ae56288caf168a26c4f08"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/done517.json",
+      "bytes": 755,
+      "sha256": "258029060773c1ca6bd20ce4d7252b20b0eadf90e049e8d7409e260ea3b4a9d4"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/export/ballroom/SU.json",
+      "bytes": 23303,
+      "sha256": "c79b42473a7578ffb420a0f7ad33b5060ce6c276cfa2bd0e015a359c7bb3091c"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18457,
+      "sha256": "6a937eb082a278e2be2b44e8e1fc1566a4f64c7a89250cb16f55a0ecfc63ad7a"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1849,
+      "sha256": "6298c498ce668ac6d3a22329bb123de294a4ec0cc182538ed10d89194ad471e0"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/done517.json",
+      "bytes": 766,
+      "sha256": "0ba3f08d7a7aacc467bf4a651506791e7eae20181d59225565a0474837ef8991"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24414,
+      "sha256": "4216bb0af15ed4f0f31bd32291565293f11f796fc430c31d4d14133469adc4dc"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19463,
+      "sha256": "eeb0b41385ab34efe88abc62aace79ee8a4ff1e8ab5c6a2889691daf81eed663"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1860,
+      "sha256": "ab0d1bb49e48cae976dc3157ee7af19ad280aec4f21b73554c1fb64666a75c14"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/done517.json",
+      "bytes": 755,
+      "sha256": "4e146d99d41f5b95de230dd733cce4487bf9adac1fb1a62666a46e58c917ec03"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/export/lythwood/SU.json",
+      "bytes": 23312,
+      "sha256": "23d1b9a422793c38b86d634e6676f4df553af7ed316ece4caaf72d1ddaa644f6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18455,
+      "sha256": "cdada94c62124284a7a1006d905dfe6f7388f2ad6ae9e150ad54254e741d8919"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1850,
+      "sha256": "036f8e049c2fdef6cfc73473d63ba40a60a9522151d4ef4c8f77264d65f5ba73"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/done517.json",
+      "bytes": 2011,
+      "sha256": "3a534a9d0a54bf78077f46b3c4e2c9c2c59527e4320c03e7e88d61241f7594ab"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/export/ballroom/SU.json",
+      "bytes": 23299,
+      "sha256": "8a039ed8c9afe520d6cf23e567e99e8b37d3a5e06ae1d3d514cfab3d23d03b9d"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18461,
+      "sha256": "da8bcb1be8fc922cb7ff7f19614bbb40029819b1b126383f3f34ef4986112bc8"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1849,
+      "sha256": "ab378e94c1d402ea9eeaaa3cd6d2c15f8d814edc9288fec05655b7fb34ffdfd7"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/done517.json",
+      "bytes": 2022,
+      "sha256": "a08d39f7dab75be4a891b6d7c8df3f020c8b119dde3412db10901cfeac0df733"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24418,
+      "sha256": "4ce8bd4782dd8451ff36e4b9ceb5ff7fa5f76693f73beb3dc7a3381656d00bea"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19467,
+      "sha256": "4d6f9447249ab5c6c972a2bf199f22ab4093764e8d8f82a6ac40835c8126a1ba"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1858,
+      "sha256": "ed62a21c9e6696693095d571cce6f3aaffbb6ccaa1434e0b8c7ee201eae641a6"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/done517.json",
+      "bytes": 2011,
+      "sha256": "11056c8f74ca2a88dee4463b4bc5d0c23a55d038f9f781d1bc7cffa25c056e27"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/export/lythwood/SU.json",
+      "bytes": 23311,
+      "sha256": "f8f7f04768686da9148a86c1f8faba73250a80082df5b1780e2af97c7f293d38"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18460,
+      "sha256": "d282bc020983925d0c35e9f4c53976dfd73584259811acca4378951d95b2f861"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1847,
+      "sha256": "4141c1ac79797e836f94e2989082a7b96820d3b97e9669d3426ca37d741c4c21"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/done517.json",
+      "bytes": 2012,
+      "sha256": "72353be47ab01adbfad60e8c01ccad9ac1b1a10ab815d3a383c813eead03784c"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/export/ballroom/SU.json",
+      "bytes": 23293,
+      "sha256": "5f049cd37c468b4f7a0d5dcbb556cb7715e91d25a80b84b878c17b0f9703158b"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "bytes": 18441,
+      "sha256": "0230fea153b480acddd978618ce5e8b466468638ecfdebf5f212e05cbaa8e76d"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/relight/official/ballroom/SU.json",
+      "bytes": 1850,
+      "sha256": "d8b53c2ef21024abebd4b870655558c11ada9bcd8f3313822bb04e807868d301"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/done517.json",
+      "bytes": 2023,
+      "sha256": "c9ec38b0cc99f3ee8020fd33580262926138c46688d36c61ddbc07e1627e4b52"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "bytes": 24422,
+      "sha256": "b651277b79dd3ef16e428fb4cf6fc7c56174dbeea9c74bf1b5905925d89b9314"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "bytes": 19462,
+      "sha256": "8f4f5a2d3de815ec9ae6e523d81b800fe18e62fc2ed4afe2ae63ce745c613154"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "bytes": 1864,
+      "sha256": "9150462238c8f2e4e1bf5986310677eb08769403f27779c1b35236da6347dcb0"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/done517.json",
+      "bytes": 2012,
+      "sha256": "865cdba61f7c504a4861dd1483eb3849495d4d4a00bf585e561daade102bf835"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/export/lythwood/SU.json",
+      "bytes": 23314,
+      "sha256": "551ae57d833fa4f1a352685a60ad1d507d30a4b775c013a4d0d9e43bc50041ff"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "bytes": 18450,
+      "sha256": "a6714f1f5f85492f5ae280bdaeefeb3bd53e412042bf0d322edb4b3e2454c380"
+    },
+    {
+      "path": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/relight/official/lythwood/SU.json",
+      "bytes": 1846,
+      "sha256": "9a25af745f909372aded384e5378a14c0d535a97fcc8be8aea50df85af82890e"
+    },
+    {
+      "path": "results/hotdog_attribution_517/maps/123_R.json",
+      "bytes": 1542,
+      "sha256": "2e22e92c1efaa47f6a820218893c1e0264687e6afe7bf70c76e0a89a240d599d"
+    },
+    {
+      "path": "results/hotdog_attribution_517/maps/123_U.json",
+      "bytes": 1542,
+      "sha256": "f46972a45b8e40b5cc5a2af79faae9b2c32ecaa08690f010ba400f3c6e66dcfa"
+    },
+    {
+      "path": "results/hotdog_attribution_517/maps/2027_R.json",
+      "bytes": 1543,
+      "sha256": "26f4e7ef8db95618ae2ffeab4346dee771a24a9808b6f3f5ef5d5fedabc52830"
+    },
+    {
+      "path": "results/hotdog_attribution_517/maps/2027_U.json",
+      "bytes": 1541,
+      "sha256": "93625c632c111f9f29c3617ad2efb50ceebe11e150082d5370103163369550c7"
+    },
+    {
+      "path": "results/hotdog_attribution_517/maps/3407_R.json",
+      "bytes": 1544,
+      "sha256": "df388241c2b12bd7576ec7fa7efc63c5e6e92637aa0470a7f58c719b793a8052"
+    },
+    {
+      "path": "results/hotdog_attribution_517/maps/3407_U.json",
+      "bytes": 1542,
+      "sha256": "05bfaff10bf9f65734cc0379d1ce18c37fd350c2489e3ca64508c01d8b0ec45c"
+    },
+    {
+      "path": "results/hotdog_attribution_517/plan517.json",
+      "bytes": 4686,
+      "sha256": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4"
+    },
+    {
+      "path": "results/hotdog_attribution_517/projection_audit517.json",
+      "bytes": 17969,
+      "sha256": "762c7e8def9125b5fda6895d064a5aa384c23c7f6e38f510fa01b636533f8a3d"
+    },
+    {
+      "path": "results/hotdog_attribution_517/SUMMARY.md",
+      "bytes": 19449,
+      "sha256": "9838f4db07c73cf3504a332a20afa2e611ace132ed3e5854e9927b357e8a88ec"
+    },
+    {
+      "path": "results/hotdog_attribution_517/versions517.json",
+      "bytes": 263,
+      "sha256": "9a2d7d6e617b101af5357389e460aea57062c4d00af03a57ffd04dea29f7c8bc"
+    }
+  ],
+  "backup_copies": [
+    {
+      "source": "results/hotdog_attribution_517/attribution517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\attribution517.json",
+      "bytes": 78354,
+      "sha256": "2d3fff61b64bdfab6b4a418195fc76a90b07b75711563a6b1b154a1d2345abe7",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/audit517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\audit517.json",
+      "bytes": 12226,
+      "sha256": "137c97d908d35f64dc9257cc73f39604879751124d0993c14f437a1d39198dfc",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/audit_jobs517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\audit_jobs517.json",
+      "bytes": 81307,
+      "sha256": "9a2ce7fa27abc365a40fd32ff7df0d0c1b01dd7376243a9c09742db5cfa0a340",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/commands517.jsonl",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\commands517.jsonl",
+      "bytes": 3113,
+      "sha256": "8f61b057676ef9e78797b1acf5a22d2783fa3cea83754fd5760c9773c8fc13f5",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/cost517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\cost517.json",
+      "bytes": 1365,
+      "sha256": "6a41756a106ad64c7477a12ed0489e8d48c38cfa16b3cbeab8f3a23deae77377",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/docs_RESULTS_5_17.md",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\docs_RESULTS_5_17.md",
+      "bytes": 19449,
+      "sha256": "9838f4db07c73cf3504a332a20afa2e611ace132ed3e5854e9927b357e8a88ec",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/fig1_effects517.png",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\fig1_effects517.png",
+      "bytes": 133892,
+      "sha256": "59c79963d8b243b85f344151388c172b708ef0dd5d86eb5a33d0036c8802e567",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/fig2_per_camera517.png",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\fig2_per_camera517.png",
+      "bytes": 299218,
+      "sha256": "2be94afe58770077b1616b1581833b4bc4a8cefc83e801ae305231f792843236",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/fig3_examples517.png",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\fig3_examples517.png",
+      "bytes": 1150937,
+      "sha256": "38877eda40e7e6f737b4ef4da1c23ed2737a9baad52ba3202a350300c739c714",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/figures517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\figures517.json",
+      "bytes": 366,
+      "sha256": "d4b40215d6fc5f5c8cac639d660b99b10745186840a86ea35484d779d22974be",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/fixes517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\fixes517.json",
+      "bytes": 2730,
+      "sha256": "b84b6424546e0e43a84dc7bc3cd3fa691f6bfd87443bb4d054be3fce8c9159da",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\ballroom\\done517.json",
+      "bytes": 754,
+      "sha256": "e1031fbbcf80c64e19c50454515515f54f45e9e92ab3ca47f9e6870f492386a8",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/export/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\ballroom\\export\\ballroom\\N.json",
+      "bytes": 23255,
+      "sha256": "be1d803b527421754295762d13d3ebe2b2980df935532e4ba9cf839c5d65281b",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\ballroom\\relight\\credentials\\credentials_ballroom_N.json",
+      "bytes": 18530,
+      "sha256": "dd3e48217dad2cc1ce8f5354e17af4b4b0be51a197eb206c681f03960f2fddd6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/ballroom/relight/official/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\ballroom\\relight\\official\\ballroom\\N.json",
+      "bytes": 1928,
+      "sha256": "822facff8f3a384a300287ffecc4959c540942384851ff28d630143f734ffaeb",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\cathedral_prerotate\\done517.json",
+      "bytes": 765,
+      "sha256": "db6672d330f7e591c3560ad325e91d3185b9ef2db036349d203a2cfa8af54826",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\cathedral_prerotate\\export\\cathedral_prerotate\\N.json",
+      "bytes": 24379,
+      "sha256": "89bba14065acc059dbd8c48d336734c6fef9cc8790566216b7598a771b3ac2fd",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "bytes": 19517,
+      "sha256": "43ef4cc3a6fa1b3251bc9efa2fc02ffc46ba1a5f72f21b5d7370222496aa0bb1",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\N.json",
+      "bytes": 1935,
+      "sha256": "98e466f2270f748cb70097069bc00ae0b94c7f6b9f2f7d4b39ecb20a29aecc53",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\lythwood\\done517.json",
+      "bytes": 754,
+      "sha256": "39dcb9791fb357049769190723793a9327c7dcffa853ab37534b08cd6c3e012f",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/export/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\lythwood\\export\\lythwood\\N.json",
+      "bytes": 23255,
+      "sha256": "91d520a8f59f5771890b1303ea8e6f5e52f70cddfaf248db0bcb4eb059a6f1da",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\lythwood\\relight\\credentials\\credentials_lythwood_N.json",
+      "bytes": 18534,
+      "sha256": "40e447ae7b8b877c5c831bbf10d61a426086dd12c362de835be855b84f8880c2",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/R0/lythwood/relight/official/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\R0\\lythwood\\relight\\official\\lythwood\\N.json",
+      "bytes": 1928,
+      "sha256": "f050c148f9e3b43241219a08e14c382cede25f17678ae8227684fe709e16849c",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\ballroom\\done517.json",
+      "bytes": 1992,
+      "sha256": "608d77d1e67ee49337aeefb14f28a9563051e2e5447166f46e9646c5366201bd",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/export/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\ballroom\\export\\ballroom\\N.json",
+      "bytes": 23250,
+      "sha256": "32bd086305b06e81cbd204e5b3455bd4772baa3146eeb32157a8770c0092a459",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\ballroom\\relight\\credentials\\credentials_ballroom_N.json",
+      "bytes": 18527,
+      "sha256": "8f5ba140e6e03abcb5df8089eb01d9ffab5dc6db654c7b662dd24127d985444c",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/ballroom/relight/official/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\ballroom\\relight\\official\\ballroom\\N.json",
+      "bytes": 1929,
+      "sha256": "60446ee37abb6eadd97892b0779ce35c0ab1790598a2da2bb95e8afd9fb109ad",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\cathedral_prerotate\\done517.json",
+      "bytes": 2003,
+      "sha256": "7149b4a27a37e5e5b5ed8a9de6629764f3adaf4014a5c5dd65f47edb6de7a535",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\cathedral_prerotate\\export\\cathedral_prerotate\\N.json",
+      "bytes": 24380,
+      "sha256": "29ae90bf610ea11b63eb686ef084501cb7f5fb89373054e843984709b4d9eee7",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "bytes": 19543,
+      "sha256": "9c1e6eb62546d583a26df4f78b955c49fcd6e8d033a366e3dc0c5e76e4f6e24e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\N.json",
+      "bytes": 1937,
+      "sha256": "57cd67dfb37e934b5ad9a1cff5f50ef6eedfef15a652fe932d4ebe2b7ca9ba6a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\lythwood\\done517.json",
+      "bytes": 1992,
+      "sha256": "0757446f9d73277db1e53d07bd4476abb6afa74f3cbdf8cf5cfe28e92780c33c",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/export/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\lythwood\\export\\lythwood\\N.json",
+      "bytes": 23272,
+      "sha256": "ed5e4f0fbf4f215f5f2e0f129745260b9bf1e41d42377ccbe6c167a382a4e225",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\lythwood\\relight\\credentials\\credentials_lythwood_N.json",
+      "bytes": 18535,
+      "sha256": "b13c20d485f40e739c4100362b4d85c452944a3ae9b24e9e64362a562958ba05",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RR/lythwood/relight/official/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RR\\lythwood\\relight\\official\\lythwood\\N.json",
+      "bytes": 1924,
+      "sha256": "b000cc7640c8b6f53cfcf69f80fb70d908594bdc4c16463fa7688eb2938ec046",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\ballroom\\done517.json",
+      "bytes": 1995,
+      "sha256": "485c399097d80794bbed071a45acf810117654331434059bd93aefb820f4476d",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/export/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\ballroom\\export\\ballroom\\N.json",
+      "bytes": 23256,
+      "sha256": "d6da027c4ca20ad1e7056a812e0356b440d2e244ce8e0632153f014033f3bca8",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\ballroom\\relight\\credentials\\credentials_ballroom_N.json",
+      "bytes": 18536,
+      "sha256": "05c79d8b128f870ba0eda61533c01b39a9f1b2e863acae7653400b307f5347d9",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/ballroom/relight/official/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\ballroom\\relight\\official\\ballroom\\N.json",
+      "bytes": 1923,
+      "sha256": "bd6f350a31089b7d89c76fd451d03273ba3672ac106f9e0953fe6a3d0d498c42",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\cathedral_prerotate\\done517.json",
+      "bytes": 2006,
+      "sha256": "d63fb1b65743d7d1c191ebd93bb2e1323a2313c73154e0f1ffb16110be6b59dc",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\cathedral_prerotate\\export\\cathedral_prerotate\\N.json",
+      "bytes": 24386,
+      "sha256": "274d6a529174dea0b30003658363ec915e65f245c03e29dee08dcf93a19ec8b7",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "bytes": 19539,
+      "sha256": "57e25754a2fdfecd0e88ada27a51974fb2c6dff72d7706636a6856924bf46752",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\N.json",
+      "bytes": 1938,
+      "sha256": "65988c57afa9971ef20f1f8a05d04790a5f92bc66b1b732f22e2512dc2266509",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\lythwood\\done517.json",
+      "bytes": 1995,
+      "sha256": "ab1d5aecefd5c8d4f86b22fa0baf04df4c4da3bbfa644c11991cb0e8a2867f73",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/export/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\lythwood\\export\\lythwood\\N.json",
+      "bytes": 23249,
+      "sha256": "80c26385fa633ee78283eb0e5640b0c5d10129e0bfaf7ba720c43419e8ac5e99",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\lythwood\\relight\\credentials\\credentials_lythwood_N.json",
+      "bytes": 18542,
+      "sha256": "09bdb492461f707e275ad4b9a1213c70d943326fdec27494cfb8d0fea4efd190",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/RU/lythwood/relight/official/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\RU\\lythwood\\relight\\official\\lythwood\\N.json",
+      "bytes": 1928,
+      "sha256": "539b5bebc2047519af49a017c3cdd268e16ada68497210e54fd2365bb5e5c640",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\ballroom\\done517.json",
+      "bytes": 754,
+      "sha256": "d102eb45a060e90a47e0ea0120bed6aab46aa88441fb1a7f033eac592e4d2531",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23276,
+      "sha256": "763fa5de70f383ed0f45e8fb7a11e0f2136202d5ccb415793bf70466a524cee6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18439,
+      "sha256": "d101fcdb869a8871934c12d444b1c9c3fef55c418f73cc96a2748c7c1a17b404",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1841,
+      "sha256": "a9309091c1a1051971cd81d6f8ad0b1e8a5abd73cd1e3a1265d143a9d98b1d3f",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\cathedral_prerotate\\done517.json",
+      "bytes": 765,
+      "sha256": "1bf2e0c3cb24dac2d6fcafea699166ad0379e58c9c8e1c556cdd4ca8270490e0",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24372,
+      "sha256": "4699e06e262f06a50d89fec1ac31253a1b0b7e97eb7b86b41d3f619c822b0e8a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19466,
+      "sha256": "3a31779c73a0c94e80bab58a901914c2a3a276052379135c0150deb4558258a0",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1855,
+      "sha256": "ba79222d7f9862e931774f81e60f42857b6854f9b0e0280795b26f94cdfe8be4",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\lythwood\\done517.json",
+      "bytes": 754,
+      "sha256": "040802e32dc1ebbd4a749ac99322b701d7e8fee88761fa63b379c239b914f5cb",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23288,
+      "sha256": "396d67a20406c9ee8cf30838d78445a26b61de389b6732e274cafd69c9e1874a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18452,
+      "sha256": "4616e8186fd44d31fd090af8c5365622f6f196df1b070098a5b154402e5a84d6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/U0/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\U0\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1843,
+      "sha256": "65b58e72bc63067c1a40fd71241bc30a0e4dc2562489ffd77e14bb156fe68161",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\ballroom\\done517.json",
+      "bytes": 2010,
+      "sha256": "1d66861ddd30c34e8c348b3033704cdd8cc0e7f496cbd861d34f5f71ddc65f8b",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23279,
+      "sha256": "307dbd17df0aa9dd2c1c008163a449775996f17d3f5713b0334c16dd04578ef5",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18450,
+      "sha256": "1f84d1a7c4d86394666c80bc219a2d4ad82e04f3a17f3927facb5eb9a240f1b8",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1845,
+      "sha256": "d2b3ab9318c4ec93bccb6cac6f4ff6273388dc68cb962fe40a71923fff76b6da",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\cathedral_prerotate\\done517.json",
+      "bytes": 2021,
+      "sha256": "ddfc7518dbf7464ecd9179d4bd6cfea58cf07cf232f13e782b1045da3fc79069",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24385,
+      "sha256": "bbb57fbccb7a924c2acebcba8cb116e6984ef0056c8dc02379b3acb52f042fee",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19462,
+      "sha256": "182f675954f0fc0ab9c4daf13bbe93c6c1ae69a7e181a2bee580beb1bf4c73ac",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1861,
+      "sha256": "54f4dd57dcbc2a818e226248cd13cb8dd978e04c003423ea75ef7c110c7fa1f4",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\lythwood\\done517.json",
+      "bytes": 2010,
+      "sha256": "36621ed2dda5f0edf782a281b6000f78791960bf389cab66a630e51de51cf0d0",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23289,
+      "sha256": "cba6b7d6dee8d1f23c3b041ec270f39f6b822f1b8f30b432e5394c049fcda07b",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18435,
+      "sha256": "f7c81afa32e1568972996a48c7506cc39860b012359176be62a300a556f629a3",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UR/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UR\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1850,
+      "sha256": "9df248c05f6b1e0c34da2ae487034f6c60ea1996b0c6c7bfd48817f2080d6d42",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\ballroom\\done517.json",
+      "bytes": 2010,
+      "sha256": "493fee9ef3b512404626b6ef54172de162dbc21038a91305c829554cc74aa7a6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23265,
+      "sha256": "433ad7784f775b849a2cec728584b35349a3b9f90c09c7fb5fa704003e394657",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18457,
+      "sha256": "9e1b3d24128e347b14ca5e08547594d5b3a1ab235facd30ece12c07bf2a10ba1",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1848,
+      "sha256": "3a12c29bf4d331b7b9bf8c1921a28bc72d6cf8aa5d1ee3d591e3ff069fd154aa",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\cathedral_prerotate\\done517.json",
+      "bytes": 2021,
+      "sha256": "30c8385cbd79f6f9446402fd7244d1b95f6383489a155c2815edd486746c1b19",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24405,
+      "sha256": "a98b2b46fb65ee2fd15d8ac59d38fefd20a5513e9d07a94bbc2fa0b3cc7d60a6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19460,
+      "sha256": "ca0b0cf0759c1aa436e53273c149eea561b33409c7132bca0274448a2eb8a262",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1860,
+      "sha256": "f536a3422c80f2ac0e94823f110c56c78e2c0b40c88992052ac15cd91b84b78e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\lythwood\\done517.json",
+      "bytes": 2010,
+      "sha256": "b727764439b84bffa96757f85dd80ff6bb853379f7ec36475b92dbd317f04847",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23275,
+      "sha256": "e1e8f4f10f7c60d64e38bddd0d6f717ace97e41da10c53e605048d4706669d47",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18451,
+      "sha256": "c9c31fe8487297ca6466642a26c3d97eb43fdca37faafcf3f79bfb25bdbf7e11",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s123/UU/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s123\\UU\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1849,
+      "sha256": "21526aa124a6f8b03029d332d23a24aa7cd519fa181bac51264cd696763965c1",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\ballroom\\done517.json",
+      "bytes": 1998,
+      "sha256": "2ecce1390e10e43d8ef355a0330162ba507d59e1afb6cfc4d45c7aed40d54be9",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/export/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\ballroom\\export\\ballroom\\N.json",
+      "bytes": 23291,
+      "sha256": "ebd255f5098eaf979c81b4db752d8eb048e1ff95c30347cae07a3258dc2e82d5",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\ballroom\\relight\\credentials\\credentials_ballroom_N.json",
+      "bytes": 18537,
+      "sha256": "3cbded9bf5ab4adcbb17f6ca8870ba20752a4de5dae0f4ec7e135ea28f8e5c53",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/ballroom/relight/official/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\ballroom\\relight\\official\\ballroom\\N.json",
+      "bytes": 1924,
+      "sha256": "5a7eb7b1f3e7c15afb2a795b9e3252ea63805903d863610a2341862274db30f2",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\cathedral_prerotate\\done517.json",
+      "bytes": 2009,
+      "sha256": "4237491addc5703774cd3c8a8c3cfc967369a992e2ea56bad7c676f54836a095",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\cathedral_prerotate\\export\\cathedral_prerotate\\N.json",
+      "bytes": 24388,
+      "sha256": "a81a322bd7e538917d1722626d8ff55f88a22b4d70ea285ed6887697fcc9a2be",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "bytes": 19545,
+      "sha256": "dbb31a170b7c1ade74d2c9ecb0aa49c3baed0225aa3a4497a87daf617a632ec8",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\N.json",
+      "bytes": 1941,
+      "sha256": "3b10a03b1c0b2dea3d450e31980056a27cb52b873ce313fa7f1d7d0fa8bd6818",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\lythwood\\done517.json",
+      "bytes": 1998,
+      "sha256": "0e379b26d0599071ebc7b0fd5e598ecef598407030e2d947534240d76d2aaf3a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/export/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\lythwood\\export\\lythwood\\N.json",
+      "bytes": 23287,
+      "sha256": "65fb899c320d35d0345df594b601c3653318912ec1d6e7028d5fea9f799d5061",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\lythwood\\relight\\credentials\\credentials_lythwood_N.json",
+      "bytes": 18539,
+      "sha256": "4991feb14cd44cd0c990d959906427156463265041b8f2d51c0474186cb37c68",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RR/lythwood/relight/official/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RR\\lythwood\\relight\\official\\lythwood\\N.json",
+      "bytes": 1929,
+      "sha256": "4923af0365fd061297a6cb0a1035715fa189619e4b0c3228ec45b662da553801",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\ballroom\\done517.json",
+      "bytes": 1997,
+      "sha256": "ec26e7926cf948eaf7b1c7eb63d8b65b4951e91f4677f45f299540c9e0360fcf",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/export/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\ballroom\\export\\ballroom\\N.json",
+      "bytes": 23273,
+      "sha256": "d0b9af53ca5039f681323a81f35c3c0ff286fd4928ec0c838b123982752055df",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\ballroom\\relight\\credentials\\credentials_ballroom_N.json",
+      "bytes": 18533,
+      "sha256": "a0a7201f9311782087ebbf99ebaf56d2b6b35d88b285a28052ea32aff2b0e05d",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/ballroom/relight/official/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\ballroom\\relight\\official\\ballroom\\N.json",
+      "bytes": 1923,
+      "sha256": "472c07c065ed5aac50e044567f33dbac712c99c2c94701c93a8cb5d4f9e68460",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\cathedral_prerotate\\done517.json",
+      "bytes": 2008,
+      "sha256": "976666686b4071d029166da4afc4ffe9506439bc354b043e789c16c3b3b0be46",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\cathedral_prerotate\\export\\cathedral_prerotate\\N.json",
+      "bytes": 24393,
+      "sha256": "c4f913b32611af797b88fad6471185a1b89225652d6310ebe5548cf709b67088",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "bytes": 19543,
+      "sha256": "18e6dc8facbc46c5116616f9ff2cc5b48b240facf05d122b4f05952a6aff1c61",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\N.json",
+      "bytes": 1941,
+      "sha256": "a5d3d7926daafa9a0d25b41faf2daa0ee64b6a451e284da1fcac1c2ffe1c8e6a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\lythwood\\done517.json",
+      "bytes": 1997,
+      "sha256": "4c1f56cd590561c923087cb4b1bf7406f188bd3d9f88af66fd77b0a5b906aed5",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/export/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\lythwood\\export\\lythwood\\N.json",
+      "bytes": 23275,
+      "sha256": "697793b6eafcc0a1cd18f44a41350508f442947471b3a1663745b20c14b8f7fb",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\lythwood\\relight\\credentials\\credentials_lythwood_N.json",
+      "bytes": 18533,
+      "sha256": "dfa715c03f785020d27f6667beb856e399787c85697301b188c82e3c27e3b162",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/RU/lythwood/relight/official/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\RU\\lythwood\\relight\\official\\lythwood\\N.json",
+      "bytes": 1928,
+      "sha256": "60d07c81c81c0eda008bc8c1c786027a3eb5200da53c45e369fa641af80aad17",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\ballroom\\done517.json",
+      "bytes": 755,
+      "sha256": "4d8fef8c74da0718ee921e3cfd6cf9709565a966ccad717b348d4ef9f95af37e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23274,
+      "sha256": "e19d880719348841aa23161f7df68bc9927dd32c1fc0688ddc93eb4426670278",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18459,
+      "sha256": "de9254045b69c5bd22333061b82d6e15d92b786b3e56b435444a432a8c49bb1e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1849,
+      "sha256": "917bc81658d9f3e2915a78a439b787fef629b97928d7cfeb2d3a03cca52a1e04",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\cathedral_prerotate\\done517.json",
+      "bytes": 766,
+      "sha256": "1c6751a9602832f59abc45ca67115bb2ec8d9a3be262adb1561a6bf4a2cf08d9",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24403,
+      "sha256": "e731075ef1d094477d588fc1d603f8d596ff072cf66bdf65757e32a1de7077fe",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19466,
+      "sha256": "f6361c00fcbd818789d9c9b94999ce183adb42dab1c8fd83d22e035f0ca5a278",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1856,
+      "sha256": "431f52aa837797d4786d522c0282d6e4c34e14eb6dd6f38923386b8a1403da2a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\lythwood\\done517.json",
+      "bytes": 755,
+      "sha256": "eb0c10fa1433dd1675af48a450fb20888692b3f168c19db36ddad4795eb642ed",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23298,
+      "sha256": "fe65c4bf06d188c294b9bc1a06f01ea54d1a27a3e481f517fb1f62a52a9d88c9",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18455,
+      "sha256": "639a18173694701c01eef5927d7fefdfc733968b14711231ff4aa43fd5ad3e57",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/U0/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\U0\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1848,
+      "sha256": "6b76cd6392a5ee93b08bdc653d1dbc55a428ee15b30e305d7a47ee0d34deb0d6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\ballroom\\done517.json",
+      "bytes": 2008,
+      "sha256": "9461aca551b94d25b4f21ae4ebbfe0c1bc505df8abc79dd430e2e083e22beee6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23278,
+      "sha256": "9bf01de749663b7f532995681d0d90c746de37b891c631353b51a2a2bb2b26b0",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18460,
+      "sha256": "e61ef095a7512236f961fa529cb2d08fa54402f88e7605a8eb4878c0ec3ca3d7",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1847,
+      "sha256": "be4f2bf89f773d64c7e17b0190bc7e3c322e9ecd589d7403175f7b517fca37f4",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\cathedral_prerotate\\done517.json",
+      "bytes": 2019,
+      "sha256": "efe0e6d3bd29003b3a047128190d2e3454e1b98fe347ad0bf5e196aee69a52e7",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24427,
+      "sha256": "958e8cb52ff229e69d8a8e2d279cd49379c4d69596bda2f032a913ec7464806e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19450,
+      "sha256": "809aad5398595614d169f0c674c0e0cab1edc82137558a6dbbfda3bbf275dc02",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1864,
+      "sha256": "76fa9b02420c3957c2b6cd063c4de05b4b938b983719acc3926c7da9ccb7cf0a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\lythwood\\done517.json",
+      "bytes": 2008,
+      "sha256": "d043c18049231e643fc5fd05fe1b19466231e2f0f0f1c51c0500650ef7838cb3",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23312,
+      "sha256": "af9a3636c8eb7477571774eefe17cbf7cfecfc46818822ed56deb16a78b70720",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18458,
+      "sha256": "a1ffc481ee48f2de2b33155dae66109e22d3d93aeeee2e4a6838f1e1e23b534b",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UR/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UR\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1844,
+      "sha256": "3de024c2c5264d27407586e2ed85e3b060e4342e1797ea52d784daac3e878cf2",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\ballroom\\done517.json",
+      "bytes": 2015,
+      "sha256": "6a2d99752a495d8116d4e30b55d862b6b253615497c5346f9ca1a15c150f1b47",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23295,
+      "sha256": "904a10b3244bf4351d07dec9afd00b4c70ea0be07ef70899c0f0ec524ce3f358",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18425,
+      "sha256": "3e09de938a83eadcf3a19c7bb39d499fcf2a85aa67658963c2062eeb41d6f34e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1845,
+      "sha256": "54257851ca1ad2b4c9522534b8adb40fe26317725cc7ff175d04c85026eb4d0b",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\cathedral_prerotate\\done517.json",
+      "bytes": 2026,
+      "sha256": "a19477cdfbe972faaecb1d6b442892abcd4b8d62cb061f270b83f374d6cb17cc",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24403,
+      "sha256": "768300e3fb13f6bc1ba3578ca6c817656511cf863f3606fc974bccf331c6ee77",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19468,
+      "sha256": "e71eb3dfd2eed367750c708a5edc337abb8a96cf126ef9fd076ff900e5ea2c68",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1862,
+      "sha256": "b79c4487db793a73a37dd60a869277245a784f33df093053db0eb7e6a66f0969",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\lythwood\\done517.json",
+      "bytes": 2015,
+      "sha256": "52aed6a2ddd91483f46c1b536b13379440c8aaaf2dd76b06c986f2e0493b0f11",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23308,
+      "sha256": "85fec378e686b1d4c7868cb6cce1c6b170e21c84bb1e79d6687fb7b51588eeb1",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18453,
+      "sha256": "5780b23999f35a5a7587a06af82c4fae35c322ea418111a537c7edb32057eddc",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s2027/UU/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s2027\\UU\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1853,
+      "sha256": "c3b54a960cb16e48ebf9684d5d31fd545af1cf18a69cc060c6e0258f6a19ab6f",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\ballroom\\done517.json",
+      "bytes": 1998,
+      "sha256": "c5b41fc178d5c0d1eedc49f5ae8e57deee9d02e7bd90dfe84e484cf7bdc99c0f",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/export/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\ballroom\\export\\ballroom\\N.json",
+      "bytes": 23273,
+      "sha256": "db32a585802437b0e0949f81c2cb0accffbb1829fdee28a3a9645ecee952a475",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\ballroom\\relight\\credentials\\credentials_ballroom_N.json",
+      "bytes": 18541,
+      "sha256": "9d1c8fbfbf384379ddb10890623c112a4a074134e9f4ff66c62d50bbf29148c2",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/ballroom/relight/official/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\ballroom\\relight\\official\\ballroom\\N.json",
+      "bytes": 1929,
+      "sha256": "8aa5dccac71c485c0d6921dc339d7bfbedd536f91c095bf50acf41444c613b03",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\cathedral_prerotate\\done517.json",
+      "bytes": 2009,
+      "sha256": "c79947ad0dbf0a2a0ae72600a665b369849206fb9b05d0babca289bd214fdbde",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\cathedral_prerotate\\export\\cathedral_prerotate\\N.json",
+      "bytes": 24404,
+      "sha256": "1b9989b90ff5df5275eb7b24dbd3e511dfdfc27767af0943ab4302d250061249",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "bytes": 19546,
+      "sha256": "167c5f3b7fde937b781db05ba0514b0848d8584902a45423b1872953c39d8d7e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\N.json",
+      "bytes": 1939,
+      "sha256": "0aee65098e504ee6c98089cb3a8858eaefd898eebadff5bc0506cc3dc2e56bea",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\lythwood\\done517.json",
+      "bytes": 1998,
+      "sha256": "ccad2684f1e7170700cf2c7c3c73cb918c6ae84ef675665d4277d6e6e07b11a9",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/export/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\lythwood\\export\\lythwood\\N.json",
+      "bytes": 23288,
+      "sha256": "5159eae1c4b632cd6b0dbe043fc3c9efb79ba89bde2d3f43100b9347d1adb9ce",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\lythwood\\relight\\credentials\\credentials_lythwood_N.json",
+      "bytes": 18540,
+      "sha256": "ec2549a22cabb817ed43d8248e6fd428ffc5b1e09ce87a597ed8ea0d38ac08ac",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RR/lythwood/relight/official/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RR\\lythwood\\relight\\official\\lythwood\\N.json",
+      "bytes": 1929,
+      "sha256": "284adc415e4d283a15130e4eb7976bc3a20346cef73f2294194e969d4f2a1f10",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\ballroom\\done517.json",
+      "bytes": 1999,
+      "sha256": "1222c342bdb924e95a1b4225314353fd7a7d3338fa487cd5272c1aa4a543694e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/export/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\ballroom\\export\\ballroom\\N.json",
+      "bytes": 23292,
+      "sha256": "aa4e2c5f32ab6c0ad30bbd96635083e2bc9f217b5a1d76caf320d0e012a25942",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/relight/credentials/credentials_ballroom_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\ballroom\\relight\\credentials\\credentials_ballroom_N.json",
+      "bytes": 18537,
+      "sha256": "defaf7ceb4bd4153c6f03dc3fba799b9b6c7e4c83223d74d25f048b938187664",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/ballroom/relight/official/ballroom/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\ballroom\\relight\\official\\ballroom\\N.json",
+      "bytes": 1926,
+      "sha256": "cc5c4d45148b17345b46aa86229b8e7716a4cbb01176f0a00cce0ab15378823b",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\cathedral_prerotate\\done517.json",
+      "bytes": 2010,
+      "sha256": "595ca62ce555fafe1a93fbf4d3211244dca07893745681dcd4bfafa2b4b4009c",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/export/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\cathedral_prerotate\\export\\cathedral_prerotate\\N.json",
+      "bytes": 24400,
+      "sha256": "9df92051e60aa33d652e34ad10df40c26b3bee7ff5c61020f96042e0d8caf8c4",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_N.json",
+      "bytes": 19546,
+      "sha256": "9c0322466694b3c0dbf364268d4158d78de646145977b66b852e066c6181c23f",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/cathedral_prerotate/relight/official/cathedral_prerotate/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\N.json",
+      "bytes": 1936,
+      "sha256": "42194f6b0288dc4ca43e6b9cb5af6745f1e6d35c4fdd242b226ad5549e184bf6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\lythwood\\done517.json",
+      "bytes": 1999,
+      "sha256": "a2970a0c0db9a61db8e193c7714f353f07e97ea7e7d923bed8ca4f687f9df1bd",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/export/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\lythwood\\export\\lythwood\\N.json",
+      "bytes": 23293,
+      "sha256": "82d10a01dbbc3043aa54202abe9dcccdbb23bf62ae19963c5cfbaecb016ac30d",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/relight/credentials/credentials_lythwood_N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\lythwood\\relight\\credentials\\credentials_lythwood_N.json",
+      "bytes": 18536,
+      "sha256": "1525bf4f7fc2a42cc722ce6d16ad1caa72c22e1eab4847967bcc945d1ef4b81f",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/RU/lythwood/relight/official/lythwood/N.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\RU\\lythwood\\relight\\official\\lythwood\\N.json",
+      "bytes": 1927,
+      "sha256": "685ae915687d68c848b25f53412b8a9b5d2aaa21551ae56288caf168a26c4f08",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\ballroom\\done517.json",
+      "bytes": 755,
+      "sha256": "258029060773c1ca6bd20ce4d7252b20b0eadf90e049e8d7409e260ea3b4a9d4",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23303,
+      "sha256": "c79b42473a7578ffb420a0f7ad33b5060ce6c276cfa2bd0e015a359c7bb3091c",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18457,
+      "sha256": "6a937eb082a278e2be2b44e8e1fc1566a4f64c7a89250cb16f55a0ecfc63ad7a",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1849,
+      "sha256": "6298c498ce668ac6d3a22329bb123de294a4ec0cc182538ed10d89194ad471e0",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\cathedral_prerotate\\done517.json",
+      "bytes": 766,
+      "sha256": "0ba3f08d7a7aacc467bf4a651506791e7eae20181d59225565a0474837ef8991",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24414,
+      "sha256": "4216bb0af15ed4f0f31bd32291565293f11f796fc430c31d4d14133469adc4dc",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19463,
+      "sha256": "eeb0b41385ab34efe88abc62aace79ee8a4ff1e8ab5c6a2889691daf81eed663",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1860,
+      "sha256": "ab0d1bb49e48cae976dc3157ee7af19ad280aec4f21b73554c1fb64666a75c14",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\lythwood\\done517.json",
+      "bytes": 755,
+      "sha256": "4e146d99d41f5b95de230dd733cce4487bf9adac1fb1a62666a46e58c917ec03",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23312,
+      "sha256": "23d1b9a422793c38b86d634e6676f4df553af7ed316ece4caaf72d1ddaa644f6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18455,
+      "sha256": "cdada94c62124284a7a1006d905dfe6f7388f2ad6ae9e150ad54254e741d8919",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/U0/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\U0\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1850,
+      "sha256": "036f8e049c2fdef6cfc73473d63ba40a60a9522151d4ef4c8f77264d65f5ba73",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\ballroom\\done517.json",
+      "bytes": 2011,
+      "sha256": "3a534a9d0a54bf78077f46b3c4e2c9c2c59527e4320c03e7e88d61241f7594ab",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23299,
+      "sha256": "8a039ed8c9afe520d6cf23e567e99e8b37d3a5e06ae1d3d514cfab3d23d03b9d",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18461,
+      "sha256": "da8bcb1be8fc922cb7ff7f19614bbb40029819b1b126383f3f34ef4986112bc8",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1849,
+      "sha256": "ab378e94c1d402ea9eeaaa3cd6d2c15f8d814edc9288fec05655b7fb34ffdfd7",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\cathedral_prerotate\\done517.json",
+      "bytes": 2022,
+      "sha256": "a08d39f7dab75be4a891b6d7c8df3f020c8b119dde3412db10901cfeac0df733",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24418,
+      "sha256": "4ce8bd4782dd8451ff36e4b9ceb5ff7fa5f76693f73beb3dc7a3381656d00bea",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19467,
+      "sha256": "4d6f9447249ab5c6c972a2bf199f22ab4093764e8d8f82a6ac40835c8126a1ba",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1858,
+      "sha256": "ed62a21c9e6696693095d571cce6f3aaffbb6ccaa1434e0b8c7ee201eae641a6",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\lythwood\\done517.json",
+      "bytes": 2011,
+      "sha256": "11056c8f74ca2a88dee4463b4bc5d0c23a55d038f9f781d1bc7cffa25c056e27",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23311,
+      "sha256": "f8f7f04768686da9148a86c1f8faba73250a80082df5b1780e2af97c7f293d38",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18460,
+      "sha256": "d282bc020983925d0c35e9f4c53976dfd73584259811acca4378951d95b2f861",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UR/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UR\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1847,
+      "sha256": "4141c1ac79797e836f94e2989082a7b96820d3b97e9669d3426ca37d741c4c21",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\ballroom\\done517.json",
+      "bytes": 2012,
+      "sha256": "72353be47ab01adbfad60e8c01ccad9ac1b1a10ab815d3a383c813eead03784c",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/export/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\ballroom\\export\\ballroom\\SU.json",
+      "bytes": 23293,
+      "sha256": "5f049cd37c468b4f7a0d5dcbb556cb7715e91d25a80b84b878c17b0f9703158b",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/relight/credentials/credentials_ballroom_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\ballroom\\relight\\credentials\\credentials_ballroom_SU.json",
+      "bytes": 18441,
+      "sha256": "0230fea153b480acddd978618ce5e8b466468638ecfdebf5f212e05cbaa8e76d",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/ballroom/relight/official/ballroom/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\ballroom\\relight\\official\\ballroom\\SU.json",
+      "bytes": 1850,
+      "sha256": "d8b53c2ef21024abebd4b870655558c11ada9bcd8f3313822bb04e807868d301",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\cathedral_prerotate\\done517.json",
+      "bytes": 2023,
+      "sha256": "c9ec38b0cc99f3ee8020fd33580262926138c46688d36c61ddbc07e1627e4b52",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/export/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\cathedral_prerotate\\export\\cathedral_prerotate\\SU.json",
+      "bytes": 24422,
+      "sha256": "b651277b79dd3ef16e428fb4cf6fc7c56174dbeea9c74bf1b5905925d89b9314",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/relight/credentials/credentials_cathedral_prerotate_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\cathedral_prerotate\\relight\\credentials\\credentials_cathedral_prerotate_SU.json",
+      "bytes": 19462,
+      "sha256": "8f4f5a2d3de815ec9ae6e523d81b800fe18e62fc2ed4afe2ae63ce745c613154",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/cathedral_prerotate/relight/official/cathedral_prerotate/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\cathedral_prerotate\\relight\\official\\cathedral_prerotate\\SU.json",
+      "bytes": 1864,
+      "sha256": "9150462238c8f2e4e1bf5986310677eb08769403f27779c1b35236da6347dcb0",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/done517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\lythwood\\done517.json",
+      "bytes": 2012,
+      "sha256": "865cdba61f7c504a4861dd1483eb3849495d4d4a00bf585e561daade102bf835",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/export/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\lythwood\\export\\lythwood\\SU.json",
+      "bytes": 23314,
+      "sha256": "551ae57d833fa4f1a352685a60ad1d507d30a4b775c013a4d0d9e43bc50041ff",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/relight/credentials/credentials_lythwood_SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\lythwood\\relight\\credentials\\credentials_lythwood_SU.json",
+      "bytes": 18450,
+      "sha256": "a6714f1f5f85492f5ae280bdaeefeb3bd53e412042bf0d322edb4b3e2454c380",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/jobs/s3407/UU/lythwood/relight/official/lythwood/SU.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\jobs\\s3407\\UU\\lythwood\\relight\\official\\lythwood\\SU.json",
+      "bytes": 1846,
+      "sha256": "9a25af745f909372aded384e5378a14c0d535a97fcc8be8aea50df85af82890e",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/maps/123_R.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\maps\\123_R.json",
+      "bytes": 1542,
+      "sha256": "2e22e92c1efaa47f6a820218893c1e0264687e6afe7bf70c76e0a89a240d599d",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/maps/123_U.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\maps\\123_U.json",
+      "bytes": 1542,
+      "sha256": "f46972a45b8e40b5cc5a2af79faae9b2c32ecaa08690f010ba400f3c6e66dcfa",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/maps/2027_R.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\maps\\2027_R.json",
+      "bytes": 1543,
+      "sha256": "26f4e7ef8db95618ae2ffeab4346dee771a24a9808b6f3f5ef5d5fedabc52830",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/maps/2027_U.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\maps\\2027_U.json",
+      "bytes": 1541,
+      "sha256": "93625c632c111f9f29c3617ad2efb50ceebe11e150082d5370103163369550c7",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/maps/3407_R.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\maps\\3407_R.json",
+      "bytes": 1544,
+      "sha256": "df388241c2b12bd7576ec7fa7efc63c5e6e92637aa0470a7f58c719b793a8052",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/maps/3407_U.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\maps\\3407_U.json",
+      "bytes": 1542,
+      "sha256": "05bfaff10bf9f65734cc0379d1ce18c37fd350c2489e3ca64508c01d8b0ec45c",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/plan517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\plan517.json",
+      "bytes": 4686,
+      "sha256": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/projection_audit517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\projection_audit517.json",
+      "bytes": 17969,
+      "sha256": "762c7e8def9125b5fda6895d064a5aa384c23c7f6e38f510fa01b636533f8a3d",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/SUMMARY.md",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\SUMMARY.md",
+      "bytes": 19449,
+      "sha256": "9838f4db07c73cf3504a332a20afa2e611ace132ed3e5854e9927b357e8a88ec",
+      "match": true
+    },
+    {
+      "source": "results/hotdog_attribution_517/versions517.json",
+      "backup": "E:\\projPaperNew_516r_work\\hotdog_517\\backup\\R\\versions517.json",
+      "bytes": 263,
+      "sha256": "9a2d7d6e617b101af5357389e460aea57062c4d00af03a57ffd04dea29f7c8bc",
+      "match": true
+    }
+  ],
+  "model_checkpoints": [
+    {
+      "kind": "cal_u0_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\calib\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+      "bytes": 180148899,
+      "sha256": "dcf59a7662447101b372d8f7f40fb7dcc1fb32784e2294e0257dd829542f9e76"
+    },
+    {
+      "kind": "cal_object_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\calib\\CAL\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444390883,
+      "sha256": "d4d45fe2a82fcb911f5174e1317b57408f7c1899f15ee93408a76d400d0cd02a"
+    },
+    {
+      "kind": "s123_u0_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s123\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+      "bytes": 180148899,
+      "sha256": "1d0dbdc390c9d7dfdc8f225a6ec7bb0a25c360070cc4a425bf53147ab5f70862"
+    },
+    {
+      "kind": "s123_J_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s123\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444390883,
+      "sha256": "22df53d9ae3a5b930f8d43e03c498446eae96b3fd4df42a93c7e8a8c4b76e229"
+    },
+    {
+      "kind": "s123_SU_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s123\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444390883,
+      "sha256": "11c9f3788cb5bba3035a1916cbcee88153040364f18ab498224b9384b39a98d8"
+    },
+    {
+      "kind": "s2027_u0_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+      "bytes": 180148899,
+      "sha256": "5a7f869bf9b60d48dc6236787e13ec8a9adb8a02b1ce4598e46cedda25770ff0"
+    },
+    {
+      "kind": "s2027_J_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444390883,
+      "sha256": "941e0604ada32554d43dd0f0cdf2642f8f1b2955ed7579318d26b7d7ce4be927"
+    },
+    {
+      "kind": "s2027_SU_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444390883,
+      "sha256": "12ba9f65fb6357f3f225a704fc62d43f3268830bec3ed6a03371f57b4f7c7392"
+    },
+    {
+      "kind": "s3407_u0_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+      "bytes": 180148899,
+      "sha256": "7fe40dd2ae821a85aa65c8ed26a3c214cd115fc84c94126c9cd38c3c08fd790d"
+    },
+    {
+      "kind": "s3407_J_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444390883,
+      "sha256": "a71cb3e65303667ed8bb23a8a2173ad140cb48a56fa2a21f37a9f5249ecad81f"
+    },
+    {
+      "kind": "s3407_SU_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444390883,
+      "sha256": "85f0ec7a70c16219f23d70e8ee8783ee9d0a3aafba579a9ede5c5b17a79c6b05"
+    },
+    {
+      "kind": "HR_checkpoint",
+      "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\HR\\hotdog-diffuse_bedroom_v2\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+      "bytes": 444391395,
+      "sha256": "f38894035c67ae652cad13d4bd6abeb0f9cb087d7c858b6aa3bb9b80e175ef86"
+    }
+  ],
+  "map_files": {
+    "123_R/R.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\123\\R\\R.npy",
+      "bytes": 201326720,
+      "sha256": "2a02ce802fd9ceda1bd41da6b21ea5680579f441683fbfaa9071ab608cd58ede"
+    },
+    "123_R/U.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\123\\R\\U.npy",
+      "bytes": 201326720,
+      "sha256": "c115c6204be1f62ec6e75bda5f377eec4b8a019a3d156ab324e1b3dea9c19841"
+    },
+    "123_R/valid.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\123\\R\\valid.npy",
+      "bytes": 67108992,
+      "sha256": "af3a19f6101633be6bfc523c29a9302b136bd2e67508ebe96d646fdc03988ce0"
+    },
+    "123_U/U.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\123\\U\\U.npy",
+      "bytes": 201326720,
+      "sha256": "19a10d9933bedef3709b602dc59138918cbb0e3b4797909b60b1a12afaf47c7d"
+    },
+    "123_U/R.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\123\\U\\R.npy",
+      "bytes": 201326720,
+      "sha256": "6b107adbdbcd3b02187e2a0414921255968e8b36b08cc3224fa2b3c30a8f5389"
+    },
+    "123_U/valid.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\123\\U\\valid.npy",
+      "bytes": 67108992,
+      "sha256": "a0f046c8137a2542b31510f9e1b3bb58c5aece96b4559380458ded74f1a80500"
+    },
+    "2027_R/R.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\2027\\R\\R.npy",
+      "bytes": 201326720,
+      "sha256": "3b22ebadb118b37089154323089c491a3645b1fdb4414e62541ba4ee5396f050"
+    },
+    "2027_R/U.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\2027\\R\\U.npy",
+      "bytes": 201326720,
+      "sha256": "997abd5870fa26d90327115550b7049fb5860b08af399372fdbe75f499178a8b"
+    },
+    "2027_R/valid.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\2027\\R\\valid.npy",
+      "bytes": 67108992,
+      "sha256": "69b4877b6ffd3ecd4a08b70fd0baa5d112583f4861f2aeaf1dd2056c1ef636fe"
+    },
+    "2027_U/U.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\2027\\U\\U.npy",
+      "bytes": 201326720,
+      "sha256": "9f99da7c2eae556edd3e5c70eb6f825c874f1cef6a082a94e0f086d6d7be38bd"
+    },
+    "2027_U/R.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\2027\\U\\R.npy",
+      "bytes": 201326720,
+      "sha256": "e62ba73d6c3dbcc2ea633769bf0ea1431218d68b10aa50d53d28ea7811e24c8b"
+    },
+    "2027_U/valid.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\2027\\U\\valid.npy",
+      "bytes": 67108992,
+      "sha256": "ace90015b2cf91c47ec1094179d8d30a20f2e715e76e3dc358af4e73e52320bf"
+    },
+    "3407_R/R.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\3407\\R\\R.npy",
+      "bytes": 201326720,
+      "sha256": "752a161794eb57427fde175799148918208c90699ffbd61dfedcadf59d91cb11"
+    },
+    "3407_R/U.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\3407\\R\\U.npy",
+      "bytes": 201326720,
+      "sha256": "3cd97436864b3ed4a1921f60772fbc57cb74ea47123032cfdc57523ae2175267"
+    },
+    "3407_R/valid.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\3407\\R\\valid.npy",
+      "bytes": 67108992,
+      "sha256": "965f44b30e172d60ac1e9ee1ce185d4ced0fb09f4264e3ab7475255ef84f0032"
+    },
+    "3407_U/U.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\3407\\U\\U.npy",
+      "bytes": 201326720,
+      "sha256": "8ce2636aab817c9463753cd6815adf193b820bd97ec34182d671e3863f50c1d1"
+    },
+    "3407_U/R.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\3407\\U\\R.npy",
+      "bytes": 201326720,
+      "sha256": "94a85bd6c9575e43f5b66d69532678cf28af331f25919bd0c1c322700ac1e222"
+    },
+    "3407_U/valid.npy": {
+      "path": "E:\\projPaperNew_516r_work\\hotdog_517\\maps\\3407\\U\\valid.npy",
+      "bytes": 67108992,
+      "sha256": "c174b71a157f26a2f49cbc4a6201f3be3b0e320d764a2c6e01a67aee468f1422"
+    }
+  },
+  "raw_outputs": {
+    "root": "E:\\projPaperNew_516r_work\\hotdog_517\\raw",
+    "files": 960,
+    "bytes": 3020021760
+  },
+  "summary_sha256": "9838f4db07c73cf3504a332a20afa2e611ace132ed3e5854e9927b357e8a88ec",
+  "attribution_sha256": "2d3fff61b64bdfab6b4a418195fc76a90b07b75711563a6b1b154a1d2345abe7",
+  "docs_RESULTS_md_sha256": "02fc71d9f5eb3fbbdeaefc7454a08adb389b044c55cf4f29aef17eb49d179e90",
+  "report_generator": {
+    "path": "experiments/hotdog_report517.py",
+    "bytes": 52373,
+    "sha256": "0768054e7f5c08abf102f26dbcd0ebac377944434252b84c2f7c4876a33a4e1b"
+  },
+  "note": "manifest517.json excludes itself; all evidence copies and model/map hashes verified before write."
+}

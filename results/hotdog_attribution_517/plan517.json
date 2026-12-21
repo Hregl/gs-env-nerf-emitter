@@ -1,0 +1,267 @@
+{
+  "baseline": "681069975ddbd4476c7cb6ca955c57aed1214253",
+  "utc": "2026-12-21T16:01:18.773329+00:00",
+  "work": "E:\\projPaperNew_516r_work\\hotdog_517",
+  "source": {
+    "experiments/hotdog_relight516r.py": "f6e6e9e184624f995db78913d33f928f8ca30c9a423138265d47c2f044ddfdf4",
+    "experiments/hotdog_guard516r.py": "e1ce24bcd01e3bdbb578286cc54549ca21cc184c23e314cc25f24f154a40127e",
+    "experiments/hotdog_common516r.py": "debd6683ca7d70880476b88e0429fd75e4fcfe3434eea40d6af109fd179ca49a",
+    "results/hotdog_transfer_516r/scores516r_full.json": "45d3b284540bac2d7e3802cf68b03be09c20c5544939153126d0794406a6bc46",
+    "results/hotdog_transfer_516r/endpoints516.json": "94aa447a0606eb8790b26f78e2d7c45adbb3789ecf55deda8ffed5fd39077ec1",
+    "results/hotdog_transfer_516r/hr516r.json": "4e5d542571580144a6a6091b01201eda659d5c951ec5bb57943ec0b95dcdc579",
+    "results/hotdog_transfer_516r/plan516r.json": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+    "Hotdog_5_17/audit517.py": "054b43601dfe2eddc01a919d01e07e6eb8dcde72ce5d88d906ad593f6deb40b2",
+    "Hotdog_5_17/rehearse517.py": "036e2d0e42ad2a608a703f7089be26c6b8ec5e275399f0385600717d88a2ec01",
+    "Hotdog_5_17/run517.py": "791814b51a32dc77d3a4ea7f27ffdc90b86f9b4fa1f4cd7feee3f7b2d8e60e6a",
+    "Hotdog_5_17/RUN_5_17.md": "a56bcd84ed427b9bc4e75fdfe444649e3f2f0efc1c1e9a2aa392aff512f1913a",
+    "Hotdog_5_17/score517.py": "2615913c0a89d68f05555a15944118abf7895d4b997526e8e242a05024294b23",
+    "Hotdog_5_17/surface517.py": "d5ffa0feef6ce14e74f79887b81c97d5e08ac217d142310092a5a519abd25273",
+    "Hotdog_5_17/test517.py": "6bc201fdc2adc7284458f63e7ab114a49ce571464376fc5eca4b152a4c96034b"
+  },
+  "job_list": [
+    [
+      123,
+      "U0",
+      "lythwood"
+    ],
+    [
+      123,
+      "R0",
+      "lythwood"
+    ],
+    [
+      123,
+      "UU",
+      "lythwood"
+    ],
+    [
+      123,
+      "UR",
+      "lythwood"
+    ],
+    [
+      123,
+      "RU",
+      "lythwood"
+    ],
+    [
+      123,
+      "RR",
+      "lythwood"
+    ],
+    [
+      2027,
+      "U0",
+      "lythwood"
+    ],
+    [
+      2027,
+      "UU",
+      "lythwood"
+    ],
+    [
+      2027,
+      "UR",
+      "lythwood"
+    ],
+    [
+      2027,
+      "RU",
+      "lythwood"
+    ],
+    [
+      2027,
+      "RR",
+      "lythwood"
+    ],
+    [
+      3407,
+      "U0",
+      "lythwood"
+    ],
+    [
+      3407,
+      "UU",
+      "lythwood"
+    ],
+    [
+      3407,
+      "UR",
+      "lythwood"
+    ],
+    [
+      3407,
+      "RU",
+      "lythwood"
+    ],
+    [
+      3407,
+      "RR",
+      "lythwood"
+    ],
+    [
+      123,
+      "U0",
+      "ballroom"
+    ],
+    [
+      123,
+      "R0",
+      "ballroom"
+    ],
+    [
+      123,
+      "UU",
+      "ballroom"
+    ],
+    [
+      123,
+      "UR",
+      "ballroom"
+    ],
+    [
+      123,
+      "RU",
+      "ballroom"
+    ],
+    [
+      123,
+      "RR",
+      "ballroom"
+    ],
+    [
+      2027,
+      "U0",
+      "ballroom"
+    ],
+    [
+      2027,
+      "UU",
+      "ballroom"
+    ],
+    [
+      2027,
+      "UR",
+      "ballroom"
+    ],
+    [
+      2027,
+      "RU",
+      "ballroom"
+    ],
+    [
+      2027,
+      "RR",
+      "ballroom"
+    ],
+    [
+      3407,
+      "U0",
+      "ballroom"
+    ],
+    [
+      3407,
+      "UU",
+      "ballroom"
+    ],
+    [
+      3407,
+      "UR",
+      "ballroom"
+    ],
+    [
+      3407,
+      "RU",
+      "ballroom"
+    ],
+    [
+      3407,
+      "RR",
+      "ballroom"
+    ],
+    [
+      123,
+      "U0",
+      "cathedral_prerotate"
+    ],
+    [
+      123,
+      "R0",
+      "cathedral_prerotate"
+    ],
+    [
+      123,
+      "UU",
+      "cathedral_prerotate"
+    ],
+    [
+      123,
+      "UR",
+      "cathedral_prerotate"
+    ],
+    [
+      123,
+      "RU",
+      "cathedral_prerotate"
+    ],
+    [
+      123,
+      "RR",
+      "cathedral_prerotate"
+    ],
+    [
+      2027,
+      "U0",
+      "cathedral_prerotate"
+    ],
+    [
+      2027,
+      "UU",
+      "cathedral_prerotate"
+    ],
+    [
+      2027,
+      "UR",
+      "cathedral_prerotate"
+    ],
+    [
+      2027,
+      "RU",
+      "cathedral_prerotate"
+    ],
+    [
+      2027,
+      "RR",
+      "cathedral_prerotate"
+    ],
+    [
+      3407,
+      "U0",
+      "cathedral_prerotate"
+    ],
+    [
+      3407,
+      "UU",
+      "cathedral_prerotate"
+    ],
+    [
+      3407,
+      "UR",
+      "cathedral_prerotate"
+    ],
+    [
+      3407,
+      "RU",
+      "cathedral_prerotate"
+    ],
+    [
+      3407,
+      "RR",
+      "cathedral_prerotate"
+    ]
+  ],
+  "n_records": 960,
+  "scope": "Exploratory frozen XML attribution. No training, selection or new confirmatory claim.",
+  "recipe": "RUN_5_17.md + score517.py",
+  "audit": "137c97d908d35f64dc9257cc73f39604879751124d0993c14f437a1d39198dfc"
+}

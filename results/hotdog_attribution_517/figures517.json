@@ -1,0 +1,15 @@
+{
+  "frames": [
+    "0000",
+    "0006",
+    "0012",
+    "0018"
+  ],
+  "env": "lythwood",
+  "seed": 123,
+  "exposure": 0.25743231915082837,
+  "error_vmax": 0.06319116242229914,
+  "error_vmax_raw_max": 0.6828618049621582,
+  "color_scale_note": "shared scale; clipped at p99.5 across selected error maps",
+  "display_transform": "clip(linear*exposure,0,1) then sRGB"
+}

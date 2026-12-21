@@ -1,0 +1,40 @@
+{
+  "plan_sha256": "261c06bf4cb829ccbb28c8fa36396833efcbddf9cfa4cec563992720a87e51a4",
+  "created_utc": "2026-12-21T17:04:45.754893+00:00",
+  "work": "E:\\projPaperNew_516r_work\\hotdog_517",
+  "render_jobs": 48,
+  "render_frames": 960,
+  "render_wall_s": 2533.155780315399,
+  "render_process_wall_s": 1808.7973556518555,
+  "render_process_wall_mean_s": 37.68327824274699,
+  "render_process_wall_max_s": 38.73263239860535,
+  "hot_mean_s": 1.4187015039583333,
+  "hot_sum_s": 1361.9534438,
+  "gpu_peak_mib_max": 2432,
+  "maps_wall_approx_s": 114.18702340126038,
+  "heavy_bytes": {
+    "maps": 2818574592,
+    "raw": 3020021760
+  },
+  "disk": {
+    "D_free_gib": 3.9598045349121094,
+    "E_free_gib": 31.482738494873047
+  },
+  "versions": {
+    "python": "3.8.20",
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "mitsuba": "3.4.1",
+    "drjit": "0.4.4",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "matplotlib": "3.5.3",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "gpu_capability": [
+      8,
+      9
+    ]
+  },
+  "failures": "无新增失败/重跑；48/48 任务、960/960 帧完成",
+  "notes": "maps_wall_approx_s is from plan mtime to last map JSON mtime; render_wall_s is first credential start to last end (includes subprocess startup); render_process_wall_s is sum of credential process_wall_s; hot_sum is 20 frames x per-job mean_hot_s."
+}

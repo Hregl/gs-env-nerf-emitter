@@ -1,0 +1,63 @@
+{
+  "protocol": "5.17",
+  "baseline_commit": "681069975ddbd4476c7cb6ca955c57aed1214253",
+  "written_utc": "2026-12-21T17:04:19.784866+00:00",
+  "package_or_runtime_failures": [],
+  "package_or_runtime_fixes": [],
+  "report_helper_iterations": [
+    {
+      "id": 1,
+      "stage": "report helper development",
+      "issue": "figure panel loop unpacked string characters instead of (term,label) pairs",
+      "fix": "enumerate explicit tuples",
+      "scope": "experiments/hotdog_report517.py only",
+      "impact_on_scores": "none"
+    },
+    {
+      "id": 2,
+      "stage": "report helper development",
+      "issue": "summary formatter had unescaped literal percent in projection table text",
+      "fix": "escape literal %% in format string",
+      "scope": "experiments/hotdog_report517.py only",
+      "impact_on_scores": "none"
+    },
+    {
+      "id": 3,
+      "stage": "report helper development",
+      "issue": "negative-MSE decomposition has no native_gap/closure_bias entries (score517 adds those only to PSNR metrics)",
+      "fix": "skip unavailable terms in negative-MSE table",
+      "scope": "experiments/hotdog_report517.py only",
+      "impact_on_scores": "none"
+    },
+    {
+      "id": 4,
+      "stage": "report helper development",
+      "issue": "map percentile table treated percentile rows as metric columns (distance/cycle/cos labels transposed)",
+      "fix": "transposed q[percentile][metric] into per-metric p10/p50/p90 vectors; regenerated summary/projection audit",
+      "scope": "report outputs only; package/attribution517.json unchanged",
+      "impact_on_scores": "none"
+    },
+    {
+      "id": 5,
+      "stage": "report helper development",
+      "issue": "figure 1/2 suptitle clipped and figure 3 shared error color scale dominated by extreme pixels",
+      "fix": "bbox_inches=tight; shared p99.5-scaled colorbar with raw max recorded in figures517.json",
+      "scope": "figures only",
+      "impact_on_scores": "none"
+    },
+    {
+      "id": 6,
+      "stage": "cost bookkeeping",
+      "issue": "first cost summary reported only sum of per-process process_wall_s, not end-to-end render command wall",
+      "fix": "recorded render_wall_s from credentials and reported both wall and process sums",
+      "scope": "cost517.json and summary text only",
+      "impact_on_scores": "none"
+    }
+  ],
+  "final_report_generator": {
+    "path": "experiments/hotdog_report517.py",
+    "bytes": 52373,
+    "sha256": "0768054e7f5c08abf102f26dbcd0ebac377944434252b84c2f7c4876a33a4e1b"
+  },
+  "note": "No change to Hotdog_5_17 package, surface517.py, score517.py, locked attribution517.json, model checkpoints, lights, images or thresholds. All 48 render jobs and score exited 0 on first attempt."
+}
