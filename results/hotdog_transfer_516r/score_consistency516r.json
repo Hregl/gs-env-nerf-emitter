@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-21T14:49:02Z",
+  "plan_sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "scores_gs_sha256": "6139c4b7d601f2d2767583d6c266e6af73e2ad1cac04f8abf0502c3cbc831ad7",
+  "scores_full_sha256": "45d3b284540bac2d7e3802cf68b03be09c20c5544939153126d0794406a6bc46",
+  "gs_records": 600,
+  "gs_credentials": 24,
+  "gs_files": 48,
+  "full_records": 700,
+  "full_credentials": 28,
+  "full_files": 56,
+  "gs_input_files_identical": true,
+  "n_gs_inputs_checked": 48,
+  "full_extra_files": [
+    "HR/export/ballroom/N.json",
+    "HR/export/cathedral_prerotate/N.json",
+    "HR/export/lythwood/N.json",
+    "HR/export/novel/N.json",
+    "HR/novel/credentials/credentials_N.json",
+    "HR/relight/credentials/credentials_ballroom_N.json",
+    "HR/relight/credentials/credentials_cathedral_prerotate_N.json",
+    "HR/relight/credentials/credentials_lythwood_N.json"
+  ],
+  "endpoints_sha256": "94aa447a0606eb8790b26f78e2d7c45adbb3789ecf55deda8ffed5fd39077ec1",
+  "hr_sha256": "4e5d542571580144a6a6091b01201eda659d5c951ec5bb57943ec0b95dcdc579",
+  "verdict_gs": {
+    "shell_increment": true,
+    "historic_replay": false,
+    "primary_HU_HR": null,
+    "novel_PSNR": null,
+    "novel_quality_and_speed": null,
+    "HU_above_archive_XML_descriptive": false
+  },
+  "verdict_full": {
+    "shell_increment": true,
+    "historic_replay": false,
+    "primary_HU_HR": false,
+    "novel_PSNR": false,
+    "novel_quality_and_speed": false,
+    "novel_auxiliary": false,
+    "novel_faster_all": true,
+    "XML_all_metrics": false,
+    "HU_above_archive_XML_descriptive": false
+  }
+}

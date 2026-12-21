@@ -1,0 +1,14 @@
+{
+ "tag": "s2027_J",
+ "seed": 2027,
+ "arm": "J",
+ "expected_schedule_sha256": "55b7ffe6eeef07c72cfefd6863beb558d10ec686c5b7cfee931faa306e8b0766",
+ "actual_schedule_sha256": "55b7ffe6eeef07c72cfefd6863beb558d10ec686c5b7cfee931faa306e8b0766",
+ "actual_steps_ok": true,
+ "actual_sequence_ok": true,
+ "n_mi_updates": 320,
+ "ok": true,
+ "first_step": 2000,
+ "last_step": 2319,
+ "utc": "2026-12-20T18:14:49Z"
+}

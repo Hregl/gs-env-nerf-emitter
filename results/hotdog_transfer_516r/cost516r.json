@@ -1,0 +1,716 @@
+{
+  "protocol": "5.16R",
+  "written_utc": "2026-12-21T14:51:33Z",
+  "plan_sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "hardware_environment": {
+    "os": "Windows 11 Pro for Workstations 10.0.26200",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER 16376 MiB",
+    "driver": "610.88",
+    "python": "3.8.20",
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "mitsuba": "3.4.1",
+    "drjit": "0.4.4",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "opencv": "4.6.0",
+    "variant": "cuda_ad_rgb",
+    "disk_free_gb": {
+      "D": 9.9,
+      "E": 58
+    }
+  },
+  "measurement_convention": {
+    "units": "seconds unless suffix; same-machine same-protocol measured process times; no Head 38x or historical 14h17m reused",
+    "one_time_light_chain": "geometry + fit42 u0 + A0 + CAL calibration object + HJ direction response/fit + HU shell calibration + native closure verification; includes neural pretraining dependency",
+    "deployment_HU": "all one-time light chain dependencies + one formal u0 + one HU object training arm (per seed; no HJ training)",
+    "research_total": "actual runs performed this round; success-only and incl measured failed seed3407 J separated; approximate/uninstrumented failed retries listed separately and not folded into exact totals",
+    "exclusions": "Python/CUDA cold compile not separately instrumented; geometry internal timer not printed (file window); audit/plan small; archive/manifest excluded from scoring cost (noted in SUMMARY)"
+  },
+  "setup_and_cpu_checks": {
+    "old_test516_s": 2.6,
+    "new_test516r_s": 4.673,
+    "hotdog_cpu_test516r": {
+      "tests": "20/20",
+      "reported_s": 2.1,
+      "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\cpu_test516r.log"
+    },
+    "revision_audit_s": 0.1,
+    "plan_s": 2.1,
+    "verify_plan_s": 1.0,
+    "hr_precheck_s": 15.7,
+    "py_compile_cold_s": null,
+    "compile_note": "py_compile syntax checks used; cold Python/CUDA/Mitsuba compile not isolated (startup/JIT inside process timings)"
+  },
+  "light_chain_one_time": {
+    "components": {
+      "geometry": {
+        "wall_s": 26.0,
+        "basis": "stdout/log file creation to completion; internal timer not printed"
+      },
+      "fit42_u0_pretrain": {
+        "wall_s": 118.01855897903442,
+        "process_elapsed_s": 121.35731315612793,
+        "gpu_peak_mib": 5940,
+        "checkpoint_sha256": "dcf59a7662447101b372d8f7f40fb7dcc1fb32784e2294e0257dd829542f9e76",
+        "checkpoint_bytes": 180148899
+      },
+      "A0": {
+        "wall_s": 89.24479341506958,
+        "timing_s": {
+          "load": 13.448981285095215,
+          "observations": 14.169060468673706,
+          "weights": 1.6837308406829834,
+          "solve": 72.31281018257141,
+          "total": 89.24479341506958
+        },
+        "n_rays": 2633116,
+        "lamp_rays": 198407,
+        "A0_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+        "A0_bytes": 259896
+      },
+      "CAL_calibration_object": {
+        "wall_s": 3235.106883764267,
+        "gpu_peak_mib": 9348,
+        "host_peak_mib": 8955.04296875,
+        "checkpoint": "d4d45fe2a82fcb911f5174e1317b57408f7c1899f15ee93408a76d400d0cd02a",
+        "checkpoint_bytes": 444390883
+      },
+      "HJ_direction_fit": {
+        "wall_s": 1553.6911137104034,
+        "timing_s": {
+          "load": 22.40005874633789,
+          "total": 1553.6911137104034
+        },
+        "key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+        "direction_file_sha256": "ae34e862e52c762e48ceba53128217783f83e75be8eddc24194ec7d0f118cd52",
+        "direction_bytes": 8284
+      },
+      "HU_shell_calibration": {
+        "wall_s": 581.6090154647827,
+        "timing_s": {
+          "load": 18.02101159095764,
+          "solve": 17.484236478805542,
+          "total": 581.6090154647827
+        },
+        "HU_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+        "HU_bytes": 260024
+      },
+      "verify516r": {
+        "wall_s": 65.21570110321045,
+        "sha256": "22262fa0cf9dc0433824a09eb24433b6fb7b9a7499a8e006d9f4d902e6a0e1a3"
+      }
+    },
+    "total_s": 5668.886066436768,
+    "total_h": 1.5746905740102133,
+    "total_hms": "1h34m28.9s",
+    "amortized_over_3_seeds_s_per_seed": 1889.6286888122559,
+    "calibration_object_included": true,
+    "neural_pretraining_dependency_included": true,
+    "frozen_lights": {
+      "J_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+      "SU_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+      "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+      "geometry_sha256": "630d816ef687e8120550f2de7d1c01d3c2950c60b21430962d718f467ea58f51",
+      "near_tensor_sha256": "5e7e84f3b966ef0d49688980eb98391c1bd62d63c48b48c64f23f0b07fa609ba",
+      "n_shell": 4551,
+      "n_local": 57
+    }
+  },
+  "formal_u0_three_seeds": {
+    "total_s": 365.60800218582153,
+    "mean_s": 121.8693340619405,
+    "per_seed": [
+      {
+        "seed": 123,
+        "u0_s": 120.90831470489502,
+        "u0_pretrain_wall_s": 118.09803938865662,
+        "HU_s": 4328.903580188751,
+        "HJ_s": 4398.676692247391
+      },
+      {
+        "seed": 2027,
+        "u0_s": 122.46300530433655,
+        "u0_pretrain_wall_s": 119.3638072013855,
+        "HU_s": 4360.090402364731,
+        "HJ_s": 4394.476678609848
+      },
+      {
+        "seed": 3407,
+        "u0_s": 122.23668217658997,
+        "u0_pretrain_wall_s": 119.27696442604065,
+        "HU_s": 4390.978293418884,
+        "HJ_s": 4307.875750303268
+      }
+    ],
+    "gpu_peak_mib": [
+      5970,
+      5970,
+      5970
+    ]
+  },
+  "HU_object_training_three_seeds": {
+    "total_s": 13079.972275972366,
+    "mean_s": 4359.990758657455,
+    "per_seed_s": {
+      "123": 4328.903580188751,
+      "2027": 4360.090402364731,
+      "3407": 4390.978293418884
+    },
+    "gpu_peak_mib": [
+      9348,
+      9353,
+      9348
+    ],
+    "updates_each": 320
+  },
+  "HJ_object_training_three_seeds": {
+    "successful_total_s": 13101.029121160507,
+    "successful_mean_s": 4367.009707053502,
+    "per_seed_success_s": {
+      "123": 4398.676692247391,
+      "2027": 4394.476678609848,
+      "3407": 4307.875750303268
+    },
+    "gpu_peak_mib": [
+      9348,
+      9352,
+      9348
+    ],
+    "updates_each": 320,
+    "failed_retry_seed3407_s": 4392.9081835746765,
+    "including_failure_total_s": 17493.937304735184
+  },
+  "HR_fresh_native_training": {
+    "train_s": 50309.0494768,
+    "process_to_train_end_s": 50327.277769099994,
+    "process_to_train_end_h": 13.979799380305554,
+    "process_to_train_end_hms": "13h58m47.3s",
+    "torch_peak_mib": 2846.45263671875,
+    "step": 2319,
+    "pretrain": 2000,
+    "mi_updates": 320,
+    "checkpoint_sha256": "f38894035c67ae652cad13d4bd6abeb0f9cb087d7c858b6aa3bb9b80e175ef86",
+    "checkpoint_bytes": 444391395,
+    "machine_seed": 42,
+    "fresh": true,
+    "native_field_changed": true
+  },
+  "formal_evaluation": {
+    "processes": 28,
+    "sum_process_wall_s": 4539.899999999997,
+    "sum_process_wall_hms": "1h15m39.9s",
+    "GS_sum_wall_s": 1382.5000000000007,
+    "HR_sum_wall_s": 3157.4,
+    "novel_sum_wall_s": 3795.0,
+    "relight_sum_wall_s": 744.8999999999999,
+    "queue_window_s": 4900.0,
+    "queue_window_basis": "13:19:49Z first formal novel start to 14:41:29Z final HR novel end incl command gaps",
+    "by_system": {
+      "HR_N": {
+        "novel_s": 3052.0,
+        "relight_s": 105.39999999999999,
+        "total_s": 3157.4,
+        "n_jobs": 4
+      },
+      "s123_J": {
+        "novel_s": 123.1,
+        "relight_s": 105.9,
+        "total_s": 229.0,
+        "n_jobs": 4
+      },
+      "s123_SU": {
+        "novel_s": 134.1,
+        "relight_s": 108.2,
+        "total_s": 242.3,
+        "n_jobs": 4
+      },
+      "s2027_J": {
+        "novel_s": 121.3,
+        "relight_s": 106.5,
+        "total_s": 227.8,
+        "n_jobs": 4
+      },
+      "s2027_SU": {
+        "novel_s": 121.2,
+        "relight_s": 106.5,
+        "total_s": 227.70000000000002,
+        "n_jobs": 4
+      },
+      "s3407_J": {
+        "novel_s": 121.8,
+        "relight_s": 106.0,
+        "total_s": 227.79999999999998,
+        "n_jobs": 4
+      },
+      "s3407_SU": {
+        "novel_s": 121.5,
+        "relight_s": 106.4,
+        "total_s": 227.9,
+        "n_jobs": 4
+      }
+    },
+    "jobs": [
+      {
+        "system": "HR_N",
+        "kind": "novel",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_novel_HR_N.log",
+        "wall_s": 3052.0,
+        "mean_psnr": 33.136931,
+        "hot_mean_s": 73.636,
+        "hot_median_s": 73.594,
+        "hot_p90_s": 74.307,
+        "peak_mib": 5356,
+        "torch_peak_mib": 2500.7
+      },
+      {
+        "system": "s123_J",
+        "kind": "novel",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_novel_s123_J.log",
+        "wall_s": 123.1,
+        "mean_psnr": 30.742807,
+        "hot_mean_s": 2.028,
+        "hot_median_s": 2.016,
+        "hot_p90_s": 2.091,
+        "peak_mib": 4328,
+        "torch_peak_mib": 2145.7
+      },
+      {
+        "system": "s123_SU",
+        "kind": "novel",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_novel_s123_SU.log",
+        "wall_s": 134.1,
+        "mean_psnr": 31.537021,
+        "hot_mean_s": 2.086,
+        "hot_median_s": 2.091,
+        "hot_p90_s": 2.119,
+        "peak_mib": 4328,
+        "torch_peak_mib": 2145.7
+      },
+      {
+        "system": "s2027_J",
+        "kind": "novel",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_novel_s2027_J.log",
+        "wall_s": 121.3,
+        "mean_psnr": 30.565988,
+        "hot_mean_s": 2.027,
+        "hot_median_s": 2.023,
+        "hot_p90_s": 2.081,
+        "peak_mib": 4328,
+        "torch_peak_mib": 2145.7
+      },
+      {
+        "system": "s2027_SU",
+        "kind": "novel",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_novel_s2027_SU.log",
+        "wall_s": 121.2,
+        "mean_psnr": 31.408289,
+        "hot_mean_s": 2.021,
+        "hot_median_s": 2.006,
+        "hot_p90_s": 2.081,
+        "peak_mib": 4328,
+        "torch_peak_mib": 2145.7
+      },
+      {
+        "system": "s3407_J",
+        "kind": "novel",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_novel_s3407_J.log",
+        "wall_s": 121.8,
+        "mean_psnr": 30.70935,
+        "hot_mean_s": 2.038,
+        "hot_median_s": 2.044,
+        "hot_p90_s": 2.115,
+        "peak_mib": 4328,
+        "torch_peak_mib": 2145.7
+      },
+      {
+        "system": "s3407_SU",
+        "kind": "novel",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_novel_s3407_SU.log",
+        "wall_s": 121.5,
+        "mean_psnr": 31.630358,
+        "hot_mean_s": 2.031,
+        "hot_median_s": 2.034,
+        "hot_p90_s": 2.085,
+        "peak_mib": 4328,
+        "torch_peak_mib": 2145.7
+      },
+      {
+        "system": "HR_N",
+        "kind": "relight",
+        "env": "ballroom",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_HR_N_ballroom.log",
+        "wall_s": 35.4,
+        "mean_psnr": 31.391755,
+        "ssim": 0.962906,
+        "lpips": 0.059979,
+        "fg_srgb_mae": 0.020061,
+        "official_row_diff": 5.72e-07
+      },
+      {
+        "system": "HR_N",
+        "kind": "relight",
+        "env": "cathedral_prerotate",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_HR_N_cathedral_prerotate.log",
+        "wall_s": 34.8,
+        "mean_psnr": 31.564433,
+        "ssim": 0.977363,
+        "lpips": 0.048813,
+        "fg_srgb_mae": 0.016838,
+        "official_row_diff": 3.81e-07
+      },
+      {
+        "system": "HR_N",
+        "kind": "relight",
+        "env": "lythwood",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_HR_N_lythwood.log",
+        "wall_s": 35.2,
+        "mean_psnr": 31.296565,
+        "ssim": 0.985344,
+        "lpips": 0.021986,
+        "fg_srgb_mae": 0.013976,
+        "official_row_diff": 6.68e-07
+      },
+      {
+        "system": "s123_J",
+        "kind": "relight",
+        "env": "ballroom",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s123_J_ballroom.log",
+        "wall_s": 35.6,
+        "mean_psnr": 27.84753,
+        "ssim": 0.955384,
+        "lpips": 0.068153,
+        "fg_srgb_mae": 0.032346,
+        "official_row_diff": 1.91e-07
+      },
+      {
+        "system": "s123_J",
+        "kind": "relight",
+        "env": "cathedral_prerotate",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s123_J_cathedral_prerotate.log",
+        "wall_s": 35.3,
+        "mean_psnr": 28.537183,
+        "ssim": 0.971473,
+        "lpips": 0.058995,
+        "fg_srgb_mae": 0.027241,
+        "official_row_diff": 7.63e-07
+      },
+      {
+        "system": "s123_J",
+        "kind": "relight",
+        "env": "lythwood",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s123_J_lythwood.log",
+        "wall_s": 35.0,
+        "mean_psnr": 28.545446,
+        "ssim": 0.981016,
+        "lpips": 0.028108,
+        "fg_srgb_mae": 0.025249,
+        "official_row_diff": 6.68e-07
+      },
+      {
+        "system": "s123_SU",
+        "kind": "relight",
+        "env": "ballroom",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s123_SU_ballroom.log",
+        "wall_s": 35.6,
+        "mean_psnr": 30.056341,
+        "ssim": 0.955333,
+        "lpips": 0.067668,
+        "fg_srgb_mae": 0.023578,
+        "official_row_diff": 1.91e-07
+      },
+      {
+        "system": "s123_SU",
+        "kind": "relight",
+        "env": "cathedral_prerotate",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s123_SU_cathedral_prerotate.log",
+        "wall_s": 35.4,
+        "mean_psnr": 30.30258,
+        "ssim": 0.97227,
+        "lpips": 0.059386,
+        "fg_srgb_mae": 0.019441,
+        "official_row_diff": 2.86e-07
+      },
+      {
+        "system": "s123_SU",
+        "kind": "relight",
+        "env": "lythwood",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s123_SU_lythwood.log",
+        "wall_s": 37.2,
+        "mean_psnr": 30.3085,
+        "ssim": 0.983315,
+        "lpips": 0.024649,
+        "fg_srgb_mae": 0.016227,
+        "official_row_diff": 1.91e-07
+      },
+      {
+        "system": "s2027_J",
+        "kind": "relight",
+        "env": "ballroom",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s2027_J_ballroom.log",
+        "wall_s": 35.7,
+        "mean_psnr": 27.935373,
+        "ssim": 0.956274,
+        "lpips": 0.066012,
+        "fg_srgb_mae": 0.032138,
+        "official_row_diff": 3.81e-07
+      },
+      {
+        "system": "s2027_J",
+        "kind": "relight",
+        "env": "cathedral_prerotate",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s2027_J_cathedral_prerotate.log",
+        "wall_s": 35.4,
+        "mean_psnr": 28.465754,
+        "ssim": 0.971481,
+        "lpips": 0.060529,
+        "fg_srgb_mae": 0.027511,
+        "official_row_diff": 9.54e-08
+      },
+      {
+        "system": "s2027_J",
+        "kind": "relight",
+        "env": "lythwood",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s2027_J_lythwood.log",
+        "wall_s": 35.4,
+        "mean_psnr": 28.357111,
+        "ssim": 0.980857,
+        "lpips": 0.027578,
+        "fg_srgb_mae": 0.025504,
+        "official_row_diff": 2.86e-07
+      },
+      {
+        "system": "s2027_SU",
+        "kind": "relight",
+        "env": "ballroom",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s2027_SU_ballroom.log",
+        "wall_s": 35.7,
+        "mean_psnr": 30.102935,
+        "ssim": 0.957299,
+        "lpips": 0.065816,
+        "fg_srgb_mae": 0.02331,
+        "official_row_diff": 3.81e-07
+      },
+      {
+        "system": "s2027_SU",
+        "kind": "relight",
+        "env": "cathedral_prerotate",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s2027_SU_cathedral_prerotate.log",
+        "wall_s": 35.4,
+        "mean_psnr": 30.261088,
+        "ssim": 0.973268,
+        "lpips": 0.057799,
+        "fg_srgb_mae": 0.019359,
+        "official_row_diff": 6.68e-07
+      },
+      {
+        "system": "s2027_SU",
+        "kind": "relight",
+        "env": "lythwood",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s2027_SU_lythwood.log",
+        "wall_s": 35.4,
+        "mean_psnr": 30.152702,
+        "ssim": 0.983609,
+        "lpips": 0.02432,
+        "fg_srgb_mae": 0.016368,
+        "official_row_diff": 6.68e-07
+      },
+      {
+        "system": "s3407_J",
+        "kind": "relight",
+        "env": "ballroom",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s3407_J_ballroom.log",
+        "wall_s": 35.9,
+        "mean_psnr": 27.824439,
+        "ssim": 0.956567,
+        "lpips": 0.066633,
+        "fg_srgb_mae": 0.032532,
+        "official_row_diff": 6.68e-07
+      },
+      {
+        "system": "s3407_J",
+        "kind": "relight",
+        "env": "cathedral_prerotate",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s3407_J_cathedral_prerotate.log",
+        "wall_s": 35.2,
+        "mean_psnr": 28.503096,
+        "ssim": 0.971984,
+        "lpips": 0.058715,
+        "fg_srgb_mae": 0.027505,
+        "official_row_diff": 3.81e-07
+      },
+      {
+        "system": "s3407_J",
+        "kind": "relight",
+        "env": "lythwood",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s3407_J_lythwood.log",
+        "wall_s": 34.9,
+        "mean_psnr": 28.300174,
+        "ssim": 0.980878,
+        "lpips": 0.027802,
+        "fg_srgb_mae": 0.025571,
+        "official_row_diff": 8.58e-07
+      },
+      {
+        "system": "s3407_SU",
+        "kind": "relight",
+        "env": "ballroom",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s3407_SU_ballroom.log",
+        "wall_s": 35.5,
+        "mean_psnr": 30.164177,
+        "ssim": 0.957174,
+        "lpips": 0.066049,
+        "fg_srgb_mae": 0.023234,
+        "official_row_diff": 1.91e-07
+      },
+      {
+        "system": "s3407_SU",
+        "kind": "relight",
+        "env": "cathedral_prerotate",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s3407_SU_cathedral_prerotate.log",
+        "wall_s": 35.0,
+        "mean_psnr": 30.367011,
+        "ssim": 0.972964,
+        "lpips": 0.059453,
+        "fg_srgb_mae": 0.019292,
+        "official_row_diff": 7.63e-07
+      },
+      {
+        "system": "s3407_SU",
+        "kind": "relight",
+        "env": "lythwood",
+        "log": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\eval_relight_s3407_SU_lythwood.log",
+        "wall_s": 35.9,
+        "mean_psnr": 30.154567,
+        "ssim": 0.983576,
+        "lpips": 0.024162,
+        "fg_srgb_mae": 0.016237,
+        "official_row_diff": 4.77e-07
+      }
+    ],
+    "retries": 0
+  },
+  "scoring": {
+    "verify_s": 0.9,
+    "score_gs_s": 1.5,
+    "score_full_s": 2.0,
+    "total_s": 4.4,
+    "records_gs": 600,
+    "credentials_gs": 24,
+    "records_full": 700,
+    "credentials_full": 28,
+    "score_consistency_sha256": "96d451e8dc073bfdab1b6d0ec732d48811a74355b7c2f33d0a07db6a6f36addd"
+  },
+  "failed_retries_and_fixes": [
+    {
+      "item": "HJ direction fit attempt 1",
+      "utc": "2026-12-20T13:33:10Z",
+      "result": "failed at first frame 0002/seed2001 near response zero; fixed capture_render explicit zero CSR; rerun success",
+      "logged_capture_wall_s": 25.9,
+      "exact_total_wall_s": null,
+      "note": "log-printed capture lower bound; exact failed process wall uninstrumented"
+    },
+    {
+      "item": "HU shell calibration attempt 1",
+      "utc": "2026-12-20T14:09:54Z",
+      "result": "completed captures/solve then fixed_ok meta dict check failed; fixed to exclude meta; rerun success",
+      "logged_capture_wall_s": 534.9999999999999,
+      "exact_total_wall_s": null,
+      "note": "same 32-frame workload as 581.6s successful stage; exact failed wall uninstrumented"
+    },
+    {
+      "item": "verify516r attempts 1-3",
+      "utc": "2026-12-20T14:23:42Z..14:26:35Z",
+      "result": "broadcast/shape/1D mask technical fixes",
+      "exact_total_wall_s": null,
+      "window_first_launch_to_final_success_s": 394.0,
+      "successful_final_s": 65.21570110321045
+    },
+    {
+      "item": "seed3407 J final save disk full",
+      "utc": "2026-12-20T21:58:08Z",
+      "result": "320 updates completed; final torch.save failed D full; failed arm/logs archived; 6 sidecars relocated to E with symlinks+hash; rerun from same u0 success",
+      "failed_elapsed_s": 4392.9081835746765,
+      "rerun_elapsed_s": 4307.875750303268,
+      "failed_partial_checkpoint_bytes": 67129344,
+      "archive_copy_measured_s": 11.9,
+      "recovery_window_approx_s": 300
+    },
+    {
+      "item": "endpoint freeze technical fixes",
+      "utc": "2026-12-20T23:16Z..23:18Z",
+      "result": "u0 sidecar sha witness + __file__ absolute path fixes; endpoints written",
+      "log_window_s": 100.8
+    },
+    {
+      "item": "formal evaluation retries",
+      "result": "none; 28/28 first pass"
+    }
+  ],
+  "deployment_HU_per_seed": [
+    {
+      "seed": 123,
+      "one_time_light_s": 5668.886066436768,
+      "u0_s": 120.90831470489502,
+      "HU_train_s": 4328.903580188751,
+      "total_s": 10118.697961330414,
+      "total_h": 2.8107494337028927,
+      "total_hms": "2h48m38.7s"
+    },
+    {
+      "seed": 2027,
+      "one_time_light_s": 5668.886066436768,
+      "u0_s": 122.46300530433655,
+      "HU_train_s": 4360.090402364731,
+      "total_s": 10151.439474105835,
+      "total_h": 2.819844298362732,
+      "total_hms": "2h49m11.4s"
+    },
+    {
+      "seed": 3407,
+      "one_time_light_s": 5668.886066436768,
+      "u0_s": 122.23668217658997,
+      "HU_train_s": 4390.978293418884,
+      "total_s": 10182.101042032242,
+      "total_h": 2.8283614005645115,
+      "total_hms": "2h49m42.1s"
+    }
+  ],
+  "deployment_HU_average_s": 10150.746159156164,
+  "deployment_HU_average_h": 2.819651710876712,
+  "deployment_HU_average_hms": "2h49m10.7s",
+  "marginal_additional_seed_HU_avg_s": 4481.860092719396,
+  "research_GS_three_seeds": {
+    "success_excl_failed_retries_excl_eval_s": 32215.495465755463,
+    "success_excl_failed_retries_excl_eval_hms": "8h56m55.5s",
+    "incl_failed_seed3407J_s": 36608.40364933014,
+    "incl_failed_seed3407J_hms": "10h10m08.4s",
+    "incl_failed_seed3407J_and_GS_eval_s": 37990.90364933014,
+    "incl_failed_seed3407J_and_GS_eval_hms": "10h33m10.9s",
+    "deduplication": "one-time light chain once + u03 + HU3 + HJ3 successful + failed3407J + GS formal eval; scoring 4.4s shared listed separately"
+  },
+  "research_all_seven_systems": {
+    "excl_measured_failed_seed3407J_s": 87082.67323485545,
+    "excl_measured_failed_seed3407J_hms": "24h11m22.7s",
+    "incl_measured_failed_seed3407J_s": 91475.58141843013,
+    "incl_measured_failed_seed3407J_hms": "25h24m35.6s",
+    "note": "one-time light chain once + formal u03 + HU3 + HJ3 + HR fresh native + all 28 eval processes; scoring separate; HR independent"
+  },
+  "hr_branch_solo": {
+    "training_process_s": 50327.277769099994,
+    "training_process_h": 13.979799380305554,
+    "HR_eval_s": 3157.4,
+    "HR_eval_h": 0.8770555555555556,
+    "total_s": 53484.677769099995,
+    "total_h": 14.85685493586111,
+    "total_hms": "14h51m24.7s",
+    "note": "original config/data from scratch; no GS lamp/u0 dependency"
+  },
+  "assumptions_and_limits": [
+    "Camera CI only (fixed endpoints); three GS seeds use one fixed HR endpoint.",
+    "No Head 38x speedup or historical 14h17m used as measured cost.",
+    "Approximate/uninstrumented failed retry walls not included in exact totals.",
+    "Compile not separately instrumented; CPU tests 20/20, old tests 15/15, revision 12/12.",
+    "Locked raw JSON not rewritten; public copies in SUMMARY/manifest."
+  ]
+}

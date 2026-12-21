@@ -64,10 +64,18 @@ class FastEnv:
         self.opac = env.opacities.detach().double()
         self.e = torch.clamp(0.5 + C0 * env.sh.detach().double(), min=0)[:, 0, :]
         rad = self.centers.norm(dim=1)
-        self.local = rad < 1.0
+        sm = getattr(env, "_shell_mask", None)
+        if sm is None:
+            self.local = rad < 1.0
+        else:
+            sm = torch.as_tensor(sm, dtype=torch.bool, device=self.device)
+            if sm.shape != (len(env),):
+                raise ValueError(("shell mask shape", tuple(sm.shape), len(env)))
+            self.local = ~sm
         self.near_ids = torch.nonzero(self.local).flatten()
         self.shell_ids = torch.nonzero(~self.local).flatten()
         self._centers_ptr = env.centers.data_ptr()
+        self.keep_all = bool(boundary.get("keep_all", False)) if isinstance(boundary, dict) else False
         self.boundary = {k: v.double().to(self.device) for k, v in boundary.items()
                          if torch.is_tensor(v)}
         self.radius = float(boundary.get("radius", 1.5)) if isinstance(boundary, dict) else 1.5
@@ -80,6 +88,11 @@ class FastEnv:
 
     # ------------------------------------------------------------------ utils
     def _boundary(self, o, d):
+        if self.keep_all:
+            B = self.boundary
+            pos = torch.zeros(o.shape[0], dtype=torch.bool, device=o.device)
+            r = torch.zeros(o.shape[0], dtype=o.dtype, device=o.device)
+            return torch.ones(o.shape[0], dtype=torch.bool, device=o.device), pos, r
         B = self.boundary
         du = d @ B["u"]
         denom = torch.where(du.abs() > 1e-9, du, torch.full_like(du, 1e-9))
@@ -331,8 +344,13 @@ def get_fast(gs, index_full):
     if BOUNDARY is None:
         raise FastUnavailable("boundary not registered")
     from .angular import AngularIndex
-    rad = gs.centers.detach().norm(dim=1)
-    shell = torch.nonzero(rad >= 1.0).flatten()
+    sm = getattr(gs, "_shell_mask", None)
+    if sm is None:
+        rad = gs.centers.detach().norm(dim=1)
+        shell = torch.nonzero(rad >= 1.0).flatten()
+    else:
+        shell = torch.nonzero(torch.as_tensor(sm, dtype=torch.bool,
+                                              device=gs.centers.device)).flatten()
     ix_shell = AngularIndex(gs.index(shell), (0.0, 0.0, 0.0),
                             float(BOUNDARY.get("radius", 1.5)),
                             float(BOUNDARY.get("origin_bound", 0.6)),

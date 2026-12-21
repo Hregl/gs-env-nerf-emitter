@@ -1,0 +1,206 @@
+{
+  "plan_sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "lights_sha256": "5fd341c2aba89d9839b1b7f7266a194794f2d87dcc7644ae41855a042f2583c9",
+  "seeds": {
+    "123": {
+      "u0": "1d0dbdc390c9d7dfdc8f225a6ec7bb0a25c360070cc4a425bf53147ab5f70862",
+      "u0_sidecar_sha256": "7333a95dd01ba9cf7d750adaf467e5a67bdef53e1cdf92ceb2b28b488d55628a",
+      "u0_config_sha256": "0932e9594660caec7a9a9796aebfab2021b237d92c951a7921d598b93ca1bb8a",
+      "schedule_sha256": "0e5ba2f0832d2ca0078d73c197ef436664e8857f6734eeb5f5f5b5c5587f064f",
+      "paired_steps_verified": true,
+      "updates": {
+        "J": 320,
+        "SU": 320
+      },
+      "locks": {
+        "J": {
+          "checkpoint": "22df53d9ae3a5b930f8d43e03c498446eae96b3fd4df42a93c7e8a8c4b76e229",
+          "config": "5b926db85215fac9d143c92375298e7c20fbdc71fd9b21a392fe5eb849a59b5a",
+          "light": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        },
+        "SU": {
+          "checkpoint": "11c9f3788cb5bba3035a1916cbcee88153040364f18ab498224b9384b39a98d8",
+          "config": "4ac39c591007f64a705dc3629a627b9e7df9a7bc7ab494149e4efd40cc45075f",
+          "light": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      }
+    },
+    "2027": {
+      "u0": "5a7f869bf9b60d48dc6236787e13ec8a9adb8a02b1ce4598e46cedda25770ff0",
+      "u0_sidecar_sha256": "af5ac172d7d6982a7f7dbd680639045ce8556b585766d14d6dfd0cc14a43473e",
+      "u0_config_sha256": "c9081cb7dc327085274138604be6e8b3a8db3bc04f038fbe73dcaec64a5d4644",
+      "schedule_sha256": "55b7ffe6eeef07c72cfefd6863beb558d10ec686c5b7cfee931faa306e8b0766",
+      "paired_steps_verified": true,
+      "updates": {
+        "J": 320,
+        "SU": 320
+      },
+      "locks": {
+        "J": {
+          "checkpoint": "941e0604ada32554d43dd0f0cdf2642f8f1b2955ed7579318d26b7d7ce4be927",
+          "config": "f2bedea2f1d4ed35ffabbeee66f3c1b2ff6639c19df3e8dd9adfe5a30a0b347d",
+          "light": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        },
+        "SU": {
+          "checkpoint": "12ba9f65fb6357f3f225a704fc62d43f3268830bec3ed6a03371f57b4f7c7392",
+          "config": "6628cd5914346f3f0e72751d51752189f10cff38bec7d86db6988a1315a0afc0",
+          "light": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      }
+    },
+    "3407": {
+      "u0": "7fe40dd2ae821a85aa65c8ed26a3c214cd115fc84c94126c9cd38c3c08fd790d",
+      "u0_sidecar_sha256": "71c359eaa7ef95dda39bb5f1cf42fbc38af6c04842fa5bb5db29771d59fc2e02",
+      "u0_config_sha256": "b1adff1fbd363d0197827338260064d402ffdd43f9aa128612b0caa69cd4d159",
+      "schedule_sha256": "f051250d8c35d3a80b098aeeac5a989cd20c5b7094cbeb6ccce13058b09f6968",
+      "paired_steps_verified": true,
+      "updates": {
+        "J": 320,
+        "SU": 320
+      },
+      "locks": {
+        "J": {
+          "checkpoint": "a71cb3e65303667ed8bb23a8a2173ad140cb48a56fa2a21f37a9f5249ecad81f",
+          "config": "a8f99b25af2be1bfe4336a33420b94d8761ddc827a32eba055a3265ebbcef764",
+          "light": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        },
+        "SU": {
+          "checkpoint": "85f0ec7a70c16219f23d70e8ee8783ee9d0a3aafba579a9ede5c5b17a79c6b05",
+          "config": "ce13a966bd3969a07fc38af78ae8211b4c2bc66a8527fc2dd9da2f02ce86f626",
+          "light": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      }
+    }
+  },
+  "proof": [
+    {
+      "seed": 123,
+      "u0": "1d0dbdc390c9d7dfdc8f225a6ec7bb0a25c360070cc4a425bf53147ab5f70862",
+      "arms": {
+        "J": {
+          "checkpoint": "22df53d9ae3a5b930f8d43e03c498446eae96b3fd4df42a93c7e8a8c4b76e229",
+          "config": "5b926db85215fac9d143c92375298e7c20fbdc71fd9b21a392fe5eb849a59b5a",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "84ecda051f97bb6246636edda6d91b8a4d190f152656440c18264a5cc6cae328",
+          "checkpoint_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s123\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s123\\J\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "0ec9491ec580b7838928df635d5b87e8cdb2a27c93abaa03025f9f20aa27ebb5",
+          "schedule_check_sha256": "1d616d6debc4b3e6c5e25eb9930ad440d228aae89550c68168a924c26990a008",
+          "start_record_sha256": "f4a5b5b2cfad94d9b544bf355f88c1f3fee86918613b5b1793b10b913a254b55",
+          "actual_schedule_sha256": "0e5ba2f0832d2ca0078d73c197ef436664e8857f6734eeb5f5f5b5c5587f064f",
+          "n_mi_updates": 320,
+          "light_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        },
+        "SU": {
+          "checkpoint": "11c9f3788cb5bba3035a1916cbcee88153040364f18ab498224b9384b39a98d8",
+          "config": "4ac39c591007f64a705dc3629a627b9e7df9a7bc7ab494149e4efd40cc45075f",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "0c4a6f0174c79a8d6e5cc1703a540436914e94591448e0e49c2a39e6c75d4a09",
+          "checkpoint_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s123\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s123\\SU\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "efacfd8e2ea148c99b61e437a518cbbe7b4916cfb737abf83d9c9dea49e49b18",
+          "schedule_check_sha256": "d54a49d4864a0c8fae655c61c22d5fd9b71e15a4e1cd46d42bf13e0c65e41f2e",
+          "start_record_sha256": "a063083d64d77936f586ec411e4df101fe63697274a75ebfaf92f46c3dc7ac90",
+          "actual_schedule_sha256": "0e5ba2f0832d2ca0078d73c197ef436664e8857f6734eeb5f5f5b5c5587f064f",
+          "n_mi_updates": 320,
+          "light_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      },
+      "u0_witness_path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\s123_u0\\u0_witness.json",
+      "u0_witness_sha256": "60a0cac6abfebd5b9496fc6c22701cb412828b3303452887f5abf2f2ab1d4af8"
+    },
+    {
+      "seed": 2027,
+      "u0": "5a7f869bf9b60d48dc6236787e13ec8a9adb8a02b1ce4598e46cedda25770ff0",
+      "arms": {
+        "J": {
+          "checkpoint": "941e0604ada32554d43dd0f0cdf2642f8f1b2955ed7579318d26b7d7ce4be927",
+          "config": "f2bedea2f1d4ed35ffabbeee66f3c1b2ff6639c19df3e8dd9adfe5a30a0b347d",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "4faa9fd9262e40cec48e73c4223d95a2fe78e878ae203603a05febe2d1572317",
+          "checkpoint_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\J\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "b4898152b55a14dc47a08908818f38c49439f4694b14742484008b59180ac027",
+          "schedule_check_sha256": "1701ca43b0753bd90c0fcdf626f590f18897a35b9e33bcb4acb621944fd0c0cc",
+          "start_record_sha256": "66eaa644767193f4390853ff16696a298d1d255021b9ff83feb5ceacfd76478d",
+          "actual_schedule_sha256": "55b7ffe6eeef07c72cfefd6863beb558d10ec686c5b7cfee931faa306e8b0766",
+          "n_mi_updates": 320,
+          "light_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        },
+        "SU": {
+          "checkpoint": "12ba9f65fb6357f3f225a704fc62d43f3268830bec3ed6a03371f57b4f7c7392",
+          "config": "6628cd5914346f3f0e72751d51752189f10cff38bec7d86db6988a1315a0afc0",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "77bc22cbae04516ba7a381239c91fa07ee2057e2cd7fc743b097630ecdb418a5",
+          "checkpoint_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\SU\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "773d76185c9c0e820c58c7c65a933c2b24192d5bbc35cddb21c2975cbbf2cebc",
+          "schedule_check_sha256": "c3f0e6e254a2eadde7afd5de3aac1ba33349d4754d7676f27da514638fc329f3",
+          "start_record_sha256": "11de7070c9cf1d95325cd7aca34742973fc1c1f8213f65cbdcbd6af5f119bb5d",
+          "actual_schedule_sha256": "55b7ffe6eeef07c72cfefd6863beb558d10ec686c5b7cfee931faa306e8b0766",
+          "n_mi_updates": 320,
+          "light_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      },
+      "u0_witness_path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\s2027_u0\\u0_witness.json",
+      "u0_witness_sha256": "1830bdf9fd731007f62d8af799d1d152bd91709bbfa24a1b4a966a75f837da0c"
+    },
+    {
+      "seed": 3407,
+      "u0": "7fe40dd2ae821a85aa65c8ed26a3c214cd115fc84c94126c9cd38c3c08fd790d",
+      "arms": {
+        "J": {
+          "checkpoint": "a71cb3e65303667ed8bb23a8a2173ad140cb48a56fa2a21f37a9f5249ecad81f",
+          "config": "a8f99b25af2be1bfe4336a33420b94d8761ddc827a32eba055a3265ebbcef764",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "df846233f9a96803d877030857f5886e4f2f79a5d716cedb30c87e4296a0f4f1",
+          "checkpoint_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\J\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\J\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "a57bd972047859bea912d8e1694e1a6cbe47c6c30cf3483aaa5c0c4415a59aff",
+          "schedule_check_sha256": "c0ebdbd41f88de61b1ddf3e0353974010854f021b25d669b64bbee0a4da4be2a",
+          "start_record_sha256": "8109886a4a292366a2e4e0bfaa5d5806fd2086f4a3fe8d29cc6eaaf43c92b424",
+          "actual_schedule_sha256": "f051250d8c35d3a80b098aeeac5a989cd20c5b7094cbeb6ccce13058b09f6968",
+          "n_mi_updates": 320,
+          "light_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        },
+        "SU": {
+          "checkpoint": "85f0ec7a70c16219f23d70e8ee8783ee9d0a3aafba579a9ede5c5b17a79c6b05",
+          "config": "ce13a966bd3969a07fc38af78ae8211b4c2bc66a8527fc2dd9da2f02ce86f626",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "264e34cae63a6f3dda55676f969601fc4484428f5bc8a308877889314d28ed1a",
+          "checkpoint_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\SU\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "20368fa61f73fdae0cd36cac5ce0e91c786f8653c7c38ea226362b3275d789ab",
+          "schedule_check_sha256": "62ec72a4c93be7465734d3625bb9de5bc1e6a69b4917c3826199194aece0098c",
+          "start_record_sha256": "b842187b76abc92bf660597b9f32eae6273c3bd096867914797c011e2c603de5",
+          "actual_schedule_sha256": "f051250d8c35d3a80b098aeeac5a989cd20c5b7094cbeb6ccce13058b09f6968",
+          "n_mi_updates": 320,
+          "light_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      },
+      "u0_witness_path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\logs\\s3407_u0\\u0_witness.json",
+      "u0_witness_sha256": "0a5e3d35420a6726958b4d5e24010d6e4a0bbc1e229a628f60e060edf101ef3e"
+    }
+  ],
+  "verification": {
+    "script": "D:\\projPaperNew\\experiments\\hotdog_freeze516r.py",
+    "script_sha256": "355140957991b8843204b5cbf2e20aac842da3bcf1f5e5e53d22d080f576f515",
+    "paired_steps_source": "experiments/hotdog_train516r.py steps.jsonl actual image_idx sequences",
+    "u0_shared_within_seed_byte_identical": true,
+    "endpoint_checkpoints_unique": true,
+    "checkpoint_not_hn": true
+  },
+  "written_utc": "2026-12-20T23:18:33Z"
+}

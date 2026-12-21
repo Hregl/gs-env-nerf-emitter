@@ -1,0 +1,88 @@
+{
+ "tag": "s2027_J",
+ "name": "J",
+ "mode": "arm",
+ "arm": "J",
+ "seed": 2027,
+ "updated_utc": "2026-12-20T18:14:49Z",
+ "elapsed_s": 4394.476678609848,
+ "loaded_step": 1999,
+ "saved_steps": [
+  2319
+ ],
+ "gpu_peak_mib": 9352,
+ "host_peak_rss_mib": 8975.83203125,
+ "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\J\\sdf-nerfacto\\v1",
+ "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\J\\sdf-nerfacto\\v1\\nerfstudio_models",
+ "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s2027\\J\\sdf-nerfacto\\v1\\config.yml",
+ "light_witness": {
+  "light_path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\lights\\A0.pt",
+  "light_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+  "n_gaussians": 4608,
+  "n_shell": 4551,
+  "n_local": 57,
+  "boundary": {
+   "cen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "u": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "f2": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "a": 1e+30,
+   "b": 1e+30,
+   "radius": 1.5,
+   "origin_bound": 0.6,
+   "keep_all": true
+  },
+  "shell_global_identity": true,
+  "near_global_identity": true,
+  "near_min": 4551,
+  "n_s": 4551,
+  "e_s_maxabs": 0.0,
+  "e_n_maxabs": 0.0,
+  "bf_e_maxabs": 0.0,
+  "shell_tensor_sha256": "a743bac12226193fb01f9f2b034afe0f0ec92ceb62568240efe10d47caa3cea8",
+  "direction": {
+   "path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\lights\\J.npz",
+   "sha256": "ae34e862e52c762e48ceba53128217783f83e75be8eddc24194ec7d0f118cd52",
+   "key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+   "kind": "J",
+   "width": 0.15,
+   "axes": [
+    0.6618900267117308,
+    -0.749600955535373,
+    0.0,
+    0.3770385360790782,
+    0.3329211961029265,
+    -0.8642947526722249
+   ],
+   "coef_shape": [
+    57,
+    4,
+    3
+   ],
+   "n_shell": 4551,
+   "near_first": 4551,
+   "near_n": 57
+  },
+  "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+  "dir_token": "(1760348215040, '1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58', '1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58', (1760654142336, 47434688512, 0, (57, 4, 3)), (1760654020832, 47391439360, 0, (6,)), 0.15, 1760348216000, (1760654164032, 47434782720, 0, (4551, 3)), (1760654165392, 47434651648, 0, (4551,)), (1760654165552, 47434358784, 0, (4551,)), (1760654165712, 47434395648, 0, (4551, 3)), (1760654165312, 47391435264, 0, (57, 3)), (1760654165232, 47391436800, 0, (57,)), (1760654165152, 47391437312, 0, (57,)), (1760654165072, 47391437824, 0, (57, 3)), 4551, 4551, (1760654164912, 47434892288, 0, (4608,)), (1760654164832, 47391439872, 0, (14,)))"
+ },
+ "last_step": 2319,
+ "phase": "arm",
+ "stop_reason": "completed"
+}

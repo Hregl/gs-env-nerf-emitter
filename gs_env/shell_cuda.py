@@ -51,20 +51,29 @@ class ShellCuda:
     """Fused shell-indexed query for one fixed Gaussian environment."""
 
     def __init__(self, env: GaussianEnv, boundary, radius=1.5, origin_bound=0.6,
-                 n_az=128, n_el=64, mode="exit", block=128, margin_rad=2e-4):
+                 n_az=128, n_el=64, mode="exit", block=128, margin_rad=2e-4,
+                 shell_mask=None):
         self.env = env
         self.device = env.centers.device
         self.mode = mode
         self.block = int(block)
         self.radius = float(radius)
         self.origin_bound = float(origin_bound)
+        self.keep_all = bool(boundary.get("keep_all", False)) if isinstance(boundary, dict) else False
+        if shell_mask is None:
+            shell_mask = getattr(env, "_shell_mask", None)
         self.ix = ShellExitIndex(env, radius, origin_bound, n_az, n_el,
-                                 margin_rad=margin_rad, mode=mode)
+                                 margin_rad=margin_rad, mode=mode,
+                                 shell_mask=shell_mask)
         dev0 = env.centers.device
-        self.boundary = {k: (v.double().to(dev0) if torch.is_tensor(v)
-                             else torch.tensor(float(v), dtype=torch.float64,
-                                               device=dev0))
-                         for k, v in boundary.items()}
+        def _bval(v):
+            if torch.is_tensor(v):
+                return v.double().to(dev0)
+            if isinstance(v, (list, tuple)):
+                return torch.tensor([float(x) for x in v], dtype=torch.float64,
+                                    device=dev0)
+            return torch.tensor(float(v), dtype=torch.float64, device=dev0)
+        self.boundary = {k: _bval(v) for k, v in boundary.items()}
         dt = torch.float64
         cen = env.centers.detach().double()
         sig2 = env.scales.detach().double().max(dim=1).values ** 2
@@ -129,6 +138,8 @@ class ShellCuda:
         return self._bf
 
     def _keep(self, o, d):
+        if self.keep_all:
+            return torch.ones(o.shape[0], dtype=torch.bool, device=self.device)
         b = self.boundary
         du = d @ b["u"]
         den = torch.where(du.abs() > 1e-9, du, torch.full_like(du, 1e-9))
@@ -411,19 +422,27 @@ class ShellCuda:
 
 
 
-def get_shell(gs, boundary, radius=1.5, origin_bound=0.6):
+def get_shell(gs, boundary, radius=1.5, origin_bound=0.6, shell_mask=None):
     """Build (or reuse) the fused shell query attached to a GaussianEnv."""
     fe = getattr(gs, "_shell_cuda", None)
+    if shell_mask is None:
+        shell_mask = getattr(gs, "_shell_mask", None)
+    mask_key = (None if shell_mask is None else
+                (tuple(shell_mask.shape), str(shell_mask.dtype),
+                 bool(shell_mask.device.type == "cuda"),
+                 shell_mask.data_ptr() if torch.is_tensor(shell_mask) else id(shell_mask)))
     if fe is not None and fe.ix.shell_global.numel() and \
-            getattr(fe, "_centers_ptr", None) == gs.centers.data_ptr():
+            getattr(fe, "_centers_ptr", None) == gs.centers.data_ptr() and \
+            getattr(fe, "_mask_key", None) == mask_key:
         return fe
     n_az = int(os.environ.get("GS_SHELL_AZ", "128"))
     n_el = int(os.environ.get("GS_SHELL_EL", "64"))
     block = int(os.environ.get("GS_SHELL_BLOCK", "128"))
     mode = os.environ.get("GS_SHELL_INDEX", "exit")
     fe = ShellCuda(gs, boundary, radius, origin_bound, n_az, n_el, mode=mode,
-                   block=block)
+                   block=block, shell_mask=shell_mask)
     fe._centers_ptr = gs.centers.data_ptr()
+    fe._mask_key = mask_key
     gs._shell_cuda = fe
     print(f"[gsshell] index {mode} {n_az}x{n_el} k_bin={fe.ix.k_bin} "
           f"cand_mean={float(fe.ix.counts.double().mean()):.2f}", flush=True)

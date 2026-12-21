@@ -1,0 +1,126 @@
+{
+ "records": [
+  {
+   "file": "gs_env/fast_query.py",
+   "base_commit": "793629e8c1cbb2491743e77f03a47706a26ee1a3",
+   "sha256_before": "31acad2af070e3c73f668e8858edb45bb02c03bf35e55edf6d287c1c5800162b",
+   "sha256_after": "30a0ffeb17f9b957788bb552bcb5c10a91489e26a213db38128c820a5005b588",
+   "change": "explicit shell_mask for Hotdog multi-lamp partition; keep_all boundary branch without Head ellipse; fallback and VJP inherit mask",
+   "regression": "experiments/hotdog_cpu_test516r.py 20/20 CPU tests passed; runtime exhaustive/closure checks follow in hotdog_verify516r.py"
+  },
+  {
+   "file": "gs_env/shell_cuda.py",
+   "base_commit": "793629e8c1cbb2491743e77f03a47706a26ee1a3",
+   "sha256_before": "b78ce8f802fefc8b0aec8a4933c33a1dafaa1c399fede976f4d4c8c898984b46",
+   "sha256_after": "094e4a32c5ff1fa1e0409d1274729d4b3e88014b13482aa6ef11d90b2fda94aa",
+   "change": "explicit shell_mask for Hotdog multi-lamp partition; keep_all boundary branch without Head ellipse; fallback and VJP inherit mask",
+   "regression": "experiments/hotdog_cpu_test516r.py 20/20 CPU tests passed; runtime exhaustive/closure checks follow in hotdog_verify516r.py"
+  },
+  {
+   "file": "gs_env/shell_cuda.py",
+   "base_commit": "793629e8c1cbb2491743e77f03a47706a26ee1a3",
+   "sha256_before": "094e4a32c5ff1fa1e0409d1274729d4b3e88014b13482aa6ef11d90b2fda94aa",
+   "sha256_after": "4299922f88b57154d96bd57620570d814365f9784242558226e6bbd917ff1efc",
+   "error_location": "ShellCuda.__init__ boundary conversion on first real A0 call: TypeError float() argument must be a string or a number, not 'list' for Hotdog boundary vectors u/f1/f2",
+   "change": "convert list/tuple boundary entries to float64 tensors on the env device (scalar path unchanged)",
+   "regression": "py_compile OK; A0 fit rerun under the same Hotdog boundary; exhaustive closure checks will run in hotdog_verify516r.py",
+   "detected_utc": "2026-12-20T12:20:00Z"
+  },
+  {
+   "file": "experiments/hotdog_light516r.py",
+   "base_commit": "793629e8c1cbb2491743e77f03a47706a26ee1a3",
+   "sha256_before": "5ec34241946e398f10657e6403aee5d02d49b5a08df0f9a399a3bcd14f702124",
+   "sha256_after": "2ca64c830aae317313152e0b7974034bfb1c3baa98a9b963720e871ccedeaf20",
+   "error_location": "build_a0: torch.diagonal(A) called on flattened 1-D N*N accumulator before reshape",
+   "change": "reshape A to (N,N) before reading its diagonal; ridge and FISTA equation unchanged (technical fix, no algorithm change)",
+   "regression": "py_compile OK; A0 fit rerun; objective/encode-reload checks in A0_build.json",
+   "detected_utc": "2026-12-20T12:28:00Z"
+  },
+  {
+   "utc": "2026-12-20T13:31:00Z",
+   "file": "experiments/hotdog_light516r.py",
+   "sha256_before": "2ca64c830aae317313152e0b7974034bfb1c3baa98a9b963720e871ccedeaf20",
+   "sha256_after": "e39244918aa459f0524dbccb66b086f76de57f4d80ba5418ea8f98d0d0121f70",
+   "error_location": "capture_render: first HJ calibration frame 0002/seed 2001 had near response M_csr=None causing build_hj RuntimeError('no near response', '0002', 2001); on that frame selected foreground direct-light samples hitting near Gaussians all had pre-light throughput T=0 (occluded), so B16.response produced only zero matrices.",
+   "fix": "When no chunk contributed nnz, return explicit zero scipy CSR response matrices of shape (nrow, dim) for 3 channels instead of None; build_hj then passes the zero block to the original B16.block/combine/fit_near over all 32 CALIB frames x 2 seeds without changing the fit algebra, pixel set, or thresholds.",
+   "regression": "py_compile OK; zero-response block verified compatible with B16.block/combine/fit_near API; rerun HJ completed and reported below."
+  },
+  {
+   "utc": "2026-12-20T14:11:30Z",
+   "file": "experiments/hotdog_light516r.py",
+   "sha256_before": "e39244918aa459f0524dbccb66b086f76de57f4d80ba5418ea8f98d0d0121f70",
+   "sha256_after": "8b3cedf0466565b14a16aebe64569fe079db078864ae1d4a1684d09a6f8ec5f3",
+   "error_location": "build_hu fixed-tensor validation after saving HU.pt: loop over all a0ck keys compared meta dict and failed with fixed_ok['meta']=False because meta intentionally records new source/shell_fit/direction fields.",
+   "change": "Exclude 'meta' from tensor-equality comparison alongside 'sh'; all geometry tensors centers/scales/quats/opacities remain checked equal, SH near/higher-SH checks unchanged; record meta_updated=True. Rerun HU calibration deterministically.",
+   "regression": "py_compile OK; HU rerun pending exit/fixed_identical/encode_reload checks."
+  },
+  {
+   "utc": "2026-12-20T14:25:00Z",
+   "file": "experiments/hotdog_verify516r.py",
+   "sha256_before": "36e7decd70cd490312d0130128785d111758bb426317493eb46cd47da09e7cfb",
+   "sha256_after": "452054e8ecfde57e89aca8e6f22fc4061f7fa133c8bf55997c8042cce0fa2fe6",
+   "error_location": "verify run line 1031: fg mask shape (512,512) vs counts/validpix flat shape (262144,); predicted/native images were (512,512,3) while pixel masks flat.",
+   "change": "Flatten capture raw/predicted/delta arrays, foreground mask and native_render output to (262144,3)/(262144,) before all L1 comparisons; no numeric or threshold change.",
+   "regression": "py_compile OK; verification rerun launched."
+  },
+  {
+   "utc": "2026-12-20T14:29:00Z",
+   "file": "experiments/hotdog_verify516r.py",
+   "sha256_before": "452054e8ecfde57e89aca8e6f22fc4061f7fa133c8bf55997c8042cce0fa2fe6",
+   "sha256_after": "ed224c979c4ce0ef0bb57990a0fe937a9cfa382f76d44d0b89f75ecbc242c726",
+   "error_location": "generate_synthetic_rays far_origins: np.where condition shape (1024,) vs (1024,3) after nd keepdims column broadcast.",
+   "change": "Use nd[:,0] and expand condition with [:,None] for elementwise far-origin direction replacement; ray generation constants unchanged.",
+   "regression": "py_compile OK; verification rerun launched; first frame perturbation checks had passed before this point."
+  },
+  {
+   "utc": "2026-12-20T14:34:00Z",
+   "file": "experiments/hotdog_verify516r.py",
+   "sha256_before": "ed224c979c4ce0ef0bb57990a0fe937a9cfa382f76d44d0b89f75ecbc242c726",
+   "sha256_after": "9c0502fd3e7ca7340db3b2bc970e174e04ab1b498bf1a4f76c74fb02a9b1e67f",
+   "error_location": "vjp_tests central-difference stability mask: keep/fb are 1D (m,) auxiliary tensors, .all(1) raised IndexError after all four frames passed closure/perturbation.",
+   "change": "Use .all(0) for 1D keep/fb stability equality; ids/valid remain .all(1) over two slots; thresholds and FD formulas unchanged.",
+   "regression": "py_compile OK; verification rerun launched."
+  },
+  {
+   "utc": "2026-12-20T22:05:00Z",
+   "file": "environment/storage (no code change)",
+   "sha256_before": null,
+   "sha256_after": null,
+   "error_location": "seed3407 J arm final torch.save at step 2319: RuntimeError PytorchStreamWriter failed writing data/1; unexpected pos 67128128 vs 67128016",
+   "root_cause": "drive D reached 100% (67 MB free) after accumulating six 854 MB sidecar files plus checkpoints; 65 MB partial step-000002319.ckpt written; no sidecar-000002319.pt produced; training steps 2000..2319 had completed and schedule_check.json exists.",
+   "fix": "Archived the failed arm directory (1926 files, 320,324,297 bytes incl. 65 MB partial checkpoint) and failed logs to E:/projPaperNew_516r_work/backup/failed_runs/s3407_J_attempt1/ with per-file SHA256; retained renamed lightweight logs in R/logs/s3407_J_failed_attempt*; relocated six generated 854 MB arm/calibration sidecars to E backup with byte-identical SHA verification and symlinks at original logical paths (results/hotdog_transfer_516r/storage_relocations516r.json). All checkpoints, configs, light assets, and original package files untouched. Disk D free increased 67 MB -> 5.2 GB. Rerun seed3407 J from its unchanged u0 with identical config/seed/arm before opening any test data.",
+   "regression": "All 1926 archived files hash-verified after copy; all 6 relocated sidecars hash-verified through symlink; failed run preserved. Rerun pending.",
+   "failed_partial_checkpoint": "step-000002319.ckpt 67129344 bytes (partial, archived at failed_runs/s3407_J_attempt1/arm_gs_s3407_J/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt)",
+   "before_after_code_hash": "no code change"
+  },
+  {
+   "utc": "2026-12-20T22:10:00Z",
+   "file": "experiments/hotdog_freeze516r.py",
+   "sha256_before": "42be6c7850aca4ce68b3b227ff0c0fd2c72d1ea8d3c5834023497b6e37e186b3",
+   "sha256_after": "31ce9e588de1cb4490831f2c9eaa608be049adbb71e30f7dc7d5105022799127",
+   "error_location": "endpoint freeze u0 witness sidecar comparison: hotdog_freeze516r.py expected sidecar.sha256 inside u0_witness.json, but head_train513.capture_sidecar returns path/bytes/opt-state metadata without a sha256 field; dry run failed u0 sidecar witness mismatch seed 123.",
+   "change": "Bind u0 witness sidecar path and byte size to the actual u0 sidecar, accept absent embedded sha256, compute actual SHA256 from the u0 sidecar file and record it in endpoints seeds[].u0_sidecar_sha256 (already present); arm start requires sidecar_restored.sha256 equal that actual hash. No checkpoint, training, light or evaluation semantics changed; no logs modified.",
+   "regression": "py_compile/py_compile equivalent; freeze --check-only passed seeds 123 and 2027 and reached only the expected missing rerun seed3407 J asset; full check after rerun."
+  },
+  {
+   "utc": "2026-12-20T23:18:00Z",
+   "file": "experiments/hotdog_freeze516r.py",
+   "sha256_before": "31ce9e588de1cb4490831f2c9eaa608be049adbb71e30f7dc7d5105022799127",
+   "sha256_after": "355140957991b8843204b5cbf2e20aac842da3bcf1f5e5e53d22d080f576f515",
+   "error_location": "endpoint freeze writing verification.script_sha256: C.setup_runtime() chdir to vendor before Path(__file__).resolve(), so relative argv path experiments/hotdog_freeze516r.py resolved under vendor and FileNotFoundError; endpoints516.json not written.",
+   "change": "Define module-level SELF=_HERE/hotdog_freeze516r.py before cwd change and use it for script path and SHA in verification (intermediate edit using Path(__file__).resolve() still resolved relative; final uses SELF). No verification logic or endpoint fields changed.",
+   "regression": "freeze exit 0; endpoints516.json written SHA256 94aa447a0606eb8790b26f78e2d7c45adbb3789ecf55deda8ffed5fd39077ec1; revision516.py check-gs exit 0 (GS lock metadata OK)."
+  },
+  {
+   "utc": "2026-12-21T14:55:00Z",
+   "file": "experiments/hotdog_eval516r.py (reporting-field clarification only; code unchanged post-lock)",
+   "sha256_before": "0de69dd962e8b63a6c59756c34d5e62085988439d6a9d55b9e1458fdc32a9248",
+   "sha256_after": "0de69dd962e8b63a6c59756c34d5e62085988439d6a9d55b9e1458fdc32a9248",
+   "error_location": "Novel exports credentials_*.json process.cold_start_s was overwritten at end of main with final elapsed time; actual initial warmup-excluded setup cold start is preserved in timing/novel_timing_*.json as setup_cold_start_s (and setup_s).",
+   "change": "No change to locked export code or scores. Reporting uses setup_cold_start_s/setup_s from timing JSON: GS 20.1-33.0s (s123 SU cold first import 33.05s; others 20.1-21.1s), HR 16.15s (setup 12.55s). Score/credentials validation unaffected; scorer does not use cold_start_s.",
+   "regression": "score-gs 600/24 and score-full 700/28 unchanged; all 28 credentials independently re-audited guard/cache/hash/query routes bad=0; max official row-mean diff 8.58e-7."
+  }
+ ],
+ "utc": "2026-12-20T14:34:00Z",
+ "updated_utc": "2026-12-21T14:55:00Z"
+}

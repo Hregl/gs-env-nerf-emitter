@@ -1,0 +1,14 @@
+{
+ "tag": "s123_J",
+ "seed": 123,
+ "arm": "J",
+ "expected_schedule_sha256": "0e5ba2f0832d2ca0078d73c197ef436664e8857f6734eeb5f5f5b5c5587f064f",
+ "actual_schedule_sha256": "0e5ba2f0832d2ca0078d73c197ef436664e8857f6734eeb5f5f5b5c5587f064f",
+ "actual_steps_ok": true,
+ "actual_sequence_ok": true,
+ "n_mi_updates": 320,
+ "ok": true,
+ "first_step": 2000,
+ "last_step": 2319,
+ "utc": "2026-12-20T16:58:18Z"
+}

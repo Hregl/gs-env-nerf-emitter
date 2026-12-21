@@ -1,0 +1,26 @@
+{
+  "name": "HR",
+  "fresh": true,
+  "plan_sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "original_config": "9c9741704f739896b4b43621aff0782a1a585fc72b54466f7124bda21ba4840c",
+  "machine_seed": 42,
+  "step": 2319,
+  "pretrain": 2000,
+  "mi_updates": 320,
+  "native_field_changed": true,
+  "field_at_1999": "105d771cbafc3e9357177ae76a1d33818429557d2b46b39513a9ec6ce29f3ea0",
+  "field_at_2319": "93cdd4ee1a332ce6f474556de5972c7fbc51d50b79db1faba4f2f87afea97747",
+  "train_s": 50309.0494768,
+  "process_to_train_end_s": 50327.277769099994,
+  "torch_peak_mib": 2846.45263671875,
+  "locks": {
+    "N": {
+      "checkpoint": "f38894035c67ae652cad13d4bd6abeb0f9cb087d7c858b6aa3bb9b80e175ef86",
+      "config": "7fb7898ce59609c629e0c1b8177f38161233a8cfba2208f7a7f81258dda4211f",
+      "light": null,
+      "direction": null
+    }
+  },
+  "checkpoint_path": "third_party/nerf-emitter-main/outputs/synthetic/hotdog_transfer_516r/HR/hotdog-diffuse_bedroom_v2/sdf-nerfacto/v1/nerfstudio_models/step-000002319.ckpt",
+  "utc": "2026-12-21T13:18:08.958877+00:00"
+}

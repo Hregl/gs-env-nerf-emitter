@@ -1,0 +1,14 @@
+{
+ "tag": "fit42_CAL",
+ "seed": 42,
+ "arm": "CAL",
+ "expected_schedule_sha256": "50001e59599b2e1a4938c34ee6cf0c71a985eab60dbea47bb9f53c9245a47b0f",
+ "actual_schedule_sha256": "50001e59599b2e1a4938c34ee6cf0c71a985eab60dbea47bb9f53c9245a47b0f",
+ "actual_steps_ok": true,
+ "actual_sequence_ok": true,
+ "n_mi_updates": 320,
+ "ok": true,
+ "first_step": 2000,
+ "last_step": 2319,
+ "utc": "2026-12-20T13:20:01Z"
+}

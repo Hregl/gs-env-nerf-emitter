@@ -1,0 +1,203 @@
+{
+  "arm": "SU",
+  "root": "s123",
+  "mode": "novel_timing",
+  "seed": 0,
+  "frames": [
+    "0009",
+    "0019",
+    "0029",
+    "0039",
+    "0049",
+    "0059",
+    "0069",
+    "0079",
+    "0089",
+    "0099",
+    "0109",
+    "0119",
+    "0129",
+    "0139",
+    "0149",
+    "0159",
+    "0169",
+    "0179",
+    "0189",
+    "0198"
+  ],
+  "caliber": "same clean per-arm process; warmup on 0009 seed0 (excluded); hot_total_s = pipeline.get_mi_sensor + rotation + render_aggregate(256 spp, 4x64, box) + sync + OptixDenoiser(plain) + sync; excludes GT/metrics/export/disk/scoring",
+  "warmup_frame": "0009",
+  "per_frame": [
+    {
+      "frame": "0009",
+      "seed": 0,
+      "hot_total_s": 2.036392499999998
+    },
+    {
+      "frame": "0019",
+      "seed": 0,
+      "hot_total_s": 2.103374500000001
+    },
+    {
+      "frame": "0029",
+      "seed": 0,
+      "hot_total_s": 2.137687900000003
+    },
+    {
+      "frame": "0039",
+      "seed": 0,
+      "hot_total_s": 2.0498265000000018
+    },
+    {
+      "frame": "0049",
+      "seed": 0,
+      "hot_total_s": 2.1480510000000024
+    },
+    {
+      "frame": "0059",
+      "seed": 0,
+      "hot_total_s": 2.0947439999999986
+    },
+    {
+      "frame": "0069",
+      "seed": 0,
+      "hot_total_s": 2.092447799999988
+    },
+    {
+      "frame": "0079",
+      "seed": 0,
+      "hot_total_s": 2.111299299999999
+    },
+    {
+      "frame": "0089",
+      "seed": 0,
+      "hot_total_s": 2.115495800000005
+    },
+    {
+      "frame": "0099",
+      "seed": 0,
+      "hot_total_s": 2.0740251
+    },
+    {
+      "frame": "0109",
+      "seed": 0,
+      "hot_total_s": 2.082952199999994
+    },
+    {
+      "frame": "0119",
+      "seed": 0,
+      "hot_total_s": 2.0718828999999914
+    },
+    {
+      "frame": "0129",
+      "seed": 0,
+      "hot_total_s": 2.0903875999999997
+    },
+    {
+      "frame": "0139",
+      "seed": 0,
+      "hot_total_s": 2.0226709000000085
+    },
+    {
+      "frame": "0149",
+      "seed": 0,
+      "hot_total_s": 2.0312537999999876
+    },
+    {
+      "frame": "0159",
+      "seed": 0,
+      "hot_total_s": 2.089168799999996
+    },
+    {
+      "frame": "0169",
+      "seed": 0,
+      "hot_total_s": 2.11671969999999
+    },
+    {
+      "frame": "0179",
+      "seed": 0,
+      "hot_total_s": 2.108569200000005
+    },
+    {
+      "frame": "0189",
+      "seed": 0,
+      "hot_total_s": 2.1159076999999797
+    },
+    {
+      "frame": "0198",
+      "seed": 0,
+      "hot_total_s": 2.025081499999999
+    }
+  ],
+  "stats": {
+    "mean": 2.0858969349999974,
+    "median": 2.091417699999994,
+    "p90": 2.1188165199999913,
+    "min": 2.0226709000000085,
+    "max": 2.1480510000000024,
+    "std": 0.03582508717451037,
+    "n": 20
+  },
+  "peak_gpu_mib": 4328,
+  "peak_render_mib": 4328,
+  "torch_peak_setup_mib": 908.47119140625,
+  "torch_peak_eval_mib": 2145.7099609375,
+  "torch_peak_mib": 2145.7099609375,
+  "host_peak_rss_mib": 1796.70703125,
+  "cold_start_s": 139.94203329086304,
+  "setup_s": 25.862913608551025,
+  "setup_cold_start_s": 33.04823708534241,
+  "process_wall_s": 134.0721914768219,
+  "checkpoint_sha256": "11c9f3788cb5bba3035a1916cbcee88153040364f18ab498224b9384b39a98d8",
+  "source_config_sha256": "4ac39c591007f64a705dc3629a627b9e7df9a7bc7ab494149e4efd40cc45075f",
+  "guard": {
+    "mode": "novel",
+    "env": null,
+    "n_allowed_paths": 40,
+    "train_cache_disabled": true,
+    "reads": {
+      "image:0009": 3,
+      "image:0019": 3,
+      "image:0029": 3,
+      "image:0039": 3,
+      "image:0049": 3,
+      "image:0059": 3,
+      "image:0069": 3,
+      "image:0079": 3,
+      "image:0089": 3,
+      "image:0099": 3,
+      "image:0109": 3,
+      "image:0119": 3,
+      "image:0129": 3,
+      "image:0139": 3,
+      "image:0149": 3,
+      "image:0159": 3,
+      "image:0169": 3,
+      "image:0179": 3,
+      "image:0189": 3,
+      "image:0198": 3,
+      "mask:0009": 1,
+      "mask:0019": 1,
+      "mask:0029": 1,
+      "mask:0039": 1,
+      "mask:0049": 1,
+      "mask:0059": 1,
+      "mask:0069": 1,
+      "mask:0079": 1,
+      "mask:0089": 1,
+      "mask:0099": 1,
+      "mask:0109": 1,
+      "mask:0119": 1,
+      "mask:0129": 1,
+      "mask:0139": 1,
+      "mask:0149": 1,
+      "mask:0159": 1,
+      "mask:0169": 1,
+      "mask:0179": 1,
+      "mask:0189": 1,
+      "mask:0198": 1
+    },
+    "blocked": [],
+    "installed": true
+  }
+}

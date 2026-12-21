@@ -1,0 +1,170 @@
+{
+  "protocol": "5.16R",
+  "frozen_utc": "2026-12-20T12:12:57Z",
+  "plan_sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "original_config_sha256": "9c9741704f739896b4b43621aff0782a1a585fc72b54466f7124bda21ba4840c",
+  "git_head": "793629e8c1cbb2491743e77f03a47706a26ee1a3",
+  "environment": {
+    "os": "Windows 11 Pro for Workstations 10.0.26200",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER 16376 MiB",
+    "driver": "610.88",
+    "python": "3.8.20",
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "mitsuba": "3.4.1",
+    "drjit": "0.4.4",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "opencv": "4.6.0",
+    "variant": "cuda_ad_rgb",
+    "disk_free_gb": {
+      "D": 9.9,
+      "E": 58
+    }
+  },
+  "algorithms": {
+    "geometry": "cross_scene_lamp_40 unchanged detection/triangulation/strict rule on Hotdog training views; bedroom516.geometry(points,hits) 4608 grid; far 1.5*Fibonacci then strict local row at lamp depth; explicit shell_mask + keep_all",
+    "A0": {
+      "samples": "all background lamp pixels (linear mean RGB>20) weight 1; other background 1/16 stratified per 64x64 block weight 16",
+      "op": "ShellCuda float64 K=2 sigma3 top-2 weights; ridge 1e-8*mean(diag)",
+      "fista_iters": 20000,
+      "init_rng": 516,
+      "encode": "SH DC (e-0.5)/C0 float32"
+    },
+    "HJ": {
+      "frames": 32,
+      "calib": [
+        "0002",
+        "0008",
+        "0014",
+        "0021",
+        "0027",
+        "0034",
+        "0040",
+        "0046",
+        "0052",
+        "0058",
+        "0064",
+        "0071",
+        "0077",
+        "0084",
+        "0090",
+        "0096",
+        "0102",
+        "0108",
+        "0114",
+        "0121",
+        "0127",
+        "0134",
+        "0140",
+        "0146",
+        "0152",
+        "0158",
+        "0164",
+        "0171",
+        "0177",
+        "0184",
+        "0190",
+        "0196"
+      ],
+      "response_seeds": [
+        2001,
+        3001
+      ],
+      "batches": 4,
+      "spp_per_batch": 64,
+      "regions": "fg eroded 3x3; core ~fg & Ylum>20; ring15 dilate(core,15)&~core&~fg; Y=[0.2126,0.7152,0.0722]",
+      "basis": "tanh((-unit(d)@axes.T)/0.15) 4 nonnegative coeffs per local row; axes from mean local direction",
+      "solver": "bedroom516.block/combine/fit_near (Head §5.9 analogue, exact SLSQP constraints)"
+    },
+    "HU": {
+      "frames": 32,
+      "calib": [
+        "0002",
+        "0008",
+        "0014",
+        "0021",
+        "0027",
+        "0034",
+        "0040",
+        "0046",
+        "0052",
+        "0058",
+        "0064",
+        "0071",
+        "0077",
+        "0084",
+        "0090",
+        "0096",
+        "0102",
+        "0108",
+        "0114",
+        "0121",
+        "0127",
+        "0134",
+        "0140",
+        "0146",
+        "0152",
+        "0158",
+        "0164",
+        "0171",
+        "0177",
+        "0184",
+        "0190",
+        "0196"
+      ],
+      "response_seeds": [
+        2001,
+        3001
+      ],
+      "batches": 4,
+      "spp_per_batch": 64,
+      "selection": "response512.pick four strata CAP 4096/2048/2048/2048 RNG 512000+frame",
+      "solver": "response512.assemble via bedroom516.response(kind=shell); fit512.solve(...,\"SU\") per channel; response512.encode_sh shell DC only"
+    },
+    "training": {
+      "pretrain_steps": "0..1999",
+      "mi_steps": "2000..2319 (320 updates)",
+      "u0_saved_step": 1999,
+      "recipe": "diffuse-12-relativel1-hqq",
+      "load_mask": false,
+      "batch_size": 6,
+      "schedule": "score515.schedule(seed) six camera indices per step",
+      "light": "GS arms fixed light; no_update_nerf=True; direction table only HJ/HU",
+      "calibration": "seed 42 u0 + A0 fixed light + 320 MI updates -> frozen calibration object; not formal"
+    },
+    "eval_protocol": "512^2, novel 256 spp =4x64 box plain OptiX seeds 0/1000; XML relight effective 512=128x4 mock_zero_rotation pre_mult_mask=False eval all load_mask eval_use_mask"
+  },
+  "files_sha256": {
+    "experiments/hotdog_common516r.py": "debd6683ca7d70880476b88e0429fd75e4fcfe3434eea40d6af109fd179ca49a",
+    "experiments/hotdog_guard516r.py": "e1ce24bcd01e3bdbb578286cc54549ca21cc184c23e314cc25f24f154a40127e",
+    "experiments/hotdog_geom516r.py": "3d5b16f442bdc9b94584579aa5f64ddcd3e5096d4f6d701f497646015061261f",
+    "experiments/hotdog_light516r.py": "5ec34241946e398f10657e6403aee5d02d49b5a08df0f9a399a3bcd14f702124",
+    "experiments/hotdog_train516r.py": "7c7352efc5ef8477b4e6e82a4f89c06eb38c3015a9c5973e726f096e1dd985b7",
+    "experiments/hotdog_cpu_test516r.py": "a60b24333e70825cc99131a8e4625a9ad7886e2b5418308438de6d708bebe7cb"
+  },
+  "gs_env_fixes": [
+    {
+      "file": "gs_env/fast_query.py",
+      "base_commit": "793629e8c1cbb2491743e77f03a47706a26ee1a3",
+      "sha256_before": "31acad2af070e3c73f668e8858edb45bb02c03bf35e55edf6d287c1c5800162b",
+      "sha256_after": "30a0ffeb17f9b957788bb552bcb5c10a91489e26a213db38128c820a5005b588",
+      "change": "explicit shell_mask for Hotdog multi-lamp partition; keep_all boundary branch without Head ellipse; fallback and VJP inherit mask",
+      "regression": "experiments/hotdog_cpu_test516r.py 20/20 CPU tests passed; runtime exhaustive/closure checks follow in hotdog_verify516r.py"
+    },
+    {
+      "file": "gs_env/shell_cuda.py",
+      "base_commit": "793629e8c1cbb2491743e77f03a47706a26ee1a3",
+      "sha256_before": "b78ce8f802fefc8b0aec8a4933c33a1dafaa1c399fede976f4d4c8c898984b46",
+      "sha256_after": "094e4a32c5ff1fa1e0409d1274729d4b3e88014b13482aa6ef11d90b2fda94aa",
+      "change": "explicit shell_mask for Hotdog multi-lamp partition; keep_all boundary branch without Head ellipse; fallback and VJP inherit mask",
+      "regression": "experiments/hotdog_cpu_test516r.py 20/20 CPU tests passed; runtime exhaustive/closure checks follow in hotdog_verify516r.py"
+    }
+  ],
+  "tests": {
+    "hotdog_cpu_test516r": "20/20 passed (see R/logs/cpu_test516r.log)",
+    "Hotdog_5_16/test516": "15/15 passed (pre-freeze)",
+    "Hotdog_5_16R/test516r": "12/12 passed (pre-freeze)"
+  },
+  "locked_export_code": null
+}

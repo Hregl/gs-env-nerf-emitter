@@ -1,0 +1,86 @@
+{
+ "tag": "s3407_J",
+ "name": "J",
+ "mode": "arm",
+ "arm": "J",
+ "seed": 3407,
+ "updated_utc": "2026-12-20T21:58:08Z",
+ "elapsed_s": 4392.9081835746765,
+ "loaded_step": 1999,
+ "saved_steps": [],
+ "gpu_peak_mib": 9348,
+ "host_peak_rss_mib": 3724.80078125,
+ "run_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\J\\sdf-nerfacto\\v1",
+ "checkpoint_dir": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\J\\sdf-nerfacto\\v1\\nerfstudio_models",
+ "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\J\\sdf-nerfacto\\v1\\config.yml",
+ "light_witness": {
+  "light_path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\lights\\A0.pt",
+  "light_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+  "n_gaussians": 4608,
+  "n_shell": 4551,
+  "n_local": 57,
+  "boundary": {
+   "cen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "u": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "f2": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "a": 1e+30,
+   "b": 1e+30,
+   "radius": 1.5,
+   "origin_bound": 0.6,
+   "keep_all": true
+  },
+  "shell_global_identity": true,
+  "near_global_identity": true,
+  "near_min": 4551,
+  "n_s": 4551,
+  "e_s_maxabs": 0.0,
+  "e_n_maxabs": 0.0,
+  "bf_e_maxabs": 0.0,
+  "shell_tensor_sha256": "a743bac12226193fb01f9f2b034afe0f0ec92ceb62568240efe10d47caa3cea8",
+  "direction": {
+   "path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\lights\\J.npz",
+   "sha256": "ae34e862e52c762e48ceba53128217783f83e75be8eddc24194ec7d0f118cd52",
+   "key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+   "kind": "J",
+   "width": 0.15,
+   "axes": [
+    0.6618900267117308,
+    -0.749600955535373,
+    0.0,
+    0.3770385360790782,
+    0.3329211961029265,
+    -0.8642947526722249
+   ],
+   "coef_shape": [
+    57,
+    4,
+    3
+   ],
+   "n_shell": 4551,
+   "near_first": 4551,
+   "near_n": 57
+  },
+  "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+  "dir_token": "(1851274445872, '1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58', '1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58', (1851277814256, 47434688512, 0, (57, 4, 3)), (1851583230096, 47391439360, 0, (6,)), 0.15, 1851274430640, (1851583254336, 47434782720, 0, (4551, 3)), (1851583251776, 47434651648, 0, (4551,)), (1851583251936, 47434358784, 0, (4551,)), (1851583252096, 47434395648, 0, (4551, 3)), (1851583251696, 47391435264, 0, (57, 3)), (1851583251616, 47391436800, 0, (57,)), (1851583251536, 47391437312, 0, (57,)), (1851583251456, 47391437824, 0, (57, 3)), 4551, 4551, (1851583251296, 47434892288, 0, (4608,)), (1851583251216, 47391439872, 0, (14,)))"
+ },
+ "last_step": 2319,
+ "phase": "arm",
+ "stop_reason": "ERROR RuntimeError: [enforce fail at C:\\actions-runner\\_work\\pytorch\\pytorch\\builder\\windows\\pytorch\\caffe2\\serialize\\inline_container.cc:337] . unexpected pos 67128128 vs 67128016"
+}

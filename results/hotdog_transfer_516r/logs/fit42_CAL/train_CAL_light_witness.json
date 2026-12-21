@@ -1,0 +1,45 @@
+{
+ "light_path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\lights\\A0.pt",
+ "light_sha256": "f5bfbbf54feb058d7c2e0ca6e3414a1a85ddea284009c227471eb056b0111534",
+ "n_gaussians": 4608,
+ "n_shell": 4551,
+ "n_local": 57,
+ "boundary": {
+  "cen": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "u": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "f1": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "f2": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "a": 1e+30,
+  "b": 1e+30,
+  "radius": 1.5,
+  "origin_bound": 0.6,
+  "keep_all": true
+ },
+ "shell_global_identity": true,
+ "near_global_identity": true,
+ "near_min": 4551,
+ "n_s": 4551,
+ "e_s_maxabs": 0.0,
+ "e_n_maxabs": 0.0,
+ "bf_e_maxabs": 0.0,
+ "shell_tensor_sha256": "a743bac12226193fb01f9f2b034afe0f0ec92ceb62568240efe10d47caa3cea8",
+ "direction": null,
+ "direction_key": null,
+ "dir_token": "None"
+}

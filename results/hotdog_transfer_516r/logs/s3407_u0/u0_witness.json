@@ -1,0 +1,43 @@
+{
+ "tag": "s3407_u0",
+ "step": 1999,
+ "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+ "checkpoint_sha256": "7fe40dd2ae821a85aa65c8ed26a3c214cd115fc84c94126c9cd38c3c08fd790d",
+ "checkpoint_bytes": 180148899,
+ "sidecar": {
+  "path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000001999.pt",
+  "bytes": 8407286,
+  "opt_state_keys": [
+   "Emitter.dummy_nerf_parameter",
+   "SamplingIntegrator.sdf.data",
+   "diffuse-bsdf.reflectance.volume.data"
+  ],
+  "opt_lr": {
+   "SamplingIntegrator.sdf.data": 0.003,
+   "diffuse-bsdf.reflectance.volume.data": 0.02
+  },
+  "opt_t": {
+   "SamplingIntegrator.sdf.data": 0,
+   "Emitter.dummy_nerf_parameter": 0,
+   "diffuse-bsdf.reflectance.volume.data": 0
+  },
+  "means": {
+   "SamplingIntegrator.sdf.data": null,
+   "diffuse-bsdf.reflectance.volume.data": null
+  },
+  "gen_states": 3
+ },
+ "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\u0\\sdf-nerfacto\\v1\\config.yml",
+ "config_sha256": "b1adff1fbd363d0197827338260064d402ffdd43f9aa128612b0caa69cd4d159",
+ "pretrain_wall_s": 119.27696442604065,
+ "gpu_peak_mib": 5970,
+ "host_peak_rss_mib": 2884.52734375,
+ "light_witness": {
+  "host": "pretrain",
+  "light": null,
+  "direction": null
+ },
+ "seed": 3407,
+ "role": "formal",
+ "utc": "2026-12-20T19:30:45Z"
+}

@@ -1,0 +1,33 @@
+{
+  "protocol": "Hotdog §5.16R export code lock before scoring",
+  "plan_sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "lights_sha256": "5fd341c2aba89d9839b1b7f7266a194794f2d87dcc7644ae41855a042f2583c9",
+  "endpoints_sha256": "94aa447a0606eb8790b26f78e2d7c45adbb3789ecf55deda8ffed5fd39077ec1",
+  "hr_sha256": "4e5d542571580144a6a6091b01201eda659d5c951ec5bb57943ec0b95dcdc579",
+  "code_sha256": {
+    "experiments/hotdog_eval516r.py": "0de69dd962e8b63a6c59756c34d5e62085988439d6a9d55b9e1458fdc32a9248",
+    "experiments/hotdog_relight516r.py": "f6e6e9e184624f995db78913d33f928f8ca30c9a423138265d47c2f044ddfdf4",
+    "experiments/hotdog_guard516r.py": "e1ce24bcd01e3bdbb578286cc54549ca21cc184c23e314cc25f24f154a40127e",
+    "experiments/hotdog_common516r.py": "debd6683ca7d70880476b88e0429fd75e4fcfe3434eea40d6af109fd179ca49a",
+    "experiments/hotdog_verify516r.py": "9c0502fd3e7ca7340db3b2bc970e174e04ab1b498bf1a4f76c74fb02a9b1e67f",
+    "experiments/hotdog_freeze516r.py": "355140957991b8843204b5cbf2e20aac842da3bcf1f5e5e53d22d080f576f515",
+    "experiments/hotdog_train516r.py": "7c7352efc5ef8477b4e6e82a4f89c06eb38c3015a9c5973e726f096e1dd985b7",
+    "experiments/hotdog_light516r.py": "8b3cedf0466565b14a16aebe64569fe079db078864ae1d4a1684d09a6f8ec5f3",
+    "experiments/hotdog_geom516r.py": "3d5b16f442bdc9b94584579aa5f64ddcd3e5096d4f6d701f497646015061261f",
+    "experiments/hotdog_cpu_test516r.py": "a60b24333e70825cc99131a8e4625a9ad7886e2b5418308438de6d708bebe7cb",
+    "gs_env/fast_query.py": "30a0ffeb17f9b957788bb552bcb5c10a91489e26a213db38128c820a5005b588",
+    "gs_env/shell_cuda.py": "4299922f88b57154d96bd57620570d814365f9784242558226e6bbd917ff1efc",
+    "Hotdog_5_16R/revision516.py": "c21fb1895be9bac5f8bb301fedd77720922bb398095635d5a024ee16c8ff35a4",
+    "Hotdog_5_16R/native516r.py": "722cd6045f33527fdf0f86cbb82cf8929cd8318d685798b224d4193c6b110670",
+    "Hotdog_5_16R/RUN_5_16R.md": "233443e171c5fe7d1d01f2838de0379132a2c629eb3a29d05d9c68f5ca6b1a68",
+    "Hotdog_5_16/bedroom516.py": "0882f570b81a06ae5f273035eac67b0982b896d7feee8ba65dd6b1c72fc0684e"
+  },
+  "metadata_sha256": {
+    "plan516r.json": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+    "lights516.json": "5fd341c2aba89d9839b1b7f7266a194794f2d87dcc7644ae41855a042f2583c9",
+    "endpoints516.json": "94aa447a0606eb8790b26f78e2d7c45adbb3789ecf55deda8ffed5fd39077ec1"
+  },
+  "score515_sha256": "0bf6a75d53b64ede8dc2fa9926314231aa520d5ef2bb5842316e4a00df8a7ad2",
+  "score514_sha256": "658674317aa86de33ec95122a2e891dfbb77f50b3f2c8a019c21d61ca9286b7c",
+  "locked_utc": "2026-12-21T13:19:09Z"
+}

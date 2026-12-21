@@ -1,0 +1,14 @@
+{
+ "tag": "s3407_J",
+ "seed": 3407,
+ "arm": "J",
+ "expected_schedule_sha256": "f051250d8c35d3a80b098aeeac5a989cd20c5b7094cbeb6ccce13058b09f6968",
+ "actual_schedule_sha256": "f051250d8c35d3a80b098aeeac5a989cd20c5b7094cbeb6ccce13058b09f6968",
+ "actual_steps_ok": true,
+ "actual_sequence_ok": true,
+ "n_mi_updates": 320,
+ "ok": true,
+ "first_step": 2000,
+ "last_step": 2319,
+ "utc": "2026-12-20T21:58:08Z"
+}

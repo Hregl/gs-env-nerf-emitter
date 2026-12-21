@@ -1,0 +1,23 @@
+{
+ "2319": {
+  "tag": "s3407_SU",
+  "step": 2319,
+  "u": 320,
+  "mi_step": 319,
+  "checkpoint": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "checkpoint_sha256": "85f0ec7a70c16219f23d70e8ee8783ee9d0a3aafba579a9ede5c5b17a79c6b05",
+  "checkpoint_bytes": 444390883,
+  "sidecar": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002319.pt",
+  "sidecar_sha256": "264e34cae63a6f3dda55676f969601fc4484428f5bc8a308877889314d28ed1a",
+  "sidecar_bytes": 853993526,
+  "arm": "SU",
+  "seed": 3407,
+  "role": "formal",
+  "config_path": "D:\\projPaperNew\\third_party\\nerf-emitter-main\\outputs\\synthetic\\hotdog_transfer_516r\\gs\\s3407\\SU\\sdf-nerfacto\\v1\\config.yml",
+  "config_sha256": "ce13a966bd3969a07fc38af78ae8211b4c2bc66a8527fc2dd9da2f02ce86f626",
+  "wall_since_arm_start_s": 4370.233171463013,
+  "gpu_peak_mib": 9348,
+  "host_peak_rss_mib": 8996.640625,
+  "utc": "2026-12-20T20:44:38Z"
+ }
+}
