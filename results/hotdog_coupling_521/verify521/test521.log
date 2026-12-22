@@ -1,0 +1,22 @@
+test_archive (__main__.Checks) ... ok
+test_code (__main__.Checks) ... ok
+test_coverage (__main__.Checks) ... ok
+test_full_grid (__main__.Checks) ... ok
+test_global (__main__.Checks) ... ok
+test_immutable (__main__.Checks) ... ok
+test_independent_products (__main__.Checks) ... ok
+test_local (__main__.Checks) ... ok
+test_nan (__main__.Checks) ... ok
+test_offsets (__main__.Checks) ... ok
+test_project_bias (__main__.Checks) ... ok
+test_projection (__main__.Checks) ... ok
+test_same_sign (__main__.Checks) ... ok
+test_sampling (__main__.Checks) ... ok
+test_split (__main__.Checks) ... ok
+test_trap (__main__.Checks) ... ok
+test_zero_signal (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.374s
+
+OK

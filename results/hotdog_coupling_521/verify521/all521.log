@@ -1,0 +1,16 @@
+Pilot True
+2026-12-22T15:20:10.385892+00:00 E:\projPaperNew_521\jobs_123_J_U.log
+2026-12-22T15:24:22.506639+00:00 E:\projPaperNew_521\jobs_123_J_J.log
+2026-12-22T15:28:27.431831+00:00 E:\projPaperNew_521\jobs_123_U_U.log
+2026-12-22T15:32:33.149662+00:00 E:\projPaperNew_521\jobs_123_U_J.log
+2026-12-22T15:36:37.831922+00:00 E:\projPaperNew_521\maps_2027_J_U.log
+2026-12-22T15:37:08.877565+00:00 E:\projPaperNew_521\jobs_2027_J_U.log
+2026-12-22T15:41:14.364203+00:00 E:\projPaperNew_521\jobs_2027_J_J.log
+2026-12-22T15:45:19.424943+00:00 E:\projPaperNew_521\jobs_2027_U_U.log
+2026-12-22T15:49:24.241231+00:00 E:\projPaperNew_521\jobs_2027_U_J.log
+2026-12-22T15:53:28.203215+00:00 E:\projPaperNew_521\maps_3407_J_U.log
+2026-12-22T15:53:58.997407+00:00 E:\projPaperNew_521\jobs_3407_J_U.log
+2026-12-22T15:58:05.472366+00:00 E:\projPaperNew_521\jobs_3407_J_J.log
+2026-12-22T16:02:10.146819+00:00 E:\projPaperNew_521\jobs_3407_U_U.log
+2026-12-22T16:06:15.311850+00:00 E:\projPaperNew_521\jobs_3407_U_J.log
+{'by_geometry': {'J': 'matched_advantage', 'U': 'matched_advantage'}, 'common_cancellation': True, 'matched_both': True, 'branch': 'global_rgb_component', 'full_training_allowed': False, 'quality_claim': False}

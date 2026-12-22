@@ -1,0 +1,132 @@
+{
+ "audit_ok": true,
+ "audit_summary": {
+  "full_training_allowed": false,
+  "jobs": 18,
+  "limits": 132,
+  "manifest_files": 22,
+  "monitored_calls": 0,
+  "pairs": 12
+ },
+ "baseline": "9cbb9b13af065894dd5a8885bcafcffbc72524a1",
+ "changed_shell_rows": 4550,
+ "decision": {
+  "branch": "global_rgb_component",
+  "by_geometry": {
+   "J": "matched_advantage",
+   "U": "matched_advantage"
+  },
+  "common_cancellation": true,
+  "full_training_allowed": false,
+  "matched_both": true,
+  "quality_claim": false
+ },
+ "guard_ok": true,
+ "head_at_report_start": "9cbb9b13af065894dd5a8885bcafcffbc72524a1",
+ "identity_max_abs": 4.336808689942018e-19,
+ "identity_scale": 0.0014289025487276984,
+ "input_match": true,
+ "job_count": 12,
+ "logs": {
+  "all521.log": {
+   "chars": 1212,
+   "sha256": "b4d92b4aa3573fef9e776645d2c168ef65ac07c257fda361ae80fa0ba8b8914d"
+  },
+  "audit521.log": {
+   "chars": 1607,
+   "sha256": "e327ca80bea1677d3e58416c321325bc4cb4cdb400e5cfe7716f490b6aa143b2"
+  },
+  "checksums521.log": {
+   "chars": 116,
+   "sha256": "c83fd98b7cb91443ceba0f04300a637c27e52f60f33d4159e99691692d5f9089"
+  },
+  "pilot521.log": {
+   "chars": 223,
+   "sha256": "e1da23f59d12e50d7696dbc4ca270e7204b9ed09c394f6cba173fc68a6baae50"
+  },
+  "plan521.log": {
+   "chars": 219,
+   "sha256": "331291a0fc63f6f54ea6a1313662b3333186b7060599e76ca9cbaa66edeb2ab8"
+  },
+  "score521.log": {
+   "chars": 226,
+   "sha256": "75e2304642484c12987352f09d2b6ba13f6ec51363905a87b8d1972c14a85de7"
+  },
+  "test521.log": {
+   "chars": 763,
+   "sha256": "a6aded7d3e4a2bf5c577ceb89ea664cb7f03513c2d4458cdce4c8f39485752c5"
+  }
+ },
+ "manifest_file_count": 41,
+ "manifest_mismatches": [],
+ "manifest_sha256": "e61bffd38e581bffb662fd930cf95868f0b5a56feb1858b595172e6ff1e6f8ce",
+ "map_count": 6,
+ "maps_grid_fraction_max": 0.9987960932238305,
+ "maps_grid_fraction_min": 0.9972252438961504,
+ "n_local": 57,
+ "n_shell": 4551,
+ "neural_calls_zero": true,
+ "package_checks": {
+  "RUN_5_21.md": {
+   "actual": "2085f0dd3b8ce5e336de86e3eee6da5549090c8b53e3ab4e9669d76c2d288639",
+   "expected": "2085f0dd3b8ce5e336de86e3eee6da5549090c8b53e3ab4e9669d76c2d288639",
+   "ok": true
+  },
+  "audit521.py": {
+   "actual": "f363d1a765e42c6d95e5d9097c029c5d31313ce76e20ef2034334bb796829bf1",
+   "expected": "f363d1a765e42c6d95e5d9097c029c5d31313ce76e20ef2034334bb796829bf1",
+   "ok": true
+  },
+  "native521.py": {
+   "actual": "6251cbba7845d76dcd297f6af45f865fed9ed124f6e89be3cbd300803fae501e",
+   "expected": "6251cbba7845d76dcd297f6af45f865fed9ed124f6e89be3cbd300803fae501e",
+   "ok": true
+  },
+  "reference521.json": {
+   "actual": "14c9ced427d353fd9586f896d5b637dcf4a631ab1162a99ec925554eb1b3cf1d",
+   "expected": "14c9ced427d353fd9586f896d5b637dcf4a631ab1162a99ec925554eb1b3cf1d",
+   "ok": true
+  },
+  "run521.py": {
+   "actual": "289ca2a38fc006b7d4a7f7508d998f3548180e17f4b2aa587087a329b1a2e4ef",
+   "expected": "289ca2a38fc006b7d4a7f7508d998f3548180e17f4b2aa587087a329b1a2e4ef",
+   "ok": true
+  },
+  "score521.py": {
+   "actual": "4789ca486317711178fae0f2eae39de92fcf6b958232b973f89e2b0f9b13bd23",
+   "expected": "4789ca486317711178fae0f2eae39de92fcf6b958232b973f89e2b0f9b13bd23",
+   "ok": true
+  },
+  "test521.py": {
+   "actual": "6792c422631189964a18bea530a9ce942cf92ca100ba5a129ef1ad6068475179",
+   "expected": "6792c422631189964a18bea530a9ce942cf92ca100ba5a129ef1ad6068475179",
+   "ok": true
+  }
+ },
+ "package_ok": true,
+ "pilot_count": 2,
+ "pilot_images": 48,
+ "pilot_ok": true,
+ "plan_sha256": "8bcc3f6fb621097793b9696159538009adf999214e6f5dd7f97a87064d3b8fca",
+ "process_count": 17,
+ "proposal_groups": {
+  "jobs_123_J": "d34f9d36956e07e53da374fab0ff3ed528fc71ee704c0dc5d432b9f506a130e9",
+  "jobs_123_U": "d34f9d36956e07e53da374fab0ff3ed528fc71ee704c0dc5d432b9f506a130e9",
+  "jobs_2027_J": "d34f9d36956e07e53da374fab0ff3ed528fc71ee704c0dc5d432b9f506a130e9",
+  "jobs_2027_U": "d34f9d36956e07e53da374fab0ff3ed528fc71ee704c0dc5d432b9f506a130e9",
+  "jobs_3407_J": "d34f9d36956e07e53da374fab0ff3ed528fc71ee704c0dc5d432b9f506a130e9",
+  "jobs_3407_U": "d34f9d36956e07e53da374fab0ff3ed528fc71ee704c0dc5d432b9f506a130e9",
+  "pilot_123_U": "d34f9d36956e07e53da374fab0ff3ed528fc71ee704c0dc5d432b9f506a130e9"
+ },
+ "recovery_replays": 14,
+ "render_images": 1152,
+ "replay_line": "Replay OK 1152 {'by_geometry': {'J': 'matched_advantage', 'U': 'matched_advantage'}, 'common_cancellation': True, 'matched_both': True, 'branch': 'global_rgb_component', 'full_training_allowed': False, 'quality_claim': False}",
+ "scope": "Frozen-endpoint conditional intervention; no training; no XML/test pixels.",
+ "score_replay_ok": true,
+ "score_sha256": "9be5586a0d6f48e9c7e08af7479181698aebc20dbae80959702409588c150e05",
+ "source_match": true,
+ "tests_count": 17,
+ "tests_ok": true,
+ "token_ok": true,
+ "utc": "2026-12-22T16:20:26.598167+00:00"
+}

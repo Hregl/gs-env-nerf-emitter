@@ -1,0 +1,21 @@
+{
+ "cuda": "11.8",
+ "cuda_available": true,
+ "drjit": "0.4.4",
+ "executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+ "files": {
+  "Hotdog_5_21/SHA256SUMS.txt": "5021ffccc7e7dd1b87067ff8e5f1e6952c3daa032aff3729a39843ec45204dfc",
+  "experiments/hotdog_report521.py": "5f3f81d8981acdb9f7bd71259aa5fc2be0c2d2d8dae1c795c4b56ace845c2c82",
+  "results/hotdog_coupling_521/manifest521.json": "e61bffd38e581bffb662fd930cf95868f0b5a56feb1858b595172e6ff1e6f8ce",
+  "results/hotdog_coupling_521/plan521.json": "8bcc3f6fb621097793b9696159538009adf999214e6f5dd7f97a87064d3b8fca",
+  "results/hotdog_coupling_521/scores521.json": "9be5586a0d6f48e9c7e08af7479181698aebc20dbae80959702409588c150e05"
+ },
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "mitsuba": "error:ImportError('Before importing any packages, you must specify the desired variant of Mitsuba using \"mitsuba.set_variant(..)\".\\nThe following variants are available: scalar_rgb, scalar_spectral, cuda_ad_rgb, llvm_ad_rgb.\\nYou can also use the MI_DEFAULT_VARIANT environment variable to define a default variant.')",
+ "numpy": "1.24.4",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "python": "3.8.20",
+ "scipy": "1.10.1",
+ "torch": "2.0.1+cu118",
+ "utc": "2026-12-22T16:20:26.429704+00:00"
+}

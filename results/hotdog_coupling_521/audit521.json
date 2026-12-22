@@ -1,0 +1,67 @@
+{
+  "build_total_s": 4.680588599999986,
+  "clip": {
+    "5181": {
+      "entries_per_arm": 42624,
+      "ratios": {
+        "sdf_grad_band": 0.4390949972988711,
+        "sdf_update_band": 0.985499773476459,
+        "sdf_valid_band": 1.0809723906150221
+      }
+    },
+    "5182": {
+      "entries_per_arm": 42624,
+      "ratios": {
+        "sdf_grad_band": 0.3503975888262413,
+        "sdf_update_band": 0.9668472150589414,
+        "sdf_valid_band": 0.9581461576873871
+      }
+    },
+    "5183": {
+      "entries_per_arm": 42624,
+      "ratios": {
+        "sdf_grad_band": 1.048592399614702,
+        "sdf_update_band": 0.9576961737534643,
+        "sdf_valid_band": 1.0397106942602579
+      }
+    }
+  },
+  "frames": [
+    "0005",
+    "0017",
+    "0031",
+    "0043",
+    "0055",
+    "0067",
+    "0081",
+    "0093",
+    "0105",
+    "0117",
+    "0131",
+    "0143",
+    "0155",
+    "0167",
+    "0181",
+    "0193"
+  ],
+  "full_training_allowed": false,
+  "jobs": 18,
+  "limits": 132,
+  "manifest_files": 22,
+  "maxima": {
+    "mask": 1.6269020090476904e-08,
+    "rgb": 5.443784458306619e-08,
+    "rho_grad": 1.7813274542746272e-07,
+    "rho_update": 3.9070768784779015e-07,
+    "rho_valid": 1.7813274542746272e-07,
+    "sdf_grad": 8.617136356775949e-07,
+    "sdf_grad_band": 8.310465352320539e-07,
+    "sdf_update": 9.020966851650606e-05,
+    "sdf_update_band": 0.000240943496788203,
+    "sdf_valid": 9.53037031909335e-07,
+    "sdf_valid_band": 8.754856087574214e-07
+  },
+  "monitored_calls": 0,
+  "pairs": 12,
+  "scope": "Locked JSON + arithmetic. No local GPU array replay or new image scoring in this audit."
+}

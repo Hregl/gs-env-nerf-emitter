@@ -1,0 +1,40 @@
+{
+  "albedo": "044cc04ce251141e8746a1704b1d26bf935a21dad42903e6d317d4bc73e1a393",
+  "donor": "941e0604ada32554d43dd0f0cdf2642f8f1b2955ed7579318d26b7d7ce4be927",
+  "geometry": "U",
+  "hashes": {
+    "J": "437ee1a625fdfc85e144b20124c2335d03a8e93a730f1f9860f768e4290bc253",
+    "U": "0c416d4dfaca1cc04b866a91479d6d5bc64cf1b8a15a34da1e6e97c33412476a",
+    "valid": "33717aa03ab282ad28cc042b6f5aec973ea453a3193fa0b37054cbb401633201"
+  },
+  "plan": "8bcc3f6fb621097793b9696159538009adf999214e6f5dd7f97a87064d3b8fca",
+  "receiver": "12ba9f65fb6357f3f225a704fc62d43f3268830bec3ed6a03371f57b4f7c7392",
+  "sdf": "34765aeab21b5d4baf4ec15d518d7415b6ec5a7b7536e5fbd8f9905a44b3c676",
+  "seed": 2027,
+  "stats": {
+    "band": 0.02,
+    "distance_cycle_cos_p10_p50_p90": [
+      [
+        8.318110849359073e-05,
+        4.879305379290599e-06,
+        0.9317830502986908
+      ],
+      [
+        0.000524811155628413,
+        5.7713403293746524e-05,
+        0.9920804500579834
+      ],
+      [
+        0.0024459909182041883,
+        0.0006292289472185075,
+        0.9993585348129272
+      ]
+    ],
+    "grid_fraction": 0.9975434908705115,
+    "n_band": 806836,
+    "other_resolution": 256,
+    "own_resolution": 256,
+    "reflectance_resolution": 256,
+    "valid_grid": 804854
+  }
+}
