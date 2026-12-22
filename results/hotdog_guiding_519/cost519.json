@@ -1,0 +1,695 @@
+{
+ "build_seconds_total": 161.834624,
+ "by_seed": {
+  "5181": {
+   "build_s": {
+    "B0": 7.873807,
+    "B1": 14.654198,
+    "B2": 11.632498,
+    "F0": 0.00491,
+    "F1": 0.004622,
+    "F2": 0.005002,
+    "F3": 0.005814,
+    "F4": 0.004907,
+    "F5": 0.005243,
+    "Frep": 0.005062,
+    "G0": 0.21419,
+    "G1": 0.004307,
+    "G2": 0.004496,
+    "G3": 0.004387,
+    "G4": 0.005064,
+    "G5": 0.005108,
+    "Grep": 0.210517,
+    "L1": 8.417903,
+    "L2": 13.089031
+   },
+   "jobs": 19,
+   "wall_s": 747.016
+  },
+  "5182": {
+   "build_s": {
+    "B0": 10.50129,
+    "B1": 7.451828,
+    "B2": 13.275935,
+    "F0": 0.004189,
+    "F1": 0.004361,
+    "F2": 0.00434,
+    "F3": 0.007648,
+    "F4": 0.005765,
+    "F5": 0.004608,
+    "Frep": 0.008562,
+    "G0": 0.255843,
+    "G1": 0.005527,
+    "G2": 0.006121,
+    "G3": 0.00661,
+    "G4": 0.006067,
+    "G5": 0.004801,
+    "Grep": 0.245347,
+    "L1": 9.504892,
+    "L2": 28.063311
+   },
+   "jobs": 19,
+   "wall_s": 737.079
+  },
+  "5183": {
+   "build_s": {
+    "B0": 7.572252,
+    "B1": 7.089252,
+    "B2": 7.323309,
+    "F0": 0.005921,
+    "F1": 0.004437,
+    "F2": 0.006317,
+    "F3": 0.004843,
+    "F4": 0.005787,
+    "F5": 0.005791,
+    "Frep": 0.004995,
+    "G0": 0.206911,
+    "G1": 0.004628,
+    "G2": 0.004875,
+    "G3": 0.008714,
+    "G4": 0.004329,
+    "G5": 0.004954,
+    "Grep": 0.302136,
+    "L1": 6.740079,
+    "L2": 7.016983
+   },
+   "jobs": 19,
+   "wall_s": 685.72
+  }
+ },
+ "disk_bytes": {
+  "arrays_npz": 754709184,
+  "proposal_npz": 116508,
+  "results_R": 936365,
+  "work_total": 1442813572
+ },
+ "disk_gib_now": {
+  "D_free": 3.933,
+  "E_free": 17.844
+ },
+ "end_to_end_span_hours": 0.6222,
+ "end_to_end_span_s": 2239.858,
+ "groups": {
+  "B_rebuild": {
+   "build_s": 87.374,
+   "count": 9,
+   "wall_s": 432.72
+  },
+  "F_load_replay": {
+   "build_s": 0.113,
+   "count": 21,
+   "wall_s": 725.438
+  },
+  "G_GS_build_replay": {
+   "build_s": 1.515,
+   "count": 21,
+   "wall_s": 730.438
+  },
+  "L_rebuild_lock": {
+   "build_s": 72.832,
+   "count": 6,
+   "wall_s": 281.219
+  }
+ },
+ "job_wall_sum_hours": 0.6027,
+ "job_wall_sum_s": 2169.815,
+ "jobs": [
+  {
+   "build_s": 7.873807299999996,
+   "label": "B0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\B0.json",
+   "seed": 5181,
+   "sha256": "cb242c715a95693437d6faaf10beffc047d0d03a21178a8fb5189ad76684ea64",
+   "stdout_sha": "9e445ad412cdbe5dd3629a367f108f5367924612c3a9cb50e5fd56413322c2b6",
+   "utc": "2026-12-22T05:10:11.917159+00:00",
+   "wall_s": 59.75
+  },
+  {
+   "build_s": 14.6541985,
+   "label": "B1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\B1.json",
+   "seed": 5181,
+   "sha256": "d9c1a31824ea60073ac55f3587c9cccffcf02c18f2604a0d7ad7c0c7630d21d3",
+   "stdout_sha": "474c3421690559b60ad9cf6e24cfd02a52e0540ccc268793e7d3d076a3c97080",
+   "utc": "2026-12-22T05:11:02.565817+00:00",
+   "wall_s": 50.60999999998603
+  },
+  {
+   "build_s": 11.632497800000003,
+   "label": "B2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\B2.json",
+   "seed": 5181,
+   "sha256": "52c7f16033139e55592751da9487998c7f5e704965f9b9eee5bef379194c6a5c",
+   "stdout_sha": "7f314f157c7482ac44901f478d5dea66587fbb1ac18808ec9d0011df06d103e1",
+   "utc": "2026-12-22T05:11:48.490058+00:00",
+   "wall_s": 45.89099999994505
+  },
+  {
+   "build_s": 8.4179031,
+   "label": "L1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\L1.json",
+   "seed": 5181,
+   "sha256": "99606ad3a67fffc3386d6bf9e3c9408d1fd6ddf7458e33e3b8fa398193cd2eab",
+   "stdout_sha": "a99f965b9dca073c616f7b0addfe3617f8ce44afee87f7653d1ed98e51e5b926",
+   "utc": "2026-12-22T05:12:32.501426+00:00",
+   "wall_s": 43.98399999993853
+  },
+  {
+   "build_s": 13.0890314,
+   "label": "L2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\L2.json",
+   "seed": 5181,
+   "sha256": "39d260b39f8dd70e89eff8eff9a72f9c4c9c0b94cddcab13238744561bdaccd8",
+   "stdout_sha": "7d9d4daed12307f02e4d108bae798b8742ea09cd5c5f955a2b0d9d56fd963139",
+   "utc": "2026-12-22T05:13:20.059406+00:00",
+   "wall_s": 47.53099999995902
+  },
+  {
+   "build_s": 0.004909700000002459,
+   "label": "F0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\F0.json",
+   "seed": 5181,
+   "sha256": "b32885bb0ae563529d2b4c31daf548ba0652f0712aca21d07187ebb684392575",
+   "stdout_sha": "a8f62d2adc88a2e6fa42f2fe30cbea2673a93f15ade531bac74c79ae440e96ff",
+   "utc": "2026-12-22T05:13:54.283661+00:00",
+   "wall_s": 34.18799999996554
+  },
+  {
+   "build_s": 0.005061500000000052,
+   "label": "Frep",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\Frep.json",
+   "seed": 5181,
+   "sha256": "82e4be596214eb8ab57d7f9b752ced9ea043c5015f4977f1782e3f1aab69617b",
+   "stdout_sha": "9825bcbc3ce9d4d4b5555383fcfcc9aa7afaca28ee428e5deb6b4bf846a304ba",
+   "utc": "2026-12-22T05:14:28.583070+00:00",
+   "wall_s": 34.26500000001397
+  },
+  {
+   "build_s": 0.2141902999999985,
+   "label": "G0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\G0.json",
+   "seed": 5181,
+   "sha256": "c92f655fee2fac8618c4cffa905d538f38c5adbb5192c74aa582aa1ce4fc1c65",
+   "stdout_sha": "cdf4b6f291c1a8185196d4ef465cb1fc1d66cbb44b2b0b2d1fdbeafe9859f45f",
+   "utc": "2026-12-22T05:15:04.511434+00:00",
+   "wall_s": 35.90600000007544
+  },
+  {
+   "build_s": 0.2105169999999994,
+   "label": "Grep",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\Grep.json",
+   "seed": 5181,
+   "sha256": "27551db5a1622d7d20c763390090e8fc348151d2fa9c95752612e26e2014df76",
+   "stdout_sha": "e81d63aee49f16ee6f76cfec524971a8cd13a86eab26092953f0ba0ed4f14dcc",
+   "utc": "2026-12-22T05:15:40.217994+00:00",
+   "wall_s": 35.67200000002049
+  },
+  {
+   "build_s": 0.004621500000002499,
+   "label": "F1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\F1.json",
+   "seed": 5181,
+   "sha256": "ba7778b2a3504afc8411eb578ab0600a996e104ed35f3fe47c8009f5139a574f",
+   "stdout_sha": "00f2187a1ac571891d9b173d5aa34c312ea360e1de3b2c4f4e21e17ae7d09c41",
+   "utc": "2026-12-22T05:17:22.776429+00:00",
+   "wall_s": 34.17200000002049
+  },
+  {
+   "build_s": 0.00430730000000068,
+   "label": "G1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\G1.json",
+   "seed": 5181,
+   "sha256": "976444cd7c79303cbc3f55d9596a295688de696651fca4db457e7c8a39fe1eea",
+   "stdout_sha": "d4f2084ccdf86b6dc17099bba511a05124cab31a228bfff4119d3b4b4a6401a3",
+   "utc": "2026-12-22T05:17:58.169052+00:00",
+   "wall_s": 35.35900000005495
+  },
+  {
+   "build_s": 0.005002199999999846,
+   "label": "F2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\F2.json",
+   "seed": 5181,
+   "sha256": "1fae066ed18f3890d721415fc2da7538734dd9b8b3db0d0324c2ac0f70024606",
+   "stdout_sha": "1d819c96bc2f3cde8a818a9c2c038877519ea1c3a123707f9fd792a753448714",
+   "utc": "2026-12-22T05:18:34.612518+00:00",
+   "wall_s": 36.40700000000652
+  },
+  {
+   "build_s": 0.004496300000003117,
+   "label": "G2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\G2.json",
+   "seed": 5181,
+   "sha256": "fead088e5d0d5f1bb4d08c5d6e844c84e10d85d6ea8e5a2aba60e665cf23e02e",
+   "stdout_sha": "847b933e6a206533b56199bac136f54c77482401104c14a972e6c2faacd8e9e1",
+   "utc": "2026-12-22T05:19:12.492758+00:00",
+   "wall_s": 37.85899999993853
+  },
+  {
+   "build_s": 0.005814499999999612,
+   "label": "F3",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\F3.json",
+   "seed": 5181,
+   "sha256": "10ef3f69276630852013ed90b817e0ce14685651bcfa018090adb951fc3ddb18",
+   "stdout_sha": "85bde2d84fa8013e90ff86d83b238de865bcbcf2771df95ddb61ed777c1e7fa9",
+   "utc": "2026-12-22T05:19:51.035684+00:00",
+   "wall_s": 38.5
+  },
+  {
+   "build_s": 0.004387299999997651,
+   "label": "G3",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\G3.json",
+   "seed": 5181,
+   "sha256": "b26ffbdea07c0c8d16dd5cd64ce9308b081e5ec44152d68d16044fe9f4fa6226",
+   "stdout_sha": "3eeb36e5052df41f7723233a3713eefe539917b5adeccd372683ee648f2c4c80",
+   "utc": "2026-12-22T05:20:27.285174+00:00",
+   "wall_s": 36.21900000004098
+  },
+  {
+   "build_s": 0.00490689999999816,
+   "label": "F4",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\F4.json",
+   "seed": 5181,
+   "sha256": "d5edfa1547ec75f35f8f7b18bfc856803270f267b45db67f3b98ebe3494a2463",
+   "stdout_sha": "c06cefe5bedecc128351a707b25e9dc798cb37db285a598229936016a94affd6",
+   "utc": "2026-12-22T05:21:02.878623+00:00",
+   "wall_s": 35.56200000003446
+  },
+  {
+   "build_s": 0.005064300000000799,
+   "label": "G4",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\G4.json",
+   "seed": 5181,
+   "sha256": "e17b687242a196c64db5b4c98ea4d509f8f72e433348bc101ef32e69ff4a1cd1",
+   "stdout_sha": "c8d7baeb6d6dce95d5e8bdd4f9f6fa2c5aac16baf92c2b55ebe7ffcc43e549d9",
+   "utc": "2026-12-22T05:21:38.348907+00:00",
+   "wall_s": 35.43700000003446
+  },
+  {
+   "build_s": 0.0052427999999977715,
+   "label": "F5",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\F5.json",
+   "seed": 5181,
+   "sha256": "968e61f15af0e77671eab6a588a6743f7a58cfbd2302993a7bf0ed1aa8ebb007",
+   "stdout_sha": "5b44a13345de80a4810c344fcadeb2fb6ccd720169671ce991bd218aeb983668",
+   "utc": "2026-12-22T05:22:12.837080+00:00",
+   "wall_s": 34.46900000004098
+  },
+  {
+   "build_s": 0.005107899999998722,
+   "label": "G5",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5181\\G5.json",
+   "seed": 5181,
+   "sha256": "7ad250dd71be9e2ff1c89046681dd39bb827ad2df8458e3f1eac51f4e82bf19c",
+   "stdout_sha": "e3f9117e39a8f01783c4ed0cd3e0a81093b8d6174e0681cd33c5a45c3857e2ff",
+   "utc": "2026-12-22T05:22:48.101889+00:00",
+   "wall_s": 35.23499999998603
+  },
+  {
+   "build_s": 10.501290099999999,
+   "label": "B0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\B0.json",
+   "seed": 5182,
+   "sha256": "bcb4b76ff1eaad0a9126d5e0f39a2ba0d7f5f066fb8b679a6d5c57575b1c87b7",
+   "stdout_sha": "9e5a9abb2926a857ab213d51bedf3508606f3f1d1216cd57e84415f3c9bf05d5",
+   "utc": "2026-12-22T05:23:34.519034+00:00",
+   "wall_s": 46.39100000006147
+  },
+  {
+   "build_s": 7.451827699999999,
+   "label": "B1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\B1.json",
+   "seed": 5182,
+   "sha256": "50ec6adb5e6830b5edf242cf8e44849f45b4bea56c5e8a1d6f39cd32589a2c68",
+   "stdout_sha": "bd8f52dbf1b37eea1ef2ec2f7b91310f2965ca16ce927f48b1f4f43d14ba2b6a",
+   "utc": "2026-12-22T05:24:22.610593+00:00",
+   "wall_s": 48.04700000002049
+  },
+  {
+   "build_s": 13.2759353,
+   "label": "B2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\B2.json",
+   "seed": 5182,
+   "sha256": "d36e596b8d99752d8398c496b4075a730cf4614c9716aedb1f3bc2cfe001849e",
+   "stdout_sha": "667023415d57956408f14745cae92206a6ba7034a288b45c488866b88a536d74",
+   "utc": "2026-12-22T05:25:21.168624+00:00",
+   "wall_s": 58.53099999995902
+  },
+  {
+   "build_s": 9.504891999999998,
+   "label": "L1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\L1.json",
+   "seed": 5182,
+   "sha256": "e4137a34a12891e15fde3f98d488626b8f78745319ea6b8d030f771887e29754",
+   "stdout_sha": "08aa516e6144373e9e2d7a60ffe4b38bcc1b3dccada604bd314624cfa82de4be",
+   "utc": "2026-12-22T05:26:05.589185+00:00",
+   "wall_s": 44.39100000006147
+  },
+  {
+   "build_s": 28.0633108,
+   "label": "L2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\L2.json",
+   "seed": 5182,
+   "sha256": "b96fb8204a12a4da73117c59fa10d6a7c1447b0ad4077caa50991fce5d77b650",
+   "stdout_sha": "866400ebc30a62f4a1a47e98459aa91c802d4c367adb9873d0d001f4c2eb6901",
+   "utc": "2026-12-22T05:27:07.406519+00:00",
+   "wall_s": 61.78200000000652
+  },
+  {
+   "build_s": 0.00418900000000022,
+   "label": "F0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\F0.json",
+   "seed": 5182,
+   "sha256": "84d77ecb1d65e13161aeaf984cdac247c572c758c7547db849dee6fc4b6cbeb0",
+   "stdout_sha": "c213ff58ef1a7ceaa06414753381f574c0347140c13da0f281e6795d35955954",
+   "utc": "2026-12-22T05:27:41.345726+00:00",
+   "wall_s": 33.90600000007544
+  },
+  {
+   "build_s": 0.00856200000000129,
+   "label": "Frep",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\Frep.json",
+   "seed": 5182,
+   "sha256": "9ff7295e9a08a7e774bad8107ed07b2783b6c12319e935eb0453b9bc72a27b15",
+   "stdout_sha": "88b2526fe80a589810c1552d1f2c4c9609fee9248ea9384df957896c081a001f",
+   "utc": "2026-12-22T05:28:15.506434+00:00",
+   "wall_s": 34.125
+  },
+  {
+   "build_s": 0.2558429999999987,
+   "label": "G0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\G0.json",
+   "seed": 5182,
+   "sha256": "c99cdd8c4c06c1b087ba68c6766eda5133f4f4e56aaf942fc3db13f84d8649d7",
+   "stdout_sha": "364e099523a625c8a8073eedc19d79c7879433a97cb7c9e49e5aae0a19597487",
+   "utc": "2026-12-22T05:28:49.109559+00:00",
+   "wall_s": 33.57799999997951
+  },
+  {
+   "build_s": 0.2453466000000013,
+   "label": "Grep",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\Grep.json",
+   "seed": 5182,
+   "sha256": "30931f6b998243bfab5ca0befb67032660ca9a64d3fc0d22ce99a177413d7c68",
+   "stdout_sha": "ec23262104d4937fa5e4ee7548406abe21f8af418b5a24cbd7b0870428e1990e",
+   "utc": "2026-12-22T05:29:22.866643+00:00",
+   "wall_s": 33.73399999993853
+  },
+  {
+   "build_s": 0.00436069999999944,
+   "label": "F1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\F1.json",
+   "seed": 5182,
+   "sha256": "7cd59d5cb6832ffc278a7d7678acbe9c142bc7187566aff8120dee7ab2781b3c",
+   "stdout_sha": "7cbcda6f7787f19e3cdefb6de4ddf7464abb8665c5141ae6daa113f5f540b63a",
+   "utc": "2026-12-22T05:29:57.334012+00:00",
+   "wall_s": 34.436999999918044
+  },
+  {
+   "build_s": 0.005526700000000773,
+   "label": "G1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\G1.json",
+   "seed": 5182,
+   "sha256": "bd6ed738f881f19959b7119a861bf0a49487aa4eb8419a4418eb9a9dcedd673c",
+   "stdout_sha": "b788fb64ee1a5b40e7a44a814da3978f0215bccc6b74e0c6c7a1a2f673a9ae35",
+   "utc": "2026-12-22T05:30:31.819080+00:00",
+   "wall_s": 34.45299999997951
+  },
+  {
+   "build_s": 0.004339599999998001,
+   "label": "F2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\F2.json",
+   "seed": 5182,
+   "sha256": "598bf67edd21c7f57e7cc36dd5a6ed58e78cabc62109ce58b7a3e0dba83b2371",
+   "stdout_sha": "7a165bc3c4d6daa438b1f75241b8cea9a726f7ab4cb4f3d862f4d87dc1c035ea",
+   "utc": "2026-12-22T05:31:05.176333+00:00",
+   "wall_s": 33.32799999997951
+  },
+  {
+   "build_s": 0.006121000000000265,
+   "label": "G2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\G2.json",
+   "seed": 5182,
+   "sha256": "e467ae23da72d8e19ba8016080348cb8cf18f978b1db1e746a06973da9f5595b",
+   "stdout_sha": "05a9ea5961f328eeefa3fc2ab4279488ea4d2461c341fb21946eba7dea0c48f6",
+   "utc": "2026-12-22T05:31:39.646390+00:00",
+   "wall_s": 34.438000000081956
+  },
+  {
+   "build_s": 0.007647800000000871,
+   "label": "F3",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\F3.json",
+   "seed": 5182,
+   "sha256": "e11b09260f30f4af9fc20f61ec2b14a859a393941f45bc987ba2a0c53306d32f",
+   "stdout_sha": "54d7c227d14608c100434f927822e8cead7b635d616d2c7e2780070d624ba264",
+   "utc": "2026-12-22T05:32:14.234270+00:00",
+   "wall_s": 34.56299999996554
+  },
+  {
+   "build_s": 0.006610099999999619,
+   "label": "G3",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\G3.json",
+   "seed": 5182,
+   "sha256": "e7611376d036306d29a4fdef1e43f310683d7f39051a7342bd3ad7432ca3c812",
+   "stdout_sha": "f8987d748f8b38ad7611af98be44b3780e7d7aafa3d77a68c61b0860cc55c571",
+   "utc": "2026-12-22T05:32:48.627500+00:00",
+   "wall_s": 34.35899999993853
+  },
+  {
+   "build_s": 0.005765300000000195,
+   "label": "F4",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\F4.json",
+   "seed": 5182,
+   "sha256": "e88a792b13659aa2f9d405cda92d425b7a3e1d31555ef3e3c98c374c8ee4269c",
+   "stdout_sha": "ee0a062f3460cbca08bbb8b39db53a6651e51f36023c226995abdd060be90b87",
+   "utc": "2026-12-22T05:33:23.093427+00:00",
+   "wall_s": 34.43700000003446
+  },
+  {
+   "build_s": 0.006067200000000383,
+   "label": "G4",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\G4.json",
+   "seed": 5182,
+   "sha256": "31539f46f914c764fda33049312f53cc57a36a24c37796e504854c3251dd0bb3",
+   "stdout_sha": "b318ff47639c5493a18f1e7bb83edeaf8167c5f40274355a1cd79e93d3ff3108",
+   "utc": "2026-12-22T05:33:56.219361+00:00",
+   "wall_s": 33.09400000004098
+  },
+  {
+   "build_s": 0.004607500000002318,
+   "label": "F5",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\F5.json",
+   "seed": 5182,
+   "sha256": "06534a39285ac055f1b6e48758be85bbaa2729d261e78b0a53dfd7bb972b3673",
+   "stdout_sha": "89f5d04cb3372783b22bc456990428f9fdbd742e415c19fb082bd9bc62113813",
+   "utc": "2026-12-22T05:34:30.563291+00:00",
+   "wall_s": 34.296999999904074
+  },
+  {
+   "build_s": 0.004801199999999284,
+   "label": "G5",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5182\\G5.json",
+   "seed": 5182,
+   "sha256": "6836801e50c58a10feb62b071543861a9c5ff1bc7d923759cc108f0882a0cd02",
+   "stdout_sha": "cbafaf85a02f94e0a328e4a3392f850e3cc366cce3a9e56243038a844fc0ca0e",
+   "utc": "2026-12-22T05:35:05.776072+00:00",
+   "wall_s": 35.18799999996554
+  },
+  {
+   "build_s": 7.5722518,
+   "label": "B0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\B0.json",
+   "seed": 5183,
+   "sha256": "4a53725ff07a4d4daf2c04f06d1d04bb513483d2bc66af9d471a51a1ececedbb",
+   "stdout_sha": "c9d91e8f8aa1014e7e58bfa5b6ed89d5d7547274a8d2bdf36b75d1d2931706fb",
+   "utc": "2026-12-22T05:35:48.266205+00:00",
+   "wall_s": 42.453000000095926
+  },
+  {
+   "build_s": 7.089251600000001,
+   "label": "B1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\B1.json",
+   "seed": 5183,
+   "sha256": "32120a1f4fd3224f43c8c2c9f418ec2ee0b0f26b38af456b16404caa9a4ddd7a",
+   "stdout_sha": "494deaa00b305007b08850a891abad942bb911931ba1e285482848b29f26fa10",
+   "utc": "2026-12-22T05:36:28.613462+00:00",
+   "wall_s": 40.31299999996554
+  },
+  {
+   "build_s": 7.323308999999998,
+   "label": "B2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\B2.json",
+   "seed": 5183,
+   "sha256": "1f9b2218e20357c85edfd610324ff97865a25130158127c3b02e271c3a836033",
+   "stdout_sha": "7ea36dceff9c7a965f2015050dacbbd92789233177bb173cefda818081ad9c2e",
+   "utc": "2026-12-22T05:37:09.374601+00:00",
+   "wall_s": 40.73399999993853
+  },
+  {
+   "build_s": 6.740079099999999,
+   "label": "L1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\L1.json",
+   "seed": 5183,
+   "sha256": "7c650b1f498a608c917a4800318ab364857ca14f9f5ab7fe1242c25c6b3714d0",
+   "stdout_sha": "5ad5d95d8f8d090306815b15793e7cf11809c4914a0ffdf62db453c8847835f3",
+   "utc": "2026-12-22T05:37:50.981757+00:00",
+   "wall_s": 41.57799999997951
+  },
+  {
+   "build_s": 7.016982899999999,
+   "label": "L2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\L2.json",
+   "seed": 5183,
+   "sha256": "bcc1128442542d83c7704dbcf9784ce3aef4d8d3a6507860b3a032865d657ef8",
+   "stdout_sha": "86398a7896c9d08308c065652ef01d2afc104c8728aabae992515329174db7dd",
+   "utc": "2026-12-22T05:38:32.965498+00:00",
+   "wall_s": 41.95299999997951
+  },
+  {
+   "build_s": 0.0059213999999983,
+   "label": "F0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\F0.json",
+   "seed": 5183,
+   "sha256": "61e91c6c9333f5015030413cca425600ed7d9347b8f1124627419e70da937ab1",
+   "stdout_sha": "fd8cb8366817ed3c2250d42ada42ff25b0b873ac3048c7b5e01f8d484a2a27a2",
+   "utc": "2026-12-22T05:39:06.329399+00:00",
+   "wall_s": 33.32799999997951
+  },
+  {
+   "build_s": 0.004994799999998634,
+   "label": "Frep",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\Frep.json",
+   "seed": 5183,
+   "sha256": "f11ea5ce2f72e9ac47e26cf9950d2c2df4bf5024276b562cd39c1fdbb43269b3",
+   "stdout_sha": "f7c2623e4514e562ac51a7075ca59862a3c43054e9d44782cba771b397925612",
+   "utc": "2026-12-22T05:39:40.868941+00:00",
+   "wall_s": 34.51500000001397
+  },
+  {
+   "build_s": 0.20691109999999924,
+   "label": "G0",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\G0.json",
+   "seed": 5183,
+   "sha256": "aa54b5d10ce6f554f4e65d1a29631de24b1734e7e4729ebcb05e14faae269bae",
+   "stdout_sha": "bf752cef3344b49d072e90121690281bd136adcf936af74259e441ab228c2d73",
+   "utc": "2026-12-22T05:40:15.959365+00:00",
+   "wall_s": 35.061999999918044
+  },
+  {
+   "build_s": 0.3021363000000008,
+   "label": "Grep",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\Grep.json",
+   "seed": 5183,
+   "sha256": "ce45a0ae54bf4ef8e4e6e51e0b96ee735c897f7af2feeb37eb31467744de7210",
+   "stdout_sha": "9443012952172c89aaadd50c494f1575ab010e1c7d9c831956d0572bbe7bcf32",
+   "utc": "2026-12-22T05:40:50.319325+00:00",
+   "wall_s": 34.32799999997951
+  },
+  {
+   "build_s": 0.0044365000000006205,
+   "label": "F1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\F1.json",
+   "seed": 5183,
+   "sha256": "940306ce2a5c8bdb1688b4542866a08c0837c2af0faf5c012ec933a6d4997ea9",
+   "stdout_sha": "069f160f5d85fdd797ec9050012b0a522fbe8b0bd74cf32b6bba4e3eaca80de8",
+   "utc": "2026-12-22T05:41:23.683438+00:00",
+   "wall_s": 33.34399999992456
+  },
+  {
+   "build_s": 0.0046283999999978676,
+   "label": "G1",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\G1.json",
+   "seed": 5183,
+   "sha256": "d51c42e524c15b80a2fe1a763b34ce81e6334a55c12f697fb616ae90e8860cf5",
+   "stdout_sha": "e76ad11bc2ed41df112d4030b1481f225ac119acbd1e9be7f0a988ec6ece5e59",
+   "utc": "2026-12-22T05:41:58.120092+00:00",
+   "wall_s": 34.40599999995902
+  },
+  {
+   "build_s": 0.00631699999999924,
+   "label": "F2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\F2.json",
+   "seed": 5183,
+   "sha256": "c9810b5891983f4eadb4dceaa451a99dcfb73a04e633f1415404f17bdf0986f9",
+   "stdout_sha": "f2d6cc53b2ce78a8ee58bac815ba882b730f024163150be79d735c390c287bde",
+   "utc": "2026-12-22T05:42:32.909981+00:00",
+   "wall_s": 34.76599999994505
+  },
+  {
+   "build_s": 0.00487539999999953,
+   "label": "G2",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\G2.json",
+   "seed": 5183,
+   "sha256": "5d911ba8c470ac8f6e5826b9b22d328033c7b4084175be5994979d13dbdaf3f5",
+   "stdout_sha": "cc2387cf146e53ea4aa7da2d48834a278102b01018149de4d605428a6a1e9bab",
+   "utc": "2026-12-22T05:43:07.681141+00:00",
+   "wall_s": 34.75
+  },
+  {
+   "build_s": 0.004842599999999919,
+   "label": "F3",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\F3.json",
+   "seed": 5183,
+   "sha256": "e7ac2d734205655ef814126f88643de45ef4bf591f2678a0f240951cc0afaf6b",
+   "stdout_sha": "8e414845069948523ca1ceac59a46e81fef7a9de3eee0e03e708673de2e65853",
+   "utc": "2026-12-22T05:43:42.266882+00:00",
+   "wall_s": 34.563000000081956
+  },
+  {
+   "build_s": 0.008714200000000005,
+   "label": "G3",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\G3.json",
+   "seed": 5183,
+   "sha256": "023c6ad4e5ae1975a396e0c5fb639cb4d1854e891d9da75a7714b1188adcfb8d",
+   "stdout_sha": "65fad953091fc6e509adfd19f98c100943e79cc88d48eed208e268becb5dc424",
+   "utc": "2026-12-22T05:44:15.656910+00:00",
+   "wall_s": 33.35999999998603
+  },
+  {
+   "build_s": 0.00578739999999911,
+   "label": "F4",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\F4.json",
+   "seed": 5183,
+   "sha256": "319d8fd556e43c7ba3115d364cc9cdefa56127fc7640d4ba976aae04eff9e31f",
+   "stdout_sha": "af4ecdbd01addcfbdceaf0e52d398602182c2dd4a0ad83ff7c5a3b7a33870bda",
+   "utc": "2026-12-22T05:44:50.258976+00:00",
+   "wall_s": 34.578000000095926
+  },
+  {
+   "build_s": 0.0043287000000020726,
+   "label": "G4",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\G4.json",
+   "seed": 5183,
+   "sha256": "e7470874850d28911c7a2e44d48dc1f55e273c0ed5eee34c593bad9ccc879682",
+   "stdout_sha": "4e9f10a4781f81e902c34b5da9f7e04c4634d7968f9d16cc53f342a221474fdb",
+   "utc": "2026-12-22T05:45:24.773338+00:00",
+   "wall_s": 34.48499999998603
+  },
+  {
+   "build_s": 0.005790799999999763,
+   "label": "F5",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\F5.json",
+   "seed": 5183,
+   "sha256": "f05aff0fbc17749f22fe7f9aaf9fc118bb0fef97e872f83748a4635b5b6b1d0b",
+   "stdout_sha": "c14f63c4d9e041180139b88be75f9b96d7087ace4384440d74ea8cc251bbbe3b",
+   "utc": "2026-12-22T05:45:58.488561+00:00",
+   "wall_s": 33.68799999996554
+  },
+  {
+   "build_s": 0.00495379999999912,
+   "label": "G5",
+   "path": "D:\\projPaperNew\\results\\hotdog_guiding_519\\jobs\\s5183\\G5.json",
+   "seed": 5183,
+   "sha256": "454d587474de74e0f1c49772006781eb03d9954fbe1e08439c89ee11f2901297",
+   "stdout_sha": "4a2124d18e44de5f8ff86020d2b02cb6a772f18fb3031a646dae390961752d6f",
+   "utc": "2026-12-22T05:46:32.025215+00:00",
+   "wall_s": 33.51599999994505
+  }
+ ],
+ "jobs_count": 57,
+ "span_utc": [
+  "2026-12-22T05:09:12.167159+00:00",
+  "2026-12-22T05:46:32.025215+00:00"
+ ],
+ "utc": "2026-12-22T05:50:44.472223+00:00",
+ "work": "E:\\projPaperNew_519"
+}

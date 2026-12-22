@@ -1,0 +1,4 @@
+600 27 {'advance': False, 'guards': {'hot_ratio': True, 'novel_psnr': False, 'relight_lpips': False, 'relight_mae': False}, 'primary': {'across_environments': False, 'across_seeds': False, 'ci': False, 'primary_delta': False}, 'primary_pass': False}
+HUM-HU0 {'novel': (-0.5885422547658284, 5), 'relight': (-0.4648082627190484, 2)}
+HU0-HR {'novel': (-1.5544221401214602, 1), 'relight': (-1.1404171519809299, 0)}
+HUM-HR {'novel': (-2.1429643948872887, 1), 'relight': (-1.6052254146999783, 0)}

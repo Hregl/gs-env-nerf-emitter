@@ -1,0 +1,1 @@
+Replay OK {'native_point_light_calls': True, 'native_field_calls': True, 'guiding_sensitive_seeds': 3, 'stable_replay_seeds': 3, 'mean_screen_seeds': 3, 'variance_screen_seeds': 0, 'guiding_sensitivity_supported': True, 'recommend_paired_training': False}

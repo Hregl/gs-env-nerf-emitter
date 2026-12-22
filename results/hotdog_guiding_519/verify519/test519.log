@@ -1,0 +1,19 @@
+test01_archive (__main__.CPU) ... ok
+test02_corrected (__main__.CPU) ... ok
+test03_adapter (__main__.CPU) ... ok
+test04_labels (__main__.CPU) ... ok
+test05_determinism (__main__.CPU) ... ok
+test06_normalization (__main__.CPU) ... ok
+test07_axis (__main__.CPU) ... ok
+test08_reject (__main__.CPU) ... ok
+test09_reload (__main__.CPU) ... ok
+test10_stats (__main__.CPU) ... ok
+test11_counter (__main__.CPU) ... ok
+test12_gates (__main__.CPU) ... ok
+test13_pairing (__main__.CPU) ... ok
+test14_guard (__main__.CPU) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.336s
+
+OK
