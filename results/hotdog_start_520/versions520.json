@@ -1,0 +1,23 @@
+{
+ "cuda": "11.8",
+ "cuda_available": true,
+ "drjit": "error:ImportError('Could not import the Dr.Jit binary extension. It is likely that the Python version for which Dr.Jit was compiled (3.10.11) is incompatible with the current interpreter (3.8.20).')",
+ "executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+ "files": {
+  "Hotdog_5_20/RUN_5_20.md": "b30aa177aeb2424623ec7a9c1900be539a759aa9778a51fad7738649c5634214",
+  "Hotdog_5_20/SHA256SUMS.txt": "0b79635896fb0bd7f8add4b78fa9414135b4fbab59b68417f7dc12035136bcfe",
+  "experiments/hotdog_report520.py": "209293a87189aee52423dd6b6fc6af464a047d97be584bd99fe1892dcbfa0724",
+  "results/hotdog_start_520/manifest520.json": "042501681f868536583fc0469fdd1229c7555bc811f3b20302668b8d76f28804",
+  "results/hotdog_start_520/pilot520.json": "61431ce5b9a119779472f64a3634d85ede7a780ee87b2b73f3a4f726df50a1a5",
+  "results/hotdog_start_520/plan520.json": "9ba27bac6dc7eecaa134d0b0f70fd41cee22962705edeb651af1e9282a4ee489",
+  "results/hotdog_start_520/scores520.json": "4e0dd2ec5397a2a2ac6035fa94df34375f64fdb76ea80806095a16005972568f"
+ },
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "mitsuba": "error:ImportError('Could not import the Dr.Jit binary extension. It is likely that the Python version for which Dr.Jit was compiled (3.10.11) is incompatible with the current interpreter (3.8.20).')",
+ "numpy": "1.24.4",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "python": "3.8.20",
+ "scipy": "1.10.1",
+ "torch": "2.0.1+cu118",
+ "utc": "2026-12-22T13:53:10.652099+00:00"
+}

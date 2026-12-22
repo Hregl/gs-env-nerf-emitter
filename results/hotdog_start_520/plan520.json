@@ -1,0 +1,119 @@
+{
+  "baseline": "3827f99bb258153665fc9fca9d7953d19e0ecf22",
+  "code": {
+    "cold": "c42754414442a5dbd1e9abae4fba56ccf41e78befd641770b465874a5b21948f",
+    "files": {
+      "Head_5_14/score514.py": "658674317aa86de33ec95122a2e891dfbb77f50b3f2c8a019c21d61ca9286b7c",
+      "Head_5_15/score515.py": "0bf6a75d53b64ede8dc2fa9926314231aa520d5ef2bb5842316e4a00df8a7ad2",
+      "Hotdog_5_16R/revision516.py": "c21fb1895be9bac5f8bb301fedd77720922bb398095635d5a024ee16c8ff35a4",
+      "Hotdog_5_18/RUN_5_18.md": "d675356b45b861d0df7bf28ccdc51d3e11dee15b528b4c7ac62c6087180b4731",
+      "Hotdog_5_18/audit518.py": "f9537ebe2a59d85e5909eeb7fe4889e3aef0090892dafafaa737490c61c8ec60",
+      "Hotdog_5_18/hr518.json": "0a0d73e78d46700554daa0f2cd5859ff773895d2960a66ca59ef04fd4ab332b6",
+      "Hotdog_5_18/mask518.py": "80c3fc675eb369fb0504d71171ab8b1f55c2f585d40a2ab05cf628d78f0ff449",
+      "Hotdog_5_18/reference518.json": "9aeb61c7788233c971496ea644548360b7f1461eb358e9cf576ba848e95ced37",
+      "Hotdog_5_18/run518.py": "3a1d6d154b8a15609c4f18bc2b5a3c20b0a91efe3ebc04f4ffefe9dbbd5ec729",
+      "Hotdog_5_18/score518.py": "4f02a444da870df39501ce89e79a10f697529c8a4fedb6474f5c09aa3d150c06",
+      "Hotdog_5_18/test518.py": "4bc5ae249fdb292e0f078a495ca083c027736b104830d990f20619592dca8ea0",
+      "Hotdog_5_19/RUN_5_19.md": "b52a13a0e6a1eee7568e320b32a0f087d528355ad00fe1fa225c3059cb24113e",
+      "Hotdog_5_19/audit519.py": "cfa279d6202f75872406e80555466a995cb5ae0543ee579bfd68c8e120e96cbd",
+      "Hotdog_5_19/hook519.py": "1e4e1e6ed09e616126a8fed2e47296d4075ad03142f6dd5771bed5a0094b887e",
+      "Hotdog_5_19/proposal519.py": "0aa19699e9cf573bd408b69fad58a20685bac6d8c6a506aab48549c843f61508",
+      "Hotdog_5_19/reference519.json": "344b45c39fa6bd3e30be4a90476ce625997014ffa6a438cef845b642c1855041",
+      "Hotdog_5_19/run519.py": "632e6fc313dce74c2b6334f5562ee002731db1f2665111dbb7e594216ec8b11e",
+      "Hotdog_5_19/score519.py": "5f3ccf7f004821ce5bf76ead52bf03af397b87dc666c5f8690cee9879bd7e1a7",
+      "Hotdog_5_19/test519.py": "6f712714852f8b65b572ce6748b8ee2c8609dca088e64643bbbc6620d4f115d5",
+      "experiments/head_train513.py": "5b5fc39eafc84f5edefb5a5d6711f0d9a545aafa17735822dea5aeabee7d4b05",
+      "experiments/hotdog_common516r.py": "debd6683ca7d70880476b88e0429fd75e4fcfe3434eea40d6af109fd179ca49a",
+      "experiments/hotdog_eval516r.py": "0de69dd962e8b63a6c59756c34d5e62085988439d6a9d55b9e1458fdc32a9248",
+      "experiments/hotdog_freeze516r.py": "355140957991b8843204b5cbf2e20aac842da3bcf1f5e5e53d22d080f576f515",
+      "experiments/hotdog_guard516r.py": "e1ce24bcd01e3bdbb578286cc54549ca21cc184c23e314cc25f24f154a40127e",
+      "experiments/hotdog_relight516r.py": "f6e6e9e184624f995db78913d33f928f8ca30c9a423138265d47c2f044ddfdf4",
+      "experiments/hotdog_train516r.py": "7c7352efc5ef8477b4e6e82a4f89c06eb38c3015a9c5973e726f096e1dd985b7",
+      "gs_env/csrc/shell_query_kernel.cu": "7e82c954461a693d87ea100e0d468b5e96b775c9cf162425e33b19ffbe21967d",
+      "gs_env/shell_cuda.py": "4299922f88b57154d96bd57620570d814365f9784242558226e6bbd917ff1efc",
+      "third_party/nerf-emitter-main/differentiable-sdf-rendering/python/emitters/gs_env_op.py": "b0787092a975ae32699306ca760c67a60942c8cc03619780e8db9cbb428f57dc",
+      "third_party/nerf-emitter-main/differentiable-sdf-rendering/python/emitters/vMF.py": "2183cc2adae739099e2c510b2f4efd34f110c82099037be82d5275d67c7357ab",
+      "third_party/nerf-emitter-main/differentiable-sdf-rendering/python/losses.py": "0516e78ac03ca68905f2f46bf89b4f3446c323683c3992ead28f34c8377ac579",
+      "third_party/nerf-emitter-main/differentiable-sdf-rendering/python/opt_configs.py": "4a42d14b6dceee324ce9f299bf17890e2b8fae452c5fcc679b784fef8e6f4f8d",
+      "third_party/nerf-emitter-main/differentiable-sdf-rendering/python/variables.py": "cf1ef4283b7b5e11ae75b6e0a891986aa885c2bb1232d8c3c355fe0013479e6c",
+      "third_party/nerf-emitter-main/nerfstudio/engine/trainer.py": "0eb7c2f1ee352142c458eedc573f44fb76f96fa977549ec631049f6b36c28024",
+      "third_party/nerf-emitter-main/nerfstudio/fields/nerfacto_field.py": "254e9000f75ac165678b9b61e280221537b5b1fa4794484dd602be35b2ab4778",
+      "third_party/nerf-emitter-main/nerfstudio/model_components/gmm_cluster_light.py": "8d771c30bf9a7fe2460207eba50d5c6ce708fa9c025de4d5ccd77dc5e52f511c",
+      "third_party/nerf-emitter-main/nerfstudio/model_components/output_light_pc.py": "fadbae694c787916a1ca1de416e33e2263115255278a3c35f0940242c4540253",
+      "third_party/nerf-emitter-main/nerfstudio/models/nerfacto.py": "ca38168ff31076db975fb17854f7f7f1f10ec172f608b58e550ac536e58b4375",
+      "third_party/nerf-emitter-main/nerfstudio/models/sdf_nerfacto.py": "b54ffa2a23021b7007f07c4b17dd08d7cfc081e808cfe8cb3f3c25f554583882",
+      "third_party/nerf-emitter-main/nerfstudio/path_guiding/vmf_guiding.py": "34a51baf672bf7249608831412ebde4ab299de259b19a4ce665ba7b0b2798def",
+      "third_party/nerf-emitter-main/nerfstudio/pipelines/mitsuba_sdf.py": "d4f2e91e8dfb04b2c75cc96140e5b397628820004ab28eeccfd3ba8d370c5945",
+      "third_party/nerf-emitter-main/nerfstudio/utils/mi_util.py": "fad0d1ab95c6ffa9b7f14cb0e4766c1687e8f37c93c42b67f4745e875435311d"
+    },
+    "package": {
+      "RUN_5_20.md": "b30aa177aeb2424623ec7a9c1900be539a759aa9778a51fad7738649c5634214",
+      "audit520.py": "3cf41d75b5b52f42dcbb498d41e882a22360699179075783c413c1cf8433fdcf",
+      "reference520.json": "87a04b56a6b25ae09b5abe80cb7be0e7014065b77b5b0916525272e7b9a909cc",
+      "run520.py": "9954d1b4a065077e785920befab98eb90d76003f864c63ba5bf0b172941f2e14",
+      "score520.py": "456f23b970872c26b71575776517e97981bfaeb3028d635db3793483efa3b232",
+      "start520.py": "ef8704e965ec5c574b02ab6a3ca8e40efbf9169d61c331f05956d8f5eed56762",
+      "test520.py": "12f26fe189b4b5bb674aa9563356f3a3eda756421a475d8563c7a274278360a5"
+    },
+    "warm": "f5b72f873a1b0c1881b3d7ec0b80f192eb9dede13a3deaa7c331db90d24f58bf"
+  },
+  "design": "W u0; C no u0; X no u0 and zero random field",
+  "free_gib": 17.843544006347656,
+  "inputs": {
+    "HU": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+    "J": "ae34e862e52c762e48ceba53128217783f83e75be8eddc24194ec7d0f118cd52",
+    "config": "9c9741704f739896b4b43621aff0782a1a585fc72b54466f7124bda21ba4840c",
+    "geometry": "630d816ef687e8120550f2de7d1c01d3c2950c60b21430962d718f467ea58f51",
+    "voxel": "c1ff9537772ea601c4eee9f05d396e8b229ebdf8ca2b5130d80c3985913f104e"
+  },
+  "labels": [
+    "W0",
+    "Wrep",
+    "C0",
+    "X0",
+    "W1",
+    "C1"
+  ],
+  "old": "e4710adbc7bc9bdc01c64ca43b60d02dfc8bf968811fef0e3dbbb39a3cc426ea",
+  "pairs": [
+    [
+      "W0",
+      "Wrep"
+    ],
+    [
+      "W0",
+      "C0"
+    ],
+    [
+      "C0",
+      "X0"
+    ],
+    [
+      "W1",
+      "C1"
+    ]
+  ],
+  "prior_audit": "bcf97dc8f8698d909724b552a1ce069002690df51a9d4f6df5fd8c765797b13e",
+  "repo": "D:\\projPaperNew",
+  "seeds": [
+    5181,
+    5182,
+    5183
+  ],
+  "stop": "6 jobs then pilot. Only pass allows other 12. No checkpoint writes or full training.",
+  "thresholds": {
+    "mask": 1e-05,
+    "rgb": 1e-05,
+    "rho_grad": 0.0001,
+    "rho_update": 0.001,
+    "rho_valid": 0.0001,
+    "sdf_grad": 0.0001,
+    "sdf_grad_band": 0.0001,
+    "sdf_update": 0.001,
+    "sdf_update_band": 0.002,
+    "sdf_valid": 0.0001,
+    "sdf_valid_band": 0.0001
+  },
+  "utc": "2026-12-22T13:28:45.242035+00:00",
+  "work": "E:\\projPaperNew_520"
+}

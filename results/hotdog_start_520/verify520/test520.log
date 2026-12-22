@@ -1,0 +1,19 @@
+test_adapter (__main__.Tests) ... ok
+test_archive (__main__.Tests) ... ok
+test_bad_array (__main__.Tests) ... ok
+test_band (__main__.Tests) ... ok
+test_clip (__main__.Tests) ... ok
+test_cold_loader (__main__.Tests) ... ok
+test_failed_conditions (__main__.Tests) ... ok
+test_raw_archive (__main__.Tests) ... ok
+test_reference (__main__.Tests) ... ok
+test_replay_mock (__main__.Tests) ... ok
+test_save_immutable (__main__.Tests) ... ok
+test_sources (__main__.Tests) ... ok
+test_trace (__main__.Tests) ... ok
+test_warm_loader (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.059s
+
+OK
