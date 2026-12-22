@@ -1,0 +1,22 @@
+{
+  "cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "-u",
+    "D:\\projPaperNew\\Hotdog_5_18\\run518.py",
+    "job",
+    "--repo",
+    "D:\\projPaperNew",
+    "--action",
+    "relight",
+    "--label",
+    "HUM",
+    "--seed",
+    "5182",
+    "--env",
+    "ballroom"
+  ],
+  "log_sha": "90ff09872ddb1949ba6698a01699f0be0fe6ed297ef774d2a572ccb34c5df96e",
+  "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+  "utc": "2026-12-22T01:42:26.674968+00:00",
+  "wall_s": 50.39000000001397
+}

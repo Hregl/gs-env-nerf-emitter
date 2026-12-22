@@ -1,0 +1,43 @@
+{
+ "tag": "s5181_u0",
+ "step": 1999,
+ "checkpoint": "E:\\projPaperNew_518\\models\\HU0\\s5181\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000001999.ckpt",
+ "checkpoint_sha256": "cc87e20ea4ac870987ef51d95516f81e51af1a56160ca809bdae50354d290c26",
+ "checkpoint_bytes": 180148899,
+ "sidecar": {
+  "path": "E:\\projPaperNew_518\\models\\HU0\\s5181\\u0\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000001999.pt",
+  "bytes": 8407350,
+  "opt_state_keys": [
+   "Emitter.dummy_nerf_parameter",
+   "SamplingIntegrator.sdf.data",
+   "diffuse-bsdf.reflectance.volume.data"
+  ],
+  "opt_lr": {
+   "SamplingIntegrator.sdf.data": 0.003,
+   "diffuse-bsdf.reflectance.volume.data": 0.02
+  },
+  "opt_t": {
+   "SamplingIntegrator.sdf.data": 0,
+   "Emitter.dummy_nerf_parameter": 0,
+   "diffuse-bsdf.reflectance.volume.data": 0
+  },
+  "means": {
+   "SamplingIntegrator.sdf.data": null,
+   "diffuse-bsdf.reflectance.volume.data": null
+  },
+  "gen_states": 3
+ },
+ "config_path": "E:\\projPaperNew_518\\models\\HU0\\s5181\\u0\\sdf-nerfacto\\v1\\config.yml",
+ "config_sha256": "bb4560cb48b9c3e30ac03f9a70a046a7b0c830b00d1ba0619240b820766d682d",
+ "pretrain_wall_s": 118.8912148475647,
+ "gpu_peak_mib": 5970,
+ "host_peak_rss_mib": 2881.546875,
+ "light_witness": {
+  "host": "pretrain",
+  "light": null,
+  "direction": null
+ },
+ "seed": 5181,
+ "role": "formal",
+ "utc": "2026-12-21T18:07:27Z"
+}

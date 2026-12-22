@@ -1,0 +1,24 @@
+{
+ "cuda_available": true,
+ "cuda_runtime": "11.8",
+ "drjit": "0.4.4",
+ "executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+ "files": {
+  "Hotdog_5_18/RUN_5_18.md": "d675356b45b861d0df7bf28ccdc51d3e11dee15b528b4c7ac62c6087180b4731",
+  "Hotdog_5_18/SHA256SUMS.txt": "074bcfd879e7f7ff8be574f207428d7a18208e4ad6965682100e6caf74730d80",
+  "Hotdog_5_18/run518.py": "3a1d6d154b8a15609c4f18bc2b5a3c20b0a91efe3ebc04f4ffefe9dbbd5ec729",
+  "Hotdog_5_18/test518.py": "4bc5ae249fdb292e0f078a495ca083c027736b104830d990f20619592dca8ea0",
+  "experiments/hotdog_report518.py": "824544e093bdabab9d7dec9a3083aa877bb909a5aad5cfc059818a0c3c6dd97f",
+  "results/hotdog_mask_518/scores518.json": "ecd5b81e3ab800e46fc44cfedfd494e48070074af2f0292cc39ec88e05134d33"
+ },
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "gpu_total_mib": 16375,
+ "matplotlib": "3.5.3",
+ "mitsuba": "error:ImportError('Before importing any packages, you must specify the desired variant of Mitsuba using \"mitsuba.set_variant(..)\".\\nThe following variants are available: scalar_rgb, scalar_spectral, cuda_ad_rgb, llvm_ad_rgb.\\nYou can also use the MI_DEFAULT_VARIANT environment variable to define a default variant.')",
+ "numpy": "1.24.4",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "python": "3.8.20",
+ "scipy": "1.10.1",
+ "torch": "2.0.1+cu118",
+ "utc": "2026-12-22T02:11:46.298584+00:00"
+}

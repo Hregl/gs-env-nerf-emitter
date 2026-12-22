@@ -1,0 +1,58 @@
+{
+  "endpoints": {
+    "HU0": "c881373b5a9fa8052421a3fadb37f3d49afdc8ab49156c1114d318713f9f452b",
+    "HUM": "fb5ef646b0067b4b18d334210472e51764d17484427d0e98da290a7124774066"
+  },
+  "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+  "probe": "da368c7ee7efcda1e7b4f278b36d12c88c27ac7c1ea5a4c2823c607b35bd9e7d",
+  "proof": {
+    "HU0_5181": {
+      "alpha_mae60": 0.0020091001604062813,
+      "iou60": 0.983812865962106,
+      "loss_sha": "2bb8a6d88aa4f7dd258ef19f4edab469b69b1e8317232932bd38daee17822756",
+      "mi_peak_mib": 9348,
+      "mi_seconds": 4253.004584312439,
+      "paired_slots": "6812c28bdf14f564064a8cac2257e3ab1cbde4477a354729c8efabe3ec513ca3"
+    },
+    "HU0_5182": {
+      "alpha_mae60": 0.002085099656445285,
+      "iou60": 0.984284599058063,
+      "loss_sha": "086fd34d174d99be9f356d00c4286d62af3459cdf69e2e922df1bbaf677ba4e3",
+      "mi_peak_mib": 9348,
+      "mi_seconds": 4127.946249246597,
+      "paired_slots": "cd0afd6b26d17777a30344e24259a4ad73ff18ce04598811a0f684aa8a66a96e"
+    },
+    "HU0_5183": {
+      "alpha_mae60": 0.0020522996531023335,
+      "iou60": 0.9846480478958922,
+      "loss_sha": "e14c48c48cc4f6c03d634285821a8a347af5fd1f1d3f9a61fc87dbe5b92143f7",
+      "mi_peak_mib": 9352,
+      "mi_seconds": 4169.6159491539,
+      "paired_slots": "8c6a1c35f65e6d1aa9663071bc886a3773e5e74adeda2129db194ba5210c3add"
+    },
+    "HUM_5181": {
+      "alpha_mae60": 0.0015745984002326927,
+      "iou60": 0.9906328386422253,
+      "loss_sha": "fa3353dd8635f846771ce46fc0e5d24a78a4b001defb2a1cbb964cbcfa367548",
+      "mi_peak_mib": 9350,
+      "mi_seconds": 4387.380079269409,
+      "paired_slots": "6812c28bdf14f564064a8cac2257e3ab1cbde4477a354729c8efabe3ec513ca3"
+    },
+    "HUM_5182": {
+      "alpha_mae60": 0.0015831660964371016,
+      "iou60": 0.9915849394212832,
+      "loss_sha": "77035d869bc997098fdb7579dde842b7d038411bd8798d45f95cc314560ae06e",
+      "mi_peak_mib": 9350,
+      "mi_seconds": 4281.523149490356,
+      "paired_slots": "cd0afd6b26d17777a30344e24259a4ad73ff18ce04598811a0f684aa8a66a96e"
+    },
+    "HUM_5183": {
+      "alpha_mae60": 0.001588778696410979,
+      "iou60": 0.9915062148929455,
+      "loss_sha": "aab66d41652a20352a07bf95d8f19e45fe0624138d3314eb111df4e54cb5a19d",
+      "mi_peak_mib": 9352,
+      "mi_seconds": 4321.12623333931,
+      "paired_slots": "8c6a1c35f65e6d1aa9663071bc886a3773e5e74adeda2129db194ba5210c3add"
+    }
+  }
+}

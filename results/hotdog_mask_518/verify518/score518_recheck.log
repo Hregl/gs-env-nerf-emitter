@@ -1,0 +1,1 @@
+Recheck OK {'primary': {'primary_delta': False, 'ci': False, 'across_seeds': False, 'across_environments': False}, 'guards': {'relight_mae': False, 'relight_lpips': False, 'novel_psnr': False, 'hot_ratio': True}, 'primary_pass': False, 'advance': False}

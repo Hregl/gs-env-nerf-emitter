@@ -1,0 +1,22 @@
+{
+  "cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "-u",
+    "D:\\projPaperNew\\Hotdog_5_18\\run518.py",
+    "job",
+    "--repo",
+    "D:\\projPaperNew",
+    "--action",
+    "relight",
+    "--label",
+    "HUM",
+    "--seed",
+    "5183",
+    "--env",
+    "lythwood"
+  ],
+  "log_sha": "0897e980a6a10b47a36e9c460c79098813d009d1d7c7660fe5988c3958242e7b",
+  "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+  "utc": "2026-12-22T01:50:02.853495+00:00",
+  "wall_s": 49.96899999998277
+}

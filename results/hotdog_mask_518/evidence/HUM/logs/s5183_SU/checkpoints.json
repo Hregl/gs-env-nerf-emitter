@@ -1,0 +1,23 @@
+{
+ "2319": {
+  "tag": "s5183_SU",
+  "step": 2319,
+  "u": 320,
+  "mi_step": 319,
+  "checkpoint": "E:\\projPaperNew_518\\models\\HUM\\s5183\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+  "checkpoint_sha256": "3adc2e743f23f969216e758a33dee68739a4baf5766867ea864feaa233f52aec",
+  "checkpoint_bytes": 444390883,
+  "sidecar": "E:\\projPaperNew_518\\models\\HUM\\s5183\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\sidecar-000002319.pt",
+  "sidecar_sha256": "6e56c6e37803a5b5737096ff032abf09e698494d13ee207df06bb54606e318fc",
+  "sidecar_bytes": 854058998,
+  "arm": "SU",
+  "seed": 5183,
+  "role": "formal",
+  "config_path": "E:\\projPaperNew_518\\models\\HUM\\s5183\\SU\\sdf-nerfacto\\v1\\config.yml",
+  "config_sha256": "bd8742b0207260c9fa82e0f17114f161bb0783c676f1f56933e3234e194a26eb",
+  "wall_since_arm_start_s": 4330.487666845322,
+  "gpu_peak_mib": 9352,
+  "host_peak_rss_mib": 8973.20703125,
+  "utc": "2026-12-22T01:25:43Z"
+ }
+}

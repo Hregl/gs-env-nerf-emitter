@@ -1,0 +1,20 @@
+{
+  "cmd": [
+    "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+    "-u",
+    "D:\\projPaperNew\\Hotdog_5_18\\run518.py",
+    "job",
+    "--repo",
+    "D:\\projPaperNew",
+    "--action",
+    "freeze",
+    "--label",
+    "HU0",
+    "--seed",
+    "5181"
+  ],
+  "log_sha": "8b9e1292dcd0cbda1f40725ea5c7dfe57585ceb2d181c78b4d42c8e9b535ad66",
+  "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+  "utc": "2026-12-22T01:25:53.777531+00:00",
+  "wall_s": 8.73499999998603
+}

@@ -1,0 +1,142 @@
+{
+  "plan_sha256": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "lights_sha256": "5fd341c2aba89d9839b1b7f7266a194794f2d87dcc7644ae41855a042f2583c9",
+  "seeds": {
+    "5181": {
+      "u0": "cc87e20ea4ac870987ef51d95516f81e51af1a56160ca809bdae50354d290c26",
+      "u0_sidecar_sha256": "ffb0b544bc334054642f1505a15e7b0a248b861154126651c9a1aa02f4a15580",
+      "u0_config_sha256": "bb4560cb48b9c3e30ac03f9a70a046a7b0c830b00d1ba0619240b820766d682d",
+      "schedule_sha256": "85f27b92347990740cab637c466ed68e6d357bf53bd5564cdc23d057ccf0d98e",
+      "paired_steps_verified": true,
+      "updates": {
+        "SU": 320
+      },
+      "locks": {
+        "SU": {
+          "checkpoint": "8ebee96cda2410a45ee04b31489f4fd8868e461836fa55a92b14d381635c2555",
+          "config": "6aec28a46e06fd719f6823ae6f55b31e8ec45d29df4a25d9eb46b508001964b5",
+          "light": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      }
+    },
+    "5182": {
+      "u0": "e91e3e8b22d2ebf1a7317edd0bae1d2dcdd790524b26fc594989cd79158b1b2a",
+      "u0_sidecar_sha256": "73c7dfe278814ffe909995a8ebb8661550dab2eff2f231c83eca54ef2ac87c84",
+      "u0_config_sha256": "89bb44d57b1093d16379ca8e10aab4dd765dd0672c5860f7580b98629b461b7e",
+      "schedule_sha256": "58927bf9b991343ac3e381d7bd321753d9514c01efdfa661dc229f47368cde78",
+      "paired_steps_verified": true,
+      "updates": {
+        "SU": 320
+      },
+      "locks": {
+        "SU": {
+          "checkpoint": "d7071eb1a7d06fef872f20e4747c123924733910ab3cba04cb90397bfe172312",
+          "config": "9cce1ad56e40ced06245543e33e190555e5da635099f489e49744e51eaf19f00",
+          "light": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      }
+    },
+    "5183": {
+      "u0": "18f8db5b979aae94bda966692927c9179bbf939589d91346c437e4714c1218b9",
+      "u0_sidecar_sha256": "99c57b761d2247a7e5e384765c02058554b8d0c700fafcbad267b39daa8903df",
+      "u0_config_sha256": "93e041bee20f3d4cd27331a4cc29f3d0e21aeedaf58a57e1655a859228ff6ec3",
+      "schedule_sha256": "9e181c8a65155a9af29ee5966c999de8946d5154c68c935ec92c1f08cda98366",
+      "paired_steps_verified": true,
+      "updates": {
+        "SU": 320
+      },
+      "locks": {
+        "SU": {
+          "checkpoint": "5a5079164744c72594ca2ed6834484ac4d7dea4066f67925811188e302c7c82f",
+          "config": "cc9478ebcdc012a6fa81b8fea46067f999518632896cd2efe04508cf923e2506",
+          "light": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      }
+    }
+  },
+  "proof": [
+    {
+      "seed": 5181,
+      "u0": "cc87e20ea4ac870987ef51d95516f81e51af1a56160ca809bdae50354d290c26",
+      "arms": {
+        "SU": {
+          "checkpoint": "8ebee96cda2410a45ee04b31489f4fd8868e461836fa55a92b14d381635c2555",
+          "config": "6aec28a46e06fd719f6823ae6f55b31e8ec45d29df4a25d9eb46b508001964b5",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "f31907440dde08b7f9a51b1f4c461ceffc0f8af38dfe06495397c352bc636017",
+          "checkpoint_path": "E:\\projPaperNew_518\\models\\HU0\\s5181\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "E:\\projPaperNew_518\\models\\HU0\\s5181\\SU\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "22b8c2968d93d19b7e40e388bce7ba2e9869b6fb2709061de1b9939b87943a2a",
+          "schedule_check_sha256": "f87d1075545f57e44208e903d0b6d93a4c1d432067af243f53edc02b89870ee3",
+          "start_record_sha256": "f5496413dfa471180820c0ae685bb6c7e53b21cec2826878b4d300474fa48c39",
+          "actual_schedule_sha256": "85f27b92347990740cab637c466ed68e6d357bf53bd5564cdc23d057ccf0d98e",
+          "n_mi_updates": 320,
+          "light_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      },
+      "u0_witness_path": "E:\\projPaperNew_518\\evidence\\HU0\\logs\\s5181_u0\\u0_witness.json",
+      "u0_witness_sha256": "7a90b8427c843a5220c5d3ed6ffb5b6df8482f5c625023f198d0abe401f77c35"
+    },
+    {
+      "seed": 5182,
+      "u0": "e91e3e8b22d2ebf1a7317edd0bae1d2dcdd790524b26fc594989cd79158b1b2a",
+      "arms": {
+        "SU": {
+          "checkpoint": "d7071eb1a7d06fef872f20e4747c123924733910ab3cba04cb90397bfe172312",
+          "config": "9cce1ad56e40ced06245543e33e190555e5da635099f489e49744e51eaf19f00",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "3fa6dec55ec80721900985e615c22a10bbd0343c330a9cfa31e5ed1e4894999c",
+          "checkpoint_path": "E:\\projPaperNew_518\\models\\HU0\\s5182\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "E:\\projPaperNew_518\\models\\HU0\\s5182\\SU\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "d223fa94244e67b2ead3e82a68a50071a3a8b757afe791628412721a82f4dd87",
+          "schedule_check_sha256": "825199398dac73b9d7547d298eb45a317b32ae8aa21967448b3ce3407057ee1e",
+          "start_record_sha256": "70c0e9e9df61de77ce70bfd1078579a1fed67cc2389493b1c5960ba47fef04e4",
+          "actual_schedule_sha256": "58927bf9b991343ac3e381d7bd321753d9514c01efdfa661dc229f47368cde78",
+          "n_mi_updates": 320,
+          "light_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      },
+      "u0_witness_path": "E:\\projPaperNew_518\\evidence\\HU0\\logs\\s5182_u0\\u0_witness.json",
+      "u0_witness_sha256": "fae71557b922e130e253fc6058afba72b1c845c29922f93ae824c22405879891"
+    },
+    {
+      "seed": 5183,
+      "u0": "18f8db5b979aae94bda966692927c9179bbf939589d91346c437e4714c1218b9",
+      "arms": {
+        "SU": {
+          "checkpoint": "5a5079164744c72594ca2ed6834484ac4d7dea4066f67925811188e302c7c82f",
+          "config": "cc9478ebcdc012a6fa81b8fea46067f999518632896cd2efe04508cf923e2506",
+          "checkpoint_bytes": 444390883,
+          "sidecar_sha256": "e99849699c49b6b6fc73abba2b203b554c840f7571159f30ec29abb8e6958a53",
+          "checkpoint_path": "E:\\projPaperNew_518\\models\\HU0\\s5183\\SU\\sdf-nerfacto\\v1\\nerfstudio_models\\step-000002319.ckpt",
+          "config_path": "E:\\projPaperNew_518\\models\\HU0\\s5183\\SU\\sdf-nerfacto\\v1\\config.yml",
+          "steps_log_sha256": "290900fa6fa8568269818f21fc4609579f68e7c2c6a477c92c590d649dfa1edc",
+          "schedule_check_sha256": "b9f7d69e78162fd91887b4f46607dd5caa636c0dc9f1290f15e512cc798486a5",
+          "start_record_sha256": "5587a823254d6ebb32972e6f57a7fcfb801e72f22c4a834ebc9225908edd926b",
+          "actual_schedule_sha256": "9e181c8a65155a9af29ee5966c999de8946d5154c68c935ec92c1f08cda98366",
+          "n_mi_updates": 320,
+          "light_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+          "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58"
+        }
+      },
+      "u0_witness_path": "E:\\projPaperNew_518\\evidence\\HU0\\logs\\s5183_u0\\u0_witness.json",
+      "u0_witness_sha256": "2bd4b78e1dd4dd87431fbfb0a297c3363474fb1d24adedfcb35a186c04c544b9"
+    }
+  ],
+  "verification": {
+    "script": "D:\\projPaperNew\\experiments\\hotdog_freeze516r.py",
+    "adapter": "7dbcd1a6e13bc802058f79171b9a8798e0ea4945622aa6063c944b569d60fb78",
+    "plan518": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+    "script_sha256": "355140957991b8843204b5cbf2e20aac842da3bcf1f5e5e53d22d080f576f515",
+    "paired_steps_source": "experiments/hotdog_train516r.py steps.jsonl actual image_idx sequences",
+    "u0_shared_within_seed_byte_identical": true,
+    "endpoint_checkpoints_unique": true,
+    "checkpoint_not_hn": true
+  },
+  "written_utc": "2026-12-22T01:25:53Z"
+}

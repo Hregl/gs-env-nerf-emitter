@@ -1,0 +1,402 @@
+{
+ "categories": {
+  "eval_novel": {
+   "count": 6,
+   "hours": 0.2186,
+   "wall_s": 787.108
+  },
+  "eval_relight": {
+   "count": 18,
+   "hours": 0.2511,
+   "wall_s": 903.983
+  },
+  "freeze": {
+   "count": 2,
+   "hours": 0.0047,
+   "wall_s": 16.938
+  },
+  "pilot_update": {
+   "count": 3,
+   "hours": 0.0391,
+   "wall_s": 140.718
+  },
+  "pretrain": {
+   "count": 3,
+   "hours": 0.1148,
+   "wall_s": 413.344
+  },
+  "train_HU0": {
+   "count": 3,
+   "hours": 3.5243,
+   "wall_s": 12687.421
+  },
+  "train_HUM": {
+   "count": 3,
+   "hours": 3.6494,
+   "wall_s": 13137.812
+  }
+ },
+ "disk_gib_now": {
+  "D_free": 3.934,
+  "E_free": 19.191,
+  "results_R": 0.001923,
+  "work_evidence": 0.0263,
+  "work_jobs": 0.0039,
+  "work_models": 9.7491,
+  "work_scratch": 2.4051
+ },
+ "end_to_end_span": {
+  "end_utc": "2026-12-22T01:54:13.559906+00:00",
+  "hours": 7.818,
+  "seconds": 28144.886,
+  "start_utc": "2026-12-21T18:05:08.674293+00:00"
+ },
+ "jobs": [
+  {
+   "category": "pretrain",
+   "log_sha": "f4208895dd3a95bbc14f87f775fb37683755896257fcd5365e4e9421ce1ace13",
+   "name": "pretrain_HU0_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T18:07:28.346293+00:00",
+   "wall_s": 139.67199999996228
+  },
+  {
+   "category": "pilot_update",
+   "log_sha": "3295e60cbc259dcde881bfe4e0cde3d0387b29d7f83201732975fbc91b5b4917",
+   "name": "train_pilot0_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T18:08:17.638731+00:00",
+   "wall_s": 49.28100000001723
+  },
+  {
+   "category": "pilot_update",
+   "log_sha": "f352fc76856e3f111b0f959390d0c54a6a30c0bbaa850133ae692b4f6640d3da",
+   "name": "train_pilotRepeat_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T18:09:02.424335+00:00",
+   "wall_s": 44.76500000001397
+  },
+  {
+   "category": "pilot_update",
+   "log_sha": "9a28ad8763a8edc4ec0c7174867401ebd2842daf9580210fce68254143e8d01b",
+   "name": "train_pilotM_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T18:09:49.111312+00:00",
+   "wall_s": 46.67199999996228
+  },
+  {
+   "category": "train_HU0",
+   "log_sha": "eda89e8415f3e121ed5050a44aceb4c93809647e63625ffd83e0405ce759b0fb",
+   "name": "train_HU0_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T19:22:27.847328+00:00",
+   "wall_s": 4301.780999999959
+  },
+  {
+   "category": "train_HUM",
+   "log_sha": "f12109face668fca92f61b1cff56935ba135ee97cc2cfec45a0d1e689ed4347a",
+   "name": "train_HUM_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T20:36:21.088337+00:00",
+   "wall_s": 4433.233999999997
+  },
+  {
+   "category": "pretrain",
+   "log_sha": "392380886c1445ac19e9d7560372e2f1afa20b73cce8814f6c7cd4af508d8a74",
+   "name": "pretrain_HU0_5182.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T20:38:38.017346+00:00",
+   "wall_s": 136.9220000000205
+  },
+  {
+   "category": "train_HUM",
+   "log_sha": "9104d89c82a396743aae5e168ddebac96424b3c1b44457962f50c6cc3a50c458",
+   "name": "train_HUM_5182.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T21:50:46.052338+00:00",
+   "wall_s": 4328.015000000014
+  },
+  {
+   "category": "train_HU0",
+   "log_sha": "03676ccd20d0969e08f3e481562ff7dfbfada2b0b54675d44144f65483684f0d",
+   "name": "train_HU0_5182.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T23:00:20.402037+00:00",
+   "wall_s": 4174.343999999983
+  },
+  {
+   "category": "pretrain",
+   "log_sha": "1cc2db74863cecfb72801b43b82847addf47667a3740861103181eed1d12f96f",
+   "name": "pretrain_HU0_5183.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-21T23:02:37.148575+00:00",
+   "wall_s": 136.75
+  },
+  {
+   "category": "train_HU0",
+   "log_sha": "cff91618d9fae3a9a0f70d3d15fdf0d1d7dfec0825a8d267fed72345840d6960",
+   "name": "train_HU0_5183.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T00:12:48.452417+00:00",
+   "wall_s": 4211.295999999973
+  },
+  {
+   "category": "train_HUM",
+   "log_sha": "4d63211fe4a742b8a5c501f22a9c696ba74062a9c3a9535b69805d7567e60b81",
+   "name": "train_HUM_5183.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:25:45.035988+00:00",
+   "wall_s": 4376.563000000024
+  },
+  {
+   "category": "freeze",
+   "log_sha": "8b9e1292dcd0cbda1f40725ea5c7dfe57585ceb2d181c78b4d42c8e9b535ad66",
+   "name": "freeze_HU0_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:25:53.777531+00:00",
+   "wall_s": 8.73499999998603
+  },
+  {
+   "category": "freeze",
+   "log_sha": "73737dd1f9fcb14d321a2d2faafc74b945a7692afd9b1c1d807328b3376e28ea",
+   "name": "freeze_HUM_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:26:01.977249+00:00",
+   "wall_s": 8.202999999979511
+  },
+  {
+   "category": "eval_novel",
+   "log_sha": "76f17fc26809a1f7b71e7f37efe1b629e69b31ecaf65a75b8924a46114667dab",
+   "name": "eval_HU0_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:28:26.921674+00:00",
+   "wall_s": 144.71900000004098
+  },
+  {
+   "category": "eval_novel",
+   "log_sha": "1c730d5402768c3559a867087bfa0235089b3e344a89dd13cb71846f8ecd47f8",
+   "name": "eval_HUM_5181.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:30:36.578166+00:00",
+   "wall_s": 129.63999999995576
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "aec80eeff83658c813763995ad7b71e5a17916c4ad2643bb2bef6b029e90c7fd",
+   "name": "relight_HUM_5181_lythwood.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:31:26.472275+00:00",
+   "wall_s": 49.875
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "5061980e930fd6b7808a0a68adb196ed0e2e459df22727d67d8fb0607d4396a8",
+   "name": "relight_HU0_5181_lythwood.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:32:17.178331+00:00",
+   "wall_s": 50.68700000003446
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "737cc34e914ab439b1afb2d0aac5c6a03bb8b16d89a1ebc6fbc591c6f6276c0e",
+   "name": "relight_HU0_5181_ballroom.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:33:08.035188+00:00",
+   "wall_s": 50.84399999998277
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "fb3acd7564d5e83ce18da81a07dd444c789a870a6d1e1704fe10e9659a7bd10b",
+   "name": "relight_HUM_5181_ballroom.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:33:58.474602+00:00",
+   "wall_s": 50.42199999996228
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "6cb21ddd8fcf405f0c02114035dd4445d88d8e67be6a24a493cc2c6eb2d96e02",
+   "name": "relight_HUM_5181_cathedral_prerotate.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:34:48.769354+00:00",
+   "wall_s": 50.28100000001723
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "8e4ca1ff2b8b1550e4b67b1f6b8b94a85e5157176f876349d905216d4ecaa275",
+   "name": "relight_HU0_5181_cathedral_prerotate.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:35:38.660540+00:00",
+   "wall_s": 49.875
+  },
+  {
+   "category": "eval_novel",
+   "log_sha": "18724e83412306a14eabf5da7c6636758653eeb1b55b05397e10114da5d55da8",
+   "name": "eval_HUM_5182.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:37:47.350338+00:00",
+   "wall_s": 128.67199999996228
+  },
+  {
+   "category": "eval_novel",
+   "log_sha": "a100c6e9132fc5994eb6d6929fb71c1ad4922696bd8c9f79215b33c3ef547af2",
+   "name": "eval_HU0_5182.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:39:55.885909+00:00",
+   "wall_s": 128.53100000001723
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "ff72eda187b230bc33b6e3f191ffe265e42862e55c7a60e447ef1356fdf0e96b",
+   "name": "relight_HU0_5182_lythwood.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:40:46.018621+00:00",
+   "wall_s": 50.125
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "7ab5e0ab617327e9ef1035af42c10bed9fa1e7f52c8440d85a7af90af90e30ea",
+   "name": "relight_HUM_5182_lythwood.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:41:36.279701+00:00",
+   "wall_s": 50.25
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "90ff09872ddb1949ba6698a01699f0be0fe6ed297ef774d2a572ccb34c5df96e",
+   "name": "relight_HUM_5182_ballroom.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:42:26.674968+00:00",
+   "wall_s": 50.39000000001397
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "64cac81f524920f75606c34978ff651cc234784c4d192da0fd38400bb85850d3",
+   "name": "relight_HU0_5182_ballroom.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:43:17.163384+00:00",
+   "wall_s": 50.48399999999674
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "8beed27735c637462d6a6f86394737cba7399b9437378a633b30827c4f619a8b",
+   "name": "relight_HU0_5182_cathedral_prerotate.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:44:07.384481+00:00",
+   "wall_s": 50.21899999998277
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "91c3106c7098b341d7219b1ad84a80128640591843112508fa4327525fd852dd",
+   "name": "relight_HUM_5182_cathedral_prerotate.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:44:57.302602+00:00",
+   "wall_s": 49.90600000001723
+  },
+  {
+   "category": "eval_novel",
+   "log_sha": "f69e9b1a78341651bdcf0794935c49107275a4e14f7073a833bfec9c980b5b55",
+   "name": "eval_HU0_5183.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:47:05.145814+00:00",
+   "wall_s": 127.82799999997951
+  },
+  {
+   "category": "eval_novel",
+   "log_sha": "523415fccaa14422aed25bc5821cf1224afd5c069bae8243efb54b7eaa892718",
+   "name": "eval_HUM_5183.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:49:12.878261+00:00",
+   "wall_s": 127.71799999999348
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "0897e980a6a10b47a36e9c460c79098813d009d1d7c7660fe5988c3958242e7b",
+   "name": "relight_HUM_5183_lythwood.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:50:02.853495+00:00",
+   "wall_s": 49.96899999998277
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "28a59e74a668598d003e5a6f098b7ea37c9334611da53038c9e8bc36eebfb981",
+   "name": "relight_HU0_5183_lythwood.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:50:52.724830+00:00",
+   "wall_s": 49.85899999999674
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "f0dc024693d2f2a9eadd42dd288a82465b45d3d31a7d4e98d9191aaabee12ba6",
+   "name": "relight_HU0_5183_ballroom.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:51:43.219753+00:00",
+   "wall_s": 50.48399999999674
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "04e893ef71935f92ee4f785ed9f60aa157c4fb4b0c432d8a70f6082610084eff",
+   "name": "relight_HUM_5183_ballroom.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:52:33.760624+00:00",
+   "wall_s": 50.53100000001723
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "ef16d6ac9178d11f2cb15d3527847b3216d264b62db5d02261aecaf7565cdb08",
+   "name": "relight_HUM_5183_cathedral_prerotate.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:53:23.535092+00:00",
+   "wall_s": 49.76600000000326
+  },
+  {
+   "category": "eval_relight",
+   "log_sha": "bed8188e378663cb34356d661e5764bd14d34420808cc6f43df49d39370516f2",
+   "name": "relight_HU0_5183_cathedral_prerotate.json",
+   "plan": "cd7a665bbe3013ed5df68777e96204ff14cbb2bd16168a0bb2ff2d6e14815eb9",
+   "utc": "2026-12-22T01:54:13.559906+00:00",
+   "wall_s": 50.01600000000326
+  }
+ ],
+ "jobs_count": 38,
+ "per_arm": {
+  "HU0": {
+   "eval_novel_wall_s": 401.078,
+   "freeze_wall_s": 8.735,
+   "mi_internal_s_by_seed": {
+    "5181": 4253.005,
+    "5182": 4127.946,
+    "5183": 4169.616
+   },
+   "mi_internal_s_sum": 12550.567,
+   "mi_marker_s_by_seed": {
+    "5181": 4301.781,
+    "5182": 4174.344,
+    "5183": 4211.296
+   },
+   "relight_wall_s": 452.593,
+   "train_mi_wall_s": 12687.421
+  },
+  "HUM": {
+   "eval_novel_wall_s": 386.03,
+   "freeze_wall_s": 8.203,
+   "mi_internal_s_by_seed": {
+    "5181": 4387.38,
+    "5182": 4281.523,
+    "5183": 4321.126
+   },
+   "mi_internal_s_sum": 12990.029,
+   "mi_marker_s_by_seed": {
+    "5181": 4433.234,
+    "5182": 4328.015,
+    "5183": 4376.563
+   },
+   "relight_wall_s": 451.39,
+   "train_mi_wall_s": 13137.812
+  }
+ },
+ "pilot_probe_wall_s": 140.718,
+ "process_wall_sum_hours": 7.802,
+ "process_wall_sum_s": 28087.324,
+ "utc": "2026-12-22T02:11:45.690388+00:00",
+ "work": "E:\\projPaperNew_518"
+}

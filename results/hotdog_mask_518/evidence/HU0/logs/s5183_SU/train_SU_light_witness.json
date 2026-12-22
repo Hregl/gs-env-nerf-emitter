@@ -1,0 +1,67 @@
+{
+ "light_path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\lights\\HU.pt",
+ "light_sha256": "064a0f77079f7943ce1fdda4144b90c83c4a8792b279c4e11dbe26404687f46f",
+ "n_gaussians": 4608,
+ "n_shell": 4551,
+ "n_local": 57,
+ "boundary": {
+  "cen": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "u": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "f1": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "f2": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "a": 1e+30,
+  "b": 1e+30,
+  "radius": 1.5,
+  "origin_bound": 0.6,
+  "keep_all": true
+ },
+ "shell_global_identity": true,
+ "near_global_identity": true,
+ "near_min": 4551,
+ "n_s": 4551,
+ "e_s_maxabs": 0.0,
+ "e_n_maxabs": 0.0,
+ "bf_e_maxabs": 0.0,
+ "shell_tensor_sha256": "1460cd44fc8d139a399626338009e6dcb14d1f5e77f212e5ce47a00a144510ca",
+ "direction": {
+  "path": "D:\\projPaperNew\\results\\hotdog_transfer_516r\\lights\\J.npz",
+  "sha256": "ae34e862e52c762e48ceba53128217783f83e75be8eddc24194ec7d0f118cd52",
+  "key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+  "kind": "J",
+  "width": 0.15,
+  "axes": [
+   0.6618900267117308,
+   -0.749600955535373,
+   0.0,
+   0.3770385360790782,
+   0.3329211961029265,
+   -0.8642947526722249
+  ],
+  "coef_shape": [
+   57,
+   4,
+   3
+  ],
+  "n_shell": 4551,
+  "near_first": 4551,
+  "near_n": 57
+ },
+ "direction_key": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+ "dir_token": "(1852886645248, '1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58', '1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58', (1852887891216, 47434688512, 0, (57, 4, 3)), (1853192638032, 47391439360, 0, (6,)), 0.15, 1852886643088, (1853241910672, 47434782720, 0, (4551, 3)), (1853241950096, 47434651648, 0, (4551,)), (1853241950016, 47434358784, 0, (4551,)), (1853192634432, 47434395648, 0, (4551, 3)), (1853192634512, 47391435264, 0, (57, 3)), (1853192634592, 47391436800, 0, (57,)), (1853192634672, 47391437312, 0, (57,)), (1853192634752, 47391437824, 0, (57, 3)), 4551, 4551, (1853192634912, 47434892288, 0, (4608,)), (1853192634992, 47391439872, 0, (14,)))"
+}

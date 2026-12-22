@@ -1,0 +1,20 @@
+test01_split (__main__.T) ... ok
+test02_mask (__main__.T) ... ok
+test03_bad_input (__main__.T) ... ok
+test04_control (__main__.T) ... ok
+test05_no_test_data (__main__.T) ... ok
+test06_grad (__main__.T) ... ok
+test07_adapter (__main__.T) ... ok
+test08_evidence (__main__.T) ... ok
+test09_cpu_exports (__main__.T) ... ok
+test10_positive (__main__.T) ... ok
+test11_no_seed_pooling_escape (__main__.T) ... ok
+test12_no_env_pooling_escape (__main__.T) ... ok
+test13_guards (__main__.T) ... ok
+test14_synthetic_batch (__main__.T) ... ok
+test15_pilot_logic (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.114s
+
+OK

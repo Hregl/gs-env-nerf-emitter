@@ -1,0 +1,66 @@
+{
+  "arms": [
+    "HU0",
+    "HUM"
+  ],
+  "code": {
+    "in_memory": {
+      "eval": "0de69dd962e8b63a6c59756c34d5e62085988439d6a9d55b9e1458fdc32a9248",
+      "freeze": "7dbcd1a6e13bc802058f79171b9a8798e0ea4945622aa6063c944b569d60fb78",
+      "relight": "f6e6e9e184624f995db78913d33f928f8ca30c9a423138265d47c2f044ddfdf4",
+      "train": "6568304c179ad382a12abea004a821fb37a0f511bc2e8a03a4a97202cc0b1004"
+    },
+    "original": {
+      "Head_5_14/score514.py": "658674317aa86de33ec95122a2e891dfbb77f50b3f2c8a019c21d61ca9286b7c",
+      "Head_5_15/score515.py": "0bf6a75d53b64ede8dc2fa9926314231aa520d5ef2bb5842316e4a00df8a7ad2",
+      "Hotdog_5_16R/revision516.py": "c21fb1895be9bac5f8bb301fedd77720922bb398095635d5a024ee16c8ff35a4",
+      "experiments/head_train513.py": "5b5fc39eafc84f5edefb5a5d6711f0d9a545aafa17735822dea5aeabee7d4b05",
+      "experiments/hotdog_common516r.py": "debd6683ca7d70880476b88e0429fd75e4fcfe3434eea40d6af109fd179ca49a",
+      "experiments/hotdog_eval516r.py": "0de69dd962e8b63a6c59756c34d5e62085988439d6a9d55b9e1458fdc32a9248",
+      "experiments/hotdog_freeze516r.py": "355140957991b8843204b5cbf2e20aac842da3bcf1f5e5e53d22d080f576f515",
+      "experiments/hotdog_guard516r.py": "e1ce24bcd01e3bdbb578286cc54549ca21cc184c23e314cc25f24f154a40127e",
+      "experiments/hotdog_relight516r.py": "f6e6e9e184624f995db78913d33f928f8ca30c9a423138265d47c2f044ddfdf4",
+      "experiments/hotdog_train516r.py": "7c7352efc5ef8477b4e6e82a4f89c06eb38c3015a9c5973e726f096e1dd985b7",
+      "third_party/nerf-emitter-main/differentiable-sdf-rendering/python/losses.py": "0516e78ac03ca68905f2f46bf89b4f3446c323683c3992ead28f34c8377ac579",
+      "third_party/nerf-emitter-main/differentiable-sdf-rendering/python/opt_configs.py": "4a42d14b6dceee324ce9f299bf17890e2b8fae452c5fcc679b784fef8e6f4f8d",
+      "third_party/nerf-emitter-main/nerfstudio/pipelines/mitsuba_sdf.py": "d4f2e91e8dfb04b2c75cc96140e5b397628820004ab28eeccfd3ba8d370c5945"
+    },
+    "package": {
+      "RUN_5_18.md": "d675356b45b861d0df7bf28ccdc51d3e11dee15b528b4c7ac62c6087180b4731",
+      "audit518.py": "f9537ebe2a59d85e5909eeb7fe4889e3aef0090892dafafaa737490c61c8ec60",
+      "hr518.json": "0a0d73e78d46700554daa0f2cd5859ff773895d2960a66ca59ef04fd4ab332b6",
+      "mask518.py": "80c3fc675eb369fb0504d71171ab8b1f55c2f585d40a2ab05cf628d78f0ff449",
+      "reference518.json": "9aeb61c7788233c971496ea644548360b7f1461eb358e9cf576ba848e95ced37",
+      "run518.py": "3a1d6d154b8a15609c4f18bc2b5a3c20b0a91efe3ebc04f4ffefe9dbbd5ec729",
+      "score518.py": "4f02a444da870df39501ce89e79a10f697529c8a4fedb6474f5c09aa3d150c06",
+      "test518.py": "4bc5ae249fdb292e0f078a495ca083c027736b104830d990f20619592dca8ea0"
+    }
+  },
+  "commit": "42a19de8386a922233ec2d95ad1fb1f40a15e0b4",
+  "common": "independent u0 per seed, shared within pair, fixed HU.pt + J.npz, 320 MI x 6",
+  "credentials": 24,
+  "diagnostic": "IoU and coverage MAE on final 10 training batches, first-step gradients, one historical HR",
+  "evidence517": 53,
+  "free_gib": 31.48273468017578,
+  "guards": "XML MAE, LPIPS nonincreasing, novel PSNR >= -0.10, hot HUM/HU0 <=1.10",
+  "held_out": false,
+  "intervention": "HUM only: training PNG first channel >127, area, 10 * native multiscale_l1, MI 2000..2319",
+  "old_lights": "5fd341c2aba89d9839b1b7f7266a194794f2d87dcc7644ae41855a042f2583c9",
+  "old_plan": "3d751c73b2dfaca93dc38c0f92b45a50b8b2c7869e1e4acb1b674b2b581db104",
+  "primary": "HUM-HU0 XML macro PSNR, 20 paired cameras, RNG515 20k, >=0.20 and CI_low>0 and all seed/env means positive",
+  "records": 600,
+  "repo": "D:\\projPaperNew",
+  "schedules": {
+    "5181": "85f27b92347990740cab637c466ed68e6d357bf53bd5564cdc23d057ccf0d98e",
+    "5182": "58927bf9b991343ac3e381d7bd321753d9514c01efdfa661dc229f47368cde78",
+    "5183": "9e181c8a65155a9af29ee5966c999de8946d5154c68c935ec92c1f08cda98366"
+  },
+  "seeds": [
+    5181,
+    5182,
+    5183
+  ],
+  "stage": "5.18",
+  "utc": "2026-12-21T18:04:34.509630+00:00",
+  "work": "E:\\projPaperNew_518"
+}

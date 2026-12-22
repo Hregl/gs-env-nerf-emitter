@@ -1,0 +1,14 @@
+{
+ "tag": "s5182_SU",
+ "seed": 5182,
+ "arm": "SU",
+ "expected_schedule_sha256": "58927bf9b991343ac3e381d7bd321753d9514c01efdfa661dc229f47368cde78",
+ "actual_schedule_sha256": "58927bf9b991343ac3e381d7bd321753d9514c01efdfa661dc229f47368cde78",
+ "actual_steps_ok": true,
+ "actual_sequence_ok": true,
+ "n_mi_updates": 320,
+ "ok": true,
+ "first_step": 2000,
+ "last_step": 2319,
+ "utc": "2026-12-21T21:50:44Z"
+}
