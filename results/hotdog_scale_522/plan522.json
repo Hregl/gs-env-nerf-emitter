@@ -1,0 +1,91 @@
+{
+  "arms": [
+    "shell_gray",
+    "shell_rgb",
+    "all_gray",
+    "all_rgb"
+  ],
+  "audit": "bdfe36486d9acbe42092075b125ae5dec4afc9ec49ada4ab7738b8f95e19cc45",
+  "base": "b92a7c487c6e0a43259d9108be9d43abee100ad0",
+  "draws": 2,
+  "folds": [
+    [
+      "0005",
+      "0017",
+      "0031",
+      "0043"
+    ],
+    [
+      "0055",
+      "0067",
+      "0081",
+      "0093"
+    ],
+    [
+      "0105",
+      "0117",
+      "0131",
+      "0143"
+    ],
+    [
+      "0155",
+      "0167",
+      "0181",
+      "0193"
+    ]
+  ],
+  "frames": [
+    "0005",
+    "0017",
+    "0031",
+    "0043",
+    "0055",
+    "0067",
+    "0081",
+    "0093",
+    "0105",
+    "0117",
+    "0131",
+    "0143",
+    "0155",
+    "0167",
+    "0181",
+    "0193"
+  ],
+  "full_training_allowed": false,
+  "new_images": {
+    "jobs": 576,
+    "pilot": 96,
+    "restoration": 8
+  },
+  "old": "E:\\projPaperNew_521",
+  "package": {
+    "RUN_5_22.md": "a77f9f952f615cb4970d52bfe28a8703829dd25544677e846af245380dd59c33",
+    "audit522.py": "fce3f3f7181a90e338572f0c8f6833c664fc84af242980e7f55aa73d13764224",
+    "native522.py": "2c00361c87b23424f7ea3a415e285923695357b9a4bce016c334b16a90edad4d",
+    "reference522.json": "bdfe36486d9acbe42092075b125ae5dec4afc9ec49ada4ab7738b8f95e19cc45",
+    "report522.py": "04c6055716d3b007dd45b933e36e2df0010a3fba33a297687c4b4337c7c516f3",
+    "run522.py": "b6f38ba6d95512e0388994e2fb7cf5314c595e6d41213acccb139083035d7c26",
+    "scale522.py": "9acc44c3997c603024b8095c699239303a6dcaa32bd1b253715acb7fa332080a",
+    "score522.py": "7964371b72ee2bf1a9c640079b7f458dc5eabc4e33b14f0c0d152730f87d9cd7",
+    "test522.py": "dc3adad0c66fa6d20bc4f79d9312f56aa3070a07efde19ed0df6535d3dc7a39b"
+  },
+  "primary": "shell_gray",
+  "prior_plan": "8bcc3f6fb621097793b9696159538009adf999214e6f5dd7f97a87064d3b8fca",
+  "protocol": "RUN_5_22.md + locked code",
+  "quality_claim": false,
+  "repo": "D:\\projPaperNew",
+  "seeds": [
+    123,
+    2027,
+    3407
+  ],
+  "spp": 256,
+  "trial": [
+    0.8,
+    1.12,
+    0.9
+  ],
+  "utc": "2026-12-23T02:58:50.702122+00:00",
+  "work": "E:\\projPaperNew_522"
+}

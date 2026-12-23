@@ -1,0 +1,31 @@
+{
+  "assets_after": true,
+  "files": {
+    "audit522.json": "bdfe36486d9acbe42092075b125ae5dec4afc9ec49ada4ab7738b8f95e19cc45",
+    "camera522.json": "deb12a70104dd3c93fe79d0a81f96d8ebd731543224e2b2c4d97c21eabb2457f",
+    "cost522.json": "c1d3d833b54ec80798faa23fa00d1c18a59ad90adf43e5831654beab6cba1d64",
+    "gains522.json": "2667865b43d993f20b3eca0a22c7ebc1af20bc593c0dd65788a6e4f99f2c618e",
+    "jobs/123_J_U.json": "896201b786b8ddd1766ea201afeec1dad3e36662eb837cfa22834a68e3882666",
+    "jobs/123_U_U.json": "12527222575c3b9a79386c821b987989c420e59c53fe1edd449571fd19912f3f",
+    "jobs/2027_J_U.json": "b7eb53a394e43b93b72144c17d344ccec01d1c892309b073efc83e6bc138ec62",
+    "jobs/2027_U_U.json": "785073b814d6df3b58e683f6a05e8cacfc4c861955860ef4913d2cbdf56cf85c",
+    "jobs/3407_J_U.json": "6688ee0c2122f0c20b3a5a711e8da892b47cc71d47a4298adf6363efa8acc4ab",
+    "jobs/3407_U_U.json": "7ccdcb4a4032a308344d41605ed440e50d504fd283c21fc13d94fbe0097f5758",
+    "moments522.json": "8a50d30b3f3aa18236a1350bd680c639e56bed0d89e543e39a95b5fc075ea6f2",
+    "pilot/123_U_J.json": "a85a44374a5a3ed658e2445efb48aa3a7c351c393618bbb5931d29b1efe41257",
+    "pilot/123_U_U.json": "60cc96e3d13e035da0d47b54d7be4219de00768fa5c9fc782287cf6cd23cafec",
+    "pilot522.json": "833cdd4e26d3751caace028bbe40fbd368d9f02439b7eaef8e3f1320ec65e3e7",
+    "plan522.json": "a8f7d8ed85447d5ff2257ae5c160e664d2913f2e954dd86876584c437284e596",
+    "process/jobs_123_J_U.json": "91f259cdef1dc872f78290db8ba8cfd8a28b0ce8dfad11e5188c67ba5fe18fc2",
+    "process/jobs_123_U_U.json": "7ccd491201a7e513fba36668f5166564bdc3125e9542a034876161f47d6626f6",
+    "process/jobs_2027_J_U.json": "364e89124f1c0aed1579e10b0d68de0cbf874f4c8eed0993d970ddff4cb30101",
+    "process/jobs_2027_U_U.json": "018733490a41454c6cbe6d174a3b464f2314fcaa1951e3fbaf7c5f4bee637501",
+    "process/jobs_3407_J_U.json": "be000ead9886b45d6c8962ee7ab62ebe30dcdc5c4fcd81ad5ed6d2554ff9a25c",
+    "process/jobs_3407_U_U.json": "1ee1d38a9c639da1917cfc0d4658760df5656966eeabb6d4aec623771164ae94",
+    "process/pilot_123_U_J.json": "eb05d4b2313309a03c676072f602bd552b0edc2235ec7b67cc647ba6f9e7e7a6",
+    "process/pilot_123_U_U.json": "c208f3d2c92649e3c3bcb95d49a26bc693480b2cfc2fe217d19a689d0bc237fb",
+    "scores522.json": "af17b2ac243f8fcf78f288a335313624971b680479a98b3a2143f8435d867c54",
+    "verify522.json": "68c13c5fbfa8ba2568184ab6aa977aa162377956cd842e73638f3d5f1c6cf483"
+  },
+  "plan": "a8f7d8ed85447d5ff2257ae5c160e664d2913f2e954dd86876584c437284e596"
+}

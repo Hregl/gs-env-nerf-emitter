@@ -1,0 +1,7 @@
+2026-12-23T03:05:06.933734+00:00 jobs_123_J_U
+2026-12-23T03:09:15.206656+00:00 jobs_123_U_U
+2026-12-23T03:13:19.598778+00:00 jobs_2027_J_U
+2026-12-23T03:17:25.383481+00:00 jobs_2027_U_U
+2026-12-23T03:21:29.984296+00:00 jobs_3407_J_U
+2026-12-23T03:25:34.727724+00:00 jobs_3407_U_U
+Decision {'primary': 'shell_gray', 'branch': 'no_reliable_background_gain', 'background_pass': False, 'transfer_both': True, 'mechanism_supported': False, 'full_training_allowed': False, 'quality_claim': False, 'model_selected': False}
