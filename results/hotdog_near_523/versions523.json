@@ -1,0 +1,25 @@
+{
+ "cuda": "11.8",
+ "cuda_available": true,
+ "drjit": "0.4.4",
+ "executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+ "files": {
+  "Hotdog_5_23/SHA256SUMS.txt": "7170572fd2ee6e01d1a1def5289f765dbee004baf4da88d72e1f61cc8d492e21",
+  "Hotdog_5_23R/REVISION.md": "29c79cd307495c388e6d0f93fb239dec6b0c9968ed746d4573ba2effb26a35ec",
+  "Hotdog_5_23R/SHA256SUMS.txt": "39365951a890bc465927c97fae087b346a9b0c6c32af906d96bf67d614bb3728",
+  "experiments/hotdog_report523.py": "2273708cb326da647457c47977caec4c1d065441f787ba5c30516f5e160d094a",
+  "results/hotdog_near_523/manifest523.json": "c8ed3e0b57e8b374beee16eb8f66ba738a3ff30661d0996fdb236e7eaf57bceb",
+  "results/hotdog_near_523/plan523.json": "c9cc88356fa0871916d4f2db9041f11b619ea444463a8a75cdfb20cb4e4caa25",
+  "results/hotdog_near_523/rows523.json": "34512f4b1570ee995029a25be0d38fb61c5ccd4a467546b90fe7a84961631db8",
+  "results/hotdog_near_523/scores523.json": "94a472c8cc2d1e132b97a8f55acec16aef4d0e6442e14ecbe8da66baad29ab66",
+  "results/hotdog_near_523/verify523.json": "3e80503722567f41e0c516141e0c385103a07aa8c5ab79fa86175d01257c2f0b"
+ },
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "mitsuba": "error:ImportError('Before importing any packages, you must specify the desired variant of Mitsuba using \"mitsuba.set_variant(..)\".\\nThe following variants are available: scalar_rgb, scalar_spectral, cuda_ad_rgb, llvm_ad_rgb.\\nYou can also use the MI_DEFAULT_VARIANT environment variable to define a default variant.')",
+ "numpy": "1.24.4",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "python": "3.8.20",
+ "scipy": "1.10.1",
+ "torch": "2.0.1+cu118",
+ "utc": "2026-12-23T06:40:11.477850+00:00"
+}

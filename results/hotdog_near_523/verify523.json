@@ -1,0 +1,15 @@
+{
+  "closure_max": 3.46463224189056e-08,
+  "distinct_frames": 48,
+  "gs_calls": 1381376,
+  "images": 1349,
+  "neural_calls": 0,
+  "ok": true,
+  "plan": "c9cc88356fa0871916d4f2db9041f11b619ea444463a8a75cdfb20cb4e4caa25",
+  "restore_and_history_max": 3.098523269125393e-11,
+  "routed_one_partition": [
+    12313713299,
+    2718672193,
+    0
+  ]
+}

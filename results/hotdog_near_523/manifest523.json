@@ -1,0 +1,24 @@
+{
+  "assets_after": true,
+  "files": {
+    "audit523.json": "154adbddaac082b08792335eac34ec837beafc4b91846e5cf70b0e627c196f09",
+    "cost523.json": "ccfd17dec2f460ff9227b5924635d8edf38527573f2aedf9729c22328cafe498",
+    "historical523.json": "1e29adfb10d891884dc25b2b33d76c1cb4e5b4c98e01feb2ce59474a1a55c8a1",
+    "jobs/pilot.json": "842bc6bb080f53f2fd780de1068f7dc6e035b594e1e86e87dc21123f3319b646",
+    "jobs/repeat.json": "fa611ce19b264c115aab5b44fd6677bff2e05a55e1f8a5b1be614f542a8b305a",
+    "jobs/s123.json": "f875b78d33d10d4658d11bd3ab37930491f9f9e86418bc6cebdf1aa5d199156d",
+    "jobs/s2027.json": "e6755b1922ca86dbd7f09520f14455b31845ada8837664d26d7a3e28cf0c2efe",
+    "jobs/s3407.json": "f5ef6853bbcd901837af6f2eae16e1077b771fca41ae85ec307096044981a9c1",
+    "pilot523.json": "9ee031b86068e1f718bf3ff4bebffe6f4d707993e85f58e749b45ca4f389e43d",
+    "plan523.json": "c9cc88356fa0871916d4f2db9041f11b619ea444463a8a75cdfb20cb4e4caa25",
+    "process/pilot.json": "b054844e07fc2dbc323e6afab8800414f2dd4804ef1655c5154fd8bd892e2add",
+    "process/repeat.json": "cbbe281f659d582a44a0e0c500a0af4b0c33a0ab1b70845cb60e0c6b0aa12831",
+    "process/s123.json": "467ea7f94be03e55d09c9203f5ee3ea1a9c36f341fb0d3181161770eb0215a55",
+    "process/s2027.json": "b5b9969b1160dafee47b629e86304bbbaff173b4adb8e40d4cb581a59dac3770",
+    "process/s3407.json": "acb2bee782d592512276209ae4771b0f668f3dadd2c1bf83557c944b051b63e5",
+    "rows523.json": "34512f4b1570ee995029a25be0d38fb61c5ccd4a467546b90fe7a84961631db8",
+    "scores523.json": "94a472c8cc2d1e132b97a8f55acec16aef4d0e6442e14ecbe8da66baad29ab66",
+    "verify523.json": "3e80503722567f41e0c516141e0c385103a07aa8c5ab79fa86175d01257c2f0b"
+  },
+  "plan": "c9cc88356fa0871916d4f2db9041f11b619ea444463a8a75cdfb20cb4e4caa25"
+}

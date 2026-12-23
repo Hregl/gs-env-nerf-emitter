@@ -1,0 +1,78 @@
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\anaconda\envs\nerfemitter\lib\site-packages\tinycudann\modules.py:59: UserWarning: tinycudann was built for lower compute capability (86) than the system's (89). Performance may be suboptimal.
+  warnings.warn(f"tinycudann was built for lower compute capability ({cc}) than the system's ({system_compute_capability}). Performance may be suboptimal.")
+[guard516r] installed mode=train env=None allowed=360 train_cache_disabled=False
+Skipping 0 files in dataset split train.
+Skipping 0 files in dataset split test.
+Setting up training dataset...
+Caching all 180 images.
+
+Setting up evaluation dataset...
+Caching 0 out of 20 images, resampling every 0 iters.
+Skipping 0 files in dataset split train.
+
+Overriden parameter: bbox_constraint = True -> True
+[13:20:21] MI lr init: base=0.003 texture=None adaptive=None                                          mitsuba_sdf.py:439
+           near-field index: candidate_k 64 -> 297 (k_req=297, k_bin=378) for zero fallback           mitsuba_sdf.py:542
+           GS mixed index: far k_bin 378 + near 57, theta_max=0.5077                                  mitsuba_sdf.py:552
+           GS environment: 4608 Gaussians from                                                        mitsuba_sdf.py:566
+           D:\projPaperNew\results\hotdog_transfer_516r\lights\HU.pt (index=True, max_depth=2,                          
+           candidate_k=297, chunk=8192)                                                                                 
+           Cannot find load voxel path                                                                mitsuba_sdf.py:692
+           D:\projPaperNew\third_party\nerf-emitter-main\scenes\init_voxels\hotdog-diffuse\diffuse-bs                   
+           df-reflectance-volume-data-.vol                                                                              
+✅ Done loading checkpoint from 
+D:\projPaperNew\third_party\nerf-emitter-main\outputs\synthetic\hotdog_transfer_516r\gs\s123\SU\sdf-nerfacto\v1\nerfstud
+io_models\step-000002319.ckpt
+[gsshell] index exit 128x64 k_bin=22 cand_mean=18.21
+[gseval] call 1 N=16777216 active=16777216 total=16777216 active_total=16777216
+[gsop] call 1 N=16777216 total=16777216
+[gseval] call 2 N=16777216 active=16777216 total=33554432 active_total=33554432
+[gsop] call 2 N=16777216 total=33554432
+[gseval] call 3 N=16777216 active=16777216 total=50331648 active_total=50331648
+[gsop] call 3 N=16777216 total=50331648
+[gseval] call 4 N=16777216 active=16777216 total=67108864 active_total=67108864
+[gsop] call 4 N=16777216 total=67108864
+[gseval] call 5 N=16777216 active=16777216 total=83886080 active_total=83886080
+[gsop] call 5 N=16777216 total=83886080
+Traceback (most recent call last):
+  File "D:\projPaperNew\Hotdog_5_23\run523.py", line 140, in <module>
+    worker(repo,w,h,args.tag)
+  File "D:\projPaperNew\Hotdog_5_23\native523.py", line 177, in worker
+    take(mode)
+  File "D:\projPaperNew\Hotdog_5_23\native523.py", line 168, in take
+    aimg[name]=np.stack([draw(sensor,base_seed) for base_seed in seeds(f)])
+  File "D:\projPaperNew\Hotdog_5_23\native523.py", line 168, in <listcomp>
+    aimg[name]=np.stack([draw(sensor,base_seed) for base_seed in seeds(f)])
+  File "D:\projPaperNew\Hotdog_5_23\native523.py", line 145, in draw
+    im=light.mi_render(p,scene,sensor,b0+off,b0+off+4)
+  File "D:\projPaperNew\experiments\hotdog_light516r.py", line 644, in mi_render
+    return mi.render(scene, sensor=sensor, params=pipeline.params,
+  File "D:\anaconda\envs\nerfemitter\lib\site-packages\mitsuba\python\util.py", line 522, in render
+    return dr.custom(_RenderOp, scene, sensor, params, integrator,
+  File "D:\anaconda\envs\nerfemitter\lib\site-packages\drjit\router.py", line 5776, in custom
+    output = inst.eval(**{ k: _dr.detach(v) for k, v in kwargs.items() })
+  File "D:\anaconda\envs\nerfemitter\lib\site-packages\mitsuba\python\util.py", line 377, in eval
+    return self.integrator.render(
+  File "D:\projPaperNew\third_party\nerf-emitter-main\differentiable-sdf-rendering\python\integrators\reparam_split_light.py", line 154, in render
+    self.evaluate_light(scene, var_dict)
+  File "D:\projPaperNew\Hotdog_5_23\native523.py", line 42, in hook
+    need(mis==0,('strategy vs foreground',mis))
+  File "D:\projPaperNew\Hotdog_5_21\audit521.py", line 27, in need
+    if not ok:raise ValueError(str(why))
+ValueError: ('strategy vs foreground', 16777216)
+nanobind: leaked 3 instances!
+nanobind: leaked 2 types!
+ - leaked type "cholespy.CholeskySolverF"
+ - leaked type "cholespy.MatrixType"
+nanobind: leaked 2 functions!
+ - leaked function "__init__"
+ - leaked function "solve"
+nanobind: this is likely caused by a reference counting issue in the binding code.
+drjit-autodiff: variable leak detected (3 variables remain in use)!
+ - variable a10 (2 references)
+ - variable a9 (2 references)
+ - variable a2 (2 references)

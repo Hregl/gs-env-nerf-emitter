@@ -1,0 +1,6 @@
+2026-12-23T05:43:20.967677+00:00 repeat E:\projPaperNew_523R\repeat.log
+2026-12-23T05:48:44.824561+00:00 s123 E:\projPaperNew_523R\s123.log
+2026-12-23T06:02:20.148304+00:00 s2027 E:\projPaperNew_523R\s2027.log
+2026-12-23T06:15:54.555254+00:00 s3407 E:\projPaperNew_523R\s3407.log
+Decision {'primary': 'M-I fixed HU foreground sRGB PSNR', 'outcome': 'direction_beats_mean', 'direct_background_dominant': True, 'mean_reduces_background': False, 'tradeoff': False, 'full_training_allowed': False, 'model_selected': False, 'quality_claim': False}
+EXIT=0

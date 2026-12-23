@@ -1,0 +1,2 @@
+2026-12-23T05:40:17.482272+00:00 pilot E:\projPaperNew_523R\pilot.log
+Pilot OK {'plan': 'c9cc88356fa0871916d4f2db9041f11b619ea444463a8a75cdfb20cb4e4caa25', 'ok': True, 'images': 49, 'gs_calls': 50176, 'neural_calls': 0, 'closure_max': 2.8513603512259254e-08, 'restore_and_history_max': 1.2385978415540525e-11, 'routed_one_partition': [437526240, 99344669, 0], 'distinct_frames': 4}
