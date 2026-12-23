@@ -1,0 +1,159 @@
+{
+ "disk": {
+  "D_free_gib": 3.854,
+  "E_free_gib": 11.824,
+  "R_bytes_before_report": 749575,
+  "cost525": {
+   "bytes": 2825752913,
+   "free": 12697010176,
+   "processes": 5,
+   "wall_s": 2468.765999999945
+  },
+  "failed_attempts": [],
+  "work_bytes": 2826504255,
+  "work_entries": {
+   "log": 5,
+   "npz": 141
+  },
+  "work_gib": 2.6324
+ },
+ "failed_attempt_extra_cost_s": 0.0,
+ "failed_attempts": [],
+ "lock_sha256": "1d8d76a26f89c518f14b5547c5e8093289a9d8c3151d78cd23bc04e75c47224e",
+ "plan_sha256": "cac09d487eb84537281beeed0dd1d61e94e3291353374f22f912509127a4fb58",
+ "plan_utc": "2026-12-23T15:54:12.422166+00:00",
+ "processes": {
+  "by_stage": {
+   "eval": {
+    "n": 3,
+    "wall_s": 1589.688
+   },
+   "fit": {
+    "n": 1,
+    "wall_s": 801.625
+   },
+   "pilot": {
+    "n": 1,
+    "wall_s": 77.453
+   }
+  },
+  "count": 5,
+  "first_start": "2026-12-23T15:54:30.481216+00:00",
+  "last_finish": "2026-12-23T16:36:27.033350+00:00",
+  "plan_to_last_finish_min": 42.244,
+  "plan_to_last_finish_s": 2534.611,
+  "processes": [
+   {
+    "finish": "2026-12-23T16:18:47.956616+00:00",
+    "finish_ts": 1798042727.956616,
+    "log_sha256": "3c63a6899f447b824f1116fca2b362878e54b460428d08b79855447b8d09228a",
+    "name": "eval123",
+    "start": "2026-12-23T16:09:57.305985+00:00",
+    "start_ts": 1798042197.305985,
+    "wall_s": 530.640000000014
+   },
+   {
+    "finish": "2026-12-23T16:27:36.030859+00:00",
+    "finish_ts": 1798043256.030859,
+    "log_sha256": "696e3e34bc54b78542a72566e69c829d80b6e0a2e4fa6c1090db4bccef667f42",
+    "name": "eval2027",
+    "start": "2026-12-23T16:18:47.965620+00:00",
+    "start_ts": 1798042727.96562,
+    "wall_s": 528.0629999999655
+   },
+   {
+    "finish": "2026-12-23T16:36:27.033350+00:00",
+    "finish_ts": 1798043787.03335,
+    "log_sha256": "cdd1a026278d66b662a9d59ad0e271657cf3096dd0b702c13a32b3d717158596",
+    "name": "eval3407",
+    "start": "2026-12-23T16:27:36.040865+00:00",
+    "start_ts": 1798043256.040865,
+    "wall_s": 530.984999999986
+   },
+   {
+    "finish": "2026-12-23T16:09:29.297597+00:00",
+    "finish_ts": 1798042169.297597,
+    "log_sha256": "35d30ab15051c1a5e6c8368e3c81501930a060a81bae2531661f581fd8571779",
+    "name": "fit",
+    "start": "2026-12-23T15:56:07.678656+00:00",
+    "start_ts": 1798041367.678656,
+    "wall_s": 801.625
+   },
+   {
+    "finish": "2026-12-23T15:55:47.941230+00:00",
+    "finish_ts": 1798041347.94123,
+    "log_sha256": "36756bbcd6a0b70031efc3393145f844047eb90d94b7df862a59bf5eb778ef91",
+    "name": "pilot",
+    "start": "2026-12-23T15:54:30.481216+00:00",
+    "start_ts": 1798041270.481216,
+    "wall_s": 77.45299999997951
+   }
+  ],
+  "span_min": 41.943,
+  "span_s": 2516.552,
+  "wall_sum_h": 0.6858,
+  "wall_sum_min": 41.146,
+  "wall_sum_s": 2468.766
+ },
+ "render_inventory": {
+  "eval": {
+   "batch64": 3084,
+   "cameras": 32,
+   "gs_calls": 789504,
+   "max_closure": 2.9277577166398666e-08,
+   "max_restore": 1.414233080149622e-12,
+   "neural_calls": 0
+  },
+  "fit": {
+   "batch64": 1586,
+   "cameras": 36,
+   "gs_calls": 406016,
+   "max_closure": 6.890965021274438e-08,
+   "max_restore": 0.0,
+   "neural_calls": 0
+  },
+  "history_max": {
+   "mae": 2.7572388816565763e-13,
+   "psnr": 1.382929326609883e-10,
+   "raw_mse": 1.6590635115720787e-13
+  },
+  "max_closure": 6.890965021274438e-08,
+  "max_restore": 1.414233080149622e-12,
+  "pdf": {
+   "integral_by_inverse_pdf": 0.9679149106374372,
+   "max_analytic_rel": 3.6250306010535535e-05,
+   "max_analytic_uniform_rel": 1.830322271479188e-05,
+   "max_sample_pdf_rel": 0.0,
+   "min_pdf": 0.004281712230294943
+  },
+  "pilot": {
+   "batch64": 105,
+   "cameras": 4,
+   "gs_calls": 26880,
+   "max_closure": 6.155535469057026e-08,
+   "max_restore": 0.0,
+   "neural_calls": 0
+  },
+  "tokens_distinct": 1,
+  "total_batch64": 4775,
+  "total_gs_calls": 1222400,
+  "total_neural_calls": 0
+ },
+ "response_closure": {
+  "fit": {
+   "den": 114498.77844223074,
+   "diff": 0.011745156613916325,
+   "diff_over_den": 1.0257888139690705e-07,
+   "frames": 36,
+   "max_rel": 6.890965021274438e-08
+  },
+  "pilot": {
+   "den": 17962.78656266629,
+   "diff": 0.002145187092292912,
+   "diff_over_den": 1.194239593511316e-07,
+   "frames": 4,
+   "max_rel": 6.155535469057026e-08
+  }
+ },
+ "utc": "2026-12-23T16:49:13.893761+00:00"
+}

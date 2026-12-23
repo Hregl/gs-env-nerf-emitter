@@ -1,0 +1,26 @@
+{
+  "batch64": 105,
+  "cameras": 4,
+  "gs_calls": 26880,
+  "keys": {
+    "I": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+    "L0": "2099458c6aa356f9ac3cf356b200680d17823fd5f2ca0bbb350f6ea6243f9aec",
+    "L1": "a89bee21c51e47b2b9a162864d5f7d848b65c1140bb24b0c41bfc59f53de9cc4",
+    "L2": "6698945ec28faa0b5303c2043fd9198dd45e97993d8ad978079e8d295ac78ca4",
+    "L3": "d6da451cd082261a8b74ce3ae03915dc40ff2405e33720a614cccd931b97ede0",
+    "L4": "e367c2fb3d0664c8f5df8e75beba9921d40f1f3520f95e92e3fb9511bb12c665",
+    "L5": "79861e1b95cbb31766388391313a2e39c1b9f5de1f390a625ccd70acf9c604df",
+    "L6": "fcffb2815860ea5d9bd113b28690e15d965a3219c07db1ae7e3677dd1d5d33eb",
+    "L7": "2514503bf62a9e64af7b07f499725e9a979a41318b9a2bcd059b73ac350b6743",
+    "S": "e81e8582012b72b946e5526a6381c4ab27305290f1389ad1e65aa771acab86a3",
+    "probe": "d395426639a21734a7b61bb60fb5f48773ffc758187a2508df56ca9081d45234"
+  },
+  "max_closure": 6.155535469057026e-08,
+  "max_history_psnr_abs": 1.382929326609883e-10,
+  "max_restore": 0.0,
+  "neural_calls": 0,
+  "ok": true,
+  "phase": "pilot",
+  "plan": "cac09d487eb84537281beeed0dd1d61e94e3291353374f22f912509127a4fb58",
+  "wall_s": 77.45299999997951
+}

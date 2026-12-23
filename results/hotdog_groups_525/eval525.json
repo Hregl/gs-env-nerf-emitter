@@ -1,0 +1,19 @@
+{
+  "batch64": 3084,
+  "cameras": 32,
+  "gs_calls": 789504,
+  "keys": {
+    "B": "0df91d1db2c635f30ddc628e3fe3d4d6626cbf947a572d842aa8117a89bcbbac",
+    "I": "1dae1083c29edbaba4fcdaa8eaafa01b50a08eaa0adaa7841c2f4481796eae58",
+    "S": "e81e8582012b72b946e5526a6381c4ab27305290f1389ad1e65aa771acab86a3",
+    "T": "e524e0cc22c6a894c44d1a715c6a7aa16ec153a56066fafab3989b5ef8494d30"
+  },
+  "max_closure": 2.9277577166398666e-08,
+  "max_history_psnr_abs": 0.0,
+  "max_restore": 1.414233080149622e-12,
+  "neural_calls": 0,
+  "ok": true,
+  "phase": "eval",
+  "plan": "cac09d487eb84537281beeed0dd1d61e94e3291353374f22f912509127a4fb58",
+  "wall_s": 1589.6879999999655
+}

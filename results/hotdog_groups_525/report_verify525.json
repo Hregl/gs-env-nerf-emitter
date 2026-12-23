@@ -1,0 +1,21 @@
+{
+  "batch64": 4775,
+  "decision": {
+    "full_training_allowed": false,
+    "gates": {
+      "background": true,
+      "foreground": false,
+      "increment": false,
+      "mae": true,
+      "render": true,
+      "rotations": true,
+      "transport": true
+    },
+    "model_selected": false,
+    "outcome": "stop_group_gain",
+    "quality_claim": false,
+    "test_access_allowed": false
+  },
+  "manifest": "bbb51b6232023f318a6f555e0eb54a0fe965cb3f4cfc09c6b33f8df87f089fd4",
+  "table": "cb1ce179bb677215adaffa800ff5460cf1f3f68ac5dd2e756649427cfd53a044"
+}

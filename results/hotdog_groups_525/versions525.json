@@ -1,0 +1,25 @@
+{
+ "cuda": "11.8",
+ "cuda_available": true,
+ "drjit": "0.4.4",
+ "executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+ "files": {
+  "Hotdog_5_25/RUN_5_25.md": "ded1e00d650a989db2d5137ccaa88075a6e65bcb6842168971b33556e64aa470",
+  "Hotdog_5_25/SHA256SUMS.txt": "bb69203835a817875571230250cd76974a5d77f17f48b0054f7ea944b038b7cc",
+  "experiments/hotdog_report525.py": "1a8979a45cc180a44a6329f7861ae1e24e6664d8a079f92da3a1483fa3374a82",
+  "results/hotdog_groups_525/gains525.lock.json": "1d8d76a26f89c518f14b5547c5e8093289a9d8c3151d78cd23bc04e75c47224e",
+  "results/hotdog_groups_525/manifest525.json": "bbb51b6232023f318a6f555e0eb54a0fe965cb3f4cfc09c6b33f8df87f089fd4",
+  "results/hotdog_groups_525/plan525.json": "cac09d487eb84537281beeed0dd1d61e94e3291353374f22f912509127a4fb58",
+  "results/hotdog_groups_525/rows525.json": "47efb74987fa4f26b0e6c33825f017acddaa10673770bed5271923abfb7a2f6e",
+  "results/hotdog_groups_525/scores525.json": "f89b940f1fc4612783e34b262765cf3aa5007eac4d12fb8190d9bc40f78cf9c3",
+  "results/hotdog_groups_525/tables525.md": "cb1ce179bb677215adaffa800ff5460cf1f3f68ac5dd2e756649427cfd53a044"
+ },
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "mitsuba": "3.4.1",
+ "numpy": "1.24.4",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "python": "3.8.20",
+ "scipy": "1.10.1",
+ "torch": "2.0.1+cu118",
+ "utc": "2026-12-23T16:49:11.863929+00:00"
+}
