@@ -1,0 +1,6 @@
+2026-12-23T10:36:34.561224+00:00 fit123 E:\projPaperNew_524R\fit123.log
+2026-12-23T11:07:22.421956+00:00 fit2027 E:\projPaperNew_524R\fit2027.log
+2026-12-23T11:38:07.952382+00:00 fit3407 E:\projPaperNew_524R\fit3407.log
+Verified {'plan': '124d6598e14b86c699e7e8d969bcccb5b5eb806a0d343e0e82fa1861359f7079', 'phase': 'fit', 'batch64': 5403, 'neural_calls': 0, 'gs_calls': 1383168, 'wall_s': 5541.939000000013, 'max_restore': 0.0, 'probes': 12, 'max_probe': 3.513835775760436e-06, 'max_history_psnr_abs': 0.0, 'cameras': 32, 'ok': True}
+Frozen ae475279123b02dffe4c0056a0e4824ad234e3a85fb704eca012896e7fff0a4d
+EXIT=0

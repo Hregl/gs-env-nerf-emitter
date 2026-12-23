@@ -1,0 +1,14 @@
+{
+  "batch64": 2316,
+  "cameras": 32,
+  "gs_calls": 592896,
+  "max_history_psnr_abs": 0.0,
+  "max_probe": 0.0,
+  "max_restore": 2.834381984523191e-12,
+  "neural_calls": 0,
+  "ok": true,
+  "phase": "eval",
+  "plan": "124d6598e14b86c699e7e8d969bcccb5b5eb806a0d343e0e82fa1861359f7079",
+  "probes": 0,
+  "wall_s": 1765.469000000041
+}

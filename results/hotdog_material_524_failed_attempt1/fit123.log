@@ -1,0 +1,101 @@
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\anaconda\envs\nerfemitter\lib\site-packages\tinycudann\modules.py:59: UserWarning: tinycudann was built for lower compute capability (86) than the system's (89). Performance may be suboptimal.
+  warnings.warn(f"tinycudann was built for lower compute capability ({cc}) than the system's ({system_compute_capability}). Performance may be suboptimal.")
+[guard516r] installed mode=train env=None allowed=360 train_cache_disabled=False
+Skipping 0 files in dataset split train.
+Skipping 0 files in dataset split test.
+Setting up training dataset...
+Caching all 180 images.
+
+Setting up evaluation dataset...
+Caching 0 out of 20 images, resampling every 0 iters.
+Skipping 0 files in dataset split train.
+
+Overriden parameter: bbox_constraint = True -> True
+[18:13:57] MI lr init: base=0.003 texture=None adaptive=None                                          mitsuba_sdf.py:439
+           near-field index: candidate_k 64 -> 297 (k_req=297, k_bin=378) for zero fallback           mitsuba_sdf.py:542
+           GS mixed index: far k_bin 378 + near 57, theta_max=0.5077                                  mitsuba_sdf.py:552
+           GS environment: 4608 Gaussians from                                                        mitsuba_sdf.py:566
+           D:\projPaperNew\results\hotdog_transfer_516r\lights\HU.pt (index=True, max_depth=2,                          
+           candidate_k=297, chunk=8192)                                                                                 
+           Cannot find load voxel path                                                                mitsuba_sdf.py:692
+           D:\projPaperNew\third_party\nerf-emitter-main\scenes\init_voxels\hotdog-diffuse\diffuse-bs                   
+           df-reflectance-volume-data-.vol                                                                              
+✅ Done loading checkpoint from 
+D:\projPaperNew\third_party\nerf-emitter-main\outputs\synthetic\hotdog_transfer_516r\gs\s123\SU\sdf-nerfacto\v1\nerfstud
+io_models\step-000002319.ckpt
+[gsshell] index exit 128x64 k_bin=22 cand_mean=18.21
+[gseval] call 1 N=16777216 active=16777216 total=16777216 active_total=16777216
+[gsop] call 1 N=16777216 total=16777216
+[gseval] call 2 N=16777216 active=16777216 total=33554432 active_total=33554432
+[gsop] call 2 N=16777216 total=33554432
+[gseval] call 3 N=16777216 active=16777216 total=50331648 active_total=50331648
+[gsop] call 3 N=16777216 total=50331648
+[gseval] call 4 N=16777216 active=16777216 total=67108864 active_total=67108864
+[gsop] call 4 N=16777216 total=67108864
+[gseval] call 5 N=16777216 active=16777216 total=83886080 active_total=83886080
+[gsop] call 5 N=16777216 total=83886080
+[gsshell] calls=20 rays=335544320 fallback_rays=0 dir=True
+[gsshell] calls=40 rays=671088640 fallback_rays=0 dir=True
+fit123 0003 batch 59 seconds 63.02
+[gsshell] calls=60 rays=1006632960 fallback_rays=0 dir=True
+[gsshell] calls=80 rays=1342177280 fallback_rays=0 dir=True
+[gseval] call 100 N=16777216 active=16777216 total=1677721600 active_total=1677721600
+[gsop] call 100 N=16777216 total=1677721600
+[gsshell] calls=100 rays=1677721600 fallback_rays=0 dir=True
+fit123 0010 batch 115 seconds 58.77
+[gsshell] calls=120 rays=2013265920 fallback_rays=0 dir=True
+[gsshell] calls=140 rays=2348810240 fallback_rays=0 dir=True
+[gsshell] calls=160 rays=2684354560 fallback_rays=0 dir=True
+fit123 0015 batch 171 seconds 58.25
+[gsshell] calls=180 rays=3019898880 fallback_rays=0 dir=True
+[gseval] call 200 N=16777216 active=16777216 total=3355443200 active_total=3355443200
+[gsop] call 200 N=16777216 total=3355443200
+[gsshell] calls=200 rays=3355443200 fallback_rays=0 dir=True
+[gsshell] calls=220 rays=3690987520 fallback_rays=0 dir=True
+fit123 0022 batch 227 seconds 59.31
+[gsshell] calls=240 rays=4026531840 fallback_rays=0 dir=True
+[gsshell] calls=260 rays=4362076160 fallback_rays=0 dir=True
+[gsshell] calls=280 rays=4697620480 fallback_rays=0 dir=True
+fit123 0026 batch 283 seconds 63.08
+[gseval] call 300 N=16777216 active=16777216 total=5033164800 active_total=5033164800
+[gsop] call 300 N=16777216 total=5033164800
+[gsshell] calls=300 rays=5033164800 fallback_rays=0 dir=True
+Traceback (most recent call last):
+  File "D:\projPaperNew\Hotdog_5_24\native524.py", line 150, in worker
+    ims=[ref]+[take(str(j),grid.column(j)) for j in range(K)]
+  File "D:\projPaperNew\Hotdog_5_24\native524.py", line 150, in <listcomp>
+    ims=[ref]+[take(str(j),grid.column(j)) for j in range(K)]
+  File "D:\projPaperNew\Hotdog_5_24\native524.py", line 136, in take
+    need(token(snapshot(env))==TOKEN and sig(array(ALB))==bind[name],'proposal or material changed')
+  File "D:\projPaperNew\Hotdog_5_21\audit521.py", line 29, in sig
+    def sig(a):return digest(np.ascontiguousarray(a).tobytes())
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\projPaperNew\Hotdog_5_24\run524.py", line 123, in <module>
+    worker(repo,w,h,z.tag,lh)
+  File "D:\projPaperNew\Hotdog_5_24\native524.py", line 157, in worker
+    put(rho)
+  File "D:\projPaperNew\Hotdog_5_24\native524.py", line 96, in put
+    need(sig(array(ALB))==sig(v) and sig(array(SDF))==old_r['sdf'],'wrong live binding')
+  File "D:\projPaperNew\Hotdog_5_24\native524.py", line 77, in array
+    return np.asarray(z,dtype='f4').copy()
+numpy.core._exceptions.MemoryError: Unable to allocate 192. MiB for an array with shape (256, 256, 256, 3) and data type float32
+nanobind: leaked 3 instances!
+nanobind: leaked 2 types!
+ - leaked type "cholespy.CholeskySolverF"
+ - leaked type "cholespy.MatrixType"
+nanobind: leaked 2 functions!
+ - leaked function "__init__"
+ - leaked function "solve"
+nanobind: this is likely caused by a reference counting issue in the binding code.
+drjit-autodiff: variable leak detected (3 variables remain in use)!
+ - variable a10 (1 references)
+ - variable a9 (2 references)
+ - variable a2 (2 references)

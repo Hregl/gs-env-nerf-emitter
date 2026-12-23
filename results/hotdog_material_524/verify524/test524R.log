@@ -1,0 +1,22 @@
+test_archive (__main__.Cases) ... ok
+test_axes (__main__.Cases) ... ok
+test_bounds (__main__.Cases) ... ok
+test_cameras (__main__.Cases) ... ok
+test_closure (__main__.Cases) ... ok
+test_decision (__main__.Cases) ... ok
+test_digest (__main__.Cases) ... ok
+test_draws (__main__.Cases) ... ok
+test_exclusion (__main__.Cases) ... ok
+test_fit (__main__.Cases) ... ok
+test_gate (__main__.Cases) ... ok
+test_grid (__main__.Cases) ... ok
+test_invalid (__main__.Cases) ... ok
+test_loss (__main__.Cases) ... ok
+test_moments (__main__.Cases) ... ok
+test_pixels (__main__.Cases) ... ok
+test_resample (__main__.Cases) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.545s
+
+OK

@@ -1,0 +1,242 @@
+{
+ "backup_root": "E:\\projPaperNew_524R\\backup\\R",
+ "base": "81c3cf6a0b014b52e149fadea067c82606f979f2",
+ "decision": {
+  "full_training_allowed": false,
+  "gates": {
+   "consistent": false,
+   "cross": true,
+   "fg": false,
+   "mae": false,
+   "transfer": false
+  },
+  "model_selected": false,
+  "outcome": "no_supported_material_gain",
+  "quality_claim": false,
+  "test_access_allowed": false,
+  "worthy_of_later_validation": false
+ },
+ "docs_RESULTS": {
+  "path": "docs/RESULTS.md",
+  "section_sha256": "09bcb3aa8ec6ad2d25c3c4b8beed5d3ca9cdff1566d0031fa0dd2d6732c0228d",
+  "sha256": "d584e3ee9337d7b53d631f5bc083677ed19ae92c57fec43a7cffed5bd35e8e6f"
+ },
+ "lock_sha256": "ae475279123b02dffe4c0056a0e4824ad234e3a85fb704eca012896e7fff0a4d",
+ "manifest524_sha256": "a20b5db5144fea1a6817e9b151214b4cb8ee81435edde4b4371122de3f8c7c2c",
+ "package": "Hotdog_5_24R",
+ "package_checks": {
+  "REVISION.md": {
+   "actual": "cba0cac96e91c2e132af6867eb51a18b3ba3e98ff0174980cdabba165a0b84c0",
+   "expected": "cba0cac96e91c2e132af6867eb51a18b3ba3e98ff0174980cdabba165a0b84c0",
+   "ok": true
+  },
+  "RUN_5_24.md": {
+   "actual": "8be5976f7c70ec2aac8006c68a4bd9884ac6fbba9641053fe21bb8989be7f0f0",
+   "expected": "8be5976f7c70ec2aac8006c68a4bd9884ac6fbba9641053fe21bb8989be7f0f0",
+   "ok": true
+  },
+  "audit524.py": {
+   "actual": "d23ba4ecaca1ae12a2c9599991ab6efdbc62a17af327ebb02654b1a45f105175",
+   "expected": "d23ba4ecaca1ae12a2c9599991ab6efdbc62a17af327ebb02654b1a45f105175",
+   "ok": true
+  },
+  "material524.py": {
+   "actual": "17c6c792edc0024f1eb769269a8dc34896c74ac13d05148be08be5114fba5677",
+   "expected": "17c6c792edc0024f1eb769269a8dc34896c74ac13d05148be08be5114fba5677",
+   "ok": true
+  },
+  "native524.py": {
+   "actual": "6642d805295b3a8d4d199c81274c5d7627b1cf08c45f75021d22b333c1996af3",
+   "expected": "6642d805295b3a8d4d199c81274c5d7627b1cf08c45f75021d22b333c1996af3",
+   "ok": true
+  },
+  "reference524.json": {
+   "actual": "8a59ba150250ed6fb129f47f89eed836438936bf454cf5f621df9426550b6250",
+   "expected": "8a59ba150250ed6fb129f47f89eed836438936bf454cf5f621df9426550b6250",
+   "ok": true
+  },
+  "report524.py": {
+   "actual": "26a65a9203314682c8a2d0ab5addae5febfec8221fd10c906fa293b69443f73c",
+   "expected": "26a65a9203314682c8a2d0ab5addae5febfec8221fd10c906fa293b69443f73c",
+   "ok": true
+  },
+  "run524.py": {
+   "actual": "dee6761071db9d541121e50527ad1c65154ab75d9285de86a7bd6472a4584239",
+   "expected": "dee6761071db9d541121e50527ad1c65154ab75d9285de86a7bd6472a4584239",
+   "ok": true
+  },
+  "score524.py": {
+   "actual": "86a8698b59f407b11f590858d4b673e29d7e123da13588d7a274b4197de7c484",
+   "expected": "86a8698b59f407b11f590858d4b673e29d7e123da13588d7a274b4197de7c484",
+   "ok": true
+  },
+  "test524.py": {
+   "actual": "eaf92abdce026b508aa8a8f6369727ab2e285ce0a42c8eda06ee23b24687d2c5",
+   "expected": "eaf92abdce026b508aa8a8f6369727ab2e285ce0a42c8eda06ee23b24687d2c5",
+   "ok": true
+  }
+ },
+ "plan_sha256": "124d6598e14b86c699e7e8d969bcccb5b5eb806a0d343e0e82fa1861359f7079",
+ "report_files": {
+  "SUMMARY.md": {
+   "bytes": 18090,
+   "sha256": "09bcb3aa8ec6ad2d25c3c4b8beed5d3ca9cdff1566d0031fa0dd2d6732c0228d"
+  },
+  "audit524.json": {
+   "bytes": 1535,
+   "sha256": "8a59ba150250ed6fb129f47f89eed836438936bf454cf5f621df9426550b6250"
+  },
+  "coefficients524.lock.json": {
+   "bytes": 64933,
+   "sha256": "ae475279123b02dffe4c0056a0e4824ad234e3a85fb704eca012896e7fff0a4d"
+  },
+  "cost524.json": {
+   "bytes": 96,
+   "sha256": "6ab616272b6f073f2d88f1cb14ba9cfb1e1e188b944980c6f4060dc2cfe0d2db"
+  },
+  "cost524_extra.json": {
+   "bytes": 5517,
+   "sha256": "ea8f430b05105b07d29f9f684aaf31d826351e7a79cb5d2572caeb4b078182be"
+  },
+  "docs_RESULTS_5_24.md": {
+   "bytes": 18090,
+   "sha256": "09bcb3aa8ec6ad2d25c3c4b8beed5d3ca9cdff1566d0031fa0dd2d6732c0228d"
+  },
+  "eval524.json": {
+   "bytes": 330,
+   "sha256": "a35e02c21b86a2244e228c337bcba6304bc417077ece8c8fdb1b8aea0682ca8c"
+  },
+  "fit524.json": {
+   "bytes": 331,
+   "sha256": "2f5b555929e9e80ef6bb833f7b261d99090d76ceee0caec2a2032e2fcd5ff71b"
+  },
+  "jobs/eval123.json": {
+   "bytes": 50052,
+   "sha256": "66546da9a843805a9cc811a7b261f8369e4e9db4c97d861e0cd889d60ddfcdf4"
+  },
+  "jobs/eval2027.json": {
+   "bytes": 49982,
+   "sha256": "2df4d066c44040883903b56727ecaf343f60d15de22c31005e4ff5976069b91e"
+  },
+  "jobs/eval3407.json": {
+   "bytes": 49965,
+   "sha256": "d12b405762c9f001e2f1670c34f90dbcb79a555bcd3c89bd027a17994c8e8f9b"
+  },
+  "jobs/fit123.json": {
+   "bytes": 139070,
+   "sha256": "0183c173c4f44526f67aca9c160b7f969b6d517742bd4fd8185deef70a267a80"
+  },
+  "jobs/fit2027.json": {
+   "bytes": 139135,
+   "sha256": "fb0fb007027c53b89270bd2f5cd7642821cbf9f8fa01c3ba77629a490f1ca1b1"
+  },
+  "jobs/fit3407.json": {
+   "bytes": 139249,
+   "sha256": "82e09d8f1578c90355dfbb124d7810e5eaade97c5eb77ed5c8ca673a531dbba3"
+  },
+  "jobs/pilot.json": {
+   "bytes": 27276,
+   "sha256": "8b843c6aba682ba37c29a69f38e7b1d96812a4a7a9182fc45d9910debab6c557"
+  },
+  "manifest524.json": {
+   "bytes": 2329,
+   "sha256": "a20b5db5144fea1a6817e9b151214b4cb8ee81435edde4b4371122de3f8c7c2c"
+  },
+  "pilot524.json": {
+   "bytes": 347,
+   "sha256": "8aef7b3e2b81c2f3e42ac3e1af0f98dbf132a5f398e1f35bd660213aa9984a7f"
+  },
+  "plan524.json": {
+   "bytes": 20759,
+   "sha256": "124d6598e14b86c699e7e8d969bcccb5b5eb806a0d343e0e82fa1861359f7079"
+  },
+  "process/eval123.json": {
+   "bytes": 300,
+   "sha256": "415acdd56d58d617e0de9948f1eb28e73a42c1514b338ddf7eed909fc877ee74"
+  },
+  "process/eval2027.json": {
+   "bytes": 300,
+   "sha256": "6965c65f36f810b17a95cd006694d4c1d2491e910201bf252fe47bd742f26168"
+  },
+  "process/eval3407.json": {
+   "bytes": 299,
+   "sha256": "3efdc89ad20852a399ada4870670d4004cec6ebf4ed329fc7f9a414a138c89b3"
+  },
+  "process/fit123.json": {
+   "bytes": 300,
+   "sha256": "9d6eb75e3513ea982c9020c46aca859fe893569ce5fe1b20e195708dd292c7b4"
+  },
+  "process/fit2027.json": {
+   "bytes": 300,
+   "sha256": "e269676bd95e09986c725a69a82d4ee6fe5f2a7123d53e834cc89fbcd488a933"
+  },
+  "process/fit3407.json": {
+   "bytes": 300,
+   "sha256": "19fe1fa5b66af90b7f63710ed92bdf90d17550e0244ed4210d30107c852c18b5"
+  },
+  "process/pilot.json": {
+   "bytes": 301,
+   "sha256": "0548f09f193e176c444f783c12ff18e4dc4d793a322f07b6800b4d1d1bd93081"
+  },
+  "report_verify524.json": {
+   "bytes": 45616,
+   "sha256": "6bfe3e60f5e51792f77fd09dac2cdc480ee774c8bdf1aad8f16599519a0afb24"
+  },
+  "rows524.json": {
+   "bytes": 112355,
+   "sha256": "cc021bc55046158f22fb6080092d6d210faf8bb6c191967da150ba4805185bbe"
+  },
+  "scores524.json": {
+   "bytes": 31563,
+   "sha256": "88f22d4f63c5898f4710eb072d5e3acf460ad742795e43e5e67ea19ee0ba7e7d"
+  },
+  "tables524.md": {
+   "bytes": 5020,
+   "sha256": "7d0c5b807512e6c46ad975f9ad7fb5b2bc2cc20c8151ebad3bed372ac228210f"
+  },
+  "verify524/audit524R.log": {
+   "bytes": 1261,
+   "sha256": "7c70828ab7118db79220eca4ffa821b9e1b5d60df94193fc2c6a133f7c0b1d2e"
+  },
+  "verify524/eval524R_resume.log": {
+   "bytes": 691,
+   "sha256": "307dfc19af9a7b7586beeda5fd92f9293a8591a168bf442cadb303d8009b4741"
+  },
+  "verify524/fit524R.log": {
+   "bytes": 618,
+   "sha256": "557b6a4048695e0801b4d933b3c83184dbe8f130ae5b9a7e91069eebe5477fd5"
+  },
+  "verify524/pilot524R.log": {
+   "bytes": 409,
+   "sha256": "93fdd74cb9946896b2064b1cc990edccb8d45c5bd007e866b4b576e1ffba6e9e"
+  },
+  "verify524/plan524R.log": {
+   "bytes": 94,
+   "sha256": "2571e32e90caf4ce34ba65f86a1f63c0ab0210b8e5caeb099a547aca3d6519f6"
+  },
+  "verify524/report524R.log": {
+   "bytes": 374,
+   "sha256": "25582ae98b02dffd70773b97aa1336b30f769bc5ea72bd4600299daf7ed0d067"
+  },
+  "verify524/score524R.log": {
+   "bytes": 316,
+   "sha256": "836cb8fe4a81ea5b8e26898b886ab487c6098e586d5f4d02bd9eca5a7aef330e"
+  },
+  "verify524/test524R.log": {
+   "bytes": 733,
+   "sha256": "4a967fac58e5e159a3b67ea59421506c5ebe75e2860ccdea5760186f9a989325"
+  },
+  "verify524/thin524R.log": {
+   "bytes": 299,
+   "sha256": "086a4e0fa7edd4445a16c4a0cc6139b1c0283f352d75a5043b513c9d921cf5d3"
+  },
+  "versions524.json": {
+   "bytes": 1485,
+   "sha256": "21133994b379bfab0be294cebdf09b459f655ceadb42184b10c43eb80c906389"
+  }
+ },
+ "revision_of": "Hotdog_5_24",
+ "scores_sha256": "88f22d4f63c5898f4710eb072d5e3acf460ad742795e43e5e67ea19ee0ba7e7d",
+ "stage": "5.24",
+ "utc": "2026-12-23T15:00:06.831819+00:00"
+}

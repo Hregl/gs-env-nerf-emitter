@@ -1,0 +1,62 @@
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\anaconda\envs\nerfemitter\lib\site-packages\tinycudann\modules.py:59: UserWarning: tinycudann was built for lower compute capability (86) than the system's (89). Performance may be suboptimal.
+  warnings.warn(f"tinycudann was built for lower compute capability ({cc}) than the system's ({system_compute_capability}). Performance may be suboptimal.")
+[guard516r] installed mode=train env=None allowed=360 train_cache_disabled=False
+Skipping 0 files in dataset split train.
+Skipping 0 files in dataset split test.
+Setting up training dataset...
+Caching all 180 images.
+
+Setting up evaluation dataset...
+Caching 0 out of 20 images, resampling every 0 iters.
+Skipping 0 files in dataset split train.
+
+Overriden parameter: bbox_constraint = True -> True
+[20:30:05] MI lr init: base=0.003 texture=None adaptive=None                                          mitsuba_sdf.py:439
+[20:30:06] near-field index: candidate_k 64 -> 297 (k_req=297, k_bin=378) for zero fallback           mitsuba_sdf.py:542
+           GS mixed index: far k_bin 378 + near 57, theta_max=0.5077                                  mitsuba_sdf.py:552
+           GS environment: 4608 Gaussians from                                                        mitsuba_sdf.py:566
+           D:\projPaperNew\results\hotdog_transfer_516r\lights\HU.pt (index=True, max_depth=2,                          
+           candidate_k=297, chunk=8192)                                                                                 
+           Cannot find load voxel path                                                                mitsuba_sdf.py:692
+           D:\projPaperNew\third_party\nerf-emitter-main\scenes\init_voxels\hotdog-diffuse\diffuse-bs                   
+           df-reflectance-volume-data-.vol                                                                              
+✅ Done loading checkpoint from 
+D:\projPaperNew\third_party\nerf-emitter-main\outputs\synthetic\hotdog_transfer_516r\gs\s3407\SU\sdf-nerfacto\v1\nerfstu
+dio_models\step-000002319.ckpt
+[gsshell] index exit 128x64 k_bin=22 cand_mean=18.21
+[gseval] call 1 N=16777216 active=16777216 total=16777216 active_total=16777216
+[gsop] call 1 N=16777216 total=16777216
+[gseval] call 2 N=16777216 active=16777216 total=33554432 active_total=33554432
+[gsop] call 2 N=16777216 total=33554432
+[gseval] call 3 N=16777216 active=16777216 total=50331648 active_total=50331648
+[gsop] call 3 N=16777216 total=50331648
+[gseval] call 4 N=16777216 active=16777216 total=67108864 active_total=67108864
+[gsop] call 4 N=16777216 total=67108864
+[gseval] call 5 N=16777216 active=16777216 total=83886080 active_total=83886080
+[gsop] call 5 N=16777216 total=83886080
+[gsshell] calls=20 rays=335544318 fallback_rays=0 dir=True
+eval3407 0001 batch 28 seconds 20.55
+[gsshell] calls=40 rays=671088635 fallback_rays=0 dir=True
+eval3407 0007 batch 52 seconds 23.8
+[gsshell] calls=60 rays=1006632954 fallback_rays=0 dir=True
+eval3407 0013 batch 76 seconds 23.89
+[gsshell] calls=80 rays=1342177274 fallback_rays=0 dir=True
+[gseval] call 100 N=16777216 active=16777216 total=1677721600 active_total=1677721594
+[gsop] call 100 N=16777216 total=1677721594
+[gsshell] calls=100 rays=1677721594 fallback_rays=0 dir=True
+eval3407 0020 batch 100 seconds 21.36
+[gsshell] calls=120 rays=2013265914 fallback_rays=0 dir=True
+eval3407 0028 batch 124 seconds 19.64
+[gsshell] calls=140 rays=2348810232 fallback_rays=0 dir=True
+eval3407 0035 batch 148 seconds 22.61
+[gsshell] calls=160 rays=2684354551 fallback_rays=0 dir=True
+eval3407 0041 batch 172 seconds 31.72
+[gsshell] calls=180 rays=3019898871 fallback_rays=0 dir=True
+eval3407 0047 batch 196 seconds 28.73
+[gseval] call 200 N=16777216 active=16777216 total=3355443200 active_total=3355443191
+[gsop] call 200 N=16777216 total=3355443191
+[gsshell] calls=200 rays=3355443191 fallback_rays=0 dir=True

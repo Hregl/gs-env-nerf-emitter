@@ -1,0 +1,72 @@
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\projPaperNew\third_party\nerf-emitter-main\nerfstudio\utils\misc.py:184: RuntimeWarning: Windows does not yet support torch.compile and the performance will be affected.
+  warnings.warn(
+D:\anaconda\envs\nerfemitter\lib\site-packages\tinycudann\modules.py:59: UserWarning: tinycudann was built for lower compute capability (86) than the system's (89). Performance may be suboptimal.
+  warnings.warn(f"tinycudann was built for lower compute capability ({cc}) than the system's ({system_compute_capability}). Performance may be suboptimal.")
+[guard516r] installed mode=train env=None allowed=360 train_cache_disabled=False
+Skipping 0 files in dataset split train.
+Skipping 0 files in dataset split test.
+Setting up training dataset...
+Caching all 180 images.
+
+Setting up evaluation dataset...
+Caching 0 out of 20 images, resampling every 0 iters.
+Skipping 0 files in dataset split train.
+
+Overriden parameter: bbox_constraint = True -> True
+[18:08:08] MI lr init: base=0.003 texture=None adaptive=None                                          mitsuba_sdf.py:439
+           near-field index: candidate_k 64 -> 297 (k_req=297, k_bin=378) for zero fallback           mitsuba_sdf.py:542
+           GS mixed index: far k_bin 378 + near 57, theta_max=0.5077                                  mitsuba_sdf.py:552
+           GS environment: 4608 Gaussians from                                                        mitsuba_sdf.py:566
+           D:\projPaperNew\results\hotdog_transfer_516r\lights\HU.pt (index=True, max_depth=2,                          
+           candidate_k=297, chunk=8192)                                                                                 
+           Cannot find load voxel path                                                                mitsuba_sdf.py:692
+           D:\projPaperNew\third_party\nerf-emitter-main\scenes\init_voxels\hotdog-diffuse\diffuse-bs                   
+           df-reflectance-volume-data-.vol                                                                              
+✅ Done loading checkpoint from 
+D:\projPaperNew\third_party\nerf-emitter-main\outputs\synthetic\hotdog_transfer_516r\gs\s123\SU\sdf-nerfacto\v1\nerfstud
+io_models\step-000002319.ckpt
+[gsshell] index exit 128x64 k_bin=22 cand_mean=18.21
+[gseval] call 1 N=16777216 active=16777216 total=16777216 active_total=16777216
+[gsop] call 1 N=16777216 total=16777216
+[gseval] call 2 N=16777216 active=16777216 total=33554432 active_total=33554432
+[gsop] call 2 N=16777216 total=33554432
+[gseval] call 3 N=16777216 active=16777216 total=50331648 active_total=50331648
+[gsop] call 3 N=16777216 total=50331648
+[gseval] call 4 N=16777216 active=16777216 total=67108864 active_total=67108864
+[gsop] call 4 N=16777216 total=67108864
+[gseval] call 5 N=16777216 active=16777216 total=83886080 active_total=83886080
+[gsop] call 5 N=16777216 total=83886080
+[gsshell] calls=20 rays=335544320 fallback_rays=0 dir=True
+[gsshell] calls=40 rays=671088640 fallback_rays=0 dir=True
+[gsshell] calls=60 rays=1006632960 fallback_rays=0 dir=True
+pilot 0003 batch 63 seconds 66.89
+[gsshell] calls=80 rays=1342177280 fallback_rays=0 dir=True
+[gseval] call 100 N=16777216 active=16777216 total=1677721600 active_total=1677721600
+[gsop] call 100 N=16777216 total=1677721600
+[gsshell] calls=100 rays=1677721600 fallback_rays=0 dir=True
+[gsshell] calls=120 rays=2013265920 fallback_rays=0 dir=True
+pilot 0053 batch 125 seconds 66.06
+[gsshell] calls=140 rays=2348810240 fallback_rays=0 dir=True
+[gsshell] calls=160 rays=2684354560 fallback_rays=0 dir=True
+[gsshell] calls=180 rays=3019898880 fallback_rays=0 dir=True
+pilot 0103 batch 187 seconds 67.86
+[gseval] call 200 N=16777216 active=16777215 total=3355443200 active_total=3355443187
+[gsop] call 200 N=16777215 total=3355443187
+[gsshell] calls=200 rays=3355443187 fallback_rays=0 dir=True
+[gsshell] calls=220 rays=3690987487 fallback_rays=0 dir=True
+[gsshell] calls=240 rays=4026531787 fallback_rays=0 dir=True
+pilot 0153 batch 249 seconds 68.98
+nanobind: leaked 3 instances!
+nanobind: leaked 2 types!
+ - leaked type "cholespy.CholeskySolverF"
+ - leaked type "cholespy.MatrixType"
+nanobind: leaked 2 functions!
+ - leaked function "__init__"
+ - leaked function "solve"
+nanobind: this is likely caused by a reference counting issue in the binding code.
+drjit-autodiff: variable leak detected (3 variables remain in use)!
+ - variable a10 (1 references)
+ - variable a9 (2 references)
+ - variable a2 (2 references)

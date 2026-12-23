@@ -1,0 +1,1 @@
+Replay OK thin {'gates': {'fg': False, 'consistent': False, 'mae': False, 'cross': True, 'transfer': False}, 'outcome': 'no_supported_material_gain', 'worthy_of_later_validation': False, 'full_training_allowed': False, 'test_access_allowed': False, 'model_selected': False, 'quality_claim': False}
