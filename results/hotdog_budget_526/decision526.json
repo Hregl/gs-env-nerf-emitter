@@ -1,0 +1,20 @@
+{
+  "den_srgb_delta": -0.1271027906011014,
+  "full_training_allowed": false,
+  "gates": {
+    "background": true,
+    "ci": false,
+    "effect": false,
+    "loo": false,
+    "mae": false,
+    "rotation": false,
+    "seeds": false
+  },
+  "interaction": -1.037344044493829,
+  "model_selected": false,
+  "outcome": "stop_512_upgrade",
+  "quality_claim": false,
+  "raw_srgb_delta": 0.9102412538927277,
+  "test_access_allowed": false,
+  "xml_allowed": false
+}

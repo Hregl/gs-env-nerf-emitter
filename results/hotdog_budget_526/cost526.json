@@ -1,0 +1,85 @@
+{
+ "bootstrap": [
+  526,
+  20000
+ ],
+ "commands": [
+  "test526.py --repo .",
+  "audit526.py --repo .",
+  "run526.py plan --repo . --work E:/projPaperNew_526",
+  "run526.py raw --repo .",
+  "run526.py optix --repo .",
+  "run526.py replay --repo .",
+  "run526.py replay --repo . --thin",
+  "report526.py --repo ."
+ ],
+ "disk": {
+  "D_free_gib_before_report": 4.015,
+  "E_free_gib_before_report": 10.98,
+  "npy_bytes": 905981952,
+  "npy_files": 96,
+  "npy_gib": 0.8438,
+  "results_bytes_before_report": 842488,
+  "source_npz_count": 96,
+  "work_bytes": 905993483,
+  "work_gib": 0.8438
+ },
+ "failed_attempts": [],
+ "offline_compute_s": 115.942,
+ "plan_sha256": "5bec13f35abfbf27dfb7f47e34f308fad261be21550921fc1d2ff3f914c15e0d",
+ "plan_utc": "2026-12-24T12:30:04.493133+00:00",
+ "stages": {
+  "optix": {
+   "calls": 291,
+   "end": "2026-12-24T12:32:32.734540+00:00",
+   "re_rendered": 0,
+   "repeat_max_rel": 0.0,
+   "start": "2026-12-24T12:31:27.558153+00:00",
+   "tensor_and_optix_s": 6.443000000086613,
+   "wall_s": 65.17200000002049
+  },
+  "plan": {
+   "utc": "2026-12-24T12:30:04.493133+00:00"
+  },
+  "raw": {
+   "note": "run526 raw CLI reported 50.77 s",
+   "wall_s": 50.77
+  }
+ },
+ "utc": "2026-12-24T12:38:45.488352+00:00",
+ "versions": {
+  "cuda": "11.8",
+  "cuda_available": true,
+  "drjit": "0.4.4",
+  "executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+  "files": {
+   "Hotdog_5_26/RUN_5_26.md": "282b0185686ca6b1ac3df9781c10a744ef982abc5742018db6d9726b0d66adf8",
+   "Hotdog_5_26/SHA256SUMS.txt": "1462d275d9cbf4ba9a29411ac7387821cc9d71af4628341cefff31a2b237fb2d",
+   "experiments/hotdog_report526.py": "0b70ad108a69b18f0af1817cde32b0e789c3625a950394eff2d8363021dfa020",
+   "results/hotdog_budget_526/audit526.json": "fdb95deb860e1786f82c4260281b682e9d5e16e120b423ff693b6841eda9c852",
+   "results/hotdog_budget_526/decision526.json": "654ef9fb52234ab0291b4e00bf3dad248ff0b2f99955c0e0b1d7f7fba2989c7c",
+   "results/hotdog_budget_526/den526.json": "4b6441f05eea1fa512c1941eff5db65609b0650f106b256d475ae58a8b7f7dc6",
+   "results/hotdog_budget_526/den_index526.json": "5e3297ff38c8155d2748cf51565cdcdcb8b58f3271a51002b9e05723c6da06dc",
+   "results/hotdog_budget_526/manifest526.json": "6e7be2365dbf3d6a77afe6b7499247c63b137c74b0d47b641b9787f14905da3d",
+   "results/hotdog_budget_526/plan526.json": "5bec13f35abfbf27dfb7f47e34f308fad261be21550921fc1d2ff3f914c15e0d",
+   "results/hotdog_budget_526/raw526.json": "68ef50c6c3420536855a730d0b774a67d1573e0b1e8458c5366a1a14e178900b",
+   "results/hotdog_budget_526/tables526.md": "f2aa75c940c793e26f26ac946b9f2ed943df23cc7d1b906f810d4370a943ab9b"
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "mitsuba": "3.4.1",
+  "numpy": "1.24.4",
+  "optix": {
+   "backend": "cuda_ad_rgb",
+   "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+   "drjit": "0.4.4",
+   "input": "512x512 RGB float32 linear HDR, full frame, no AOVs",
+   "mi": "3.4.1",
+   "torch": "2.0.1+cu118"
+  },
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.8.20",
+  "scipy": "1.10.1",
+  "torch": "2.0.1+cu118",
+  "utc": "2026-12-24T12:38:43.394186+00:00"
+ }
+}
