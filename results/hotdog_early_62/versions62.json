@@ -7,7 +7,7 @@
   "Hotdog_6_2/RUN_6_2.md": "b5bea7948960136e2b4df79ee1b64b27b78adaca964a7775502b8fc530b457fc",
   "Hotdog_6_2/SHA256SUMS.txt": "653eb70b49db42b58c3e866aeaccf3d51db2bf7307686a280c55cb94d5c75785",
   "Hotdog_6_2/review61.json": "96a819b3ac478115f5acae397ffe4f72ce489326e09e3769133b19c1e9e1cf63",
-  "experiments/hotdog_report62.py": "99013f32b5adfdd1b7f6fa28e53ab785bdfe524071abe7dabca526d4d95a4b46",
+  "experiments/hotdog_report62.py": "1d1ea112a1a63781cf9f59641c79e9fa21f2fa48adb3cf56a0513e4b392d3deb",
   "results/hotdog_early_62/cost62.json": "bb268ce200c227a1c7835056f31bfc0e53010ccecfaa3290d98f0de7b33202bd",
   "results/hotdog_early_62/manifest62.json": "90fd60dd68e379c1d1c6cff97170706417f84b4543866d51ce785e0b43c791a6",
   "results/hotdog_early_62/pilot62.json": "c3c40a8ef445f34a54a0c7f95708507b1396dd90c9e0d684be01e16f247c42b6",
@@ -26,5 +26,5 @@
  "python": "3.8.20",
  "scipy": "1.10.1",
  "torch": "2.0.1+cu118",
- "utc": "2026-12-25T14:08:30.677722+00:00"
+ "utc": "2026-12-25T14:10:37.786975+00:00"
 }

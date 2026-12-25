@@ -19365,7 +19365,7 @@ PYTHONPATH= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUTF8=1 D:/anaconda/en
 
 ## 2　第一关：F1 与 F0 复现检查（全部用 F1−F0）
 
-- F0 为 §6.1R 归档固定 HU 作业；F1 为本轮三个新固定 HU 作业；两组的起点字段（u0 checkpoint、sidecar、优化器/LR/相机序列/渲染 key）逐项相同，F1 的每一步边界光壳均为 HU `11cfed9132bd`（无换灯），三个影子求解 proposal 全部丢弃。F1−F0 评价使用 32 台历史留出训练相机、2 抽样、3 种子。|
+- F0 为 §6.1R 归档固定 HU 作业；F1 为本轮三个新固定 HU 作业；两组的起点字段（u0 checkpoint、sidecar、优化器/LR/相机序列/渲染 key）逐项相同，F1 的每一步边界光壳均为 HU `11cfed9132bd`（无换灯），三个影子求解 proposal 全部丢弃。F1−F0 评价使用 32 台历史留出训练相机、2 抽样、3 种子。
 | 指标 | 上限 | F1−F0 实测 | 结果 |
 |---|---|---|---|
 | 降噪前景 PSNR 平均差绝对值 | ≤ 0.05000 | 0.3540377 | FAIL |
@@ -19439,7 +19439,7 @@ PYTHONPATH= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUTF8=1 D:/anaconda/en
 | 各相机两抽样平均后 96 差绝对均值 ≤0.20 dB | 0.5335460 | FAIL |
 | 降噪前景 MAE 平均差绝对值 ≤0.00020 | 0.0002761 | FAIL |
 | 各种子前 64 步 view_loss 相对 L1 最大值 ≤0.002 | 0.0003569 | PASS |
-- **决定字段**：`scores62.json` 的 `decision.outcome=stop_repeat_drift`，`decision.gates={repeat:false}`，四个自动许可/声明字段均 `false`；`tables62.md` 无 E/Y 行。按 RUN_6_2 §3，第一关任意一项不通过即 `stop_repeat_drift`，不启动正式 E；不将 F1 对 F0 的 `+0.354 dB` 解释为固定 HU 的新收益或联合优化收益。
+- **决定字段**：`scores62.json` 的 `decision.outcome=stop_repeat_drift`，`decision.gates={repeat:false}`，五个自动许可/声明字段均 `false`；`tables62.md` 无 E/Y 行。按 RUN_6_2 §3，第一关任意一项不通过即 `stop_repeat_drift`，不启动正式 E；不将 F1 对 F0 的 `+0.354 dB` 解释为固定 HU 的新收益或联合优化收益。
 - **未测项**：E−F1、E−F0、Y−F1、Y−F0、E−Y 的全部指标与区间；正式 E 的 PSNR/MAE/raw/背景/门槛；完整 320 步训练；测试图像/测试掩码；XML 重光照；独立测试集；其他场景、其他 spp 或新模型部署。先导 E 的 3 步数据只属于工程验证，不得当作质量证据。
 - **适用范围**：Hotdog 单场景、既有 32 台历史留出的训练阶段相机、3 个固定训练种子、§6.1R 的相机表/渲染与 OptiX 评分协议、固定 HU 复跑与 3 步 E 先导。结果不支持继续 E 阶段，不授权完整训练、测试或 XML，也不自动进入下一轮。
 
