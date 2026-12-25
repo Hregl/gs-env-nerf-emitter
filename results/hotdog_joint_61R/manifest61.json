@@ -1,0 +1,41 @@
+{
+ "assets_after": true,
+ "decision": {
+  "full_training_allowed": false,
+  "gates": {
+   "active": true,
+   "background": true,
+   "mae": false,
+   "main": false,
+   "object": true,
+   "path": false,
+   "raw": false
+  },
+  "model_selected": false,
+  "outcome": "stop_this_joint_schedule",
+  "quality_claim": false,
+  "test_access_allowed": false,
+  "xml_allowed": false
+ },
+ "files": {
+  "cost61.json": "09b090f88d00698176249f8dc4db4428cfb5950fbee633d0aaa2b9d717175aec",
+  "jobs/pilot_5181_C.json": "25a85227857dcfaf9a3eb111e4aa7a127166e3b0312d0200af5f12e33255de65",
+  "jobs/pilot_5181_F.json": "cb1ea664601f43d1e3c14b2168e0705b3a81dbef225047028330310936fd46da",
+  "jobs/pilot_5181_R.json": "2e5ddbee55cd3b92768430ee976ed9412d77b699411adac89d853dddadb0a3c5",
+  "jobs/run_5181_C.json": "cbb07a395fbd60b1b2082614ee85700b5fc4ded488dcdb8a8627acc44bd462e4",
+  "jobs/run_5181_F.json": "158709c93b20ce7fd7e7f9b7adc127997a6fd0f1cfcf16aa907f935c558f7ff1",
+  "jobs/run_5181_R.json": "44110291a16eeb8e5717e1d11cbbd27802a2f385f174eb01794079d9dedbba52",
+  "jobs/run_5182_C.json": "d4648d398f1fe961d9ea8ed1f11e73ff8dc58291759918deca7ec097d4aa882c",
+  "jobs/run_5182_F.json": "6be63c00e4f29b88439ba6b193de0a335f4b30b370097136e59bc1420f9b09b2",
+  "jobs/run_5182_R.json": "d2b7a1c0f1916f4a299b8a5e4feaa757e817a64f3984e5bc8d91d99140d33e55",
+  "jobs/run_5183_C.json": "e83982ec2a6247d66830989333a052ee0132f48850ed9a27cd3bfd8119c9ade6",
+  "jobs/run_5183_F.json": "87dd6d7aa8527e91a4433dccd2fc5644d408e01ddf60310955fc7588e2b11b21",
+  "jobs/run_5183_R.json": "aafb3076bfef11d02c8c4689543cc07ff10f2fde11b48b6023bea190a36f9e27",
+  "pilot61.json": "179c80a1babafa9e680df3f554f65149b12e1b76dad3e02e33c5240be31ad893",
+  "plan61.json": "5ac9d235607bc30bc17b496e2cb749d292c59230ec3b7ee1f383ed8358fc4270",
+  "scores61.json": "ff74cf3cee1e1f3c168aa36a74dfeb94c634d32bdae0f070e296b9d0a66c0565",
+  "tables61.md": "5f70d60a696db5b947b9b2027755bb5fc713d6a632d24175b42524d59a77841c"
+ },
+ "plan": "5ac9d235607bc30bc17b496e2cb749d292c59230ec3b7ee1f383ed8358fc4270",
+ "stage": "6.1"
+}

@@ -1,0 +1,31 @@
+{
+ "cuda": "11.8",
+ "cuda_available": true,
+ "drjit": "0.4.4",
+ "executable": "D:\\anaconda\\envs\\nerfemitter\\python.exe",
+ "files": {
+  "E:/projPaperNew_61/pilot_5181_C.log": "bd51060e94fc1af15a7b90a1a86b221f9cf9e074d9de276b9821600901ee7414",
+  "Hotdog_6_1/RUN_6_1.md": "ecfa936270cfff8f38f9f3e452606284a14751d6542a1c5e1b665d250f4fd70d",
+  "Hotdog_6_1/SHA256SUMS.txt": "820eb396273422247acf3d1d4d350961453d18a1841e4b2ecd972614be8e9f83",
+  "Hotdog_6_1R/REVISION.md": "525e3eabdd5085a22f3ed0cfe6937ddb57e8c303c6cfb706dc85152d66056e4a",
+  "Hotdog_6_1R/RUN_6_1.md": "ecfa936270cfff8f38f9f3e452606284a14751d6542a1c5e1b665d250f4fd70d",
+  "Hotdog_6_1R/SHA256SUMS.txt": "485eff0326d71aae3fc7d39d9b90ba1f6e18dc9756109d069ebd7a3260a96031",
+  "experiments/hotdog_report61.py": "600abe3fd4c5694f6fbfb8ff6c422a442bec43c27f871e172532f7bea9b003aa",
+  "results/hotdog_joint_61/plan61.json": "dd9f79988ea1027a6b7914000c6c553b3c2a4931de769514ce20478a54e28cb4",
+  "results/hotdog_joint_61R/cost61.json": "09b090f88d00698176249f8dc4db4428cfb5950fbee633d0aaa2b9d717175aec",
+  "results/hotdog_joint_61R/manifest61.json": "c1c9d56c144a31d6a26b64b42768f53105fe5e5ba9e73252769630390f784d04",
+  "results/hotdog_joint_61R/pilot61.json": "179c80a1babafa9e680df3f554f65149b12e1b76dad3e02e33c5240be31ad893",
+  "results/hotdog_joint_61R/plan61.json": "5ac9d235607bc30bc17b496e2cb749d292c59230ec3b7ee1f383ed8358fc4270",
+  "results/hotdog_joint_61R/scores61.json": "ff74cf3cee1e1f3c168aa36a74dfeb94c634d32bdae0f070e296b9d0a66c0565",
+  "results/hotdog_joint_61R/tables61.md": "5f70d60a696db5b947b9b2027755bb5fc713d6a632d24175b42524d59a77841c",
+  "step5/Head 5.10 本地实验指令与复算脚本.md": "f78de208caaa632fe1e8837f4f6a7e7f498fa5b04ddf1b59f6ba5b825c3e8522"
+ },
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "mitsuba": "3.4.1",
+ "numpy": "1.24.4",
+ "platform": "Windows-10-10.0.26100-SP0",
+ "python": "3.8.20",
+ "scipy": "1.10.1",
+ "torch": "2.0.1+cu118",
+ "utc": "2026-12-25T09:56:32.969119+00:00"
+}
