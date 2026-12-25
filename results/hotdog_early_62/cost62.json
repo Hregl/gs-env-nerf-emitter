@@ -1,0 +1,79 @@
+{
+ "by_job": {
+  "pilot_5181_E": {
+   "estimated_MI_without_shadow_s": 39.95299999997951,
+   "mi_incl_s": 48.85900000005495,
+   "peaks_mib": {
+    "MI_incl_light": 2654,
+    "evaluation": 5142,
+    "setup": 1774
+   },
+   "process_s": 112.42200000002049,
+   "refresh_s": [
+    10.0,
+    8.906000000075437
+   ]
+  },
+  "pilot_5181_F": {
+   "estimated_MI_without_shadow_s": 36.515000000130385,
+   "mi_incl_s": 56.0,
+   "peaks_mib": {
+    "MI_incl_light": 2654,
+    "evaluation": 5142,
+    "setup": 1774
+   },
+   "process_s": 104.5,
+   "refresh_s": [
+    10.296999999904074,
+    9.187999999965541
+   ]
+  },
+  "run_5181_F": {
+   "estimated_MI_without_shadow_s": 1878.6250000001164,
+   "mi_incl_s": 2125.3120000000345,
+   "peaks_mib": {
+    "MI_incl_light": 2962,
+    "evaluation": 5580,
+    "setup": 1774
+   },
+   "process_s": 2290.625,
+   "refresh_s": [
+    82.03099999995902,
+    81.75,
+    82.90599999995902
+   ]
+  },
+  "run_5182_F": {
+   "estimated_MI_without_shadow_s": 1869.09300000011,
+   "mi_incl_s": 2112.4060000000754,
+   "peaks_mib": {
+    "MI_incl_light": 2962,
+    "evaluation": 5580,
+    "setup": 1774
+   },
+   "process_s": 2278.719000000041,
+   "refresh_s": [
+    80.70299999997951,
+    80.31299999996554,
+    82.29700000002049
+   ]
+  },
+  "run_5183_F": {
+   "estimated_MI_without_shadow_s": 1882.0139999999665,
+   "mi_incl_s": 2131.5,
+   "peaks_mib": {
+    "MI_incl_light": 2962,
+    "evaluation": 5580,
+    "setup": 1774
+   },
+   "process_s": 2297.8589999999385,
+   "refresh_s": [
+    80.43799999996554,
+    82.93800000008196,
+    86.10999999998603
+   ]
+  }
+ },
+ "formal_s": 6867.2029999999795,
+ "sum_s": 7084.125
+}

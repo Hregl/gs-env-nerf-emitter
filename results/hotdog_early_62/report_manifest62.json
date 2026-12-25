@@ -1,0 +1,174 @@
+{
+ "audit62_sha256": "cdcddd2dce43ffe5c58199652894cea161504c155016b8876347e320878fa668",
+ "backup_root": "E:\\projPaperNew_62\\backup\\R",
+ "base": "e0bace89de57154d1ddf3b3690862177e9e4177e",
+ "code_files": {
+  "code/Hotdog_6_2/RUN_6_2.md": {
+   "bytes": 12513,
+   "sha256": "b5bea7948960136e2b4df79ee1b64b27b78adaca964a7775502b8fc530b457fc"
+  },
+  "code/Hotdog_6_2/SHA256SUMS.txt": {
+   "bytes": 616,
+   "sha256": "653eb70b49db42b58c3e866aeaccf3d51db2bf7307686a280c55cb94d5c75785"
+  },
+  "code/Hotdog_6_2/audit62.py": {
+   "bytes": 4513,
+   "sha256": "c2f898faf9349c5ec69a0acb8b009bae764dde390f5e6e8baa13b3f7bb457923"
+  },
+  "code/Hotdog_6_2/core62.py": {
+   "bytes": 6322,
+   "sha256": "aa72bac943982ccc115b960c5f27e972d4643230ec1be795600806ea7aedf418"
+  },
+  "code/Hotdog_6_2/native62.py": {
+   "bytes": 17167,
+   "sha256": "0e3a6f4052b8bb54d68373fe71746c51c78778489eb83f2c9d0e6db66fe62a93"
+  },
+  "code/Hotdog_6_2/review61.json": {
+   "bytes": 2412,
+   "sha256": "96a819b3ac478115f5acae397ffe4f72ce489326e09e3769133b19c1e9e1cf63"
+  },
+  "code/Hotdog_6_2/run62.py": {
+   "bytes": 18161,
+   "sha256": "0fe23f016b636ca348ef35599291b26db71ba111742013ae8c5e915f7e304a85"
+  },
+  "code/Hotdog_6_2/score62.py": {
+   "bytes": 10119,
+   "sha256": "c302300dc22bf356392dfc102e048ee19dea9c8cbfde5a5303a882379e4dd9fb"
+  },
+  "code/Hotdog_6_2/test62.py": {
+   "bytes": 10315,
+   "sha256": "9c158d77a158311fef2f757b8c668e0572bb788154c4a205c7794c7ede3d67f5"
+  },
+  "code/experiments/hotdog_report62.py": {
+   "bytes": 46151,
+   "sha256": "99013f32b5adfdd1b7f6fa28e53ab785bdfe524071abe7dabca526d4d95a4b46"
+  }
+ },
+ "decision": {
+  "full_training_allowed": false,
+  "gates": {
+   "repeat": false
+  },
+  "model_selected": false,
+  "outcome": "stop_repeat_drift",
+  "quality_claim": false,
+  "test_access_allowed": false,
+  "xml_allowed": false
+ },
+ "docs_RESULTS": {
+  "path": "docs/RESULTS.md",
+  "prefix_preserved": true,
+  "sha256": "bf2077000fa6d09888c8cabb6b5d9bcdf8790f341434f7f9311399a227f996e1",
+  "summary_sha256": "5bbc4113cc000bea3cc425912b8c2ba25dcefacd2ff1378f716f6db59ac9414e"
+ },
+ "formal_light_s": 739.4859999999171,
+ "formal_training_s": 6369.21800000011,
+ "formal_wall_s": 6867.2029999999795,
+ "manifest62_sha256": "90fd60dd68e379c1d1c6cff97170706417f84b4543866d51ce785e0b43c791a6",
+ "official_cost62_sum_s": 7084.125,
+ "old_manifest61_sha256": "c1c9d56c144a31d6a26b64b42768f53105fe5e5ba9e73252769630390f784d04",
+ "old_report_manifest61_sha256": "49e4bca26556f4dfb0ca353fa6093dddbb8a78349fd7989e4990ff36cdfccb49",
+ "package": "Hotdog_6_2",
+ "package_checks": {
+  "RUN_6_2.md": "b5bea7948960136e2b4df79ee1b64b27b78adaca964a7775502b8fc530b457fc",
+  "audit62.py": "c2f898faf9349c5ec69a0acb8b009bae764dde390f5e6e8baa13b3f7bb457923",
+  "core62.py": "aa72bac943982ccc115b960c5f27e972d4643230ec1be795600806ea7aedf418",
+  "native62.py": "0e3a6f4052b8bb54d68373fe71746c51c78778489eb83f2c9d0e6db66fe62a93",
+  "review61.json": "96a819b3ac478115f5acae397ffe4f72ce489326e09e3769133b19c1e9e1cf63",
+  "run62.py": "0fe23f016b636ca348ef35599291b26db71ba111742013ae8c5e915f7e304a85",
+  "score62.py": "c302300dc22bf356392dfc102e048ee19dea9c8cbfde5a5303a882379e4dd9fb",
+  "test62.py": "9c158d77a158311fef2f757b8c668e0572bb788154c4a205c7794c7ede3d67f5"
+ },
+ "pass_repeat": false,
+ "pilot_wall_s": 216.9220000000205,
+ "plan_sha256": "76514558b65cc80d3dba4bba421fda3b37189cd06248f2d5c210040e9c0dcc4d",
+ "repeat62_sha256": "7020f193774ab27dcd14c1c629db1d94efd2ef3445d867d4fbabf6da4c5e1e58",
+ "repeat_checks": {
+  "mae": false,
+  "max_seed": false,
+  "mean": false,
+  "prefix": true,
+  "seed_camera": false
+ },
+ "repeat_limits": {
+  "abs_mae": 0.0002,
+  "abs_mean": 0.05,
+  "max_abs_seed": 0.1,
+  "max_prefix": 0.002,
+  "mean_abs_seed_camera": 0.2
+ },
+ "report62_sha256": "5601a7bc508a90efeb5fa2883231588a580040fe56ff85d7543109187ca239df",
+ "report_files": {
+  "SUMMARY.md": {
+   "bytes": 22225,
+   "sha256": "5bbc4113cc000bea3cc425912b8c2ba25dcefacd2ff1378f716f6db59ac9414e"
+  },
+  "audit62.json": {
+   "bytes": 2411,
+   "sha256": "cdcddd2dce43ffe5c58199652894cea161504c155016b8876347e320878fa668"
+  },
+  "cost62.json": {
+   "bytes": 1627,
+   "sha256": "bb268ce200c227a1c7835056f31bfc0e53010ccecfaa3290d98f0de7b33202bd"
+  },
+  "jobs/pilot_5181_E.json": {
+   "bytes": 52656,
+   "sha256": "8dccbb150460354a138de869499e8d314166cc34c57b3a76a20827ccbf68b705"
+  },
+  "jobs/pilot_5181_F.json": {
+   "bytes": 45438,
+   "sha256": "b677c6674cc42771bd36aa580c0dc5498213b865b7920c3a5a8effc6c1da3778"
+  },
+  "jobs/run_5181_F.json": {
+   "bytes": 165094,
+   "sha256": "4c0475b8dfe65b97ad952e6c43eed88bb9945d43e77f7ee1893aa773cf12c068"
+  },
+  "jobs/run_5182_F.json": {
+   "bytes": 165062,
+   "sha256": "ca4cec6a705bc1b8a46a0361bda8b1c590055a895180123169a3766d421d15f7"
+  },
+  "jobs/run_5183_F.json": {
+   "bytes": 165026,
+   "sha256": "ffcbdb0b8b2e22eb7b5555f68210aeb1eb1d165cc9a03be878b92614208a9476"
+  },
+  "manifest62.json": {
+   "bytes": 1356,
+   "sha256": "90fd60dd68e379c1d1c6cff97170706417f84b4543866d51ce785e0b43c791a6"
+  },
+  "pilot62.json": {
+   "bytes": 107,
+   "sha256": "c3c40a8ef445f34a54a0c7f95708507b1396dd90c9e0d684be01e16f247c42b6"
+  },
+  "plan62.json": {
+   "bytes": 61314,
+   "sha256": "76514558b65cc80d3dba4bba421fda3b37189cd06248f2d5c210040e9c0dcc4d"
+  },
+  "repeat62.json": {
+   "bytes": 24205,
+   "sha256": "7020f193774ab27dcd14c1c629db1d94efd2ef3445d867d4fbabf6da4c5e1e58"
+  },
+  "report62.json": {
+   "bytes": 595611,
+   "sha256": "5601a7bc508a90efeb5fa2883231588a580040fe56ff85d7543109187ca239df"
+  },
+  "scores62.json": {
+   "bytes": 25259,
+   "sha256": "4f201317671b12674df7962ff55a5c9f53f1fb4db6ef3a77902096acdd342e09"
+  },
+  "tables62.md": {
+   "bytes": 702,
+   "sha256": "ea696aaba5b0c178ddcbb4a12866d94425860591fd665eb2d84a96f4fbc56a45"
+  },
+  "versions62.json": {
+   "bytes": 1907,
+   "sha256": "e7d6e92e25e1a381b7d4567cc255b36e10a2ef02ded1eeef4f5831f6ed5e5ffa"
+  }
+ },
+ "scores62_sha256": "4f201317671b12674df7962ff55a5c9f53f1fb4db6ef3a77902096acdd342e09",
+ "stage": "6.2",
+ "step5_head510_sha256": "f78de208caaa632fe1e8837f4f6a7e7f498fa5b04ddf1b59f6ba5b825c3e8522",
+ "summary_sha256": "5bbc4113cc000bea3cc425912b8c2ba25dcefacd2ff1378f716f6db59ac9414e",
+ "tables62_sha256": "ea696aaba5b0c178ddcbb4a12866d94425860591fd665eb2d84a96f4fbc56a45",
+ "utc": "2026-12-25T14:08:32.861363+00:00",
+ "versions62_sha256": "e7d6e92e25e1a381b7d4567cc255b36e10a2ef02ded1eeef4f5831f6ed5e5ffa"
+}

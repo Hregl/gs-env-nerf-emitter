@@ -1,0 +1,29 @@
+{
+ "assets_after": true,
+ "decision": {
+  "full_training_allowed": false,
+  "gates": {
+   "repeat": false
+  },
+  "model_selected": false,
+  "outcome": "stop_repeat_drift",
+  "quality_claim": false,
+  "test_access_allowed": false,
+  "xml_allowed": false
+ },
+ "files": {
+  "cost62.json": "bb268ce200c227a1c7835056f31bfc0e53010ccecfaa3290d98f0de7b33202bd",
+  "jobs/pilot_5181_E.json": "8dccbb150460354a138de869499e8d314166cc34c57b3a76a20827ccbf68b705",
+  "jobs/pilot_5181_F.json": "b677c6674cc42771bd36aa580c0dc5498213b865b7920c3a5a8effc6c1da3778",
+  "jobs/run_5181_F.json": "4c0475b8dfe65b97ad952e6c43eed88bb9945d43e77f7ee1893aa773cf12c068",
+  "jobs/run_5182_F.json": "ca4cec6a705bc1b8a46a0361bda8b1c590055a895180123169a3766d421d15f7",
+  "jobs/run_5183_F.json": "ffcbdb0b8b2e22eb7b5555f68210aeb1eb1d165cc9a03be878b92614208a9476",
+  "pilot62.json": "c3c40a8ef445f34a54a0c7f95708507b1396dd90c9e0d684be01e16f247c42b6",
+  "plan62.json": "76514558b65cc80d3dba4bba421fda3b37189cd06248f2d5c210040e9c0dcc4d",
+  "repeat62.json": "7020f193774ab27dcd14c1c629db1d94efd2ef3445d867d4fbabf6da4c5e1e58",
+  "scores62.json": "4f201317671b12674df7962ff55a5c9f53f1fb4db6ef3a77902096acdd342e09",
+  "tables62.md": "ea696aaba5b0c178ddcbb4a12866d94425860591fd665eb2d84a96f4fbc56a45"
+ },
+ "plan": "76514558b65cc80d3dba4bba421fda3b37189cd06248f2d5c210040e9c0dcc4d",
+ "stage": "6.2"
+}
